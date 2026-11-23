@@ -1,6 +1,10 @@
 # REV_SPEC — the reversible stratum of Coyote-Apple
 
-Status: Phase 1 landed (syntax + AST). Semantics land in Phases 2–3.
+Status: landed through Phase 3c + multi-var struct state — syntax, AST,
+`revck`, inverse derivation, bidirectional eval, `rev host fn`,
+`uncall`, `RevIf`, `<=>`, `^=`, `revcheck`, and the `certify`
+`reversible` claim are all live and verified on `examples/`. Open:
+tensor multi-var state, `revlib`, `rev_emit` gate lowering.
 Parent plan: `REVERSIBLE.md`.
 
 Reversibility is a **compile-time property**: a `rev fn` is bijective by

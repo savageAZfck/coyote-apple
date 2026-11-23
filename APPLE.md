@@ -69,8 +69,11 @@ coyote-apple referee  <file.cy> [--replay] RDoC bisection over the committed
                                            witness chain — catches a lying
                                            backend in log(n) challenge rounds
 coyote-apple certify  <file.cy> [-o cert]  proof-carrying certificate:
-                                           compiles/parity/replay determinism
+                                           compiles/parity/replay/reversible
 coyote-apple certify  --check <cert>       re-verify a certificate
+coyote-apple revcheck <file.cy> [--tol X]  inversion gate — runs inv∘f = id
+                                           on every rev fn / rev host fn
+                                           pair (tensor + struct state)
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -86,16 +89,17 @@ coyote-apple <any coyote verb>             passthrough — check/build (run/repl
                                            bind on every VM this binary builds)
 ```
 
-## the gpu/enc strata — first-party compute
+## the gpu/enc/rev strata — first-party compute
 
 `gpu fn` parses through the local grammar and its *engine* lives only
 here. The crate exposes a backend seam —
 `coyote::backend::register_backend(target, impl Backend)` — and this
-distribution registers `MetalBackend` (and `EncBackend` for `enc fn`)
-at startup. Strata are grammar in upstream `coyote` (`enc fn`, `?`,
-`import "x" as m`, dtype generics `fn f<D>` all parse in the public
-crate); engines are this repo's property — `enc`, the Metal backend,
-and the mesh/pcc execution sites live only here.
+distribution registers `MetalBackend` (and `EncBackend` for `enc fn`,
+`RevBackend` for `rev fn`/`rev host fn`) at startup. Strata are grammar
+in `coyote` (`enc fn`, `?`, `import "x" as m`, dtype generics
+`fn f<D>` all parse in the public crate); engines are this repo's
+property — `enc`, the Metal backend, the reversible evaluator, and the
+mesh/pcc execution sites live only here.
 
 ```
 gpu fn block(x: f16[64]) -> f16[64] {
@@ -225,6 +229,18 @@ rest of the platform uses, reached through its SLICKS socket:
 Same-file mixing is the point: `fn` → ANE Mach-O nodes, `gpu fn` →
 Metal kernels, `host fn` → bytecode VM — one type system, one witness
 chain, all three silicons.
+
+The `rev` stratum is the odd one out on purpose: `rev fn` and
+`rev host fn` declare bijective programs — `uncall` runs the
+compiler-derived inverse and `revcheck` proves `inv∘f = id` by
+executing forward then inverse on real inputs (tensor pairs through
+the evaluator, host pairs through the VM, struct-state ARX included).
+`certify` emits a `reversible` claim (`held`/`pairs`/`max_diff`/`tol`)
+that `--check` re-derives; a failed roundtrip fails certification.
+`src/rev_backend.rs` registers an `Evaluator`-backed reference engine
+for `Target::Rev` — the semantic floor every future substrate (gate
+netlists via `rev_emit`) must agree with. Demos: `examples/seal.cy`,
+`arx.cy`, `arx_mv.cy`, `revdemo.cy`; spec in `REV_SPEC.md`.
 
 ## the stdlib — `lib/std/`
 

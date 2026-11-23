@@ -1,6 +1,13 @@
 # REVERSIBLE — `rev fn`: verified inversion as a Coyote-Apple primitive
 
-> Status: **war plan**. Phase 0 (research) complete. Phases 1+ pending.
+> Status: **Phases 0–3c landed + multi-var struct state.** `rev fn`,
+> `rev host fn`, `uncall`, `RevIf`, typed `<=>`/`^=` swaps, compiler-
+> derived inverse synthesis (`rev_lower`), the `revck` checker, the
+> `RevBackend` reference engine, `revcheck`, and `certify`'s
+> `reversible` claim all exist and are verified live on the ARX demos.
+> Open: tensor multi-var state, `revlib` stdlib, `rev_emit` gate
+> lowering, oracle/replay/referee rev integration, `uncall` inside
+> rev host bodies.
 >
 > Mission: make Coyote-Apple the first language/runtime where
 > **reversibility is a compile-time, machine-verified property of the

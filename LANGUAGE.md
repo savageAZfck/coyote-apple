@@ -3,7 +3,9 @@
 A single-source language whose unit of compilation is a **verified
 cross-silicon program**. One `.cy` file runs compute on the Neural
 Engine, Metal, the CPU, and ciphertext — with parity enforced across
-all of them and a committed witness trail behind every run.
+all of them and a committed witness trail behind every run — plus
+`rev` programs that are bijective by construction and carry
+compiler-derived, machine-verified inverses.
 
 ## The strata
 
@@ -216,6 +218,58 @@ combined source. `pkg install` drops it in the registry root, which
 the toolchain puts on `CYO_PATH`, so `import "prog"` resolves
 installed packages with no extra wiring.
 
+## Reversible programs — `rev fn` / `rev host fn` / `uncall`
+
+`rev` is a target like `gpu`/`enc`: the program is **bijective by
+construction**, the compiler derives its inverse, and the toolchain
+proves `inv∘f = id` by executing it. Two forms:
+
+```cy
+rev fn step(st: f16[4], k: f16[4], j: f16[4]) -> f16[4] {
+    var acc = st;                // tensor stratum — one state thread,
+    acc ^= k;                    //   constant-delta updates only
+    acc ^= j;
+    acc ^= k;
+    acc                          // tail expr is the return
+}
+
+struct Pair { x: i64, y: i64 }
+
+rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
+    var x = st.x;                                //   struct state =
+    var y = st.y;                                //   multi-var ARX
+    x += y;                                      //   per-var Janus rule:
+    x ^= rotl(y, 7);                             //   LHS ∉ RHS
+    y += bitxor(x, key);
+    y ^= shr(x, 11);
+    return Pair { x: x, y: y };
+}
+```
+
+- **Statements** — `let` binds once; `var` cells take only
+  `+=`/`-=`/`^=` updates where the LHS var never appears in the RHS;
+  `<=>` swaps two vars (self-inverse); `if t {S} else {T} fi a`
+  is the dual-branch conditional — `a` must hold after the then-branch
+  and not after the else. `=`, `*=`, `/=`, `break`, mid-body `return`
+  are rejected by `revck` before compile.
+- **`uncall f(args)`** — expression or statement position; resolves
+  to the compiler-derived `{f}_inv` (or the `inv name` clause's target)
+  and runs the inverse. The inverse was never written — it was derived.
+- **Host rev bodies** admit only the pure bitwise natives —
+  `bitand`, `bitor`, `bitxor`, `shl`, `shr`, `rotl`, `ror` — the ARX
+  primitive surface; user-function calls are banned (host fns have
+  effects — there is no constant-delta escape hatch like tensor rev).
+- **Signature discipline** — `args[0]` is the state thread, remaining
+  args are context passed to the inverse; the body must return the
+  final state. Struct state gives one var per field and unlocks
+  self-mixing ARX; workspace scratch must be caller-seeded fields.
+- **Verification** — `coyote-apple revcheck f.cy` executes
+  `inv∘f = id` on every `rev` pair (tensor through the evaluator,
+  host through the VM) and fails on any divergence;
+  `certify` binds a `reversible` claim that `--check` re-derives.
+
+Spec: [REV_SPEC.md](REV_SPEC.md). Plan/status: [REVERSIBLE.md](REVERSIBLE.md).
+
 ## The verification verbs
 
 ```bash
@@ -238,11 +292,13 @@ the witness chain against a `.cyproto` session spec.
 ```
 check build run repl test bench prof oracle gold diff spec audit
 package verify unpack weights doc watch emit shardize genmask inspect
-referee certify conform caps fmt pkg lsp new
+referee certify revcheck conform caps fmt pkg lsp new
 serve ask mind fleet fleetcheck ranknode meshnode pccnode peernode replay
 ```
 
 - `oracle` — semantic parity gate across strata
+- `revcheck` — the inversion gate: executes `inv∘f = id` on every
+  `rev fn`/`rev host fn` pair and fails on divergence
 - `prof` — per-op device timing
 - `gold`/`diff` — golden regression + build diffs
 - `audit`/`verify` — build provenance + package integrity

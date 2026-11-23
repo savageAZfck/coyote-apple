@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>coyote-apple — reversible computing</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0e14;display:flex;align-items:center;justify-content:center;font-family:Menlo,Consolas,monospace}
+  #wrap{width:min(1100px,92vw)}
+  #term{background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:18px 22px;min-height:340px;box-shadow:0 20px 60px #000a;position:relative;overflow:hidden}
+  .bar{display:flex;gap:8px;margin-bottom:12px}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+  .ln{white-space:pre-wrap;word-break:break-all;line-height:1.55;color:#c9d1d9;min-height:1.55em}
+  .cmd{color:#7ee787}
+  .out{color:#8b949e}
+  .src{color:#79c0ff}
+  .bad{color:#ff7b72}
+  .note{color:#d29922;font-style:italic}
+  .cur{display:inline-block;width:.55em;height:1.1em;background:#58a6ff;vertical-align:-.15em;animation:bl 1s steps(1) infinite}
+  @keyframes bl{50%{opacity:0}}
+  #title,#tag{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d1117ee;opacity:0;transition:opacity .5s}
+  #title h1{color:#58a6ff;font-size:52px;margin:0 0 14px;letter-spacing:2px}
+  #title p,#tag p{color:#8b949e;font-size:20px;margin:0}
+  #tag h1{color:#7ee787;font-size:34px;margin:0 0 12px}
+  #prog{height:3px;background:#21262d;margin-top:12px;border-radius:2px}
+  #prog>div{height:100%;background:#58a6ff;width:0%}
+</style></head><body><div id="wrap">
+<div id="term"><div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+<div id="screen"></div><div id="title"><h1></h1><p></p></div><div id="tag"><h1></h1><p></p></div></div>
+<div id="prog"><div></div></div></div>
+<script>
+const script=[{"t": 0.0, "type": "title", "text": "coyote-apple", "sub": "reversible computing — as a language primitive"}, {"t": 3.4, "type": "note", "text": "every program you've written destroys information — this one doesn't"}, {"t": 6.4, "type": "note", "text": "rev fn declares a bijective program — the compiler derives its inverse"}, {"t": 9.8, "type": "cmd", "text": "$ grep -n 'rev host fn\\|rev fn\\|uncall' demo/revdemo.cy"}, {"t": 11.2, "type": "line", "text": "4:rev host fn arx8(st: Pair, key: i64) -> Pair {", "cls": "src"}, {"t": 11.44, "type": "line", "text": "26:// a tensor rev fn — same primitive, ANE stratum", "cls": "src"}, {"t": 11.68, "type": "line", "text": "27:rev fn step(st: f16[4], k: f16[4], j: f16[4]) -> f16[4] {", "cls": "src"}, {"t": 11.92, "type": "line", "text": "39:    let pt = uncall arx8(ct, key);", "cls": "src"}, {"t": 14.52, "type": "note", "text": "rev host fn arx8 — 8 rounds of add/rotate/xor over a struct state"}, {"t": 17.32, "type": "note", "text": "rev fn step — same primitive on the tensor stratum"}, {"t": 20.12, "type": "cmd", "text": "$ coyote-apple run demo/revdemo.cy"}, {"t": 21.52, "type": "line", "text": "parse done — typecheck start", "cls": "out"}, {"t": 21.76, "type": "line", "text": "typeck done — 2 programs", "cls": "out"}, {"t": 22.0, "type": "line", "text": "emit step start", "cls": "out"}, {"t": 22.24, "type": "line", "text": "emit step done (0.0s)", "cls": "out"}, {"t": 22.48, "type": "line", "text": "✓ step — rev backend  (emit 0.0s)", "cls": "out"}, {"t": 22.72, "type": "line", "text": "emit step_inv start", "cls": "out"}, {"t": 22.96, "type": "line", "text": "emit step_inv done (0.0s)", "cls": "out"}, {"t": 23.2, "type": "line", "text": "✓ step_inv — rev backend  (emit 0.0s)", "cls": "out"}, {"t": 23.44, "type": "line", "text": "PLAINTEXT = 1234567890123456789 -9876543210987", "cls": "src"}, {"t": 23.68, "type": "line", "text": "CIPHERTEXT= 360642182225145438 -3841046212154815954", "cls": "src"}, {"t": 23.92, "type": "line", "text": "RECOVERED = 1234567890123456789 -9876543210987", "cls": "src"}, {"t": 24.16, "type": "line", "text": "roundtrip = 1", "cls": "src"}, {"t": 24.4, "type": "line", "text": "✓ organism returned 1", "cls": "out"}, {"t": 27.0, "type": "note", "text": "there is no arx8_inv in the source — uncall resolved to the compiler-derived inverse"}, {"t": 30.2, "type": "cmd", "text": "$ grep -c arx8_inv demo/revdemo.cy"}, {"t": 31.6, "type": "line", "text": "0", "cls": "out"}, {"t": 34.4, "type": "note", "text": "zero — the inverse was never written. it was derived."}, {"t": 37.4, "type": "cmd", "text": "$ coyote-apple revcheck demo/revdemo.cy"}, {"t": 38.8, "type": "line", "text": "revcheck — demo/revdemo.cy (2 pairs, tol 0)", "cls": "out"}, {"t": 39.16, "type": "line", "text": "  ✓ step ↔ step_inv                      max|Δ| 0.000000 ", "cls": "out"}, {"t": 39.52, "type": "line", "text": "  ✓ arx8 ↔ arx8_inv                      max|Δ| 0.000000 ", "cls": "out"}, {"t": 39.88, "type": "line", "text": "✓ pass — inv∘f = id on every rev pair", "cls": "out"}, {"t": 42.08, "type": "note", "text": "revcheck doesn't trust the checker — it runs inv∘f on real inputs and measures"}, {"t": 45.48, "type": "cmd", "text": "$ coyote-apple revcheck demo/revdemo_bad.cy"}, {"t": 46.88, "type": "line", "text": "revcheck — demo/revdemo_bad.cy (1 pairs, tol 0)", "cls": "out"}, {"t": 47.43, "type": "line", "text": "  ✗ step ↔ step_inv                      max|Δ| 8.000000 FAIL", "cls": "bad"}, {"t": 47.98, "type": "line", "text": "✗ fail — inverse diverges from identity", "cls": "bad"}, {"t": 48.53, "type": "line", "text": "✗ revcheck failed", "cls": "bad"}, {"t": 51.53, "type": "note", "text": "the gate caught a real bug — mixed f32 ^= and += isn't bit-exact. max|Δ| = 8.0"}, {"t": 55.33, "type": "cmd", "text": "$ coyote-apple certify demo/revdemo.cy -o revdemo.cert"}, {"t": 56.73, "type": "note", "text": "proof-carrying certificate"}, {"t": 59.73, "type": "line", "text": "roundtrip = 1", "cls": "out"}, {"t": 60.05, "type": "line", "text": "✓ certified → revdemo.cert (0172c8c9d6ffd2f7)", "cls": "out"}, {"t": 60.37, "type": "line", "text": "  compiles: held", "cls": "out"}, {"t": 60.69, "type": "line", "text": "  parity: held", "cls": "out"}, {"t": 61.01, "type": "line", "text": "  replay_determinism: held", "cls": "out"}, {"t": 61.33, "type": "line", "text": "  reversible: held", "cls": "out"}, {"t": 62.93, "type": "cmd", "text": "$ coyote-apple certify --check revdemo.cert"}, {"t": 64.33, "type": "line", "text": "roundtrip = 1", "cls": "out"}, {"t": 64.69, "type": "line", "text": "  source_unchanged: held", "cls": "out"}, {"t": 65.05, "type": "line", "text": "  parity: held", "cls": "out"}, {"t": 65.41, "type": "line", "text": "  reversible: held", "cls": "out"}, {"t": 65.77, "type": "line", "text": "✓ certificate verified — all claims hold", "cls": "out"}, {"t": 67.57, "type": "note", "text": "every claim re-derived from source — compiles · parity · replay · reversible"}, {"t": 71.17, "type": "tag", "text": "inv∘f = id — proven, not promised", "sub": "reversible computing is a language primitive"}, {"t": 75.17, "type": "title", "text": "coyote-apple", "sub": "the machine runs backwards — github.com/savageAZfck/coyote-apple"}];
+const TOTAL=78.8;
+const scr=document.getElementById('screen'), titleEl=document.getElementById('title'),
+      tagEl=document.getElementById('tag'), prog=document.querySelector('#prog>div');
+const state={lines:[], overlays:[]};
+let start=null, raf=0;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(){
+  scr.innerHTML = state.lines.map(l=>`<div class="ln ${l.cls}">${esc(l.text)}</div>`).join('');
+  for(const o of state.overlays){
+    const el=o.type==='title'?titleEl:tagEl;
+    el.style.opacity=o.on?1:0;
+    el.querySelector('h1').textContent=o.text;
+    el.querySelector('p').textContent=o.sub||'';
+  }
+}
+function tick(now){
+  if(start===null)start=now;
+  const el=(now-start)/1000;
+  const vis=[]; const ovs=[];
+  for(const s of script){
+    if(s.t>el)break;
+    if(s.type==='title'||s.type==='tag'){ovs.push({type:s.type,text:s.text,sub:s.sub,on:el<s.t+(s.type==='title'?3.0:4.0)});}
+    else if(s.type==='line'){
+      const n=Math.max(0,Math.min(s.text.length,Math.floor((el-s.t)/0.012)));
+      if(n>0)vis.push({cls:s.cls,text:s.text.slice(0,n)+(n<s.text.length?'\u258c':'')});
+    } else if(s.type==='cmd'){
+      const n=Math.max(0,Math.min(s.text.length,Math.floor((el-s.t)/0.01)));
+      if(n>0)vis.push({cls:'cmd',text:s.text.slice(0,n)+(n<s.text.length?'\u258c':'')});
+    } else if(s.type==='note'){
+      const n=Math.max(0,Math.min(s.text.length,Math.floor((el-s.t)/0.02)));
+      if(n>0)vis.push({cls:'note',text:s.text.slice(0,n)});
+    }
+  }
+  state.lines=vis; state.overlays=ovs; render();
+  prog.style.width=(Math.min(el,TOTAL)/TOTAL*100)+'%';
+  if(el<TOTAL)raf=requestAnimationFrame(tick); else setTimeout(()=>{start=null;tick(performance.now());},400);
+}
+render();
+requestAnimationFrame(tick);
+</script></body></html>

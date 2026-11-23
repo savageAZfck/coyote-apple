@@ -1,8 +1,10 @@
 # coyote-apple
 
-**One language, four substrates — and every site they can run.**
+**One language, five strata — and every site they can run.**
 The same `.cy` source compiles to CPU, Metal/GPU, the Apple Neural
-Engine, and **ciphertext** (`enc fn`) — and now executes across **sites**:
+Engine, **ciphertext** (`enc fn`), and **reversible** programs
+(`rev fn` / `rev host fn`) whose inverses are compiler-derived and
+machine-verified — and executes across **sites**:
 `mesh fn` dispatches to a treaty'd peer, `pcc fn` to an attested remote
 node, `pcc enc fn` is ciphertext evaluation on that node — over the Bad
 Apple mesh wire (HMAC mutual auth, AES-256-GCM sealed packets),
@@ -72,8 +74,12 @@ verbs:
 coyote-apple referee <f.cy> [--replay]         RDoC bisection over the
                                                committed witness chain
 coyote-apple certify <f.cy> [-o cert.json]     proof-carrying certificate:
-                                               compiles/parity/replay
+                                               compiles/parity/replay/
+                                               reversible
 coyote-apple certify --check cert.json         re-verify a certificate
+coyote-apple revcheck <f.cy> [--tol X] [--json]  the inversion gate:
+                                               runs inv∘f = id on every
+                                               rev pair, tensor + host
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -157,8 +163,10 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit`
+inspect emit replay mind revcheck`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
+Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
+[REV_SPEC.md](REV_SPEC.md) (language spec).
 
 ## language
 
@@ -184,6 +192,13 @@ peer, `pcc fn` attested remote — with `reflex`, `det`/`stoch`,
 committed journals that follow the computation across machines. `?`,
 `import as`, and dtype generics are the semantics that make organs
 composable.
+
+The fifth stratum is different in kind: `rev fn` / `rev host fn`
+declare **bijective** programs — `uncall f` runs the
+compiler-derived inverse, `revcheck` proves `inv∘f = id` by
+executing it, and `certify` binds the result into a certificate.
+Safety is compile-time here too: `revck` rejects irreversible
+statements before they compile. Spec: [REV_SPEC.md](REV_SPEC.md).
 
 ## how a shard directory works
 
@@ -228,10 +243,26 @@ chat template, per-op path fragile at this scale (that's the point of
 the resident path), GPU resident decode exceeds 8GB on this machine
 (~18 programs).
 
+**Reversible computing is live-verified:** `rev fn` (tensor) and
+`rev host fn` (host scalars + multi-field struct state) compile to
+compiler-derived inverses; `uncall` executes them; `revcheck` runs
+`inv∘f = id` on every pair — it already caught a real non-bit-exact
+bug (`max|Δ| = 8.0` on mixed f32 `^=`/`+=`). `certify` binds a
+`reversible` claim alongside compiles/parity/replay, and
+`certify --check` re-derives it. Demos: `examples/seal.cy`,
+`examples/arx.cy`, `examples/arx_mv.cy`, `examples/revdemo.cy`.
+Honest scope: algorithmic inversion proven on conventional Apple
+silicon — `rev_emit` gate-netlist lowering is the route to
+TOF/Fredkin semantics. Details: [REVERSIBLE.md](REVERSIBLE.md).
+
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`
-(MIT). This repo carries the engines (Metal, MIL/Espresso, CKKS) and
-the toolchain surface. `import "name"` resolves installed packages
+(MIT); the reversible grammar (`rev fn`, `rev host fn`, `uncall`,
+`fi`, `<=>`, `^=`) lives in the sibling `coyote` core checkout this
+repo builds against — not yet in the public MIT tree. This repo
+carries the engines (Metal, MIL/Espresso, CKKS, the reversible
+verification verbs) and the toolchain surface.
+`import "name"` resolves installed packages
 from `~/.coyote/pkg`. Build with a sibling `coyote` checkout:
 `cargo build --release`.
 

@@ -13,6 +13,8 @@
 //!   coyote-apple bench    <file.cy> [--runs N] e2e + organism-exec timing
 //!   coyote-apple oracle   <file.cy> [--steps N] [--json]
 //!                                            semantic parity gate (ANE vs CPU)
+//!   coyote-apple revcheck <file.cy> [--tol X] [--json]
+//!                                            inversion gate — inv∘f = id
 //!   coyote-apple genmask  <name>:<rank>:<dim>  rank-selector mask → safetensors
 //!   coyote-apple diff     <dirA> <dirB>        build-vs-build artifact delta
 //!   coyote-apple test     <file.cy>            run host fn test_*() cases
@@ -91,7 +93,17 @@ fn usage() {
     eprintln!("  watch    <file.cy> [--run]       rebuild on save");
     eprintln!("  referee  <file.cy> [--lie seq:N] [--json]   refereed verification");
     eprintln!("  certify  <file.cy> [-o cert.json]         proof-carrying certificate");
+    eprintln!("  revcheck <file.cy> [--tol X] [--json]    inversion gate (inv∘f = id)");
     eprintln!("  conform  <file.cy> <spec.cyproto>         session conformance");
+    eprintln!("  caps     <file.cy> [--deny/--allow/--pure] capability policy gate");
+    eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
+    eprintln!("  fmt      <file.cy> [--check]               canonical formatter");
+    eprintln!("  pkg      install|list|remove|search        package registry");
+    eprintln!("  shardize <file.cy> -o <dir> [--world N]   resident-ANE shard directory");
+    eprintln!("  meshnode|pccnode|peernode --listen h:p    execution sites (treaty/attest)");
+    eprintln!("  ranknode --shard <dir> --listen h:p        weight-carrying ANE rank");
+    eprintln!("  serve|ask|fleet|fleetcheck|mind           serving tier + fleet + minds");
+    eprintln!("  lsp                                            language server");
     eprintln!("  emit     <file.cy> --swift       generate the Swift bridge class");
     eprintln!("  + all coyote verbs (check/build/run/repl) pass through unchanged");
 }

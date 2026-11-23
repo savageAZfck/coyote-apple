@@ -4,8 +4,13 @@
 font, dark mode, notifications off). Every command below is real and
 verified — the numbers on screen are the actual outputs.
 
-Files: `examples/revdemo.cy` (the demo program), `examples/arx.cy`,
-`examples/seal.cy`, `examples/arx_mv.cy`.
+Files: `examples/revdemo.cy` (the demo program), `examples/revdemo_bad.cy`
+(the deliberate failure — mixed `i32` `+=`/`^=`/`-=` that `revcheck`
+rejects), `examples/arx.cy`, `examples/seal.cy`, `examples/arx_mv.cy`.
+The asciinema cut — `demo/coyote_rev_demo.cast` + the self-contained
+`demo/coyote_rev_demo.html` player (open the `.html` in a browser;
+commands shown reference the `demo/` staging paths used at record
+time) — is the ~80s terminal version of this demo.
 
 Binary under demo: `target/debug/coyote-apple` (build first:
 `cargo build` in coyote-apple).
@@ -75,7 +80,7 @@ mixing f32 `+=` and `^=` on tensors isn't bit-exact. Max diff 8.0.
 The syntax looked reversible. The execution gate said no."
 
 **Optional cutaway (strong beat, ~20s):** run
-`coyote-apple revcheck /tmp/revtests/v1.cy` — shows the FAIL live:
+`coyote-apple revcheck examples/revdemo_bad.cy` — shows the FAIL live:
 `step ↔ step_inv  max|Δ| 8.000000 FAIL`. "That's the gate working —
 not a green compile, a measurement."
 
@@ -131,5 +136,5 @@ can run backwards."
 - [ ] `cargo build` in coyote, then coyote-apple (debug binaries are fine)
 - [ ] Terminal: large monospace font, dark background, `cd` into repo root
 - [ ] Run each command once beforehand so emit caches are warm (faster take)
-- [ ] For Beat 4 cutaway: `cp /tmp/revtests/v1.cy .` or use a path that exists
+- [ ] For Beat 4 cutaway: `examples/revdemo_bad.cy` is in the repo — no setup needed
 - [ ] Pause ~1s on each output block before continuing

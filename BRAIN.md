@@ -1,6 +1,9 @@
 # BRAIN — his own brain, born and trained on Apple silicon
 
-Status: plan. Phase 0 (convergence) is the active blocker.
+Status: Phase 0 solved; distillation era. CY4B (the ~4B-class student:
+36 layers, d=2560, GQA, vocab 3103) completed its Qwen3-8B distill and
+is seated on the ANE; the Qwen3-14B teacher campaign is in flight.
+Current state: bottom of this file.
 
 ## What already exists (verified, not assumed)
 
@@ -514,3 +517,41 @@ per kernel — d64/L1 needs ~45. Next lever is buffer pooling /
 argument buffers / fusion (the same lever as ANE program-load bound).
 Until then: `--gpu` tags pick which fns live on Metal; CPU eval is
 the full-network training path.
+
+## 2026-11-23 — distillation era: CY4B seated on ANE, 14B campaign live
+
+The brain graduated from toy curricula to teacher distillation. The
+student is CY4B — a ~4B-class decoder organism (36 layers, d=2560,
+GQA, vocab 3103) trained by `gpu fn` BCD phases on Metal against
+soft targets projected from a teacher's logits.
+
+**Campaign 1 — Qwen3-8B teacher: COMPLETE.** `out.safetensors`
+exported, repacked to HF (`cy4b_model/`), converted to resident ANE
+shards, and seated at `~/.bad_apple/ane_cy4b_v2/` — `ane_brain`,
+`ane_sentinel`, `ane_council` all serve it. Honest status: raw newborn
+token stream — a substrate-role mind, not a chat face; the 8B GPU
+model remains the query surface.
+
+**Campaign 2 — Qwen3-14B-4bit teacher: IN FLIGHT.** The organism is
+`own4b_distill14b.cy` (campaign repo `/Users/adamclark/cy4b`,
+`DISTILL.md` is the campaign doc). Teacher scores come from the
+`BadAppleTeacher` MLX scorer in bad_apple; `coyote-apple`'s
+`distill_corpus` bin does the hard part — cross-tokenizer soft-target
+projection (teacher vocab 151936 → student 3103 via projected
+logprobs + byte-offset alignment). Student loss stays
+`mse(logits, soft_tgt)`; training runs `gpu fn` phases
+(`train_blk0..8` + `train_head`) on Metal under host orchestration,
+with the ANE `fn` forward as the parity substrate.
+
+Resilience landed this campaign: epoch-boundary `ckpt()` (atomic
+safetensors export, non-finite guard via `CYO_CKPT_NONFINITE`) +
+schedule-state file, a `work/resume_d14b.sh` weights+schedule resume
+path, and `caffeinate -dimsu` + `nohup` launch so idle sleep can't
+kill a multi-day run. First checkpoint verified on disk; logits clean
+(`nan=0 inf=0`) throughout.
+
+Still queued per DISTILL.md: post-campaign export verification, HF
+repack, ANE shard conversion, oracle/gold/CPU parity gates; Phase 2
+on-policy rounds; Phase 3 `enc` corpus-at-rest encryption parity;
+`mesh`/`pcc` teacher-as-peer with attested remote learning and
+hash-chained witness ledger.

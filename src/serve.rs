@@ -603,6 +603,9 @@ pub fn ask(args: &[String]) -> Result<(), String> {
                     .collect();
                 println!("tokens: {ids:?}");
             } else {
+                if let Some(t) = r.text.as_deref() {
+                    print!("{t}");
+                }
                 println!();
             }
             return Ok(());

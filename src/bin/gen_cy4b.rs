@@ -78,6 +78,13 @@ fn main() {
     let joint_qk = has("--joint-qk") || qwen;
     let rope_k = has("--rope-k") || qwen;
     let tie_lm = has("--tie-lm") || qwen;
+    // --q4 stores matmul weights as int8-blockwise + fp16 scales via
+    // constexpr_blockwise_shift_scale (~half the shard bytes); norms,
+    // states and the embedding table stay fp16.
+    let pdt = if has("--q4") { "q4" } else { "f16" };
+    // --train makes every param trainable (Qwen weights become the
+    // init, not the owner — ckpt/grad mutate them under your corpus).
+    let qual = if has("--train") { "trainable" } else { "frozen" };
     let model_dir = get("--model-dir").unwrap_or_else(|| {
         let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
         home.join("cy4b/qwen4b").display().to_string()
@@ -139,36 +146,36 @@ fn main() {
     w!();
 
     // ---- params: lnf/lmh first (head), then per-layer blocks ----
-    w!("param lnf: frozen f16[{D}] @ \"{}\"", bind("model.norm.weight"));
+    w!("param lnf: {qual} f16[{D}] @ \"{}\"", bind("model.norm.weight"));
     let lm_tensor = if tie_lm {
         "model.embed_tokens.weight"
     } else {
         "lm_head.weight"
     };
     w!(
-        "param lmh: frozen f16[{D}, {voc}] @ \"{}\"",
+        "param lmh: {qual} {pdt}[{D}, {voc}] @ \"{}\"",
         bind(lm_tensor)
     );
     w!();
     for l in 0..layers {
         let p = format!("model.layers.{l}");
-        w!("param l{l}_ln1: frozen f16[{D}] @ \"{}\"", bind(&format!("{p}.input_layernorm.weight")));
-        w!("param l{l}_ln2: frozen f16[{D}] @ \"{}\"", bind(&format!("{p}.post_attention_layernorm.weight")));
+        w!("param l{l}_ln1: {qual} f16[{D}] @ \"{}\"", bind(&format!("{p}.input_layernorm.weight")));
+        w!("param l{l}_ln2: {qual} f16[{D}] @ \"{}\"", bind(&format!("{p}.post_attention_layernorm.weight")));
         if joint_qk {
-            w!("param l{l}_qn: frozen f16[{FHD}] @ \"{}\"", bind(&format!("{p}.self_attn.q_norm.weight")));
-            w!("param l{l}_kn: frozen f16[{FHD}] @ \"{}\"", bind(&format!("{p}.self_attn.k_norm.weight")));
+            w!("param l{l}_qn: {qual} f16[{FHD}] @ \"{}\"", bind(&format!("{p}.self_attn.q_norm.weight")));
+            w!("param l{l}_kn: {qual} f16[{FHD}] @ \"{}\"", bind(&format!("{p}.self_attn.k_norm.weight")));
         } else {
-            w!("param l{l}_qnl: frozen f16[{HD}] @ \"{}[0:{HD}]\"", bind(&format!("{p}.self_attn.q_norm.weight")));
-            w!("param l{l}_qnh: frozen f16[{HD}] @ \"{}[{HD}:{FHD}]\"", bind(&format!("{p}.self_attn.q_norm.weight")));
-            w!("param l{l}_knl: frozen f16[{HD}] @ \"{}[0:{HD}]\"", bind(&format!("{p}.self_attn.k_norm.weight")));
-            w!("param l{l}_knh: frozen f16[{HD}] @ \"{}[{HD}:{FHD}]\"", bind(&format!("{p}.self_attn.k_norm.weight")));
+            w!("param l{l}_qnl: {qual} f16[{HD}] @ \"{}[0:{HD}]\"", bind(&format!("{p}.self_attn.q_norm.weight")));
+            w!("param l{l}_qnh: {qual} f16[{HD}] @ \"{}[{HD}:{FHD}]\"", bind(&format!("{p}.self_attn.q_norm.weight")));
+            w!("param l{l}_knl: {qual} f16[{HD}] @ \"{}[0:{HD}]\"", bind(&format!("{p}.self_attn.k_norm.weight")));
+            w!("param l{l}_knh: {qual} f16[{HD}] @ \"{}[{HD}:{FHD}]\"", bind(&format!("{p}.self_attn.k_norm.weight")));
         }
         for h in 0..KVH {
             for (pr, hf) in [("k", 0usize), ("k", 1), ("v", 0), ("v", 1)] {
                 let nm = if hf == 0 { "lo" } else { "hi" };
                 let r0 = h * FHD + hf * HD;
                 w!(
-                    "param l{l}_{pr}{h}{nm}: frozen f16[{D}, {HD}] @ \"{}[{r0}:{r1}]\"",
+                    "param l{l}_{pr}{h}{nm}: {qual} {pdt}[{D}, {HD}] @ \"{}[{r0}:{r1}]\"",
                     bind(&format!("{p}.self_attn.{pr}_proj.weight")),
                     r1 = r0 + HD
                 );
@@ -179,12 +186,12 @@ fn main() {
                 let nm = if hf == 0 { "lo" } else { "hi" };
                 let r0 = h * FHD + hf * HD;
                 w!(
-                    "param l{l}_q{h}{nm}: frozen f16[{D}, {HD}] @ \"{}[{r0}:{r1}]\"",
+                    "param l{l}_q{h}{nm}: {qual} {pdt}[{D}, {HD}] @ \"{}[{r0}:{r1}]\"",
                     bind(&format!("{p}.self_attn.q_proj.weight")),
                     r1 = r0 + HD
                 );
                 w!(
-                    "param l{l}_o{h}{nm}: frozen f16[{HD}, {D}] @ \"{}[0:{D},{r0}:{r1}]\"",
+                    "param l{l}_o{h}{nm}: {qual} {pdt}[{HD}, {D}] @ \"{}[0:{D},{r0}:{r1}]\"",
                     bind(&format!("{p}.self_attn.o_proj.weight")),
                     r1 = r0 + HD
                 );
@@ -192,10 +199,10 @@ fn main() {
         }
         for b in 0..fbr {
             let f0 = b * ffd;
-            w!("param l{l}_wg{b}: frozen f16[{D}, {ffd}] @ \"{}[{f0}:{}]\"", bind(&format!("{p}.mlp.gate_proj.weight")), f0 + ffd);
-            w!("param l{l}_wu{b}: frozen f16[{D}, {ffd}] @ \"{}[{f0}:{}]\"", bind(&format!("{p}.mlp.up_proj.weight")), f0 + ffd);
+            w!("param l{l}_wg{b}: {qual} {pdt}[{D}, {ffd}] @ \"{}[{f0}:{}]\"", bind(&format!("{p}.mlp.gate_proj.weight")), f0 + ffd);
+            w!("param l{l}_wu{b}: {qual} {pdt}[{D}, {ffd}] @ \"{}[{f0}:{}]\"", bind(&format!("{p}.mlp.up_proj.weight")), f0 + ffd);
             w!(
-                "param l{l}_wd{b}: frozen f16[{ffd}, {D}] @ \"{}[0:{D},{f0}:{}]\"",
+                "param l{l}_wd{b}: {qual} {pdt}[{ffd}, {D}] @ \"{}[0:{D},{f0}:{}]\"",
                 bind(&format!("{p}.mlp.down_proj.weight")),
                 f0 + ffd
             );

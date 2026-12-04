@@ -667,9 +667,17 @@ fn shard_mil(
                         .map(|(k, v)| format!("{k} = {}", renof(&ren, v)))
                         .collect::<Vec<_>>()
                         .join(", ");
+                    // constexpr_* ops consume rank-2 weight consts
+                    // (int8 payload + fp16 scales) — keep the declared
+                    // shape or the output rank mismatches its inputs.
+                    let shape = if op.name.starts_with("constexpr_") {
+                        shape_of(&op.out_ty).unwrap_or_else(|| out_v.strict.clone())
+                    } else {
+                        out_v.strict.clone()
+                    };
                     out_lines.push(format!(
-                        "        tensor<fp16, {}> {} = {}({})[name = string(\"{}\")];",
-                        out_v.strict, op.out, op.name, argstr, op.out
+                        "        tensor<fp16, {shape}> {} = {}({})[name = string(\"{}\")];",
+                        op.out, op.name, argstr, op.out
                     ));
                 } else {
                     out_lines.push(format!("        {}", op.line));
@@ -806,25 +814,51 @@ fn write_head_shards(
     if recs.is_empty() {
         return Err("head shard: no weight records".into());
     }
-    let big = recs
-        .iter()
-        .enumerate()
-        .max_by_key(|(_, (_, _, b))| b.len())
-        .map(|(i, _)| i)
-        .unwrap();
     let hidden = mil_out
         .inputs
         .first()
         .map(|(_, t, _)| t.dims[0] as usize)
         .unwrap_or(0);
-    let v0 = if hidden > 0 {
-        recs[big].2.len() / 2 / hidden
+    // q4 heads store lm_head as an int8 [vocab, hidden] payload plus an
+    // fp16 [vocab, hidden/32] block-scale record (constexpr_blockwise_
+    // shift_scale dequantizes in-graph); fp16 heads are one record.
+    // The payload is the only int8 record in the head program.
+    let q8_pos = recs
+        .iter()
+        .position(|(_, dt, _)| *dt == 4)
+        .filter(|_| hidden > 0);
+    let (v0, big, qs, ks) = if let Some(qi) = q8_pos {
+        let kb = &recs[qi].2;
+        if kb.len() % hidden != 0 {
+            return Err("head shard: int8 payload not row-aligned".into());
+        }
+        let v = kb.len() / hidden;
+        let ksv = hidden / 32;
+        let si = recs
+            .iter()
+            .enumerate()
+            .position(|(j, (_, dt, b))| {
+                j != qi && *dt == 1 && b.len() == v * ksv * 2
+            })
+            .ok_or("head shard: int8 head missing scale record")?;
+        (v, qi, Some(si), ksv)
     } else {
-        0
+        let big = recs
+            .iter()
+            .enumerate()
+            .max_by_key(|(_, (_, _, b))| b.len())
+            .map(|(i, _)| i)
+            .unwrap();
+        let v0 = if hidden > 0 {
+            recs[big].2.len() / 2 / hidden
+        } else {
+            0
+        };
+        if v0 == 0 || recs[big].2.len() != v0 * hidden * 2 {
+            return Err("head shard: can't derive head-weight shape".into());
+        }
+        (v0, big, None, 0)
     };
-    if v0 == 0 || recs[big].2.len() != v0 * hidden * 2 {
-        return Err("head shard: can't derive head-weight shape".into());
-    }
 
     let old_wshape = format!("[{v0}, {hidden}]");
     let old_oshape = format!("[1, 1, 1, {v0}]");
@@ -848,11 +882,30 @@ fn write_head_shards(
                 &format!("tensor<fp16, {old_oshape}>"),
                 &format!("tensor<fp16, [1, 1, 1, {w}]>"),
             );
+        if qs.is_some() {
+            text = text
+                .replace(
+                    &format!("tensor<int8, {old_wshape}>"),
+                    &format!("tensor<int8, [{w}, {hidden}]>"),
+                )
+                .replace(
+                    &format!("tensor<fp16, [{v0}, {ks}]"),
+                    &format!("tensor<fp16, [{w}, {ks}]"),
+                )
+                // the dequantized weight re-emits in strict 4-D
+                .replace(
+                    &format!("tensor<fp16, [1, 1, {v0}, {hidden}]>"),
+                    &format!("tensor<fp16, [1, 1, {w}, {hidden}]>"),
+                );
+        }
 
         let mut wb2 = WeightBin::new();
         for (idx, (old_off, dtype, bytes)) in recs.iter().enumerate() {
-            let slice: &[u8] = if idx == big {
-                &bytes[start * hidden * 2..end * hidden * 2]
+            let slice: &[u8] = if Some(idx) == qs {
+                &bytes[start * ks * 2..end * ks * 2]
+            } else if idx == big {
+                let esz = if qs.is_some() { 1 } else { 2 };
+                &bytes[start * hidden * esz..end * hidden * esz]
             } else {
                 bytes
             };
@@ -990,7 +1043,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
                     .collect()
             })
             .unwrap_or_default();
-        if world > layers.len() {
+        if world > layers.len().max(1) {
             return Err(format!("--world {world} exceeds {} layers", layers.len()));
         }
         if !hosts.is_empty() && hosts.len() != world {
@@ -1167,19 +1220,23 @@ fn emit_rank(
         head_entries.extend(write_head_shards(out_dir, &out, vocab, tmpl)?);
     }
 
-    let l0 = by_name[layers[0]];
-    let hidden = l0.ret.ty.numel() as usize;
-    let seq = l0
-        .states
-        .first()
-        .map(|(_, _, t)| t.dims[0] as usize)
-        .unwrap_or(64);
-    let rope_dim = l0
-        .ios
-        .iter()
-        .find(|(n, _, _)| n.contains("cos"))
-        .map(|(_, _, t)| t.numel() as usize * 2)
-        .unwrap_or(128);
+    let (hidden, seq, rope_dim) = if let Some(&l0n) = layers.first() {
+        let l0 = by_name[l0n];
+        (
+            l0.ret.ty.numel() as usize,
+            l0.states
+                .first()
+                .map(|(_, _, t)| t.dims[0] as usize)
+                .unwrap_or(64),
+            l0.ios
+                .iter()
+                .find(|(n, _, _)| n.contains("cos"))
+                .map(|(_, _, t)| t.numel() as usize * 2)
+                .unwrap_or(128),
+        )
+    } else {
+        (0, 64, 128)
+    };
 
     if only.is_none() {
         if let Some(esrc) = emb_src {

@@ -5,8 +5,8 @@ lowering — syntax, AST, `revck`, inverse derivation, bidirectional eval,
 `rev host fn`, `uncall`, `RevIf`, `<=>`, `^=`, `revcheck`, `certify`'s
 `reversible` claim, and `rev_emit` (`NOT`/`CNOT`/`Toffoli` netlists +
 gate-level roundtrip + `gate_reversible` claim) are all live and verified
-on `examples/`. Open: tensor multi-var state, `revlib`, and control-flow
-(`RevIf`) / `uncall` composition / tensor bodies in gate lowering.
+on `examples/`. Open: tensor multi-var state, `revlib`, and `uncall`
+composition / tensor bodies in gate lowering. `RevIf` now lowers too.
 Parent plan: `REVERSIBLE.md`.
 
 Reversibility is a **compile-time property**: a `rev fn` is bijective by
@@ -150,8 +150,10 @@ exact arithmetic, and the type system is where that gets enforced.
   separate problem.
 - Not a full gate compiler yet — `rev_emit` covers straight-line host ARX
   (`i64` / struct-of-`i64` state, `+=`/`-=`/`^=`, shifts, rotates,
-  `bitand`/`bitor`/`bitxor`). `RevIf`, `uncall` composition, and tensor
-  `rev fn` bodies report `supported: false` rather than emit a netlist
-  that would be wrong.
+  `bitand`/`bitor`/`bitxor`) and the dual-branch `fi` conditional (each
+  branch runs on a private state copy, then the test bit selects one). It
+  does not yet cover `uncall` composition, tensor `rev fn` bodies, or
+  loops; those report `supported: false` rather than emit a netlist that
+  would be wrong.
 - Not YALM/Theseus — Coyote's tensor-first syntax, site orthogonality,
   and witness infrastructure are the differentiators.

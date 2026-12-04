@@ -242,11 +242,11 @@ the evaluator, host pairs through the VM, struct-state ARX included).
 `gate_reversible` claims that `--check` re-derives; a failed roundtrip
 or a changed netlist fails certification. `src/rev_backend.rs`
 registers an `Evaluator`-backed reference engine for `Target::Rev`.
-`src/rev_emit.rs` lowers the straight-line host ARX subset to
-`NOT`/`CNOT`/`Toffoli` netlists, simulates the forward pass against
-the reference interpreter, then reverses the gate list and requires
-every wire (ancillas included) to return — the semantic floor every
-future substrate must agree with. `coyote-apple rev_emit
+`src/rev_emit.rs` lowers the straight-line host ARX subset and the
+dual-branch `fi` conditional to `NOT`/`CNOT`/`Toffoli` netlists,
+simulates the forward pass against the reference interpreter, then
+reverses the gate list and requires every wire (ancillas included) to
+return — the semantic floor every future substrate must agree with. `coyote-apple rev_emit
 examples/arx.cy -o arx.json` (add `--verilog` for a netlist view).
 Demos: `examples/seal.cy`, `arx.cy`, `arx_mv.cy`, `rev_ops.cy`,
 `revdemo.cy`; spec in `REV_SPEC.md`, plan/status in `REVERSIBLE.md`.

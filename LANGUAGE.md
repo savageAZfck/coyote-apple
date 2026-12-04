@@ -269,11 +269,11 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   `certify` binds `reversible` and `gate_reversible` claims that
   `--check` re-derives.
 - **Gate lowering** — `coyote-apple rev_emit f.cy` lowers the
-  straight-line host ARX subset to a `NOT`/`CNOT`/`Toffoli` netlist,
-  checks the forward state against the reference interpreter, then
-  reverses the gate list and requires every wire (ancillas included)
-  to return. The netlist hash is the certificate's `gate_reversible`
-  claim.
+  straight-line host ARX subset plus dual-branch `fi` to a
+  `NOT`/`CNOT`/`Toffoli` netlist, checks the forward state against the
+  reference interpreter, then reverses the gate list and requires every
+  wire (ancillas included) to return. The netlist hash is the
+  certificate's `gate_reversible` claim.
 
 Spec: [REV_SPEC.md](REV_SPEC.md). Plan/status: [REVERSIBLE.md](REVERSIBLE.md).
 

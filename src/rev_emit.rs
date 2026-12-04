@@ -26,9 +26,9 @@
 //! the reverse gate list and restores them. Only `state` wires are
 //! semantic outputs.
 //!
-//! Open (documented, not hidden): `RevIf` control flow, `uncall`
-//! composition, and tensor-stratum `rev fn` lowering. This pass covers
-//! the straight-line host ARX programs the demos actually use.
+//! Open (documented, not hidden): `uncall` composition and tensor-stratum
+//! `rev fn` lowering. This pass covers straight-line host ARX plus the
+//! dual-branch `fi` conditional the demos use.
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -168,6 +168,7 @@ impl Sig {
     }
 }
 
+#[derive(Clone)]
 struct Var {
     block: Vec<usize>,
     mutable: bool,
@@ -193,6 +194,28 @@ fn simple_signal(e: &Expr, env: &Env) -> Option<Sig> {
             }
         }
         _ => None,
+    }
+}
+
+/// Boolean predicates accepted by the `fi` lowering: literals, `!`,
+/// `&&`/`||`, and the six i64 comparisons. Kept in one place so the
+/// gate emitter and the reference interpreter agree on the surface.
+fn check_bool(e: &Expr) -> Result<(), String> {
+    match e {
+        Expr::Bool(_) => Ok(()),
+        Expr::Unary(UnOp::Not, x) => check_bool(&x.v),
+        Expr::Bin(BinOp::And, a, b) | Expr::Bin(BinOp::Or, a, b) => {
+            check_bool(&a.v)?;
+            check_bool(&b.v)
+        }
+        Expr::Bin(
+            BinOp::Eq | BinOp::Ne | BinOp::Lt | BinOp::Gt | BinOp::Le | BinOp::Ge,
+            _,
+            _,
+        ) => Ok(()),
+        _ => Err(format!(
+            "rev_emit: unsupported `fi` predicate (bool literals, !, &&, ||, comparisons only): {e:?}"
+        )),
     }
 }
 
@@ -383,6 +406,270 @@ impl Circuit {
         }
     }
 
+    /// Compute a boolean expression into a fresh wire and return it with
+    /// the gate range that computed it. The caller uncomputes the range
+    /// after the value has been used, so predicate ancillas do not leak
+    /// into the netlist's semantic state.
+    fn materialize_bool(
+        &mut self,
+        e: &Expr,
+        env: &Env,
+    ) -> Result<(Bit, Option<(usize, usize)>), String> {
+        check_bool(e)?;
+        let mark = self.gates.len();
+        let w = self.fresh();
+        self.lower_bool_into(e, env, w)?;
+        Ok((Bit::W(w), Some((mark, self.gates.len()))))
+    }
+
+    /// `w` starts at 0 and ends holding the predicate. Everything is
+    /// reversible: comparisons build a difference block, reduce it, and
+    /// leave the ancillas for the caller's Bennett cleanup.
+    fn lower_bool_into(&mut self, e: &Expr, env: &Env, w: usize) -> Result<(), String> {
+        match e {
+            Expr::Bool(true) => {
+                self.gates.push(Gate::Not { t: w });
+                Ok(())
+            }
+            Expr::Bool(false) => Ok(()),
+            Expr::Unary(UnOp::Not, x) => {
+                self.lower_bool_into(&x.v, env, w)?;
+                self.gates.push(Gate::Not { t: w });
+                Ok(())
+            }
+            Expr::Bin(BinOp::And, a, b) => {
+                let x = self.fresh();
+                let y = self.fresh();
+                self.lower_bool_into(&a.v, env, x)?;
+                self.lower_bool_into(&b.v, env, y)?;
+                self.toffoli_bit(Bit::W(x), Bit::W(y), Bit::W(w))
+            }
+            Expr::Bin(BinOp::Or, a, b) => {
+                let x = self.fresh();
+                let y = self.fresh();
+                self.lower_bool_into(&a.v, env, x)?;
+                self.lower_bool_into(&b.v, env, y)?;
+                self.cnot_bit(Bit::W(x), Bit::W(w))?;
+                self.cnot_bit(Bit::W(y), Bit::W(w))?;
+                self.toffoli_bit(Bit::W(x), Bit::W(y), Bit::W(w))
+            }
+            Expr::Bin(op, a, b)
+                if matches!(
+                    op,
+                    BinOp::Eq | BinOp::Ne | BinOp::Lt | BinOp::Gt | BinOp::Le | BinOp::Ge
+                ) =>
+            {
+                let x = self.materialize(&a.v, env)?;
+                let y = self.materialize(&b.v, env)?;
+                self.cmp_into(op, &x.sig, &y.sig, w)
+            }
+            _ => Err(format!(
+                "rev_emit: unsupported `fi` predicate expression: {e:?}"
+            )),
+        }
+    }
+
+    fn cmp_into(&mut self, op: &BinOp, x: &Sig, y: &Sig, w: usize) -> Result<(), String> {
+        if let (Sig::C(a), Sig::C(b)) = (x, y) {
+            let (a, b) = (*a as i64, *b as i64);
+            let held = match op {
+                BinOp::Eq => a == b,
+                BinOp::Ne => a != b,
+                BinOp::Lt => a < b,
+                BinOp::Gt => a > b,
+                BinOp::Le => a <= b,
+                BinOp::Ge => a >= b,
+                _ => unreachable!(),
+            };
+            if held {
+                self.gates.push(Gate::Not { t: w });
+            }
+            return Ok(());
+        }
+        match op {
+            BinOp::Eq | BinOp::Ne => {
+                let d = self.diff_block(x, y)?;
+                self.or_reduce_into(&d, w)?;
+                if *op == BinOp::Eq {
+                    self.gates.push(Gate::Not { t: w });
+                }
+                Ok(())
+            }
+            BinOp::Lt => self.lt_bits(x, y, w),
+            BinOp::Gt => self.lt_bits(y, x, w),
+            BinOp::Le => {
+                self.lt_bits(y, x, w)?;
+                self.gates.push(Gate::Not { t: w });
+                Ok(())
+            }
+            BinOp::Ge => {
+                self.lt_bits(x, y, w)?;
+                self.gates.push(Gate::Not { t: w });
+                Ok(())
+            }
+            _ => unreachable!(),
+        }
+    }
+
+    /// `d = x - y` as a fresh block. The caller leaves it for the
+    /// predicate's Bennett cleanup.
+    fn diff_block(&mut self, x: &Sig, y: &Sig) -> Result<Vec<usize>, String> {
+        let d = self.block();
+        for i in 0..BITS {
+            self.cnot_bit(x.bit(i), Bit::W(d[i]))?;
+        }
+        self.sub_sig_into(&d, y)?;
+        Ok(d)
+    }
+
+    fn or_reduce_into(&mut self, bits: &[usize], w: usize) -> Result<(), String> {
+        for &b in bits {
+            let nw = self.fresh();
+            self.gates.push(Gate::Not { t: nw });
+            self.cnot_bit(Bit::W(w), Bit::W(nw))?;
+            self.toffoli_bit(Bit::W(nw), Bit::W(b), Bit::W(w))?;
+        }
+        Ok(())
+    }
+
+    /// Signed `x < y` into `w`, without relying on the sign of `x - y`
+    /// alone (that is wrong on overflow). If the signs differ, the
+    /// negative operand is smaller; if they agree, the difference's sign
+    /// is exact.
+    fn lt_bits(&mut self, x: &Sig, y: &Sig, w: usize) -> Result<(), String> {
+        if let (Sig::C(a), Sig::C(b)) = (x, y) {
+            if (*a as i64) < (*b as i64) {
+                self.gates.push(Gate::Not { t: w });
+            }
+            return Ok(());
+        }
+        let d = self.diff_block(x, y)?;
+        let xs = x.bit(BITS - 1);
+        let ys = y.bit(BITS - 1);
+        let ds = Bit::W(d[BITS - 1]);
+        let diff = self.fresh();
+        self.cnot_bit(xs, Bit::W(diff))?;
+        self.cnot_bit(ys, Bit::W(diff))?;
+        // xs & !ys
+        let nys = self.fresh();
+        self.gates.push(Gate::Not { t: nys });
+        self.cnot_bit(ys, Bit::W(nys))?;
+        self.toffoli_bit(xs, Bit::W(nys), Bit::W(w))?;
+        // !(xs ^ ys) & ds
+        let same = self.fresh();
+        self.gates.push(Gate::Not { t: same });
+        self.cnot_bit(Bit::W(diff), Bit::W(same))?;
+        let term = self.fresh();
+        self.toffoli_bit(Bit::W(same), ds, Bit::W(term))?;
+        self.cnot_bit(Bit::W(term), Bit::W(w))?;
+        Ok(())
+    }
+
+    /// `fi` is lowered by running each branch on a private copy of the
+    /// state, then selecting one copy with the test bit. The branches are
+    /// pure (revck already banned calls), so running both and selecting
+    /// is observationally identical to running only the taken branch, and
+    /// it keeps nested `fi` ordinary: each nested conditional sees a
+    /// normal env pointing at its own scratch state.
+    fn lower_rev_if(
+        &mut self,
+        test: &Expr,
+        then: &[coyote::ast::Sp<Stmt>],
+        els: &[coyote::ast::Sp<Stmt>],
+        env: &Env,
+    ) -> Result<(), String> {
+        let (test_bit, test_clean) = self.materialize_bool(test, env)?;
+
+        let mut state: Vec<(String, Vec<usize>)> = env
+            .iter()
+            .filter(|(_, v)| v.mutable)
+            .map(|(n, v)| (n.clone(), v.block.clone()))
+            .collect();
+        state.sort_by(|a, b| a.0.cmp(&b.0));
+
+        // copies: A and B both start as the incoming state
+        let snap = self.gates.len();
+        let mut then_blocks = Vec::with_capacity(state.len());
+        let mut else_blocks = Vec::with_capacity(state.len());
+        for (_, orig) in &state {
+            let a = self.block();
+            let b = self.block();
+            for i in 0..BITS {
+                self.cnot_bit(Bit::W(orig[i]), Bit::W(a[i]))?;
+                self.cnot_bit(Bit::W(orig[i]), Bit::W(b[i]))?;
+            }
+            then_blocks.push(a);
+            else_blocks.push(b);
+        }
+
+        let mut tenv = env.clone();
+        for ((name, _), a) in state.iter().zip(&then_blocks) {
+            if let Some(v) = tenv.get_mut(name) {
+                v.block = a.clone();
+            }
+        }
+        for s in then {
+            self.lower_stmt(&s.v, &mut tenv)?;
+        }
+
+        let mut eenv = env.clone();
+        for ((name, _), b) in state.iter().zip(&else_blocks) {
+            if let Some(v) = eenv.get_mut(name) {
+                v.block = b.clone();
+            }
+        }
+        for s in els {
+            self.lower_stmt(&s.v, &mut eenv)?;
+        }
+
+        let branches_end = self.gates.len();
+
+        // !test, used to select the else copy. `test` itself is kept until
+        // both selections are done, then its whole Bennett range is
+        // reversed.
+        let not_test = match test_bit {
+            Bit::C(b) => Bit::C(!b),
+            Bit::W(tw) => {
+                let nw = self.fresh();
+                self.gates.push(Gate::Not { t: nw });
+                self.cnot_bit(Bit::W(tw), Bit::W(nw))?;
+                Bit::W(nw)
+            }
+        };
+
+        for (idx, (_, orig)) in state.iter().enumerate() {
+            for j in 0..BITS {
+                // orig ^= test & (then ^ orig)
+                let tmp = self.fresh();
+                self.cnot_bit(Bit::W(orig[j]), Bit::W(tmp))?;
+                self.cnot_bit(Bit::W(then_blocks[idx][j]), Bit::W(tmp))?;
+                self.toffoli_bit(test_bit, Bit::W(tmp), Bit::W(orig[j]))?;
+                self.cnot_bit(Bit::W(then_blocks[idx][j]), Bit::W(tmp))?;
+                self.cnot_bit(Bit::W(orig[j]), Bit::W(tmp))?;
+
+                // orig ^= !test & (else ^ orig); if test held, this is a
+                // no-op and the stale `orig` in tmp is irrelevant.
+                let tmp2 = self.fresh();
+                self.cnot_bit(Bit::W(orig[j]), Bit::W(tmp2))?;
+                self.cnot_bit(Bit::W(else_blocks[idx][j]), Bit::W(tmp2))?;
+                self.toffoli_bit(not_test, Bit::W(tmp2), Bit::W(orig[j]))?;
+                self.cnot_bit(Bit::W(else_blocks[idx][j]), Bit::W(tmp2))?;
+                self.cnot_bit(Bit::W(orig[j]), Bit::W(tmp2))?;
+            }
+        }
+
+        if let Bit::W(nw) = not_test {
+            self.gates.push(Gate::Not { t: nw });
+        }
+
+        // Erase the branch scratch and copies, then the test ancillas.
+        self.uncompute_range(snap, branches_end);
+        if let Some((s, e)) = test_clean {
+            self.uncompute_range(s, e);
+        }
+        Ok(())
+    }
+
     /// `a += b` modulo 2^64. Carry ancillas are kept as garbage (not
     /// erased); the inverse gate list restores them. `a` and `b` must
     /// not alias.
@@ -511,6 +798,22 @@ impl Circuit {
                 Ok(())
             }
             Stmt::Return(None) => Ok(()),
+            Stmt::RevIf {
+                test,
+                assertion,
+                then,
+                els,
+            } => {
+                if els.is_empty() {
+                    return Err("rev_emit: `fi` needs an `else` branch".into());
+                }
+                // the assertion is the source-level reversibility contract
+                // (it must equal the test at exit); the gate circuit selects
+                // on the test. `verify` checks the contract against the
+                // interpreter, so a bad assertion is a hard failure.
+                check_bool(&assertion.v)?;
+                self.lower_rev_if(&test.v, then, els, env)
+            }
             Stmt::Expr(_) => Ok(()),
             other => Err(format!(
                 "rev_emit: unsupported statement in reversible body: {other:?}"
@@ -623,48 +926,104 @@ fn eval_fn(
 ) -> Result<HashMap<String, u64>, String> {
     let mut vars = inputs.clone();
     for s in &f.body {
-        match &s.v {
-            Stmt::Let { name, expr, .. } => {
-                let v = eval_expr(&expr.v, &vars)?;
-                vars.insert(name.v.clone(), v);
-            }
-            Stmt::Assign { name, op, expr } => {
-                let rhs = eval_expr(&expr.v, &vars)?;
-                let cur = *vars
-                    .get(&name.v)
-                    .ok_or_else(|| format!("rev_emit: interpreter: unknown `{}`", name.v))?;
-                let next = match op {
-                    AssignOp::Add => cur.wrapping_add(rhs),
-                    AssignOp::Sub => cur.wrapping_sub(rhs),
-                    AssignOp::Xor => cur ^ rhs,
-                    other => {
-                        return Err(format!("rev_emit: interpreter: unsupported op {other:?}"))
-                    }
-                };
-                vars.insert(name.v.clone(), next);
-            }
-            Stmt::Swap { left, right } => {
-                let (Expr::Ident(a), Expr::Ident(b)) = (&left.v, &right.v) else {
-                    return Err("rev_emit: interpreter: swap needs idents".into());
-                };
-                let av = *vars
-                    .get(a)
-                    .ok_or_else(|| format!("rev_emit: unknown `{a}`"))?;
-                let bv = *vars
-                    .get(b)
-                    .ok_or_else(|| format!("rev_emit: unknown `{b}`"))?;
-                vars.insert(a.clone(), bv);
-                vars.insert(b.clone(), av);
-            }
-            Stmt::Return(_) | Stmt::Expr(_) => {}
-            other => {
-                return Err(format!(
-                    "rev_emit: interpreter: unsupported statement {other:?}"
-                ))
-            }
-        }
+        eval_stmt(&s.v, &mut vars)?;
     }
     Ok(vars)
+}
+
+/// Reference semantics for the same subset the gate emitter lowers.
+/// `fi` runs the selected branch, then requires the exit assertion to
+/// equal the branch test — the source-level reversibility contract.
+fn eval_stmt(s: &Stmt, vars: &mut HashMap<String, u64>) -> Result<(), String> {
+    match s {
+        Stmt::Let { name, expr, .. } => {
+            let v = eval_expr(&expr.v, vars)?;
+            vars.insert(name.v.clone(), v);
+            Ok(())
+        }
+        Stmt::Assign { name, op, expr } => {
+            let rhs = eval_expr(&expr.v, vars)?;
+            let cur = *vars
+                .get(&name.v)
+                .ok_or_else(|| format!("rev_emit: interpreter: unknown `{}`", name.v))?;
+            let next = match op {
+                AssignOp::Add => cur.wrapping_add(rhs),
+                AssignOp::Sub => cur.wrapping_sub(rhs),
+                AssignOp::Xor => cur ^ rhs,
+                other => return Err(format!("rev_emit: interpreter: unsupported op {other:?}")),
+            };
+            vars.insert(name.v.clone(), next);
+            Ok(())
+        }
+        Stmt::Swap { left, right } => {
+            let (Expr::Ident(a), Expr::Ident(b)) = (&left.v, &right.v) else {
+                return Err("rev_emit: interpreter: swap needs idents".into());
+            };
+            let av = *vars
+                .get(a)
+                .ok_or_else(|| format!("rev_emit: unknown `{a}`"))?;
+            let bv = *vars
+                .get(b)
+                .ok_or_else(|| format!("rev_emit: unknown `{b}`"))?;
+            vars.insert(a.clone(), bv);
+            vars.insert(b.clone(), av);
+            Ok(())
+        }
+        Stmt::RevIf {
+            test,
+            assertion,
+            then,
+            els,
+        } => {
+            let took = eval_bool(&test.v, vars)?;
+            let mut local = vars.clone();
+            for st in if took { then } else { els } {
+                eval_stmt(&st.v, &mut local)?;
+            }
+            let asserted = eval_bool(&assertion.v, &local)?;
+            if asserted != took {
+                return Err(format!(
+                    "rev_emit: interpreter: `fi` assertion is {asserted}, expected {took} \
+                     (the assertion must identify the branch taken)"
+                ));
+            }
+            *vars = local;
+            Ok(())
+        }
+        Stmt::Return(_) | Stmt::Expr(_) => Ok(()),
+        other => Err(format!(
+            "rev_emit: interpreter: unsupported statement {other:?}"
+        )),
+    }
+}
+
+fn eval_bool(e: &Expr, vars: &HashMap<String, u64>) -> Result<bool, String> {
+    match e {
+        Expr::Bool(b) => Ok(*b),
+        Expr::Unary(UnOp::Not, x) => Ok(!eval_bool(&x.v, vars)?),
+        Expr::Bin(BinOp::And, a, b) => Ok(eval_bool(&a.v, vars)? && eval_bool(&b.v, vars)?),
+        Expr::Bin(BinOp::Or, a, b) => Ok(eval_bool(&a.v, vars)? || eval_bool(&b.v, vars)?),
+        Expr::Bin(op, a, b) => {
+            let x = eval_expr(&a.v, vars)? as i64;
+            let y = eval_expr(&b.v, vars)? as i64;
+            Ok(match op {
+                BinOp::Eq => x == y,
+                BinOp::Ne => x != y,
+                BinOp::Lt => x < y,
+                BinOp::Gt => x > y,
+                BinOp::Le => x <= y,
+                BinOp::Ge => x >= y,
+                _ => {
+                    return Err(format!(
+                        "rev_emit: interpreter: unsupported predicate operator {op:?}"
+                    ))
+                }
+            })
+        }
+        _ => Err(format!(
+            "rev_emit: interpreter: unsupported predicate {e:?}"
+        )),
+    }
 }
 
 /// Values of the function's return expression, keyed the same way the
@@ -896,9 +1255,9 @@ fn gate_counts(c: &Circuit) -> (usize, usize, usize) {
 struct FnOut {
     held: bool,
     /// false when the function uses a construct `rev_emit` does not yet
-    /// lower (RevIf, uncall, loops, non-i64 fields). An unsupported
-    /// function is reported, not silently certified — but it does not
-    /// falsify the gate claim for the functions that did lower.
+    /// lower (uncall, loops, non-i64 fields). An unsupported function is
+    /// reported, not silently certified — but it does not falsify the
+    /// gate claim for the functions that did lower.
     supported: bool,
     error: Option<String>,
     json: Value,
@@ -1351,5 +1710,63 @@ mod tests {
         let (outs, held) = emit("host fn g() -> i64 { return 7; }");
         assert!(outs.is_empty());
         assert!(held);
+    }
+
+    #[test]
+    fn lowers_rev_if_and_signed_predicates() {
+        let (outs, held) = emit(
+            r#"
+            struct P { x: i64, y: i64 }
+            rev host fn pick(st: P, k: i64) -> P {
+                var x = st.x;
+                var y = st.y;
+                if k < 0 {
+                    x += y;
+                    x ^= rotl(y, 7);
+                } else {
+                    y -= x;
+                    y ^= ror(x, 11);
+                } fi (k < 0);
+                if x != y {
+                    x ^= 1515870810;
+                } else {
+                    y += 3;
+                } fi (x != y);
+                return P { x: x, y: y };
+            }
+            "#,
+        );
+        assert_eq!(outs.len(), 1);
+        assert!(held, "gate roundtrip should hold");
+        assert!(outs[0].supported);
+        assert!(outs[0].held);
+        assert!(outs[0].gates > 0);
+        assert_eq!(outs[0].json["verified"], json!(true));
+    }
+
+    #[test]
+    fn rev_if_assertion_must_identify_the_branch() {
+        let (outs, _) = emit(
+            r#"
+            struct P { x: i64 }
+            rev host fn bad(st: P, k: i64) -> P {
+                var x = st.x;
+                if bitand(k, 1) == 1 {
+                    x += 5;
+                } else {
+                    x -= 5;
+                } fi (bitand(k, 1) == 0);
+                return P { x: x };
+            }
+            "#,
+        );
+        assert_eq!(outs.len(), 1);
+        assert!(!outs[0].held);
+        assert!(outs[0].supported);
+        assert!(
+            outs[0].error.as_deref().unwrap_or("").contains("assertion"),
+            "expected assertion diagnostic, got {:?}",
+            outs[0].error
+        );
     }
 }

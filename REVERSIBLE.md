@@ -8,9 +8,9 @@
 > (`rev_emit` → `NOT`/`CNOT`/`Toffoli` netlists, gate-level roundtrip,
 > `gate_reversible` certificate claim) all exist and are verified live
 > on the ARX demos. Open: tensor multi-var state, `revlib` stdlib,
-> `RevIf`/`uncall` composition and tensor bodies in gate lowering,
+> `uncall` composition and tensor bodies in gate lowering,
 > oracle/replay/referee rev integration, `uncall` inside rev host
-> bodies.
+> bodies. `RevIf` lowers at the gate level as of Phase 7b.
 >
 > Mission: make Coyote-Apple the first language/runtime where
 > **reversibility is a compile-time, machine-verified property of the
@@ -333,14 +333,23 @@ the ISA spec Vaire-class hardware needs.**
   Deterministic 128-round input vectors; mismatch is a hard failure.
 - **Measured.** `examples/arx.cy` → 10,058 gates; `arx_mv.cy` → 3,108;
   `seal.cy` → 9,602; `rev_ops.cy` (every native, `-=`, `<=>`, pure-let
-  key schedule) → 3,548. Each function gets a netlist SHA-256.
+  key schedule) → 3,548; `rev_if.cy` (dual-branch `fi`) → 9,797. Each
+  function gets a netlist SHA-256.
 - **Certificate.** `certify` adds `gate_reversible`
   (`held`/`supported`/`unsupported`/`gates`/per-function hash) and
   `certify --check` re-derives the hash. Unsupported constructs are
   reported as `supported: false`, not silently certified.
-- **Still open.** `RevIf` control flow, `uncall` composition, tensor
-  `rev fn` gate lowering, and energy accounting (erasure-event count)
-  on the CPU simulator — the metric reversible hardware will optimize.
+- **`fi` lowering.** Both branches run on private copies of the state;
+  the test bit selects one copy with controlled XORs, then the unchosen
+  copy and all predicate ancillas are uncomputed. Branch-local `fi`s nest
+  naturally because each sees an ordinary env over its own scratch state.
+  Predicates accept bool literals, `!`, `&&`, `||`, and signed i64
+  comparisons (`==`/`!=`/`<`/`>`/`<=`/`>=`) lowered as a reversible
+  subtract plus a sign/borrow reduction. The exit assertion is checked
+  against the interpreter: it must equal the branch test.
+- **Still open.** `uncall` composition, tensor `rev fn` gate lowering,
+  and energy accounting (erasure-event count) on the CPU simulator — the
+  metric reversible hardware will optimize.
 
 ### Phase 8 — Ship it
 - `coyote` + `coyote-apple` crate publishes with `rev` feature; examples/

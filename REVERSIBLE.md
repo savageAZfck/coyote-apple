@@ -1,13 +1,16 @@
 # REVERSIBLE — `rev fn`: verified inversion as a Coyote-Apple primitive
 
-> Status: **Phases 0–3c landed + multi-var struct state.** `rev fn`,
-> `rev host fn`, `uncall`, `RevIf`, typed `<=>`/`^=` swaps, compiler-
-> derived inverse synthesis (`rev_lower`), the `revck` checker, the
-> `RevBackend` reference engine, `revcheck`, and `certify`'s
-> `reversible` claim all exist and are verified live on the ARX demos.
-> Open: tensor multi-var state, `revlib` stdlib, `rev_emit` gate
-> lowering, oracle/replay/referee rev integration, `uncall` inside
-> rev host bodies.
+> Status: **Phases 0–7 landed for the Phase-3c host subset + multi-var
+> struct state.** `rev fn`, `rev host fn`, `uncall`, `RevIf`, typed
+> `<=>`/`^=` swaps, compiler-derived inverse synthesis (`rev_lower`),
+> the `revck` checker, the `RevBackend` reference engine, `revcheck`,
+> `certify`'s `reversible` claim, and the Phase 7 gate backend
+> (`rev_emit` → `NOT`/`CNOT`/`Toffoli` netlists, gate-level roundtrip,
+> `gate_reversible` certificate claim) all exist and are verified live
+> on the ARX demos. Open: tensor multi-var state, `revlib` stdlib,
+> `RevIf`/`uncall` composition and tensor bodies in gate lowering,
+> oracle/replay/referee rev integration, `uncall` inside rev host
+> bodies.
 >
 > Mission: make Coyote-Apple the first language/runtime where
 > **reversibility is a compile-time, machine-verified property of the
@@ -52,9 +55,9 @@ Three independent lines converge:
      parity gates. Inversion verification (`inv∘f = id`) rides this for free.
    - `coyote-apple/src/{certify,referee,replay,conform}.rs` — the verification
      ladder. `rev-verified` claims slot into the existing claim taxonomy.
-   - `coyote-apple/src/{gpu_emit,shardize}.rs` — backend emitters. A
-     `rev_emit` gate-netlist backend is the same pattern pointed at
-     TOF/FRE primitives.
+   - `coyote-apple/src/{gpu_emit,shardize}.rs` — backend emitters. The
+     `rev_emit` gate-netlist backend (`src/rev_emit.rs`) is the same
+     pattern pointed at NOT/CNOT/Toffoli primitives.
    - Witness chains (`coyote/src/vm.rs`) — a reversible program's history is
      itself reversible. Replay backwards = uncompute.
 
@@ -275,7 +278,7 @@ diag style). Enforces, in order:
 
 ### Phase 6 — Demo: reversible cipher — LANDED
 
-Two demos in `examples/`:
+Four demos in `examples/`:
 
 - **`seal.cy`** — single-thread keyed permutation (v1 discipline).
 - **`arx.cy`** — `rev host fn arx8(st: Pair, key: i64) -> Pair`:
@@ -285,6 +288,9 @@ Two demos in `examples/`:
   an 8-let key schedule. `uncall arx8` is the exact inverse —
   ciphertext IS the state, no workspace, no Bennett garbage.
   `arx_mv.cy` shows the minimal self-mixing core.
+- **`rev_ops.cy`** — the full gate-lowerable surface in one function:
+  `bitand`/`bitor`/`bitxor`/`shl`/`shr`/`rotl`/`ror`, `+=`/`-=`/`^=`,
+  `<=>`, and a pure-`let` key schedule over struct state.
 
 Verified end-to-end on `arx.cy`: encrypt → witnessed run →
 `uncall` → byte-identical plaintext; `revcheck` max|Δ|=0;
@@ -298,13 +304,43 @@ workspace decomposition at all. Rotation-of-self
 Speck's exact `x = (ror(x,α)+y)⊕k` shape still needs the
 workspace-field pattern (caller-seeded scratch struct fields).
 
-### Phase 7 — Gate-level lowering (the hardware spec, coyote-apple)
-- `rev_emit` (sibling to `gpu_emit.rs`/`shardize.rs`): decompose rev ops
-  to TOF/FRE/CNOT/NOT netlists — the artifact a reversible chip consumes.
-  Emit as netlist IR data, not runnable silicon — **this IS the ISA spec
-  Vaire-class hardware needs.**
-- Energy accounting on CPU sim: count "erasure events" (must be zero for
-  clean rev programs) — the metric reversible hardware will optimize.
+### Phase 7 — Gate-level lowering (the hardware spec, coyote-apple) — LANDED
+
+`src/rev_emit.rs` (sibling to `gpu_emit.rs`/`shardize.rs`) lowers the
+straight-line host ARX subset to `NOT`/`CNOT`/`Toffoli` netlists — the
+artifact a reversible chip consumes. Emitted as `cyrev-gates/0.1` JSON
+IR (plus an optional `--verilog` view), not runnable silicon: **this is
+the ISA spec Vaire-class hardware needs.**
+
+- **Encoding.** `["n", t]` NOT, `["c", c, t]` CNOT (`t ^= c`),
+  `["t", a, b, t]` Toffoli (`t ^= a & b`). Every gate is self-inverse,
+  so the inverse circuit is the reverse gate list — never written.
+- **Bennett copy/uncompute.** A compound RHS is materialized into a
+  fresh block, consumed, then uncomputed by replaying its gate slice
+  backwards. Pure `let`s are materialized once at their binding and read
+  by CNOT fanout, so each use copies wires without duplicating gates; a
+  mutable var capturing its own update RHS is rejected (revck's Janus
+  rule).
+- **Arithmetic.** Ripple-carry add with explicit carry ancillas; `-=`
+  as `+= ~b` then `+= 1` (two's complement); `bitand`/`bitor`/
+  `bitxor` as Toffoli/CNOT networks; shifts and rotates as wire maps.
+  Carry ancillas are kept (not erased), so the netlist is a bijection
+  on the full wire set including garbage; reversing restores them.
+- **Verification.** `coyote-apple rev_emit <file.cy>` simulates the
+  netlist forward and demands every mutable state wire equals the
+  reference host interpreter, then reverses the whole gate list and
+  demands every wire (ancillas included) returns to its initial value.
+  Deterministic 128-round input vectors; mismatch is a hard failure.
+- **Measured.** `examples/arx.cy` → 10,058 gates; `arx_mv.cy` → 3,108;
+  `seal.cy` → 9,602; `rev_ops.cy` (every native, `-=`, `<=>`, pure-let
+  key schedule) → 3,548. Each function gets a netlist SHA-256.
+- **Certificate.** `certify` adds `gate_reversible`
+  (`held`/`supported`/`unsupported`/`gates`/per-function hash) and
+  `certify --check` re-derives the hash. Unsupported constructs are
+  reported as `supported: false`, not silently certified.
+- **Still open.** `RevIf` control flow, `uncall` composition, tensor
+  `rev fn` gate lowering, and energy accounting (erasure-event count)
+  on the CPU simulator — the metric reversible hardware will optimize.
 
 ### Phase 8 — Ship it
 - `coyote` + `coyote-apple` crate publishes with `rev` feature; examples/
@@ -372,9 +408,9 @@ Inverse derivation (`rev_lower.rs`, coyote core — dirty-local, never pushed):
 - `TStmt::Swap { a, b }` — new variant; tensor-level exchange of two
   named bindings. Ripples: typeck body() arm (replace placeholder for
   Swap only), eval arm (env entry swap), needs_grad arm, lower.rs +
-  gpu_emit.rs + wasm.rs + vm.rs TStmt matches (lower/gpu_emit may error
-  "swap not lowerable" until rev_emit exists — CPU eval is the semantic
-  reference anyway).
+  gpu_emit.rs + wasm.rs + vm.rs TStmt matches (the host gate backend
+  now lowers `<=>`; tensor-stratum lower/gpu_emit may still error
+  "swap not lowerable" — CPU eval is the semantic reference anyway).
 - `RevIf`/`Uncall` on TENSOR stratum: defer — tensor fns are
   straight-line; control-flow reversal belongs to host-stratum rev
   (Phase 4+). revck should eventually reject them inside `rev fn` bodies

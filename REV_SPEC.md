@@ -1,10 +1,12 @@
 # REV_SPEC — the reversible stratum of Coyote-Apple
 
-Status: landed through Phase 3c + multi-var struct state — syntax, AST,
-`revck`, inverse derivation, bidirectional eval, `rev host fn`,
-`uncall`, `RevIf`, `<=>`, `^=`, `revcheck`, and the `certify`
-`reversible` claim are all live and verified on `examples/`. Open:
-tensor multi-var state, `revlib`, `rev_emit` gate lowering.
+Status: landed through Phase 3c + multi-var struct state + Phase 7 gate
+lowering — syntax, AST, `revck`, inverse derivation, bidirectional eval,
+`rev host fn`, `uncall`, `RevIf`, `<=>`, `^=`, `revcheck`, `certify`'s
+`reversible` claim, and `rev_emit` (`NOT`/`CNOT`/`Toffoli` netlists +
+gate-level roundtrip + `gate_reversible` claim) are all live and verified
+on `examples/`. Open: tensor multi-var state, `revlib`, and control-flow
+(`RevIf`) / `uncall` composition / tensor bodies in gate lowering.
 Parent plan: `REVERSIBLE.md`.
 
 Reversibility is a **compile-time property**: a `rev fn` is bijective by
@@ -127,9 +129,14 @@ exact arithmetic, and the type system is where that gets enforced.
    dual-branch shape, op whitelist, termination measures.
 2. **oracle** — dynamic: `inv∘f = id` sampled over the declared domain;
    failure = compile error, not warning.
-3. **certify/replay** — the witness chain of a rev program replays
+3. **rev_emit** (Phase 7) — gate level: lower the straight-line host ARX
+   subset to `NOT`/`CNOT`/`Toffoli`, simulate forward against the
+   reference interpreter, then reverse the gate list and require every
+   wire (ancillas included) to return to its initial value. The netlist
+   hash is bound into `certify` as `gate_reversible`.
+4. **certify/replay** — the witness chain of a rev program replays
    backwards: `uncall` of the whole trace uncomputes it.
-4. **referee/conform** — cross-stratum parity: CPU reference vs ANE/GPU
+5. **referee/conform** — cross-stratum parity: CPU reference vs ANE/GPU
    vs `enc` vs `mesh`/`pcc` must agree bit-exact on the reversible
    fragment, or the claim is `parity-unproven`.
 
@@ -141,5 +148,10 @@ exact arithmetic, and the type system is where that gets enforced.
 - Not a garbage-free guarantee on physical memory — `uncall` proves
   intermediates are uncomputed *in the model*; DRAM remanence is a
   separate problem.
+- Not a full gate compiler yet — `rev_emit` covers straight-line host ARX
+  (`i64` / struct-of-`i64` state, `+=`/`-=`/`^=`, shifts, rotates,
+  `bitand`/`bitor`/`bitxor`). `RevIf`, `uncall` composition, and tensor
+  `rev fn` bodies report `supported: false` rather than emit a netlist
+  that would be wrong.
 - Not YALM/Theseus — Coyote's tensor-first syntax, site orthogonality,
   and witness infrastructure are the differentiators.

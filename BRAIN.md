@@ -1,9 +1,12 @@
 # BRAIN — his own brain, born and trained on Apple silicon
 
 Status: Phase 0 solved; distillation era. CY4B (the ~4B-class student:
-36 layers, d=2560, GQA, vocab 3103) completed its Qwen3-8B distill and
-is seated on the ANE; the Qwen3-14B teacher campaign is in flight.
-Current state: bottom of this file.
+36 layers, d=2560, GQA 32q/8kv, vocab 3103) completed both teacher
+campaigns — Qwen3-8B, then Qwen3-14B-4bit soft-target distillation — and
+is seated on the ANE from `d14b_cy_shards`: 36 layer shards + one
+full-vocab head, f16 (7.1 GiB) and q8 (3.8 GiB); a 4-way vocab-split
+build (`d14b_ane_v3`, 3.5 GiB) is also on disk. Current state: bottom
+of this file.
 
 ## What already exists (verified, not assumed)
 
@@ -11,7 +14,7 @@ Current state: bottom of this file.
 
 | path | source | proof |
 |---|---|---|
-| `.cy` native | coyote-apple emitters → mil_spec `.hwx` → resident pipeline → ranknode shards | Qwen3-0.6B, 28 layers, d=1024, 32 tok/s, CPU parity, fleet across 2 ranknodes |
+| `.cy` native | coyote-apple emitters → mil_spec `.hwx` → resident pipeline → ranknode shards | Qwen3-0.6B, 28 layers, d=1024, 32 tok/s, CPU parity, fleet across 2 ranknodes; CY4B 36L d=2560 (14B-teacher distill) seated as 36 layer + head ANE shards |
 | `badapple-aneconvert` | HF safetensors → `.mlmodelc` shards | Qwen3-4B resident: 36 layers, hidden 2560, seq_len 2048, int8/fp16, vocab-split head, ~1.5 GiB footprint |
 
 **Language-native capabilities (coyote-apple):**
@@ -70,8 +73,9 @@ GPU/CPU/ANE.**
   new work, building on the evolve/embodiment dispatch pattern already
   running ANE+GPU lanes).
 - **Scale path**: 0.6B-class `.cy` decoder → N layers via a parameterized
-  model generator → fleet via `shardize --world`/ranknode → 4B-class via
-  anefconvert-compatible export if the architecture maps.
+  model generator → fleet via `shardize --world`/ranknode → 4B-class
+  landed as CY4B (36L d=2560, 14B-teacher distill) through `gpu fn`
+  training and native ANE shard conversion.
 
 ## Phases
 
@@ -518,7 +522,7 @@ argument buffers / fusion (the same lever as ANE program-load bound).
 Until then: `--gpu` tags pick which fns live on Metal; CPU eval is
 the full-network training path.
 
-## 2026-11-23 — distillation era: CY4B seated on ANE, 14B campaign live
+## 2026-11-23 — distillation era: CY4B seated on ANE, 14B campaign complete
 
 The brain graduated from toy curricula to teacher distillation. The
 student is CY4B — a ~4B-class decoder organism (36 layers, d=2560,
@@ -526,22 +530,26 @@ GQA, vocab 3103) trained by `gpu fn` BCD phases on Metal against
 soft targets projected from a teacher's logits.
 
 **Campaign 1 — Qwen3-8B teacher: COMPLETE.** `out.safetensors`
-exported, repacked to HF (`cy4b_model/`), converted to resident ANE
-shards, and seated at `~/.bad_apple/ane_cy4b_v2/` — `ane_brain`,
-`ane_sentinel`, `ane_council` all serve it. Honest status: raw newborn
-token stream — a substrate-role mind, not a chat face; the 8B GPU
-model remains the query surface.
+exported and repacked to HF (`cy4b_model/`), then converted to resident
+ANE shards; those organs now seat the newer 14B shard set below.
+Honest status: raw newborn token stream — a substrate-role mind, not a
+chat face; the 8B GPU model remains the query surface.
 
-**Campaign 2 — Qwen3-14B-4bit teacher: IN FLIGHT.** The organism is
+**Campaign 2 — Qwen3-14B-4bit teacher: COMPLETE.** The organism ran as
 `own4b_distill14b.cy` (campaign repo `/Users/adamclark/cy4b`,
-`DISTILL.md` is the campaign doc). Teacher scores come from the
+`DISTILL.md` is the campaign doc). Teacher scores came from the
 `BadAppleTeacher` MLX scorer in bad_apple; `coyote-apple`'s
-`distill_corpus` bin does the hard part — cross-tokenizer soft-target
-projection (teacher vocab 151936 → student 3103 via projected
-logprobs + byte-offset alignment). Student loss stays
-`mse(logits, soft_tgt)`; training runs `gpu fn` phases
-(`train_blk0..8` + `train_head`) on Metal under host orchestration,
-with the ANE `fn` forward as the parity substrate.
+`distill_corpus` bin did the cross-tokenizer soft-target projection
+(teacher vocab 151936 → student 3103 via projected logprobs +
+byte-offset alignment). The run closed with a 1,234-entry witness log
+(`out_d14b/witness.jsonl`, terminal `done`) and exported 6,194 tensors
+to `out_d14b.safetensors`; logits stayed finite (`nan=0 inf=0`). The
+export was repacked (`d14b_hf_model/`), converted to ANE shards —
+`d14b_cy_shards` (36 layers + one head, 7.1 GiB f16) and
+`d14b_cy_shards_q8` (3.8 GiB); the 4-way vocab-split `d14b_ane_v3`
+build (3.5 GiB) is also on disk. The seat pointer files
+`~/.bad_apple/ane_brain`, `ane_council`, and `ane_sentinel` all point at
+`d14b_cy_shards/conversion_manifest.json`.
 
 Resilience landed this campaign: epoch-boundary `ckpt()` (atomic
 safetensors export, non-finite guard via `CYO_CKPT_NONFINITE`) +
@@ -550,8 +558,7 @@ path, and `caffeinate -dimsu` + `nohup` launch so idle sleep can't
 kill a multi-day run. First checkpoint verified on disk; logits clean
 (`nan=0 inf=0`) throughout.
 
-Still queued per DISTILL.md: post-campaign export verification, HF
-repack, ANE shard conversion, oracle/gold/CPU parity gates; Phase 2
-on-policy rounds; Phase 3 `enc` corpus-at-rest encryption parity;
-`mesh`/`pcc` teacher-as-peer with attested remote learning and
+Still queued per DISTILL.md: oracle/gold/CPU parity gates on the 14B
+seat; Phase 2 on-policy rounds; Phase 3 `enc` corpus-at-rest encryption
+parity; `mesh`/`pcc` teacher-as-peer with attested remote learning and
 hash-chained witness ledger.

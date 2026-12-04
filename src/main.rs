@@ -15,6 +15,9 @@
 //!                                            semantic parity gate (ANE vs CPU)
 //!   coyote-apple revcheck <file.cy> [--tol X] [--json]
 //!                                            inversion gate — inv∘f = id
+//!   coyote-apple rev_emit <file.cy> [-o net.json] [--verilog f.v]
+//!                                            NOT/CNOT/Toffoli gate netlist
+//!                                            + gate-level roundtrip
 //!   coyote-apple genmask  <name>:<rank>:<dim>  rank-selector mask → safetensors
 //!   coyote-apple diff     <dirA> <dirB>        build-vs-build artifact delta
 //!   coyote-apple test     <file.cy>            run host fn test_*() cases
@@ -60,6 +63,7 @@ mod registry;
 mod repl;
 mod replay;
 mod rev_backend;
+mod rev_emit;
 mod revcheck;
 mod run;
 mod serve;
@@ -94,6 +98,7 @@ fn usage() {
     eprintln!("  referee  <file.cy> [--lie seq:N] [--json]   refereed verification");
     eprintln!("  certify  <file.cy> [-o cert.json]         proof-carrying certificate");
     eprintln!("  revcheck <file.cy> [--tol X] [--json]    inversion gate (inv∘f = id)");
+    eprintln!("  rev_emit <file.cy> [-o netlist.json]      reversible gate netlist + gate-level roundtrip");
     eprintln!("  conform  <file.cy> <spec.cyproto>         session conformance");
     eprintln!("  caps     <file.cy> [--deny/--allow/--pure] capability policy gate");
     eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
@@ -172,6 +177,7 @@ fn main() {
         "prof" => prof::run(&args[2..]),
         "oracle" => oracle::run(&args[2..]),
         "revcheck" => revcheck::run(&args[2..]),
+        "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
         "genmask" => genmask::run(&args[2..]),
         "diff" => diff::run(&args[2..]),
         "test" => test::run(&args[2..]),

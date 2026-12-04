@@ -20,7 +20,21 @@ universal dissection). Licensed under the
 [SOURCE-AVAILABLE LICENSE](LICENSE) — read, audit, and build freely;
 commercial use requires consent.
 
-## the headline: resident ANE decode
+## the organism: CY4B, trained on Apple silicon
+
+The headline is not a benchmark. It is CY4B — the ~4B-class decoder
+organism this toolchain grew: 36 layers, d=2560, 32 query / 8 KV heads,
+head_dim 128, SwiGLU FFN 10240, vocab 3103, 512-token context. It
+completed a Qwen3-14B-4bit teacher distillation — soft targets projected
+across the 151936 → 3103 tokenizer gap — exported 6,194 tensors, and was
+converted to resident ANE shards — `d14b_cy_shards` (36 layers + one
+full-vocab head; 7.1 GiB f16, 3.8 GiB q8) and `d14b_ane_v3` (36 layers
+and 4 vocab-split heads; 3.5 GiB). The three organs (`ane_brain`,
+`ane_council`, `ane_sentinel`) all seat `d14b_cy_shards`. Training,
+export, and ANE conversion are the same language: `gpu fn` phases under
+host orchestration, then `shardize` to `.mlmodelc`.
+
+## the toolchain benchmark: resident ANE decode
 
 `coyote-apple shardize` emits a full transformer as resident-pipeline
 shards — per-layer `state<>` ports, ping-pong hidden buffers, vocab-split
@@ -28,8 +42,8 @@ logit heads — that `mil_infer::ane_pipeline` executes as **one
 `execute_sync` per token**. The whole 28-layer model, KV cache, and head
 live on the engine; nothing crosses the dispatch boundary mid-decode.
 
-Same `examples/qwen28.cy` (Qwen3-0.6B), four execution paths, measured on
-a fanless MacBook Air:
+Measured end-to-end on the Qwen3-0.6B reference model
+(`examples/qwen28.cy`), four execution paths, on a fanless MacBook Air:
 
 | backend | ms/token | tok/s | structure |
 |---|---|---|---|
@@ -75,11 +89,14 @@ coyote-apple referee <f.cy> [--replay]         RDoC bisection over the
                                                committed witness chain
 coyote-apple certify <f.cy> [-o cert.json]     proof-carrying certificate:
                                                compiles/parity/replay/
-                                               reversible
+                                               reversible/gate_reversible
 coyote-apple certify --check cert.json         re-verify a certificate
 coyote-apple revcheck <f.cy> [--tol X] [--json]  the inversion gate:
                                                runs inv∘f = id on every
                                                rev pair, tensor + host
+coyote-apple rev_emit <f.cy> [-o netlist.json]  gate lowering:
+                                               NOT/CNOT/Toffoli netlist,
+                                               gate-level roundtrip
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -163,7 +180,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck`
+inspect emit replay mind revcheck rev_emit`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -216,8 +233,12 @@ statements before they compile. Spec: [REV_SPEC.md](REV_SPEC.md).
 
 ## status
 
-Working end-to-end on Qwen3-0.6B (28 layers, GQA, RoPE, SwiGLU, 64-token
-resident context): coherent decode, CPU parity, 32 tok/s.
+The organism seat is CY4B — 36 layers, d=2560, 14B-teacher distill,
+seated on the ANE from `d14b_cy_shards` (36 layer shards + one head;
+f16 and q8); the 4-way vocab-split `d14b_ane_v3` build is also on disk.
+The resident decode path is separately benchmarked end-to-end on
+Qwen3-0.6B (28 layers, GQA, RoPE, SwiGLU, 64-token resident context):
+coherent decode, CPU parity, 32 tok/s.
 
 **The fleet is live-verified:** a real 28-layer model `shardize`d across
 two ANE-resident ranknodes (layers 0–14 embed-side, 14–28 head-side),
@@ -243,17 +264,31 @@ chat template, per-op path fragile at this scale (that's the point of
 the resident path), GPU resident decode exceeds 8GB on this machine
 (~18 programs).
 
-**Reversible computing is live-verified:** `rev fn` (tensor) and
+**Reversible computing is live at two rungs:** `rev fn` (tensor) and
 `rev host fn` (host scalars + multi-field struct state) compile to
 compiler-derived inverses; `uncall` executes them; `revcheck` runs
 `inv∘f = id` on every pair — it already caught a real non-bit-exact
-bug (`max|Δ| = 8.0` on mixed f32 `^=`/`+=`). `certify` binds a
-`reversible` claim alongside compiles/parity/replay, and
-`certify --check` re-derives it. Demos: `examples/seal.cy`,
-`examples/arx.cy`, `examples/arx_mv.cy`, `examples/revdemo.cy`.
-Honest scope: algorithmic inversion proven on conventional Apple
-silicon — `rev_emit` gate-netlist lowering is the route to
-TOF/Fredkin semantics. Details: [REVERSIBLE.md](REVERSIBLE.md).
+bug (`max|Δ| = 8.0` on mixed f32 `^=`/`+=`). Then `rev_emit` lowers the
+straight-line host ARX subset to a **NOT/CNOT/Toffoli netlist** —
+Bennett `compute → copy → uncompute` for compound RHS values,
+ripple-carry add/sub, wired shifts and rotates — and proves it at the
+gate level: simulate forward, demand the state matches the reference
+interpreter, then reverse the gate list and demand every wire
+(ancillas included) returns to its initial value. The inverse circuit
+is never written; it is the reverse gate list, because every gate is
+self-inverse. Measured: `arx8` 10,058 gates, `arx` 3,108, `seal`
+9,602, `rev_ops` 3,548. The netlist SHA-256 is bound into the
+certificate as `gate_reversible`, and `certify --check` re-derives it.
+Run `coyote-apple rev_emit examples/arx.cy -o arx.json` (or add
+`--verilog`). `certify` binds both `reversible` and `gate_reversible`
+alongside compiles/parity/replay. Honest scope: straight-line host ARX
+today; `RevIf`, `uncall` composition, and tensor `rev fn` gate lowering
+are the next rungs. The algorithmic inverse is already proven on
+conventional Apple silicon — the gate netlist is the artifact a
+reversible chip consumes. Demos: `examples/seal.cy`,
+`examples/arx.cy`, `examples/arx_mv.cy`, `examples/rev_ops.cy`,
+`examples/revdemo.cy`.
+Details: [REVERSIBLE.md](REVERSIBLE.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

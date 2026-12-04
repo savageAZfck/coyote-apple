@@ -140,6 +140,12 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         );
     }
 
+    // claim 6: gate_reversible — the same rev host functions lowered to
+    // NOT/CNOT/Toffoli and roundtripped at the gate level. This is the
+    // `rev_emit` rung: the inverse is the reverse gate list, and the
+    // certificate binds the netlist hash, not just a boolean.
+    let (gate_held, gate_claim) = crate::rev_emit::gate_claim(&ast);
+
     let mut claims = json!({
         "compiles": {"held": true},
         "parity": {
@@ -150,6 +156,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "commitments": {"silicon": c_dev, "cpu_reference": c_cpu, "silicon_replay": c_dev2},
         "replay_determinism": {"held": replay},
         "reversible": {"held": rev_held, "tol": 0.0, "pairs": rev_map},
+        "gate_reversible": gate_claim,
     });
     let cert_sha = sha256_hex(serde_json::to_string(&claims).unwrap().as_bytes());
     claims["cert_sha256"] = json!(cert_sha);
@@ -165,7 +172,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
@@ -180,7 +187,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         }
         None => println!("{s}"),
     }
-    if parity && replay && rev_held {
+    if parity && replay && rev_held && gate_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -267,6 +274,38 @@ fn check(cert_path: &Path) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("reversible", rev_ok);
+    // gate_reversible claim — re-derive the netlist and compare the
+    // per-function hashes, not just the recorded boolean.
+    let gate_ok = (|| -> Result<bool, String> {
+        let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
+        let (held, fresh) = crate::rev_emit::gate_claim(&ast);
+        let recorded = &claims["gate_reversible"];
+        if recorded["held"].as_bool().unwrap_or(false) != held {
+            return Ok(false);
+        }
+        if !held {
+            // the recorded claim itself is broken; re-derivation agrees
+            // that it is broken, so the certificate must not verify.
+            return Ok(false);
+        }
+        let rf = recorded["functions"].as_array().cloned().unwrap_or_default();
+        let ff = fresh["functions"].as_array().cloned().unwrap_or_default();
+        if rf.len() != ff.len() {
+            return Ok(false);
+        }
+        for (a, b) in rf.iter().zip(ff.iter()) {
+            if a["name"] != b["name"]
+                || a["supported"] != b["supported"]
+                || a["verified"] != b["verified"]
+                || a["netlist_sha256"].as_str() != b["netlist_sha256"].as_str()
+            {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    })()
+    .unwrap_or(false);
+    check("gate_reversible", gate_ok);
     if ok {
         println!("✓ certificate verified — all claims hold");
         Ok(())

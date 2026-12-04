@@ -266,7 +266,14 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
 - **Verification** — `coyote-apple revcheck f.cy` executes
   `inv∘f = id` on every `rev` pair (tensor through the evaluator,
   host through the VM) and fails on any divergence;
-  `certify` binds a `reversible` claim that `--check` re-derives.
+  `certify` binds `reversible` and `gate_reversible` claims that
+  `--check` re-derives.
+- **Gate lowering** — `coyote-apple rev_emit f.cy` lowers the
+  straight-line host ARX subset to a `NOT`/`CNOT`/`Toffoli` netlist,
+  checks the forward state against the reference interpreter, then
+  reverses the gate list and requires every wire (ancillas included)
+  to return. The netlist hash is the certificate's `gate_reversible`
+  claim.
 
 Spec: [REV_SPEC.md](REV_SPEC.md). Plan/status: [REVERSIBLE.md](REVERSIBLE.md).
 
@@ -292,13 +299,15 @@ the witness chain against a `.cyproto` session spec.
 ```
 check build run repl test bench prof oracle gold diff spec audit
 package verify unpack weights doc watch emit shardize genmask inspect
-referee certify revcheck conform caps fmt pkg lsp new
+referee certify revcheck rev_emit conform caps fmt pkg lsp new
 serve ask mind fleet fleetcheck ranknode meshnode pccnode peernode replay
 ```
 
 - `oracle` — semantic parity gate across strata
 - `revcheck` — the inversion gate: executes `inv∘f = id` on every
   `rev fn`/`rev host fn` pair and fails on divergence
+- `rev_emit` — gate lowering: emits a NOT/CNOT/Toffoli netlist for the
+  host ARX subset and proves the forward pass plus full-wire reverse
 - `prof` — per-op device timing
 - `gold`/`diff` — golden regression + build diffs
 - `audit`/`verify` — build provenance + package integrity

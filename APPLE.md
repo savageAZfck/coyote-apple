@@ -69,11 +69,14 @@ coyote-apple referee  <file.cy> [--replay] RDoC bisection over the committed
                                            witness chain — catches a lying
                                            backend in log(n) challenge rounds
 coyote-apple certify  <file.cy> [-o cert]  proof-carrying certificate:
-                                           compiles/parity/replay/reversible
+                                           compiles/parity/replay/
+                                           reversible/gate_reversible
 coyote-apple certify  --check <cert>       re-verify a certificate
 coyote-apple revcheck <file.cy> [--tol X]  inversion gate — runs inv∘f = id
                                            on every rev fn / rev host fn
                                            pair (tensor + struct state)
+coyote-apple rev_emit <file.cy> [-o net]   gate lowering — NOT/CNOT/Toffoli
+                                           netlist + gate-level roundtrip
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -235,12 +238,18 @@ The `rev` stratum is the odd one out on purpose: `rev fn` and
 compiler-derived inverse and `revcheck` proves `inv∘f = id` by
 executing forward then inverse on real inputs (tensor pairs through
 the evaluator, host pairs through the VM, struct-state ARX included).
-`certify` emits a `reversible` claim (`held`/`pairs`/`max_diff`/`tol`)
-that `--check` re-derives; a failed roundtrip fails certification.
-`src/rev_backend.rs` registers an `Evaluator`-backed reference engine
-for `Target::Rev` — the semantic floor every future substrate (gate
-netlists via `rev_emit`) must agree with. Demos: `examples/seal.cy`,
-`arx.cy`, `arx_mv.cy`, `revdemo.cy`; spec in `REV_SPEC.md`.
+`certify` emits `reversible` (`held`/`pairs`/`max_diff`/`tol`) and
+`gate_reversible` claims that `--check` re-derives; a failed roundtrip
+or a changed netlist fails certification. `src/rev_backend.rs`
+registers an `Evaluator`-backed reference engine for `Target::Rev`.
+`src/rev_emit.rs` lowers the straight-line host ARX subset to
+`NOT`/`CNOT`/`Toffoli` netlists, simulates the forward pass against
+the reference interpreter, then reverses the gate list and requires
+every wire (ancillas included) to return — the semantic floor every
+future substrate must agree with. `coyote-apple rev_emit
+examples/arx.cy -o arx.json` (add `--verilog` for a netlist view).
+Demos: `examples/seal.cy`, `arx.cy`, `arx_mv.cy`, `rev_ops.cy`,
+`revdemo.cy`; spec in `REV_SPEC.md`, plan/status in `REVERSIBLE.md`.
 
 ## the stdlib — `lib/std/`
 

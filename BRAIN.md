@@ -538,8 +538,8 @@ chat face; the 8B GPU model remains the query surface.
 **Campaign 2 — Qwen3-14B-4bit teacher: COMPLETE.** The organism ran as
 `own4b_distill14b.cy` (campaign repo `/Users/adamclark/cy4b`,
 `DISTILL.md` is the campaign doc). Teacher scores came from the
-`BadAppleTeacher` MLX scorer in bad_apple; `coyote-apple`'s
-`distill_corpus` bin did the cross-tokenizer soft-target projection
+`BadAppleTeacher` MLX scorer in bad_apple; the `cy4b/tools`
+`distill-corpus` bin did the cross-tokenizer soft-target projection
 (teacher vocab 151936 → student 3103 via projected logprobs +
 byte-offset alignment). The run closed with a 1,234-entry witness log
 (`out_d14b/witness.jsonl`, terminal `done`) and exported 6,194 tensors

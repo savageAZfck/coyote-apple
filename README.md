@@ -269,25 +269,29 @@ the resident path), GPU resident decode exceeds 8GB on this machine
 compiler-derived inverses; `uncall` executes them; `revcheck` runs
 `inv∘f = id` on every pair — it already caught a real non-bit-exact
 bug (`max|Δ| = 8.0` on mixed f32 `^=`/`+=`). Then `rev_emit` lowers the
-straight-line host ARX subset to a **NOT/CNOT/Toffoli netlist** —
-Bennett `compute → copy → uncompute` for compound RHS values,
-ripple-carry add/sub, wired shifts and rotates — and proves it at the
-gate level: simulate forward, demand the state matches the reference
-interpreter, then reverse the gate list and demand every wire
-(ancillas included) returns to its initial value. The inverse circuit
-is never written; it is the reverse gate list, because every gate is
-self-inverse. Measured: `arx8` 10,058 gates, `arx` 3,108, `seal`
-9,602, `rev_ops` 3,548, `rev_if` 9,797. The netlist SHA-256 is bound into
-the certificate as `gate_reversible`, and `certify --check` re-derives it.
-Run `coyote-apple rev_emit examples/arx.cy -o arx.json` (or add
-`--verilog`). `certify` binds both `reversible` and `gate_reversible`
-alongside compiles/parity/replay. Honest scope: straight-line host ARX
-plus the dual-branch `fi` conditional; `uncall` composition and tensor
-`rev fn` gate lowering are the next rungs. The algorithmic inverse is
-already proven on conventional Apple silicon — the gate netlist is the
+host ARX subset and the dual-branch `fi` conditional to a
+**NOT/CNOT/Toffoli netlist** — Bennett `compute → copy → uncompute` for
+compound RHS values, ripple-carry add/sub, wired shifts and rotates — and
+proves it at the gate level: simulate forward, demand the state matches
+the reference interpreter, then reverse the gate list and demand every
+wire (ancillas included) returns to its initial value. Reversible
+composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
+callee's gates with wire remapping; `uncall` inlines the
+compiler-derived inverse `g_inv` forward. Measured: `arx8` 10,058 gates,
+`arx` 3,108, `seal` 9,602, `rev_ops` 3,548, `rev_if` 9,797,
+`rev_if_nested` 34,771, `rev_compose` 8,017 + 24,693. The netlist SHA-256
+is bound into the certificate as `gate_reversible`, and `certify --check`
+re-derives it. Run `coyote-apple rev_emit examples/arx.cy -o arx.json`
+(or add `--verilog`). `certify` binds both `reversible` and
+`gate_reversible` alongside compiles/parity/replay. Honest scope:
+straight-line host ARX, the dual-branch `fi` conditional, and
+scalar-state composition of `rev host fn`s; struct-state composition and
+tensor `rev fn` gate lowering are the next rungs. The algorithmic inverse
+is already proven on conventional Apple silicon — the gate netlist is the
 artifact a reversible chip consumes. Demos: `examples/seal.cy`,
 `examples/arx.cy`, `examples/arx_mv.cy`, `examples/rev_ops.cy`,
-`examples/rev_if.cy`, `examples/revdemo.cy`.
+`examples/rev_if.cy`, `examples/rev_if_nested.cy`,
+`examples/rev_compose.cy`, `examples/revdemo.cy`.
 Details: [REVERSIBLE.md](REVERSIBLE.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),

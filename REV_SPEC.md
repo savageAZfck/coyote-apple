@@ -5,8 +5,11 @@ lowering — syntax, AST, `revck`, inverse derivation, bidirectional eval,
 `rev host fn`, `uncall`, `RevIf`, `<=>`, `^=`, `revcheck`, `certify`'s
 `reversible` claim, and `rev_emit` (`NOT`/`CNOT`/`Toffoli` netlists +
 gate-level roundtrip + `gate_reversible` claim) are all live and verified
-on `examples/`. Open: tensor multi-var state, `revlib`, and `uncall`
-composition / tensor bodies in gate lowering. `RevIf` now lowers too.
+on `examples/`. `RevIf` lowers, and reversible composition
+(`x = g(x, ctx)` / `x = uncall g(x, ctx)`) lowers by inlining the
+callee's gates with wire remapping — `uncall` inlines the
+compiler-derived inverse forward. Open: tensor multi-var state,
+`revlib`, struct-state composition, and tensor bodies in gate lowering.
 Parent plan: `REVERSIBLE.md`.
 
 Reversibility is a **compile-time property**: a `rev fn` is bijective by
@@ -101,6 +104,28 @@ uncall f(x)  ≡  { y = f(x); assert f⁻¹(y) == x; return f⁻¹(y) }
 On CPU/reference eval this check is exact. On tensor backends it becomes
 a witnessed parity claim (`rev-verified`) rather than a silent trust.
 
+### 5.1 Composition
+
+A `rev host fn` composes smaller bijections in place:
+
+```
+rev host fn ladder(st: Pair, k: i64) -> Pair {
+    var x = st.x;
+    var y = st.y;
+    x = round_fn(x, k);          // forward: x ← g(x, k)
+    y = uncall round_fn(y, k);   // inverse: y ← g⁻¹(y, k)
+    ...
+}
+```
+
+The callee's first argument is its scalar `i64` state thread; the call's
+first argument must be the target variable itself, and the remaining
+arguments are context. `revck` requires the callee to be a `rev host fn`
+with scalar state. `rev_lower` derives the inverse by reversing the gate
+slice. `rev_emit` inlines the callee's gate list with wire remapping —
+`uncall` inlines `g_inv` forward, which is the same source-level inverse
+`revcheck` already proves. Recursive composition is rejected.
+
 ## 6. Arithmetic domain
 
 v1 restricts `rev fn` to **integer/fixed-point** tensors. Note the
@@ -130,10 +155,11 @@ exact arithmetic, and the type system is where that gets enforced.
 2. **oracle** — dynamic: `inv∘f = id` sampled over the declared domain;
    failure = compile error, not warning.
 3. **rev_emit** (Phase 7) — gate level: lower the straight-line host ARX
-   subset to `NOT`/`CNOT`/`Toffoli`, simulate forward against the
-   reference interpreter, then reverse the gate list and require every
-   wire (ancillas included) to return to its initial value. The netlist
-   hash is bound into `certify` as `gate_reversible`.
+   subset, the dual-branch `fi` conditional, and scalar-state composition
+   to `NOT`/`CNOT`/`Toffoli`, simulate forward against the reference
+   interpreter, then reverse the gate list and require every wire
+   (ancillas included) to return to its initial value. The netlist hash is
+   bound into `certify` as `gate_reversible`.
 4. **certify/replay** — the witness chain of a rev program replays
    backwards: `uncall` of the whole trace uncomputes it.
 5. **referee/conform** — cross-stratum parity: CPU reference vs ANE/GPU

@@ -1,16 +1,17 @@
 # REVERSIBLE — `rev fn`: verified inversion as a Coyote-Apple primitive
 
 > Status: **Phases 0–7 landed for the Phase-3c host subset + multi-var
-> struct state.** `rev fn`, `rev host fn`, `uncall`, `RevIf`, typed
+> struct state + scalar-state composition.** `rev fn`, `rev host fn`,
+> `uncall`, `RevIf`, typed
 > `<=>`/`^=` swaps, compiler-derived inverse synthesis (`rev_lower`),
 > the `revck` checker, the `RevBackend` reference engine, `revcheck`,
 > `certify`'s `reversible` claim, and the Phase 7 gate backend
 > (`rev_emit` → `NOT`/`CNOT`/`Toffoli` netlists, gate-level roundtrip,
 > `gate_reversible` certificate claim) all exist and are verified live
 > on the ARX demos. Open: tensor multi-var state, `revlib` stdlib,
-> `uncall` composition and tensor bodies in gate lowering,
-> oracle/replay/referee rev integration, `uncall` inside rev host
-> bodies. `RevIf` lowers at the gate level as of Phase 7b.
+> struct-state and tensor bodies in gate lowering,
+> oracle/replay/referee rev integration. `RevIf` and scalar-state
+> `uncall` composition lower at the gate level as of Phase 7b.
 >
 > Mission: make Coyote-Apple the first language/runtime where
 > **reversibility is a compile-time, machine-verified property of the
@@ -307,7 +308,8 @@ workspace-field pattern (caller-seeded scratch struct fields).
 ### Phase 7 — Gate-level lowering (the hardware spec, coyote-apple) — LANDED
 
 `src/rev_emit.rs` (sibling to `gpu_emit.rs`/`shardize.rs`) lowers the
-straight-line host ARX subset to `NOT`/`CNOT`/`Toffoli` netlists — the
+straight-line host ARX subset, the dual-branch `fi` conditional, and
+scalar-state composition to `NOT`/`CNOT`/`Toffoli` netlists — the
 artifact a reversible chip consumes. Emitted as `cyrev-gates/0.1` JSON
 IR (plus an optional `--verilog` view), not runnable silicon: **this is
 the ISA spec Vaire-class hardware needs.**
@@ -333,8 +335,15 @@ the ISA spec Vaire-class hardware needs.**
   Deterministic 128-round input vectors; mismatch is a hard failure.
 - **Measured.** `examples/arx.cy` → 10,058 gates; `arx_mv.cy` → 3,108;
   `seal.cy` → 9,602; `rev_ops.cy` (every native, `-=`, `<=>`, pure-let
-  key schedule) → 3,548; `rev_if.cy` (dual-branch `fi`) → 9,797. Each
+  key schedule) → 3,548; `rev_if.cy` (dual-branch `fi`) → 9,797;
+  `rev_if_nested.cy` → 34,771; `rev_compose.cy` → 8,017 + 24,693. Each
   function gets a netlist SHA-256.
+- **Composition.** `x = g(x, ctx)` / `x = uncall g(x, ctx)` inline the
+  callee's gate list with wire remapping. The callee's scalar `i64` state
+  thread aliases the target wire block, so the call mutates it in place;
+  `uncall` inlines the compiler-derived inverse `g_inv` forward. Recursive
+  composition is rejected with a diagnostic. Struct-state callers compose
+  each field independently.
 - **Certificate.** `certify` adds `gate_reversible`
   (`held`/`supported`/`unsupported`/`gates`/per-function hash) and
   `certify --check` re-derives the hash. Unsupported constructs are
@@ -347,9 +356,9 @@ the ISA spec Vaire-class hardware needs.**
   comparisons (`==`/`!=`/`<`/`>`/`<=`/`>=`) lowered as a reversible
   subtract plus a sign/borrow reduction. The exit assertion is checked
   against the interpreter: it must equal the branch test.
-- **Still open.** `uncall` composition, tensor `rev fn` gate lowering,
-  and energy accounting (erasure-event count) on the CPU simulator — the
-  metric reversible hardware will optimize.
+- **Still open.** Struct-state composition, tensor `rev fn` gate
+  lowering, and energy accounting (erasure-event count) on the CPU
+  simulator — the metric reversible hardware will optimize.
 
 ### Phase 8 — Ship it
 - `coyote` + `coyote-apple` crate publishes with `rev` feature; examples/

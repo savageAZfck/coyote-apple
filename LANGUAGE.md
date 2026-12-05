@@ -257,8 +257,11 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   and runs the inverse. The inverse was never written — it was derived.
 - **Host rev bodies** admit only the pure bitwise natives —
   `bitand`, `bitor`, `bitxor`, `shl`, `shr`, `rotl`, `ror` — the ARX
-  primitive surface; user-function calls are banned (host fns have
-  effects — there is no constant-delta escape hatch like tensor rev).
+  primitive surface, plus reversible composition of other `rev host fn`s
+  through `x = g(x, ctx)` / `x = uncall g(x, ctx)`. The callee must take a
+  scalar `i64` state thread as its first argument, and the call's first
+  argument must be the target variable itself. Arbitrary user-function
+  calls remain banned (non-rev host fns have effects).
 - **Signature discipline** — `args[0]` is the state thread, remaining
   args are context passed to the inverse; the body must return the
   final state. Struct state gives one var per field and unlocks
@@ -269,11 +272,13 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   `certify` binds `reversible` and `gate_reversible` claims that
   `--check` re-derives.
 - **Gate lowering** — `coyote-apple rev_emit f.cy` lowers the
-  straight-line host ARX subset plus dual-branch `fi` to a
+  straight-line host ARX subset, dual-branch `fi`, and scalar-state
+  composition to a
   `NOT`/`CNOT`/`Toffoli` netlist, checks the forward state against the
   reference interpreter, then reverses the gate list and requires every
-  wire (ancillas included) to return. The netlist hash is the
-  certificate's `gate_reversible` claim.
+  wire (ancillas included) to return. Composition inlines the callee's
+  gates with wire remapping; `uncall` inlines the derived inverse
+  forward. The netlist hash is the certificate's `gate_reversible` claim.
 
 Spec: [REV_SPEC.md](REV_SPEC.md). Plan/status: [REVERSIBLE.md](REVERSIBLE.md).
 

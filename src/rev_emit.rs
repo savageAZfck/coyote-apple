@@ -12,9 +12,11 @@
 //! ```
 //!
 //! Scope (deliberately the ARX surface `revck` already admits):
-//! straight-line `let`/`var`, `+=`, `-=`, `^=`, `<=>`, and the pure
-//! natives `bitand`, `bitor`, `bitxor`, `shl`, `shr`, `rotl`, `ror`.
-//! Integer state is `i64`; arithmetic is modulo 2^64.
+//! straight-line `let`/`var`, `+=`, `-=`, `^=`, `<=>`, the pure
+//! natives `bitand`, `bitor`, `bitxor`, `shl`, `shr`, `rotl`, `ror`,
+//! the dual-branch `fi` conditional, and reversible composition
+//! (`x = g(x, ctx)` / `x = uncall g(x, ctx)`). Integer state is
+//! `i64`; arithmetic is modulo 2^64.
 //!
 //! Encodings:
 //!   `["n", t]`          NOT wire t
@@ -26,14 +28,15 @@
 //! the reverse gate list and restores them. Only `state` wires are
 //! semantic outputs.
 //!
-//! Open (documented, not hidden): `uncall` composition and tensor-stratum
-//! `rev fn` lowering. This pass covers straight-line host ARX plus the
-//! dual-branch `fi` conditional the demos use.
+//! Open (documented, not hidden): tensor-stratum `rev fn` lowering and
+//! struct-state composition. This pass covers straight-line host ARX,
+//! the dual-branch `fi` conditional, and scalar-state composition of
+//! `rev host fn`s.
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-use coyote::ast::{AssignOp, BinOp, Decl, Expr, HTy, Stmt, UnOp};
+use coyote::ast::{AssignOp, BinOp, Decl, Expr, HFn, HTy, Stmt, UnOp};
 use serde_json::{json, Value};
 
 const BITS: usize = 64;
@@ -75,6 +78,9 @@ impl Gate {
 struct Circuit {
     gates: Vec<Gate>,
     n_wires: usize,
+    /// functions currently being inlined — recursion guard for
+    /// reversible composition.
+    inline_stack: Vec<String>,
 }
 
 impl Circuit {
@@ -82,6 +88,7 @@ impl Circuit {
         Self {
             gates: Vec::new(),
             n_wires: 0,
+            inline_stack: Vec::new(),
         }
     }
 
@@ -577,6 +584,7 @@ impl Circuit {
         then: &[coyote::ast::Sp<Stmt>],
         els: &[coyote::ast::Sp<Stmt>],
         env: &Env,
+        fns: &HashMap<String, HFn>,
     ) -> Result<(), String> {
         let (test_bit, test_clean) = self.materialize_bool(test, env)?;
 
@@ -609,7 +617,7 @@ impl Circuit {
             }
         }
         for s in then {
-            self.lower_stmt(&s.v, &mut tenv)?;
+            self.lower_stmt(&s.v, &mut tenv, fns)?;
         }
 
         let mut eenv = env.clone();
@@ -619,7 +627,7 @@ impl Circuit {
             }
         }
         for s in els {
-            self.lower_stmt(&s.v, &mut eenv)?;
+            self.lower_stmt(&s.v, &mut eenv, fns)?;
         }
 
         let branches_end = self.gates.len();
@@ -670,6 +678,176 @@ impl Circuit {
         Ok(())
     }
 
+    /// `x = g(x, ctx)` / `x = uncall g(x, ctx)` — inline the callee's
+    /// gate list. The callee's scalar state thread aliases the target
+    /// wire block, so the call mutates `x` in place. `uncall` inlines
+    /// the compiler-derived inverse function `g_inv` forward, which is
+    /// exactly the source-level inverse revcheck already proves.
+    fn lower_compose(
+        &mut self,
+        name: &str,
+        expr: &Expr,
+        env: &Env,
+        fns: &HashMap<String, HFn>,
+    ) -> Result<(), String> {
+        let (callee, args, inverse) = match expr {
+            Expr::Call(g, args, named) if named.is_empty() => (g.as_str(), args, false),
+            Expr::Uncall(g, args) => (g.as_str(), args, true),
+            _ => {
+                return Err(format!(
+                    "rev_emit: `{name} = ...` is only reversible composition (forward call or `uncall`)"
+                ))
+            }
+        };
+        let fn_name = if inverse {
+            format!("{callee}_inv")
+        } else {
+            callee.to_string()
+        };
+        let g = fns.get(&fn_name).ok_or_else(|| {
+            format!(
+                "rev_emit: `{fn_name}` is not an available rev host fn — composition needs a reversible callee"
+            )
+        })?;
+        if g.args.is_empty() || !matches!(&g.args[0].1.v, HTy::I64) {
+            return Err(format!(
+                "rev_emit: composition needs a scalar i64 state callee — `{callee}` is not"
+            ));
+        }
+        if args.len() != g.args.len() {
+            return Err(format!(
+                "rev_emit: `{fn_name}` expects {} args, found {}",
+                g.args.len(),
+                args.len()
+            ));
+        }
+        match &args[0].v {
+            Expr::Ident(n) if n == name => {}
+            other => {
+                return Err(format!(
+                "rev_emit: first argument to `{callee}` must be `{name}` itself, found {other:?}"
+            ))
+            }
+        }
+        if self.inline_stack.iter().any(|n| n == &fn_name) {
+            return Err(format!(
+                "rev_emit: recursive composition through `{fn_name}` is not supported"
+            ));
+        }
+        let state_block = env
+            .get(name)
+            .ok_or_else(|| format!("rev_emit: composition target `{name}` is unbound"))?
+            .block
+            .clone();
+        let mut ctx = Vec::with_capacity(args.len() - 1);
+        for a in &args[1..] {
+            let sig = simple_signal(&a.v, env).ok_or_else(|| {
+                format!(
+                    "rev_emit: composition context arg must be a simple value (ident/const/field): {:?}",
+                    a.v
+                )
+            })?;
+            ctx.push(sig);
+        }
+        self.inline_stack.push(fn_name);
+        let r = self.inline_callee(g, &state_block, &ctx, fns);
+        self.inline_stack.pop();
+        r
+    }
+
+    fn inline_callee(
+        &mut self,
+        g: &HFn,
+        state_block: &[usize],
+        ctx: &[Sig],
+        fns: &HashMap<String, HFn>,
+    ) -> Result<(), String> {
+        let state_arg = g.args[0].0.v.clone();
+        match &g.ret {
+            Some(r) if matches!(&r.v, HTy::I64) => {}
+            _ => {
+                return Err(format!(
+                    "rev_emit: composed callee `{}` must return i64",
+                    g.name
+                ))
+            }
+        }
+        let mut env: Env = HashMap::new();
+        env.insert(
+            state_arg.clone(),
+            Var {
+                block: state_block.to_vec(),
+                mutable: false,
+            },
+        );
+        let mut const_blocks: Vec<Vec<usize>> = Vec::new();
+        for ((an, aty), sig) in g.args.iter().skip(1).zip(ctx.iter()) {
+            if !matches!(&aty.v, HTy::I64) {
+                return Err(format!(
+                    "rev_emit: composed callee context arg `{}` must be i64",
+                    an.v
+                ));
+            }
+            match sig {
+                Sig::W(b) => {
+                    env.insert(
+                        an.v.clone(),
+                        Var {
+                            block: b.clone(),
+                            mutable: false,
+                        },
+                    );
+                }
+                Sig::C(c) => {
+                    let b = self.block();
+                    for i in 0..BITS {
+                        if (c >> i) & 1 == 1 {
+                            self.gates.push(Gate::Not { t: b[i] });
+                        }
+                    }
+                    const_blocks.push(b.clone());
+                    env.insert(
+                        an.v.clone(),
+                        Var {
+                            block: b,
+                            mutable: false,
+                        },
+                    );
+                }
+            }
+        }
+
+        for s in &g.body {
+            // scalar state seed `var v = st` becomes an alias: the
+            // callee updates the caller's thread in place.
+            if let Stmt::Let {
+                name,
+                mutable: true,
+                expr,
+                ..
+            } = &s.v
+            {
+                if matches!(&expr.v, Expr::Ident(n) if *n == state_arg) {
+                    env.insert(
+                        name.v.clone(),
+                        Var {
+                            block: state_block.to_vec(),
+                            mutable: true,
+                        },
+                    );
+                    continue;
+                }
+            }
+            self.lower_stmt(&s.v, &mut env, fns)?;
+        }
+        // constant context seeds were read-only and are still intact;
+        // clearing them restores the ancilla budget.
+        for b in &const_blocks {
+            self.not_block(b);
+        }
+        Ok(())
+    }
+
     /// `a += b` modulo 2^64. Carry ancillas are kept as garbage (not
     /// erased); the inverse gate list restores them. `a` and `b` must
     /// not alias.
@@ -715,7 +893,12 @@ impl Circuit {
         Ok(())
     }
 
-    fn lower_stmt(&mut self, s: &Stmt, env: &mut Env) -> Result<(), String> {
+    fn lower_stmt(
+        &mut self,
+        s: &Stmt,
+        env: &mut Env,
+        fns: &HashMap<String, HFn>,
+    ) -> Result<(), String> {
         match s {
             Stmt::Let {
                 name,
@@ -741,7 +924,7 @@ impl Circuit {
                 if !var.mutable {
                     return Err(format!("rev_emit: assignment to immutable `{}`", name.v));
                 }
-                if mentions(&expr.v, &name.v) {
+                if *op != AssignOp::Set && mentions(&expr.v, &name.v) {
                     return Err(format!(
                         "rev_emit: `{}` appears in its own update RHS (not reversible)",
                         name.v
@@ -774,6 +957,7 @@ impl Circuit {
                         self.uncompute_range(mark, end);
                         Ok(())
                     }
+                    AssignOp::Set => self.lower_compose(&name.v, &expr.v, env, fns),
                     _ => Err(format!(
                         "rev_emit: `{op:?}` is not reversible (revck should have rejected it)"
                     )),
@@ -812,7 +996,7 @@ impl Circuit {
                 // on the test. `verify` checks the contract against the
                 // interpreter, so a bad assertion is a hard failure.
                 check_bool(&assertion.v)?;
-                self.lower_rev_if(&test.v, then, els, env)
+                self.lower_rev_if(&test.v, then, els, env, fns)
             }
             Stmt::Expr(_) => Ok(()),
             other => Err(format!(
@@ -864,7 +1048,12 @@ fn is_rev_native(n: &str) -> bool {
 /// A tiny reference interpreter over the same subset, used to check the
 /// gate netlist against the language's arithmetic (not just against
 /// itself).
-fn eval_expr(e: &Expr, vars: &HashMap<String, u64>) -> Result<u64, String> {
+fn eval_expr(
+    e: &Expr,
+    vars: &HashMap<String, u64>,
+    fns: &HashMap<String, HFn>,
+    structs: &HashMap<String, Vec<String>>,
+) -> Result<u64, String> {
     match e {
         Expr::Int(c) => Ok(*c as u64),
         Expr::Ident(n) => vars
@@ -880,17 +1069,19 @@ fn eval_expr(e: &Expr, vars: &HashMap<String, u64>) -> Result<u64, String> {
                 Err("rev_emit: nested field access unsupported".into())
             }
         }
-        Expr::Unary(UnOp::Not, x) => Ok(!eval_expr(&x.v, vars)?),
-        Expr::Unary(UnOp::Neg, x) => Ok(eval_expr(&x.v, vars)?.wrapping_neg()),
+        Expr::Unary(UnOp::Not, x) => Ok(!eval_expr(&x.v, vars, fns, structs)?),
+        Expr::Unary(UnOp::Neg, x) => Ok(eval_expr(&x.v, vars, fns, structs)?.wrapping_neg()),
         Expr::Bin(BinOp::Add, a, b) => {
-            Ok(eval_expr(&a.v, vars)?.wrapping_add(eval_expr(&b.v, vars)?))
+            Ok(eval_expr(&a.v, vars, fns, structs)?
+                .wrapping_add(eval_expr(&b.v, vars, fns, structs)?))
         }
         Expr::Bin(BinOp::Sub, a, b) => {
-            Ok(eval_expr(&a.v, vars)?.wrapping_sub(eval_expr(&b.v, vars)?))
+            Ok(eval_expr(&a.v, vars, fns, structs)?
+                .wrapping_sub(eval_expr(&b.v, vars, fns, structs)?))
         }
         Expr::Call(name, args, _) if is_rev_native(name) && args.len() == 2 => {
-            let a = eval_expr(&args[0].v, vars)?;
-            let b = eval_expr(&args[1].v, vars)?;
+            let a = eval_expr(&args[0].v, vars, fns, structs)?;
+            let b = eval_expr(&args[1].v, vars, fns, structs)?;
             Ok(match name.as_str() {
                 "bitand" => a & b,
                 "bitor" => a | b,
@@ -914,19 +1105,72 @@ fn eval_expr(e: &Expr, vars: &HashMap<String, u64>) -> Result<u64, String> {
                 _ => unreachable!(),
             })
         }
+        // reversible composition — the gate pass inlines these calls.
+        Expr::Call(name, args, named) if named.is_empty() => {
+            let g = fns
+                .get(name)
+                .ok_or_else(|| format!("rev_emit: interpreter: unknown fn `{name}`"))?;
+            eval_call(g, args, vars, fns, structs)
+        }
+        Expr::Uncall(name, args) => {
+            let g = fns
+                .get(name)
+                .ok_or_else(|| format!("rev_emit: interpreter: unknown fn `{name}`"))?;
+            let inv = coyote::rev_lower::inverse_hfn(g, structs).ok_or_else(|| {
+                format!("rev_emit: interpreter: cannot derive inverse of `{name}`")
+            })?;
+            eval_call(&inv, args, vars, fns, structs)
+        }
         _ => Err(format!(
             "rev_emit: interpreter: unsupported expression {e:?}"
         )),
     }
 }
 
+/// call a scalar-state rev host fn, binding positional args.
+fn eval_call(
+    g: &HFn,
+    args: &[coyote::ast::Sp<Expr>],
+    vars: &HashMap<String, u64>,
+    fns: &HashMap<String, HFn>,
+    structs: &HashMap<String, Vec<String>>,
+) -> Result<u64, String> {
+    if args.len() != g.args.len() {
+        return Err(format!(
+            "rev_emit: interpreter: `{}` expects {} args, found {}",
+            g.name,
+            g.args.len(),
+            args.len()
+        ));
+    }
+    let mut inputs = HashMap::new();
+    for ((an, aty), a) in g.args.iter().zip(args) {
+        if !matches!(&aty.v, HTy::I64) {
+            return Err(format!(
+                "rev_emit: interpreter: composition needs i64 params (`{}` has {aty:?})",
+                an.v
+            ));
+        }
+        inputs.insert(an.v.clone(), eval_expr(&a.v, vars, fns, structs)?);
+    }
+    let out = eval_fn(g, &inputs, fns, structs)?;
+    for s in g.body.iter().rev() {
+        if let Stmt::Return(Some(e)) = &s.v {
+            return eval_expr(&e.v, &out, fns, structs);
+        }
+    }
+    Err(format!("rev_emit: interpreter: `{}` has no return", g.name))
+}
+
 fn eval_fn(
     f: &coyote::ast::HFn,
     inputs: &HashMap<String, u64>,
+    fns: &HashMap<String, HFn>,
+    structs: &HashMap<String, Vec<String>>,
 ) -> Result<HashMap<String, u64>, String> {
     let mut vars = inputs.clone();
     for s in &f.body {
-        eval_stmt(&s.v, &mut vars)?;
+        eval_stmt(&s.v, &mut vars, fns, structs)?;
     }
     Ok(vars)
 }
@@ -934,19 +1178,25 @@ fn eval_fn(
 /// Reference semantics for the same subset the gate emitter lowers.
 /// `fi` runs the selected branch, then requires the exit assertion to
 /// equal the branch test — the source-level reversibility contract.
-fn eval_stmt(s: &Stmt, vars: &mut HashMap<String, u64>) -> Result<(), String> {
+fn eval_stmt(
+    s: &Stmt,
+    vars: &mut HashMap<String, u64>,
+    fns: &HashMap<String, HFn>,
+    structs: &HashMap<String, Vec<String>>,
+) -> Result<(), String> {
     match s {
         Stmt::Let { name, expr, .. } => {
-            let v = eval_expr(&expr.v, vars)?;
+            let v = eval_expr(&expr.v, vars, fns, structs)?;
             vars.insert(name.v.clone(), v);
             Ok(())
         }
         Stmt::Assign { name, op, expr } => {
-            let rhs = eval_expr(&expr.v, vars)?;
+            let rhs = eval_expr(&expr.v, vars, fns, structs)?;
             let cur = *vars
                 .get(&name.v)
                 .ok_or_else(|| format!("rev_emit: interpreter: unknown `{}`", name.v))?;
             let next = match op {
+                AssignOp::Set => rhs,
                 AssignOp::Add => cur.wrapping_add(rhs),
                 AssignOp::Sub => cur.wrapping_sub(rhs),
                 AssignOp::Xor => cur ^ rhs,
@@ -975,12 +1225,12 @@ fn eval_stmt(s: &Stmt, vars: &mut HashMap<String, u64>) -> Result<(), String> {
             then,
             els,
         } => {
-            let took = eval_bool(&test.v, vars)?;
+            let took = eval_bool(&test.v, vars, fns, structs)?;
             let mut local = vars.clone();
             for st in if took { then } else { els } {
-                eval_stmt(&st.v, &mut local)?;
+                eval_stmt(&st.v, &mut local, fns, structs)?;
             }
-            let asserted = eval_bool(&assertion.v, &local)?;
+            let asserted = eval_bool(&assertion.v, &local, fns, structs)?;
             if asserted != took {
                 return Err(format!(
                     "rev_emit: interpreter: `fi` assertion is {asserted}, expected {took} \
@@ -997,15 +1247,24 @@ fn eval_stmt(s: &Stmt, vars: &mut HashMap<String, u64>) -> Result<(), String> {
     }
 }
 
-fn eval_bool(e: &Expr, vars: &HashMap<String, u64>) -> Result<bool, String> {
+fn eval_bool(
+    e: &Expr,
+    vars: &HashMap<String, u64>,
+    fns: &HashMap<String, HFn>,
+    structs: &HashMap<String, Vec<String>>,
+) -> Result<bool, String> {
     match e {
         Expr::Bool(b) => Ok(*b),
-        Expr::Unary(UnOp::Not, x) => Ok(!eval_bool(&x.v, vars)?),
-        Expr::Bin(BinOp::And, a, b) => Ok(eval_bool(&a.v, vars)? && eval_bool(&b.v, vars)?),
-        Expr::Bin(BinOp::Or, a, b) => Ok(eval_bool(&a.v, vars)? || eval_bool(&b.v, vars)?),
+        Expr::Unary(UnOp::Not, x) => Ok(!eval_bool(&x.v, vars, fns, structs)?),
+        Expr::Bin(BinOp::And, a, b) => {
+            Ok(eval_bool(&a.v, vars, fns, structs)? && eval_bool(&b.v, vars, fns, structs)?)
+        }
+        Expr::Bin(BinOp::Or, a, b) => {
+            Ok(eval_bool(&a.v, vars, fns, structs)? || eval_bool(&b.v, vars, fns, structs)?)
+        }
         Expr::Bin(op, a, b) => {
-            let x = eval_expr(&a.v, vars)? as i64;
-            let y = eval_expr(&b.v, vars)? as i64;
+            let x = eval_expr(&a.v, vars, fns, structs)? as i64;
+            let y = eval_expr(&b.v, vars, fns, structs)? as i64;
             Ok(match op {
                 BinOp::Eq => x == y,
                 BinOp::Ne => x != y,
@@ -1031,6 +1290,8 @@ fn eval_bool(e: &Expr, vars: &HashMap<String, u64>) -> Result<bool, String> {
 fn return_values(
     f: &coyote::ast::HFn,
     vars: &HashMap<String, u64>,
+    fns: &HashMap<String, HFn>,
+    structs: &HashMap<String, Vec<String>>,
 ) -> Result<HashMap<String, u64>, String> {
     let mut out = HashMap::new();
     for s in f.body.iter().rev() {
@@ -1038,11 +1299,14 @@ fn return_values(
             match &e.v {
                 Expr::StructLit(_, fields) => {
                     for (fname, fe) in fields {
-                        out.insert(format!("ret.{}", fname.v), eval_expr(&fe.v, vars)?);
+                        out.insert(
+                            format!("ret.{}", fname.v),
+                            eval_expr(&fe.v, vars, fns, structs)?,
+                        );
                     }
                 }
                 _ => {
-                    out.insert("ret".into(), eval_expr(&e.v, vars)?);
+                    out.insert("ret".into(), eval_expr(&e.v, vars, fns, structs)?);
                 }
             }
             break;
@@ -1066,8 +1330,12 @@ fn mix(seed: u64, i: u64) -> u64 {
 fn lower_fn(
     f: &coyote::ast::HFn,
     structs: &HashMap<String, Vec<(String, HTy)>>,
+    fns: &HashMap<String, HFn>,
 ) -> Result<FnNet, String> {
     let mut c = Circuit::new();
+    // a function may not directly compose with itself; recursion through
+    // a helper is caught by the same stack during inlining.
+    c.inline_stack.push(f.name.clone());
     let mut env: Env = HashMap::new();
     let mut inputs: Vec<(String, Vec<usize>)> = Vec::new();
 
@@ -1115,7 +1383,7 @@ fn lower_fn(
     }
 
     for s in &f.body {
-        c.lower_stmt(&s.v, &mut env)?;
+        c.lower_stmt(&s.v, &mut env, fns)?;
     }
 
     let mut state: Vec<(String, Vec<usize>)> = env
@@ -1158,11 +1426,20 @@ fn lower_fn(
     })
 }
 
-fn verify(net: &FnNet, f: &coyote::ast::HFn) -> Result<usize, String> {
+fn verify(
+    net: &FnNet,
+    f: &coyote::ast::HFn,
+    fns: &HashMap<String, HFn>,
+    structs: &HashMap<String, Vec<(String, HTy)>>,
+) -> Result<usize, String> {
     let input_wires: HashSet<usize> = net
         .inputs
         .iter()
         .flat_map(|(_, b)| b.iter().copied())
+        .collect();
+    let field_names: HashMap<String, Vec<String>> = structs
+        .iter()
+        .map(|(k, v)| (k.clone(), v.iter().map(|(n, _)| n.clone()).collect()))
         .collect();
 
     for seed in 0..ROUNDS {
@@ -1176,7 +1453,7 @@ fn verify(net: &FnNet, f: &coyote::ast::HFn) -> Result<usize, String> {
             }
         }
 
-        let expected = eval_fn(f, &vals)?;
+        let expected = eval_fn(f, &vals, fns, &field_names)?;
 
         let mut w = initial.clone();
         for g in &net.circuit.gates {
@@ -1203,7 +1480,7 @@ fn verify(net: &FnNet, f: &coyote::ast::HFn) -> Result<usize, String> {
 
         // returned values must match too — a pure-`let` return is not a
         // mutable state wire, and it is the function's observable result.
-        let rets = return_values(f, &expected)?;
+        let rets = return_values(f, &expected, fns, &field_names)?;
         for (name, block) in &net.outputs {
             let mut got = 0u64;
             for b in 0..BITS {
@@ -1266,9 +1543,13 @@ struct FnOut {
     netlist_sha256: String,
 }
 
-fn emit_fn(f: &coyote::ast::HFn, structs: &HashMap<String, Vec<(String, HTy)>>) -> FnOut {
-    let net = match lower_fn(f, structs) {
-        Ok(net) => match verify(&net, f) {
+fn emit_fn(
+    f: &coyote::ast::HFn,
+    structs: &HashMap<String, Vec<(String, HTy)>>,
+    fns: &HashMap<String, HFn>,
+) -> FnOut {
+    let net = match lower_fn(f, structs, fns) {
+        Ok(net) => match verify(&net, f, fns, structs) {
             Ok(_) => net,
             Err(e) => {
                 return FnOut {
@@ -1386,10 +1667,24 @@ fn host_rev_fns(ast: &coyote::ast::Program) -> Vec<&coyote::ast::HFn> {
 
 fn emit_all(ast: &coyote::ast::Program) -> (Vec<FnOut>, bool) {
     let structs = struct_map(ast);
+    let rev = host_rev_fns(ast);
+    let fns: HashMap<String, HFn> = rev.iter().map(|f| (f.name.clone(), (*f).clone())).collect();
+    // `uncall g` inlines the compiler-derived inverse forward. Derive it
+    // here once so the gate pass and the reference interpreter agree.
+    let field_names: HashMap<String, Vec<String>> = structs
+        .iter()
+        .map(|(k, v)| (k.clone(), v.iter().map(|(n, _)| n.clone()).collect()))
+        .collect();
+    let mut fns = fns;
+    for f in &rev {
+        if let Some(inv) = coyote::rev_lower::inverse_hfn(f, &field_names) {
+            fns.insert(inv.name.clone(), inv);
+        }
+    }
     let mut outs = Vec::new();
     let mut held = true;
-    for f in host_rev_fns(ast) {
-        let o = emit_fn(f, &structs);
+    for f in rev {
+        let o = emit_fn(f, &structs, &fns);
         // unsupported functions are reported but do not falsify the
         // gate claim for the lowerable ones.
         held &= !o.supported || o.held;
@@ -1766,6 +2061,89 @@ mod tests {
         assert!(
             outs[0].error.as_deref().unwrap_or("").contains("assertion"),
             "expected assertion diagnostic, got {:?}",
+            outs[0].error
+        );
+    }
+
+    #[test]
+    fn lowers_forward_and_uncall_composition() {
+        let (outs, held) = emit(
+            r#"
+            rev host fn mix(st: i64, k: i64) -> i64 {
+                var v = st;
+                v += k;
+                v ^= rotl(k, 7);
+                return v;
+            }
+            rev host fn outer(st: i64, k: i64) -> i64 {
+                var v = st;
+                v = mix(v, k);
+                v ^= 99;
+                v = uncall mix(v, k);
+                v = mix(v, 9);
+                v = uncall mix(v, 11);
+                v += k;
+                return v;
+            }
+            "#,
+        );
+        assert_eq!(outs.len(), 2);
+        assert!(held, "composition roundtrip should hold");
+        let outer = outs.iter().find(|o| o.name == "outer").unwrap();
+        assert!(outer.supported);
+        assert!(outer.held);
+        assert!(outer.gates > 0);
+        assert_eq!(outer.json["verified"], json!(true));
+    }
+
+    #[test]
+    fn composition_handles_fi_and_pure_lets_in_callee() {
+        // the `fi` predicate is context-only, so the assertion stays true
+        // after the branch — a valid reversible conditional.
+        let (outs, held) = emit(
+            r#"
+            rev host fn round_fn(st: i64, k: i64) -> i64 {
+                var v = st;
+                let s = rotl(k, 13);
+                v += s;
+                if bitand(k, 1) == 1 {
+                    v ^= s;
+                    v += 3;
+                } else {
+                    v -= 1;
+                    v ^= ror(s, 5);
+                } fi (bitand(k, 1) == 1);
+                return v;
+            }
+            rev host fn twice(st: i64, k: i64) -> i64 {
+                var v = st;
+                v = round_fn(v, k);
+                v = uncall round_fn(v, k);
+                return v;
+            }
+            "#,
+        );
+        assert!(held);
+        let twice = outs.iter().find(|o| o.name == "twice").unwrap();
+        assert!(twice.held && twice.gates > 0);
+    }
+
+    #[test]
+    fn rejects_recursive_composition() {
+        let (outs, _) = emit(
+            r#"
+            rev host fn loopf(st: i64, k: i64) -> i64 {
+                var v = st;
+                v = loopf(v, k);
+                return v;
+            }
+            "#,
+        );
+        assert_eq!(outs.len(), 1);
+        assert!(!outs[0].supported);
+        assert!(
+            outs[0].error.as_deref().unwrap_or("").contains("recursive"),
+            "expected recursion diagnostic, got {:?}",
             outs[0].error
         );
     }

@@ -278,11 +278,16 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   reference interpreter, then reverses the gate list and requires every
   wire (ancillas included) to return. Composition inlines the callee's
   gates with wire remapping; `uncall` inlines the derived inverse
-  forward. The same pass performs **erasure accounting** — true scratch
-  bits, residual garbage at forward exit, scratch churn, and the Landauer
-  floor (`garbage × k_B T ln 2` at 300 K) for reusing the wire set by
-  erasure rather than uncompute. The netlist hash and the erasure bound
-  are the certificate's `gate_reversible` claim.
+  forward. The adder reconstructs and uncomputes its carry chain, unused
+  pure `let`s are uncomputed at exit, and a branch-invariant `fi`
+  predicate is lowered by applying both branches under the test control
+  (no state copies). The same pass performs **erasure accounting** — true
+  scratch bits, residual garbage at forward exit, scratch churn, and the
+  Landauer floor (`garbage × k_B T ln 2` at 300 K) for reusing the wire
+  set by erasure rather than uncompute. Every shipped demo emits
+  `garbage_bits = 0`, so the floor is zero; the copy-and-select fallback
+  for a branch-mutated predicate reports its scratch. The netlist hash and
+  the erasure bound are the certificate's `gate_reversible` claim.
 
 Spec: [REV_SPEC.md](REV_SPEC.md). Plan/status: [REVERSIBLE.md](REVERSIBLE.md).
 

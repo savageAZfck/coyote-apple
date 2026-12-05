@@ -271,15 +271,15 @@ compiler-derived inverses; `uncall` executes them; `revcheck` runs
 bug (`max|Δ| = 8.0` on mixed f32 `^=`/`+=`). Then `rev_emit` lowers the
 host ARX subset and the dual-branch `fi` conditional to a
 **NOT/CNOT/Toffoli netlist** — Bennett `compute → copy → uncompute` for
-compound RHS values, ripple-carry add/sub, wired shifts and rotates — and
-proves it at the gate level: simulate forward, demand the state matches
-the reference interpreter, then reverse the gate list and demand every
-wire (ancillas included) returns to its initial value. Reversible
-composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
-callee's gates with wire remapping; `uncall` inlines the
-compiler-derived inverse `g_inv` forward. Measured: `arx8` 10,058 gates,
-`arx` 3,108, `seal` 9,602, `rev_ops` 3,548, `rev_if` 9,797,
-`rev_if_nested` 34,771, `rev_compose` 8,017 + 24,693. The netlist SHA-256
+compound RHS values, a garbage-free CDKM-style add/sub, wired shifts and
+rotates — and proves it at the gate level: simulate forward, demand the
+state matches the reference interpreter, then reverse the gate list and
+demand every wire (ancillas included) returns to its initial value.
+Reversible composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines
+the callee's gates with wire remapping; `uncall` inlines the
+compiler-derived inverse `g_inv` forward. Measured: `arx8` 16,876 gates,
+`arx` 5,007, `seal` 16,492, `rev_ops` 6,091, `rev_if` 15,075,
+`rev_if_nested` 63,788, `rev_compose` 14,697 + 45,051. The netlist SHA-256
 is bound into the certificate as `gate_reversible`, and `certify --check`
 re-derives it. Run `coyote-apple rev_emit examples/arx.cy -o arx.json`
 (or add `--verilog`). `certify` binds both `reversible` and
@@ -293,19 +293,22 @@ artifact a reversible chip consumes. Demos: `examples/seal.cy`,
 `examples/rev_if.cy`, `examples/rev_if_nested.cy`,
 `examples/rev_compose.cy`, `examples/revdemo.cy`.
 
-**Erasure accounting is live.** `rev_emit` also counts true ancilla space,
-residual garbage at forward exit, and scratch churn (0→1 births vs 1→0
-uncomputes), then reports the Landauer floor for erasing the worst-case
-garbage at 300 K (`garbage × k_B T ln 2`). By construction the inverse
-restores every wire, so uncomputing is free; the floor only applies when
-a caller wants to reuse the wire set by *erasure* instead. Measured
-worst-case garbage: `arx8` 590 bits, `arx` 122, `seal` 586, `rev_ops`
-127, `rev_if` 221, `rev_if_nested` 167, `rev_compose` 207 + 601. Today's
-ripple-carry adder keeps its carry ancillas (that is the garbage); a
-zero-garbage CDKM adder and tensor `rev fn` lowering are the next rungs.
-The certificate carries the bound as
+**Zero residual garbage on the emitted corpus.** `rev_emit` classifies
+every wire as observable (input, state, return) or scratch, then reports
+true ancilla space, residual garbage at forward exit, scratch churn
+(0→1 births vs 1→0 uncomputes), and the Landauer floor for erasing the
+worst-case garbage at 300 K (`garbage × k_B T ln 2`). The clean adder
+reconstructs each original addend bit and uncomputes its carry chain; a
+predicate that reads only values the branches do not write lowers `fi` by
+applying both branches *controlled* on the test bit, so the unchosen
+branch never runs and no state copies are made. Every demo now emits
+`garbage = 0`, hence a Landauer floor of exactly zero; the identity
+`ancilla_sets − ancilla_clears = garbage` holds round by round. The
+certificate carries the bound as
 `gate_reversible.erasure { garbage_bits, landauer_floor_joules,
-temperature_k }`, and `certify --check` re-derives it.
+temperature_k }`, and `certify --check` re-derives it. A predicate that
+watches a value its branch mutates falls back to copy-and-select, which
+is correct and reports its residual scratch honestly.
 Details: [REVERSIBLE.md](REVERSIBLE.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),

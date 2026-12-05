@@ -324,24 +324,25 @@ the ISA spec Vaire-class hardware needs.**
   by CNOT fanout, so each use copies wires without duplicating gates; a
   mutable var capturing its own update RHS is rejected (revck's Janus
   rule).
-- **Arithmetic.** Ripple-carry add with explicit carry ancillas; `-=`
-  as `+= ~b` then `+= 1` (two's complement); `bitand`/`bitor`/
-  `bitxor` as Toffoli/CNOT networks; shifts and rotates as wire maps.
-  Carry ancillas are kept (not erased), so the netlist is a bijection
-  on the full wire set including garbage; reversing restores them.
+- **Arithmetic.** Garbage-free add in the CDKM style: build the carry
+  chain `c[i+1] = majority(a[i], b[i], c[i])` into fresh ancillas, fold
+  the sums in, then walk the carries in descending order reconstructing
+  each original bit and uncomputing the carry. `-=` is `+= ~b` then
+  `+= 1` (two's complement) with the complement uncomputed;
+  `bitand`/`bitor`/`bitxor` are Toffoli/CNOT networks; shifts and rotates
+  are wire maps. Compound RHS values use Bennett copy/uncompute, and
+  unused pure `let`s are uncomputed at function exit.
 - **Verification.** `coyote-apple rev_emit <file.cy>` simulates the
   netlist forward and demands every mutable state wire equals the
   reference host interpreter, then reverses the whole gate list and
   demands every wire (ancillas included) returns to its initial value.
   Deterministic 128-round input vectors; mismatch is a hard failure.
-- **Measured.** `examples/arx.cy` → 10,058 gates; `arx_mv.cy` → 3,108;
-  `seal.cy` → 9,602; `rev_ops.cy` (every native, `-=`, `<=>`, pure-let
-  key schedule) → 3,548; `rev_if.cy` (dual-branch `fi`) → 9,797;
-  `rev_if_nested.cy` → 34,771; `rev_compose.cy` → 8,017 + 24,693. Each
-  function gets a netlist SHA-256. Worst-case residual garbage: `arx8`
-  590 bits, `arx` 122, `seal` 586, `rev_ops` 127, `rev_if` 221,
-  `rev_if_nested` 167, `rev_compose` 207 + 601 (Landauer floors in the
-  picojoule range at 300 K).
+- **Measured.** `examples/arx.cy` → 16,876 gates; `arx_mv.cy` → 5,007;
+  `seal.cy` → 16,492; `rev_ops.cy` (every native, `-=`, `<=>`, pure-let
+  key schedule) → 6,091; `rev_if.cy` (dual-branch `fi`) → 15,075;
+  `rev_if_nested.cy` → 63,788; `rev_compose.cy` → 14,697 + 45,051. Each
+  function gets a netlist SHA-256. Worst-case residual garbage is **zero
+  bits** for every shipped demo, so the Landauer floor is exactly zero.
 - **Composition.** `x = g(x, ctx)` / `x = uncall g(x, ctx)` inline the
   callee's gate list with wire remapping. The callee's scalar `i64` state
   thread aliases the target wire block, so the call mutates it in place;
@@ -352,14 +353,20 @@ the ISA spec Vaire-class hardware needs.**
   (`held`/`supported`/`unsupported`/`gates`/per-function hash) and
   `certify --check` re-derives the hash. Unsupported constructs are
   reported as `supported: false`, not silently certified.
-- **`fi` lowering.** Both branches run on private copies of the state;
-  the test bit selects one copy with controlled XORs, then the unchosen
-  copy and all predicate ancillas are uncomputed. Branch-local `fi`s nest
-  naturally because each sees an ordinary env over its own scratch state.
-  Predicates accept bool literals, `!`, `&&`, `||`, and signed i64
-  comparisons (`==`/`!=`/`<`/`>`/`<=`/`>=`) lowered as a reversible
-  subtract plus a sign/borrow reduction. The exit assertion is checked
-  against the interpreter: it must equal the branch test.
+- **`fi` lowering.** When the predicate reads only values the branches do
+  not write, each branch is lowered to a self-cleaning gate list and
+  re-emitted *under the test bit as a control*: NOT becomes CNOT, CNOT
+  becomes Toffoli, and Toffoli becomes a 3-control Toffoli folded through
+  a clean ancilla. Exactly one branch runs, no state copies are made, and
+  branch-local ancillas are born and uncomputed inside their own
+  controlled block, so the conditional is garbage-free. A predicate that
+  watches a value its branch mutates falls back to copy-and-select (both
+  branches on private state copies, test bit selects one, unchosen copy
+  uncomputed) and reports its residual scratch. Branch-local `fi`s nest
+  through the same rule. Predicates accept bool literals, `!`, `&&`, `||`,
+  and signed i64 comparisons (`==`/`!=`/`<`/`>`/`<=`/`>=`) lowered as a
+  reversible subtract plus a sign/borrow reduction. The exit assertion is
+  checked against the interpreter: it must equal the branch test.
 - **Erasure accounting.** Every wire is classified observable (input,
   state, return) or scratch. Over the 128-round sample the emitter records
   true ancilla bits, residual garbage at forward exit, scratch churn
@@ -369,11 +376,11 @@ the ISA spec Vaire-class hardware needs.**
   inverse restores every wire and uncomputing is free — the floor is the
   cost of reuse-by-erasure instead. The certificate carries
   `gate_reversible.erasure { garbage_bits, landauer_floor_joules,
-  temperature_k }`.
-- **Still open.** Struct-state composition, tensor `rev fn` gate
-  lowering, and a zero-garbage CDKM adder (the current ripple-carry
-  adder keeps its carry ancillas, which is exactly the garbage the
-  accounting measures).
+  temperature_k }`. The clean adder, per-function pure-let cleanup, and
+  controlled-branch `fi` drive `garbage_bits` to zero across the corpus.
+- **Still open.** Struct-state composition and tensor `rev fn` gate
+  lowering. A predicate that watches a branch-mutated value still uses
+  the copy-and-select fallback and reports its residual scratch.
 
 ### Phase 8 — Ship it
 - `coyote` + `coyote-apple` crate publishes with `rev` feature; examples/

@@ -122,6 +122,20 @@ struct Circuit {
     /// functions currently being inlined — recursion guard for
     /// reversible composition.
     inline_stack: Vec<String>,
+    /// pure `let` bindings lowered at the current function/callee top
+    /// level, with the gate range that computes each block. Unused lets
+    /// are uncomputed at exit so the netlist carries no let garbage.
+    let_stack: Vec<LetRec>,
+    /// false while lowering `fi` branches: branch scratch is uncomputed
+    /// wholesale, so inner lets must not be recorded for a later pass.
+    record_lets: bool,
+}
+
+#[derive(Clone, Debug)]
+struct LetRec {
+    block: Vec<usize>,
+    mark: usize,
+    end: usize,
 }
 
 impl Circuit {
@@ -130,6 +144,8 @@ impl Circuit {
             gates: Vec::new(),
             n_wires: 0,
             inline_stack: Vec::new(),
+            let_stack: Vec::new(),
+            record_lets: true,
         }
     }
 
@@ -199,6 +215,174 @@ impl Circuit {
             self.gates.push(*g);
         }
     }
+
+    /// Uncompute pure `let` bindings recorded above `base`, newest first,
+    /// unless their block is observable (state or return). Reversing each
+    /// binding's construction range clears it; dependencies are earlier
+    /// lets/inputs that are still live at that point.
+    fn uncompute_lets(&mut self, base: usize, observable: &HashSet<usize>) {
+        let recs: Vec<LetRec> = self.let_stack.drain(base..).collect();
+        for r in recs.into_iter().rev() {
+            if r.block.iter().any(|w| observable.contains(w)) {
+                continue;
+            }
+            self.uncompute_range(r.mark, r.end);
+        }
+    }
+
+    /// Append `t ^= AND(control wires)` for any number of controls, using
+    /// clean ancillas to fold the conjunction tree. Every ancilla returns
+    /// to zero, so the construction adds no garbage.
+    fn and_into(&mut self, ws: &[usize], t: usize) -> Result<(), String> {
+        match ws.len() {
+            0 => {
+                self.gates.push(Gate::Not { t });
+                Ok(())
+            }
+            1 => {
+                self.gates.push(Gate::Cnot { c: ws[0], t });
+                Ok(())
+            }
+            2 => {
+                if ws[0] == ws[1] {
+                    self.gates.push(Gate::Cnot { c: ws[0], t });
+                } else {
+                    self.gates.push(Gate::Toffoli {
+                        a: ws[0],
+                        b: ws[1],
+                        t,
+                    });
+                }
+                Ok(())
+            }
+            n => {
+                let mid = n / 2;
+                let parts: [&[usize]; 2] = [&ws[..mid], &ws[mid..]];
+                let mut temps = Vec::with_capacity(2);
+                for part in parts {
+                    let h = self.fresh();
+                    self.and_into(part, h)?;
+                    temps.push(h);
+                }
+                self.and_into(&temps, t)?;
+                // uncompute the pair temps (their inputs are unchanged)
+                for (part, h) in parts.into_iter().zip(temps) {
+                    self.and_into(part, h)?;
+                }
+                Ok(())
+            }
+        }
+    }
+
+    /// Append a gate of the same effect as `t ^= c & AND(ctrls)`. Constant
+    /// controls are folded away; duplicate wires are collapsed.
+    fn multi_control(&mut self, ctrls: &[Bit], t: usize) -> Result<(), String> {
+        let mut ws: Vec<usize> = Vec::with_capacity(ctrls.len());
+        for c in ctrls {
+            match *c {
+                Bit::C(false) => return Ok(()),
+                Bit::C(true) => {}
+                Bit::W(w) => {
+                    if w == t {
+                        return Err("rev_emit: controlled gate target aliases its control".into());
+                    }
+                    if !ws.contains(&w) {
+                        ws.push(w);
+                    }
+                }
+            }
+        }
+        if ws.is_empty() {
+            // unconditional NOT (a constant-true control)
+            self.gates.push(Gate::Not { t });
+            return Ok(());
+        }
+        self.and_into(&ws, t)
+    }
+
+    /// Re-emit a captured gate list with an extra control bit: each NOT
+    /// becomes CNOT, each CNOT becomes Toffoli, each Toffoli becomes a
+    /// 3-control Toffoli folded through a clean ancilla. When `ctrl` is
+    /// false the whole block is a no-op; when true it is the original.
+    fn emit_controlled(&mut self, gates: &[Gate], ctrl: Bit) -> Result<(), String> {
+        for g in gates {
+            match *g {
+                Gate::Not { t } => self.multi_control(&[ctrl], t)?,
+                Gate::Cnot { c, t } => self.multi_control(&[ctrl, Bit::W(c)], t)?,
+                Gate::Toffoli { a, b, t } => {
+                    self.multi_control(&[ctrl, Bit::W(a), Bit::W(b)], t)?
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Names assigned (or swapped) anywhere in `stmts`, recursing into `fi`.
+fn collect_writes(stmts: &[coyote::ast::Sp<Stmt>], out: &mut HashSet<String>) {
+    for s in stmts {
+        match &s.v {
+            Stmt::Assign { name, .. } => {
+                out.insert(name.v.clone());
+            }
+            Stmt::Swap { left, right } => {
+                if let Expr::Ident(n) = &left.v {
+                    out.insert(n.clone());
+                }
+                if let Expr::Ident(n) = &right.v {
+                    out.insert(n.clone());
+                }
+            }
+            Stmt::RevIf { then, els, .. } => {
+                collect_writes(then, out);
+                collect_writes(els, out);
+            }
+            _ => {}
+        }
+    }
+}
+
+/// A `fi` branch is safe for controlled lowering when it has no branch-local
+/// mutable binding and every pure `let` reads only values the branch does
+/// not write (so reversing the let's construction at branch exit is exact).
+fn branch_is_clean(
+    stmts: &[coyote::ast::Sp<Stmt>],
+    state_names: &HashSet<String>,
+    writes: &HashSet<String>,
+) -> bool {
+    for s in stmts {
+        match &s.v {
+            Stmt::Let { mutable, expr, .. } => {
+                if *mutable {
+                    return false;
+                }
+                for n in state_names.iter().chain(writes.iter()) {
+                    if mentions(&expr.v, n) {
+                        return false;
+                    }
+                }
+            }
+            Stmt::RevIf {
+                test, then, els, ..
+            } => {
+                if !branch_is_clean(then, state_names, writes)
+                    || !branch_is_clean(els, state_names, writes)
+                {
+                    return false;
+                }
+                let mut inner = HashSet::new();
+                collect_writes(then, &mut inner);
+                collect_writes(els, &mut inner);
+                for n in &inner {
+                    if mentions(&test.v, n) {
+                        return false;
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    true
 }
 
 #[derive(Clone, Debug)]
@@ -613,12 +797,36 @@ impl Circuit {
         Ok(())
     }
 
-    /// `fi` is lowered by running each branch on a private copy of the
-    /// state, then selecting one copy with the test bit. The branches are
-    /// pure (revck already banned calls), so running both and selecting
-    /// is observationally identical to running only the taken branch, and
-    /// it keeps nested `fi` ordinary: each nested conditional sees a
-    /// normal env pointing at its own scratch state.
+    /// Complement a control bit into scratch. `clear_complement` undoes it.
+    fn complement(&mut self, b: Bit) -> Result<Bit, String> {
+        Ok(match b {
+            Bit::C(x) => Bit::C(!x),
+            Bit::W(w) => {
+                let nw = self.fresh();
+                self.gates.push(Gate::Not { t: nw });
+                self.cnot_bit(Bit::W(w), Bit::W(nw))?;
+                Bit::W(nw)
+            }
+        })
+    }
+
+    /// Reverse `complement(orig) == not_bit`, leaving no scratch.
+    fn clear_complement(&mut self, orig: Bit, not_bit: Bit) -> Result<(), String> {
+        if let (Bit::W(w), Bit::W(nw)) = (orig, not_bit) {
+            self.cnot_bit(Bit::W(w), Bit::W(nw))?;
+            self.gates.push(Gate::Not { t: nw });
+        }
+        Ok(())
+    }
+
+    /// `fi` lowering. When the predicate reads only values the branches do
+    /// not write, both branches are applied to the live state *controlled*
+    /// by the test bit: exactly one branch runs, no state copies are made,
+    /// and every branch-internal ancilla is born and uncomputed inside its
+    /// own controlled block, so the conditional adds no garbage. Otherwise
+    /// (a predicate that watches a variable a branch mutates) we fall back
+    /// to the copy-and-select lowering, which is always correct but leaves
+    /// the unselected copies on scratch.
     fn lower_rev_if(
         &mut self,
         test: &Expr,
@@ -629,6 +837,89 @@ impl Circuit {
     ) -> Result<(), String> {
         let (test_bit, test_clean) = self.materialize_bool(test, env)?;
 
+        let state_names: HashSet<String> = env
+            .iter()
+            .filter(|(_, v)| v.mutable)
+            .map(|(n, _)| n.clone())
+            .collect();
+        let mut writes = HashSet::new();
+        collect_writes(then, &mut writes);
+        collect_writes(els, &mut writes);
+
+        let mut safe = true;
+        for w in &writes {
+            if mentions(test, w) {
+                safe = false;
+                break;
+            }
+        }
+        if safe
+            && !(branch_is_clean(then, &state_names, &writes)
+                && branch_is_clean(els, &state_names, &writes))
+        {
+            safe = false;
+        }
+
+        if !safe {
+            return self.lower_rev_if_merge(test_bit, test_clean, then, els, env, fns);
+        }
+
+        // Clean path: run the branch in place, capture its gates, then
+        // re-emit them under the test control. The capture is discarded
+        // un-emitted, so only the controlled copies reach the netlist.
+        let state_wires: HashSet<usize> = env
+            .iter()
+            .filter(|(_, v)| v.mutable)
+            .flat_map(|(_, v)| v.block.iter().copied())
+            .collect();
+        let was_recording = self.record_lets;
+        self.record_lets = true;
+
+        let not_test = self.complement(test_bit)?;
+
+        let then_mark = self.gates.len();
+        let let_base = self.let_stack.len();
+        let mut tenv = env.clone();
+        for s in then {
+            self.lower_stmt(&s.v, &mut tenv, fns)?;
+        }
+        self.uncompute_lets(let_base, &state_wires);
+        let then_gates: Vec<Gate> = self.gates[then_mark..].to_vec();
+        self.gates.truncate(then_mark);
+        self.emit_controlled(&then_gates, test_bit)?;
+
+        let else_mark = self.gates.len();
+        let let_base = self.let_stack.len();
+        let mut eenv = env.clone();
+        for s in els {
+            self.lower_stmt(&s.v, &mut eenv, fns)?;
+        }
+        self.uncompute_lets(let_base, &state_wires);
+        let else_gates: Vec<Gate> = self.gates[else_mark..].to_vec();
+        self.gates.truncate(else_mark);
+        self.emit_controlled(&else_gates, not_test)?;
+
+        self.record_lets = was_recording;
+        self.clear_complement(test_bit, not_test)?;
+        if let Some((s, e)) = test_clean {
+            self.uncompute_range(s, e);
+        }
+        Ok(())
+    }
+
+    /// Fallback `fi` lowering for predicates that read a variable a branch
+    /// mutates: run each branch on a private copy of the state, select one
+    /// copy with the test bit, then uncompute the copies. Always correct;
+    /// the unselected copies are residual garbage.
+    fn lower_rev_if_merge(
+        &mut self,
+        test_bit: Bit,
+        test_clean: Option<(usize, usize)>,
+        then: &[coyote::ast::Sp<Stmt>],
+        els: &[coyote::ast::Sp<Stmt>],
+        env: &Env,
+        fns: &HashMap<String, HFn>,
+    ) -> Result<(), String> {
         let mut state: Vec<(String, Vec<usize>)> = env
             .iter()
             .filter(|(_, v)| v.mutable)
@@ -651,6 +942,10 @@ impl Circuit {
             else_blocks.push(b);
         }
 
+        // Branch scratch is uncomputed wholesale below; inner lets must
+        // not be queued for the function-level let cleanup.
+        let was_recording = self.record_lets;
+        self.record_lets = false;
         let mut tenv = env.clone();
         for ((name, _), a) in state.iter().zip(&then_blocks) {
             if let Some(v) = tenv.get_mut(name) {
@@ -670,21 +965,14 @@ impl Circuit {
         for s in els {
             self.lower_stmt(&s.v, &mut eenv, fns)?;
         }
+        self.record_lets = was_recording;
 
         let branches_end = self.gates.len();
 
         // !test, used to select the else copy. `test` itself is kept until
         // both selections are done, then its whole Bennett range is
         // reversed.
-        let not_test = match test_bit {
-            Bit::C(b) => Bit::C(!b),
-            Bit::W(tw) => {
-                let nw = self.fresh();
-                self.gates.push(Gate::Not { t: nw });
-                self.cnot_bit(Bit::W(tw), Bit::W(nw))?;
-                Bit::W(nw)
-            }
-        };
+        let not_test = self.complement(test_bit)?;
 
         for (idx, (_, orig)) in state.iter().enumerate() {
             for j in 0..BITS {
@@ -707,9 +995,7 @@ impl Circuit {
             }
         }
 
-        if let Bit::W(nw) = not_test {
-            self.gates.push(Gate::Not { t: nw });
-        }
+        self.clear_complement(test_bit, not_test)?;
 
         // Erase the branch scratch and copies, then the test ancillas.
         self.uncompute_range(snap, branches_end);
@@ -858,6 +1144,7 @@ impl Circuit {
             }
         }
 
+        let let_base = self.let_stack.len();
         for s in &g.body {
             // scalar state seed `var v = st` becomes an alias: the
             // callee updates the caller's thread in place.
@@ -881,6 +1168,11 @@ impl Circuit {
             }
             self.lower_stmt(&s.v, &mut env, fns)?;
         }
+        // the callee's pure lets are local scratch: uncompute them now,
+        // before the constant context seeds are cleared (the uncompute
+        // reads those seeds).
+        let observable: HashSet<usize> = state_block.iter().copied().collect();
+        self.uncompute_lets(let_base, &observable);
         // constant context seeds were read-only and are still intact;
         // clearing them restores the ancilla budget.
         for b in &const_blocks {
@@ -889,35 +1181,63 @@ impl Circuit {
         Ok(())
     }
 
-    /// `a += b` modulo 2^64. Carry ancillas are kept as garbage (not
-    /// erased); the inverse gate list restores them. `a` and `b` must
-    /// not alias.
+    /// `a += b` modulo 2^64, garbage-free. Carry ancillas are computed,
+    /// used for the sums, then uncomputed in a descending pass that
+    /// reconstructs each original `a` bit from the sum, `b`, and the
+    /// (still-live) lower carry. Every ancilla returns to 0, so the
+    /// adder adds no Landauer garbage. `a` and `b` must not alias; `b`
+    /// is preserved.
     fn add_sig_into(&mut self, a: &[usize], b: &Sig) -> Result<(), String> {
-        let mut carry = Bit::C(false);
+        // Phase 1 — carry chain c[i+1] = majority(a[i], b[i], c[i]).
+        // c[0] is the constant carry-in 0; c[1..=BITS] are fresh.
+        let mut c: Vec<Bit> = Vec::with_capacity(BITS + 1);
+        c.push(Bit::C(false));
         for i in 0..BITS {
             let ai = Bit::W(a[i]);
             let bi = b.bit(i);
-            // t = ai ^ bi
-            let t = self.fresh();
-            self.cnot_bit(ai, Bit::W(t))?;
-            self.cnot_bit(bi, Bit::W(t))?;
-            // new_carry = (ai & bi) ^ (carry & t) = majority
-            let nc = self.fresh();
-            self.toffoli_bit(ai, bi, Bit::W(nc))?;
-            self.toffoli_bit(carry, Bit::W(t), Bit::W(nc))?;
-            // uncompute t while ai still holds the old bit
-            self.cnot_bit(bi, Bit::W(t))?;
-            self.cnot_bit(ai, Bit::W(t))?;
-            // a ^= b; a ^= carry
-            self.cnot_bit(bi, ai)?;
-            self.cnot_bit(carry, ai)?;
-            carry = Bit::W(nc);
+            let ci = c[i];
+            let carry = self.fresh();
+            self.toffoli_bit(ai, bi, Bit::W(carry))?;
+            self.toffoli_bit(ai, ci, Bit::W(carry))?;
+            self.toffoli_bit(bi, ci, Bit::W(carry))?;
+            c.push(Bit::W(carry));
+        }
+        // Phase 2 — fold the carry into a: a[i] = orig_a ^ b ^ c.
+        for i in 0..BITS {
+            self.cnot_bit(b.bit(i), Bit::W(a[i]))?;
+            self.cnot_bit(c[i], Bit::W(a[i]))?;
+        }
+        // Phase 3 — uncompute the carries in descending order. At step i
+        // the lower carry c[i] is still live, so orig_a[i] and hence
+        // c[i+1] are recoverable from the sum. The temp wires for the
+        // reconstruction are themselves uncomputed, so nothing is left.
+        for i in (0..BITS).rev() {
+            let ai = Bit::W(a[i]);
+            let bi = b.bit(i);
+            let ci = c[i];
+            let ta = self.fresh();
+            self.cnot_bit(ai, Bit::W(ta))?;
+            self.cnot_bit(bi, Bit::W(ta))?;
+            self.cnot_bit(ci, Bit::W(ta))?;
+            let tc = self.fresh();
+            self.toffoli_bit(Bit::W(ta), bi, Bit::W(tc))?;
+            self.toffoli_bit(Bit::W(ta), ci, Bit::W(tc))?;
+            self.toffoli_bit(bi, ci, Bit::W(tc))?;
+            // c[i+1] currently equals tc; XORing it away restores zero.
+            self.cnot_bit(Bit::W(tc), c[i + 1])?;
+            // uncompute tc then ta (reverse order, all gates self-inverse)
+            self.toffoli_bit(bi, ci, Bit::W(tc))?;
+            self.toffoli_bit(Bit::W(ta), ci, Bit::W(tc))?;
+            self.toffoli_bit(Bit::W(ta), bi, Bit::W(tc))?;
+            self.cnot_bit(ci, Bit::W(ta))?;
+            self.cnot_bit(bi, Bit::W(ta))?;
+            self.cnot_bit(ai, Bit::W(ta))?;
         }
         Ok(())
     }
 
     /// `a -= b` = `a += ~b` then `a += 1` (two's complement). The
-    /// complement block is uncomputed; adder carry ancillas are garbage.
+    /// complement block is uncomputed; both additions are garbage-free.
     fn sub_sig_into(&mut self, a: &[usize], b: &Sig) -> Result<(), String> {
         let mark = self.gates.len();
         let mut nc = Vec::with_capacity(BITS);
@@ -947,8 +1267,16 @@ impl Circuit {
                 expr,
                 ..
             } => {
+                let mark = self.gates.len();
                 let block = self.block();
                 self.lower_expr(&expr.v, env, &block)?;
+                if !*mutable && self.record_lets {
+                    self.let_stack.push(LetRec {
+                        block: block.clone(),
+                        mark,
+                        end: self.gates.len(),
+                    });
+                }
                 env.insert(
                     name.v.clone(),
                     Var {
@@ -1423,6 +1751,7 @@ fn lower_fn(
         }
     }
 
+    let let_base = c.let_stack.len();
     for s in &f.body {
         c.lower_stmt(&s.v, &mut env, fns)?;
     }
@@ -1457,6 +1786,15 @@ fn lower_fn(
             break;
         }
     }
+
+    // pure lets that are not part of the state or a return are scratch:
+    // uncompute them (newest first) so the function leaves no let
+    // garbage. Observable lets (e.g. a returned key) are preserved.
+    let mut observable: HashSet<usize> = HashSet::new();
+    for (_, b) in inputs.iter().chain(state.iter()).chain(outputs.iter()) {
+        observable.extend(b.iter().copied());
+    }
+    c.uncompute_lets(let_base, &observable);
 
     Ok(FnNet {
         name: f.name.clone(),
@@ -2117,11 +2455,11 @@ mod tests {
         assert_eq!(outs[0].json["verified"], json!(true));
         let e = &outs[0].erasure;
         assert!(e.ancilla_bits > 0);
-        assert!(
-            e.garbage_bits_max > 0,
-            "add/sub carry ancillas leave garbage at forward exit"
+        assert_eq!(
+            e.garbage_bits_max, 0,
+            "the clean adder and in-place updates leave no garbage"
         );
-        assert!(e.landauer_floor_joules > 0.0);
+        assert_eq!(e.landauer_floor_joules, 0.0);
         assert_eq!(e.wires, outs[0].json["wires"].as_u64().unwrap() as usize);
     }
 
@@ -2210,6 +2548,37 @@ mod tests {
             "expected assertion diagnostic, got {:?}",
             outs[0].error
         );
+    }
+
+    #[test]
+    fn clean_fi_lowering_leaves_no_garbage() {
+        // the predicate reads only the context input, so both branches are
+        // applied under the test control and no state copies are made.
+        let (outs, held) = emit(
+            r#"
+            struct P { x: i64, y: i64 }
+            rev host fn f(st: P, k: i64) -> P {
+                var x = st.x;
+                var y = st.y;
+                if bitand(k, 1) == 1 {
+                    x += y;
+                    y ^= 1515870810;
+                } else {
+                    y -= x;
+                    x ^= 252645135;
+                } fi (bitand(k, 1) == 1);
+                return P { x: x, y: y };
+            }
+            "#,
+        );
+        assert!(held);
+        let e = &outs[0].erasure;
+        assert_eq!(
+            e.garbage_bits_max, 0,
+            "controlled-branch fi must leave no residual garbage"
+        );
+        assert_eq!(e.landauer_floor_joules, 0.0);
+        assert_eq!(e.ancilla_sets_avg, e.ancilla_clears_avg);
     }
 
     #[test]
@@ -2354,7 +2723,8 @@ mod tests {
     #[test]
     fn erasure_reports_outlive_inverse_in_certificate() {
         // the gate claim aggregates residual garbage and its Landauer
-        // floor so `certify` can carry the thermodynamic bound.
+        // floor so `certify` can carry the thermodynamic bound. the clean
+        // adder carries no carries, so the bound is exactly zero.
         let ast = coyote::parser::parse(
             r#"
             rev host fn f(st: i64, k: i64) -> i64 {
@@ -2367,8 +2737,8 @@ mod tests {
         .expect("parse");
         let (held, claim) = gate_claim(&ast);
         assert!(held);
-        assert!(claim["erasure"]["garbage_bits"].as_u64().unwrap() > 0);
-        assert!(claim["erasure"]["landauer_floor_joules"].as_f64().unwrap() > 0.0);
+        assert_eq!(claim["erasure"]["garbage_bits"], json!(0));
+        assert_eq!(claim["erasure"]["landauer_floor_joules"], json!(0.0));
         assert_eq!(claim["erasure"]["temperature_k"], json!(300.0));
     }
 }

@@ -186,9 +186,27 @@ list restores every wire, so *uncomputing is free*. The Landauer number is
 the cost of the other choice — erasing the residual garbage to reuse the
 wire set. `certify` carries it as
 `gate_reversible.erasure { garbage_bits, landauer_floor_joules,
-temperature_k }` and `--check` re-derives it. The current ripple-carry
-adder deliberately keeps its carry ancillas, so add/sub have non-zero
-garbage; a CDKM/Cuccaro clean adder is the next rung.
+temperature_k }` and `--check` re-derives it.
+
+Two constructions make the emitted corpus garbage-free:
+
+- **Clean add/sub.** `a += b` builds the carry chain
+  `c[i+1] = majority(a[i], b[i], c[i])` into fresh ancillas, folds
+  `a[i] ^= b[i] ^ c[i]` into the sum, then walks the carries in
+  descending order reconstructing each original bit from the sum and
+  uncomputing `c[i+1]`. Every carry returns to zero. `a -= b` is
+  `a += ~b` followed by `a += 1`, with the complement uncomputed.
+- **Controlled-branch `fi`.** When the predicate reads only values the
+  branches do not write, each branch is lowered to a self-cleaning gate
+  list and re-emitted under the test bit as a control (NOT→CNOT,
+  CNOT→Toffoli, Toffoli→3-control Toffoli folded through a clean
+  ancilla). Exactly one branch runs, no state copies are made, and
+  branch-local ancillas are born and uncomputed inside their own
+  controlled block. A predicate that watches a value its branch mutates
+  falls back to copy-and-select and reports its residual scratch.
+
+All shipped demos therefore emit `garbage_bits = 0` and a Landauer floor
+of exactly zero.
 
 ## 9. What this is NOT (yet)
 
@@ -200,11 +218,12 @@ garbage; a CDKM/Cuccaro clean adder is the next rung.
   separate problem.
 - Not a full gate compiler yet — `rev_emit` covers straight-line host ARX
   (`i64` / struct-of-`i64` state, `+=`/`-=`/`^=`, shifts, rotates,
-  `bitand`/`bitor`/`bitxor`), the dual-branch `fi` conditional (each
-  branch runs on a private state copy, then the test bit selects one), and
-  scalar-state composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`,
-  inlined with wire remapping). It does not yet cover struct-state
-  composition, tensor `rev fn` bodies, or loops; those report
-  `supported: false` rather than emit a netlist that would be wrong.
+  `bitand`/`bitor`/`bitxor`), the dual-branch `fi` conditional (controlled
+  in place when the predicate is branch-invariant, copy-and-select
+  otherwise), and scalar-state composition (`x = g(x, ctx)` /
+  `x = uncall g(x, ctx)`, inlined with wire remapping). It does not yet
+  cover struct-state composition, tensor `rev fn` bodies, or loops; those
+  report `supported: false` rather than emit a netlist that would be
+  wrong.
 - Not YALM/Theseus — Coyote's tensor-first syntax, site orthogonality,
   and witness infrastructure are the differentiators.

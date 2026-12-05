@@ -1,7 +1,8 @@
 # REVERSIBLE — `rev fn`: verified inversion as a Coyote-Apple primitive
 
 > Status: **Phases 0–7 landed for the Phase-3c host subset + multi-var
-> struct state + scalar-state composition.** `rev fn`, `rev host fn`,
+> struct state + scalar-state composition + erasure accounting.**
+> `rev fn`, `rev host fn`,
 > `uncall`, `RevIf`, typed
 > `<=>`/`^=` swaps, compiler-derived inverse synthesis (`rev_lower`),
 > the `revck` checker, the `RevBackend` reference engine, `revcheck`,
@@ -337,7 +338,10 @@ the ISA spec Vaire-class hardware needs.**
   `seal.cy` → 9,602; `rev_ops.cy` (every native, `-=`, `<=>`, pure-let
   key schedule) → 3,548; `rev_if.cy` (dual-branch `fi`) → 9,797;
   `rev_if_nested.cy` → 34,771; `rev_compose.cy` → 8,017 + 24,693. Each
-  function gets a netlist SHA-256.
+  function gets a netlist SHA-256. Worst-case residual garbage: `arx8`
+  590 bits, `arx` 122, `seal` 586, `rev_ops` 127, `rev_if` 221,
+  `rev_if_nested` 167, `rev_compose` 207 + 601 (Landauer floors in the
+  picojoule range at 300 K).
 - **Composition.** `x = g(x, ctx)` / `x = uncall g(x, ctx)` inline the
   callee's gate list with wire remapping. The callee's scalar `i64` state
   thread aliases the target wire block, so the call mutates it in place;
@@ -356,9 +360,20 @@ the ISA spec Vaire-class hardware needs.**
   comparisons (`==`/`!=`/`<`/`>`/`<=`/`>=`) lowered as a reversible
   subtract plus a sign/borrow reduction. The exit assertion is checked
   against the interpreter: it must equal the branch test.
+- **Erasure accounting.** Every wire is classified observable (input,
+  state, return) or scratch. Over the 128-round sample the emitter records
+  true ancilla bits, residual garbage at forward exit, scratch churn
+  (0→1 births vs 1→0 uncomputes; `sets − clears = garbage`), and the
+  Landauer floor for erasing the worst-case garbage at 300 K
+  (`garbage × k_B T ln 2`). Because the netlist is a bijection, the
+  inverse restores every wire and uncomputing is free — the floor is the
+  cost of reuse-by-erasure instead. The certificate carries
+  `gate_reversible.erasure { garbage_bits, landauer_floor_joules,
+  temperature_k }`.
 - **Still open.** Struct-state composition, tensor `rev fn` gate
-  lowering, and energy accounting (erasure-event count) on the CPU
-  simulator — the metric reversible hardware will optimize.
+  lowering, and a zero-garbage CDKM adder (the current ripple-carry
+  adder keeps its carry ancillas, which is exactly the garbage the
+  accounting measures).
 
 ### Phase 8 — Ship it
 - `coyote` + `coyote-apple` crate publishes with `rev` feature; examples/
@@ -636,7 +651,8 @@ vars), negatives reject (ctx-seeded var, state-capturing let,
 missing/wrong return field, `st.` read in update, branch var,
 self-rotation `x += rotl(x,7)`).
 
-Still open: host `uncall`/user-fn calls inside rev host bodies
-(banned v1 — needs callee-inverse synthesis), tensor multi-var
-state, Bennett uncomputation scheduling for workspace-carrying
-bodies, `<=>` on tensor stratum beyond the v1 single-thread ban.
+Still open: struct-state composition inside rev host bodies (scalar-state
+`rev host fn` composition landed — `x = g(x, ctx)` / `x = uncall g(x,
+ctx)` inlined with wire remapping), tensor multi-var state, Bennett
+uncomputation scheduling for workspace-carrying bodies, `<=>` on tensor
+stratum beyond the v1 single-thread ban.

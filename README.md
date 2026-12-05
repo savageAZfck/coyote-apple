@@ -292,6 +292,20 @@ artifact a reversible chip consumes. Demos: `examples/seal.cy`,
 `examples/arx.cy`, `examples/arx_mv.cy`, `examples/rev_ops.cy`,
 `examples/rev_if.cy`, `examples/rev_if_nested.cy`,
 `examples/rev_compose.cy`, `examples/revdemo.cy`.
+
+**Erasure accounting is live.** `rev_emit` also counts true ancilla space,
+residual garbage at forward exit, and scratch churn (0→1 births vs 1→0
+uncomputes), then reports the Landauer floor for erasing the worst-case
+garbage at 300 K (`garbage × k_B T ln 2`). By construction the inverse
+restores every wire, so uncomputing is free; the floor only applies when
+a caller wants to reuse the wire set by *erasure* instead. Measured
+worst-case garbage: `arx8` 590 bits, `arx` 122, `seal` 586, `rev_ops`
+127, `rev_if` 221, `rev_if_nested` 167, `rev_compose` 207 + 601. Today's
+ripple-carry adder keeps its carry ancillas (that is the garbage); a
+zero-garbage CDKM adder and tensor `rev fn` lowering are the next rungs.
+The certificate carries the bound as
+`gate_reversible.erasure { garbage_bits, landauer_floor_joules,
+temperature_k }`, and `certify --check` re-derives it.
 Details: [REVERSIBLE.md](REVERSIBLE.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),

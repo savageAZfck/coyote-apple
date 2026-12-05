@@ -251,7 +251,11 @@ return — the semantic floor every future substrate must agree with. `coyote-ap
 examples/arx.cy -o arx.json` (add `--verilog` for a netlist view).
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
-forward.
+forward. The same pass performs erasure accounting: it separates
+observable wires from true scratch, reports residual ancilla garbage and
+scratch churn, and binds the Landauer floor for erasing that garbage at
+300 K into `gate_reversible.erasure` (uncomputing via the inverse is
+free; the floor is the cost of reuse-by-erasure).
 Demos: `examples/seal.cy`, `arx.cy`, `arx_mv.cy`, `rev_ops.cy`,
 `rev_if.cy`, `rev_if_nested.cy`, `rev_compose.cy`,
 `revdemo.cy`; spec in `REV_SPEC.md`, plan/status in `REVERSIBLE.md`.

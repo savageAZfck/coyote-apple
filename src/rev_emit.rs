@@ -24,9 +24,11 @@
 //!   `["t", a, b, t]`    Toffoli: t ^= a & b
 //!
 //! The netlist is a bijection on the full wire set, including ancillas.
-//! Ancillas are not erased (no Landauer cost); the inverse circuit is
-//! the reverse gate list and restores them. Only `state` wires are
-//! semantic outputs.
+//! The inverse circuit is the reverse gate list and restores every wire,
+//! so uncomputing is zero-erasure. `rev_emit` additionally reports the
+//! ancilla *garbage* left at forward exit and the Landauer floor for
+//! erasing it when a caller wants to reuse the wire set without running
+//! the inverse. Only `state` wires are semantic outputs.
 //!
 //! Open (documented, not hidden): tensor-stratum `rev fn` lowering and
 //! struct-state composition. This pass covers straight-line host ARX,
@@ -43,6 +45,45 @@ const BITS: usize = 64;
 /// deterministic input vectors per gate-level check. Cheap relative to
 /// emission; more rounds tighten the forward-equivalence sample.
 const ROUNDS: usize = 128;
+
+/// Boltzmann constant, joules per kelvin (SI).
+const K_B: f64 = 1.380_649e-23;
+/// Reference temperature for the Landauer floor (room temperature).
+const LANDAUER_TEMPERATURE_K: f64 = 300.0;
+
+/// Thermodynamic bookkeeping for a closed reversible netlist. A
+/// reversible circuit erases nothing during evaluation — the inverse is
+/// the reverse gate list. The only irreversibility is *ancilla garbage*:
+/// scratch wires left set at forward exit, which must be either
+/// uncomputed (free, extra gates) or erased (Landauer cost). Both sides
+/// are reported so the claim is exact rather than rhetorical.
+///
+/// Invariant: over one forward pass ancillas start at zero, so
+/// `ancilla_sets - ancilla_clears == garbage_bits` for every round.
+#[derive(Clone, Debug, Default)]
+struct ErasureStats {
+    wires: usize,
+    input_bits: usize,
+    /// true scratch space: wires that are not inputs, state, or returns
+    ancilla_bits: usize,
+    /// worst-case number of ancilla wires left set at forward exit
+    garbage_bits_max: usize,
+    /// mean number of ancilla wires left set at forward exit
+    garbage_bits_avg: f64,
+    /// mean ancilla 0→1 target toggles per round (scratch births)
+    ancilla_sets_avg: f64,
+    /// mean ancilla 1→0 target toggles per round (Bennett uncompute)
+    ancilla_clears_avg: f64,
+    /// worst-case ancilla 0→1 / 1→0 toggles in one round
+    ancilla_sets_max: usize,
+    ancilla_clears_max: usize,
+    /// Landauer floor for erasing `garbage_bits_max` at 300 K, joules
+    landauer_floor_joules: f64,
+}
+
+fn round3(x: f64) -> f64 {
+    (x * 1000.0).round() / 1000.0
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Bit {
@@ -1431,7 +1472,7 @@ fn verify(
     f: &coyote::ast::HFn,
     fns: &HashMap<String, HFn>,
     structs: &HashMap<String, Vec<(String, HTy)>>,
-) -> Result<usize, String> {
+) -> Result<ErasureStats, String> {
     let input_wires: HashSet<usize> = net
         .inputs
         .iter()
@@ -1441,6 +1482,23 @@ fn verify(
         .iter()
         .map(|(k, v)| (k.clone(), v.iter().map(|(n, _)| n.clone()).collect()))
         .collect();
+
+    let input_bits = input_wires.len();
+    // A wire is *observable* if it is an input, a state var, or a return
+    // value. Everything else is true scratch (ancilla) space. Garbage is
+    // scratch left set at forward exit; the result-carrying state copies
+    // are outputs, not garbage.
+    let mut observable: HashSet<usize> = input_wires.clone();
+    for (_, b) in net.state.iter().chain(net.outputs.iter()) {
+        observable.extend(b.iter().copied());
+    }
+    let ancilla_bits = net.circuit.n_wires.saturating_sub(observable.len());
+    let mut garbage_sum = 0usize;
+    let mut garbage_max = 0usize;
+    let mut sets_sum = 0usize;
+    let mut clears_sum = 0usize;
+    let mut sets_max = 0usize;
+    let mut clears_max = 0usize;
 
     for seed in 0..ROUNDS {
         let mut vals: HashMap<String, u64> = HashMap::new();
@@ -1456,8 +1514,24 @@ fn verify(
         let expected = eval_fn(f, &vals, fns, &field_names)?;
 
         let mut w = initial.clone();
+        let mut sets = 0usize;
+        let mut clears = 0usize;
         for g in &net.circuit.gates {
+            let t = match *g {
+                Gate::Not { t } => t,
+                Gate::Cnot { t, .. } => t,
+                Gate::Toffoli { t, .. } => t,
+            };
+            let before = w[t];
             g.apply(&mut w);
+            let after = w[t];
+            if before != after && !observable.contains(&t) {
+                if after {
+                    sets += 1;
+                } else {
+                    clears += 1;
+                }
+            }
         }
 
         // forward state must match the language interpreter
@@ -1498,6 +1572,19 @@ fn verify(
             }
         }
 
+        // true scratch garbage at forward exit, and scratch churn
+        let dirty = w
+            .iter()
+            .enumerate()
+            .filter(|(i, b)| **b && !observable.contains(i))
+            .count();
+        garbage_sum += dirty;
+        garbage_max = garbage_max.max(dirty);
+        sets_sum += sets;
+        clears_sum += clears;
+        sets_max = sets_max.max(sets);
+        clears_max = clears_max.max(clears);
+
         // reverse the whole gate list: every wire must return to its
         // initial value, including ancillas.
         for g in net.circuit.gates.iter().rev() {
@@ -1512,7 +1599,22 @@ fn verify(
             }
         }
     }
-    Ok(ROUNDS)
+    let rf = ROUNDS as f64;
+    Ok(ErasureStats {
+        wires: net.circuit.n_wires,
+        input_bits,
+        ancilla_bits,
+        garbage_bits_max: garbage_max,
+        garbage_bits_avg: garbage_sum as f64 / rf,
+        ancilla_sets_avg: sets_sum as f64 / rf,
+        ancilla_clears_avg: clears_sum as f64 / rf,
+        ancilla_sets_max: sets_max,
+        ancilla_clears_max: clears_max,
+        landauer_floor_joules: garbage_max as f64
+            * K_B
+            * LANDAUER_TEMPERATURE_K
+            * std::f64::consts::LN_2,
+    })
 }
 
 fn gate_counts(c: &Circuit) -> (usize, usize, usize) {
@@ -1541,6 +1643,7 @@ struct FnOut {
     name: String,
     gates: usize,
     netlist_sha256: String,
+    erasure: ErasureStats,
 }
 
 fn emit_fn(
@@ -1548,9 +1651,9 @@ fn emit_fn(
     structs: &HashMap<String, Vec<(String, HTy)>>,
     fns: &HashMap<String, HFn>,
 ) -> FnOut {
-    let net = match lower_fn(f, structs, fns) {
+    let (net, erasure) = match lower_fn(f, structs, fns) {
         Ok(net) => match verify(&net, f, fns, structs) {
-            Ok(_) => net,
+            Ok(stats) => (net, stats),
             Err(e) => {
                 return FnOut {
                     held: false,
@@ -1566,6 +1669,7 @@ fn emit_fn(
                     name: f.name.clone(),
                     gates: 0,
                     netlist_sha256: String::new(),
+                    erasure: ErasureStats::default(),
                 };
             }
         },
@@ -1584,6 +1688,7 @@ fn emit_fn(
                 name: f.name.clone(),
                 gates: 0,
                 netlist_sha256: String::new(),
+                erasure: ErasureStats::default(),
             }
         }
     };
@@ -1627,11 +1732,25 @@ fn emit_fn(
             "netlist_sha256": netlist_sha256,
             "roundtrips": rounds,
             "verified": verified,
+            "erasure": {
+                "input_bits": erasure.input_bits,
+                "ancilla_bits": erasure.ancilla_bits,
+                "garbage_bits_max": erasure.garbage_bits_max,
+                "garbage_bits_avg": round3(erasure.garbage_bits_avg),
+                "ancilla_sets_avg": round3(erasure.ancilla_sets_avg),
+                "ancilla_clears_avg": round3(erasure.ancilla_clears_avg),
+                "ancilla_sets_max": erasure.ancilla_sets_max,
+                "ancilla_clears_max": erasure.ancilla_clears_max,
+                "landauer_floor_joules": erasure.landauer_floor_joules,
+                "temperature_k": LANDAUER_TEMPERATURE_K,
+                "note": "garbage = ancillas left set at forward exit; uncompute is free, erasure costs kT ln2 per bit",
+            },
             "gates_ir": gates_json,
         }),
         name: net.name,
         gates: net.circuit.gates.len(),
         netlist_sha256,
+        erasure,
     }
 }
 
@@ -1706,12 +1825,24 @@ pub(crate) fn gate_claim(ast: &coyote::ast::Program) -> (bool, Value) {
                 "gates": o.gates,
                 "netlist_sha256": o.netlist_sha256,
                 "error": o.error,
+                "garbage_bits": o.erasure.garbage_bits_max,
+                "landauer_floor_joules": o.erasure.landauer_floor_joules,
             })
         })
         .collect();
     let total: usize = outs.iter().map(|o| o.gates).sum();
     let supported = outs.iter().filter(|o| o.supported).count();
     let unsupported = outs.len().saturating_sub(supported);
+    let garbage: usize = outs
+        .iter()
+        .filter(|o| o.supported)
+        .map(|o| o.erasure.garbage_bits_max)
+        .sum();
+    let landauer: f64 = outs
+        .iter()
+        .filter(|o| o.supported)
+        .map(|o| o.erasure.landauer_floor_joules)
+        .sum();
     (
         held,
         json!({
@@ -1720,6 +1851,12 @@ pub(crate) fn gate_claim(ast: &coyote::ast::Program) -> (bool, Value) {
             "supported": supported,
             "unsupported": unsupported,
             "gates": total,
+            "erasure": {
+                "garbage_bits": garbage,
+                "landauer_floor_joules": landauer,
+                "temperature_k": LANDAUER_TEMPERATURE_K,
+                "note": "uncompute is free; floor applies only to residual ancilla garbage at forward exit",
+            },
         }),
     )
 }
@@ -1821,10 +1958,12 @@ pub fn run(args: &[String]) -> Result<(), i32> {
                 continue;
             }
             println!(
-                "  {} {} gates={} sha256={}",
+                "  {} {} gates={} garbage={} landauer={:.3e}J sha256={}",
                 if o.held { "✓" } else { "✗" },
                 o.name,
                 o.gates,
+                o.erasure.garbage_bits_max,
+                o.erasure.landauer_floor_joules,
                 &o.netlist_sha256[..16.min(o.netlist_sha256.len())]
             );
         }
@@ -1976,6 +2115,14 @@ mod tests {
         assert!(outs[0].held);
         assert!(outs[0].gates > 0);
         assert_eq!(outs[0].json["verified"], json!(true));
+        let e = &outs[0].erasure;
+        assert!(e.ancilla_bits > 0);
+        assert!(
+            e.garbage_bits_max > 0,
+            "add/sub carry ancillas leave garbage at forward exit"
+        );
+        assert!(e.landauer_floor_joules > 0.0);
+        assert_eq!(e.wires, outs[0].json["wires"].as_u64().unwrap() as usize);
     }
 
     #[test]
@@ -2146,5 +2293,82 @@ mod tests {
             "expected recursion diagnostic, got {:?}",
             outs[0].error
         );
+    }
+
+    #[test]
+    fn erasure_churn_invariant_holds() {
+        // over one forward pass ancillas start at zero, so
+        // sets - clears must equal the residual garbage exactly.
+        let (outs, held) = emit(
+            r#"
+            struct P { x: i64, y: i64 }
+            rev host fn f(st: P, k: i64) -> P {
+                var x = st.x;
+                var y = st.y;
+                x += k;
+                y ^= rotl(x, 5);
+                x -= bitand(y, 255);
+                return P { x: x, y: y };
+            }
+            "#,
+        );
+        assert!(held);
+        let e = &outs[0].erasure;
+        assert!(e.ancilla_bits > 0);
+        let diff = e.ancilla_sets_avg - e.ancilla_clears_avg;
+        assert!(
+            (diff - e.garbage_bits_avg).abs() < 0.01,
+            "sets-clears={diff} != garbage_avg={}",
+            e.garbage_bits_avg
+        );
+        assert!(e.garbage_bits_max as f64 + 0.001 >= e.garbage_bits_avg);
+    }
+
+    #[test]
+    fn erasure_is_zero_for_ancilla_clean_networks() {
+        // XOR against context and a swap leave nothing dirty: any
+        // scratch born for a compound RHS is uncomputed, so the
+        // Landauer floor is 0 even though wire allocation is non-zero.
+        let (outs, held) = emit(
+            r#"
+            struct P { x: i64, y: i64 }
+            rev host fn f(st: P, k: i64) -> P {
+                var x = st.x;
+                var y = st.y;
+                x ^= k;
+                x <=> y;
+                y ^= ror(k, 9);
+                return P { x: x, y: y };
+            }
+            "#,
+        );
+        assert!(held);
+        let e = &outs[0].erasure;
+        assert_eq!(e.garbage_bits_max, 0, "no residual ancilla garbage");
+        assert_eq!(e.garbage_bits_avg, 0.0);
+        assert_eq!(e.landauer_floor_joules, 0.0);
+        assert_eq!(e.ancilla_sets_avg, e.ancilla_clears_avg);
+        assert_eq!(e.ancilla_bits % BITS, 0);
+    }
+
+    #[test]
+    fn erasure_reports_outlive_inverse_in_certificate() {
+        // the gate claim aggregates residual garbage and its Landauer
+        // floor so `certify` can carry the thermodynamic bound.
+        let ast = coyote::parser::parse(
+            r#"
+            rev host fn f(st: i64, k: i64) -> i64 {
+                var v = st;
+                v += k;
+                return v;
+            }
+            "#,
+        )
+        .expect("parse");
+        let (held, claim) = gate_claim(&ast);
+        assert!(held);
+        assert!(claim["erasure"]["garbage_bits"].as_u64().unwrap() > 0);
+        assert!(claim["erasure"]["landauer_floor_joules"].as_f64().unwrap() > 0.0);
+        assert_eq!(claim["erasure"]["temperature_k"], json!(300.0));
     }
 }

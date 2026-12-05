@@ -166,7 +166,31 @@ exact arithmetic, and the type system is where that gets enforced.
    vs `enc` vs `mesh`/`pcc` must agree bit-exact on the reversible
    fragment, or the claim is `parity-unproven`.
 
-## 8. What this is NOT (yet)
+## 8. Erasure and Landauer accounting
+
+`rev_emit` classifies every wire as *observable* (input, state var, or
+return value) or *scratch* (true ancilla). Over the deterministic
+128-round sample it records:
+
+- `ancilla_bits` — true scratch wires;
+- `garbage_bits_max` / `garbage_bits_avg` — scratch wires left set at
+  forward exit (the only residual irreversibility);
+- `ancilla_sets_avg` / `ancilla_clears_avg` — 0→1 scratch births and
+  1→0 uncomputes. Because scratch starts at zero, the identity
+  `sets − clears = garbage` holds every round;
+- `landauer_floor_joules` — `garbage_bits_max × k_B T ln 2` at
+  `temperature_k = 300`.
+
+The netlist is still a bijection on the full wire set: reversing the gate
+list restores every wire, so *uncomputing is free*. The Landauer number is
+the cost of the other choice — erasing the residual garbage to reuse the
+wire set. `certify` carries it as
+`gate_reversible.erasure { garbage_bits, landauer_floor_joules,
+temperature_k }` and `--check` re-derives it. The current ripple-carry
+adder deliberately keeps its carry ancillas, so add/sub have non-zero
+garbage; a CDKM/Cuccaro clean adder is the next rung.
+
+## 9. What this is NOT (yet)
 
 - Not zero-energy computing — that's the hardware horizon (Vaire/Ice
   River class). This spec defines the *semantics* that hardware would
@@ -176,10 +200,11 @@ exact arithmetic, and the type system is where that gets enforced.
   separate problem.
 - Not a full gate compiler yet — `rev_emit` covers straight-line host ARX
   (`i64` / struct-of-`i64` state, `+=`/`-=`/`^=`, shifts, rotates,
-  `bitand`/`bitor`/`bitxor`) and the dual-branch `fi` conditional (each
-  branch runs on a private state copy, then the test bit selects one). It
-  does not yet cover `uncall` composition, tensor `rev fn` bodies, or
-  loops; those report `supported: false` rather than emit a netlist that
-  would be wrong.
+  `bitand`/`bitor`/`bitxor`), the dual-branch `fi` conditional (each
+  branch runs on a private state copy, then the test bit selects one), and
+  scalar-state composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`,
+  inlined with wire remapping). It does not yet cover struct-state
+  composition, tensor `rev fn` bodies, or loops; those report
+  `supported: false` rather than emit a netlist that would be wrong.
 - Not YALM/Theseus — Coyote's tensor-first syntax, site orthogonality,
   and witness infrastructure are the differentiators.

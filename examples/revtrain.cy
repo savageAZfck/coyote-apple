@@ -1,3 +1,6 @@
+// @budget garbage_bits 0
+// @budget landauer_joules 0
+
 // revtrain — reversible training with exact unlearning.
 //
 // The optimizer step is a `rev host fn`: `w -= g` is a bijection on

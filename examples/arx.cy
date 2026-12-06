@@ -1,3 +1,6 @@
+// @budget garbage_bits 0
+// @budget landauer_joules 0
+
 struct Pair { x: i64, y: i64 }
 
 // arx8 — 8-round ARX-Feistel on a 2-word state.

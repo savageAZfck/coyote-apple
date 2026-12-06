@@ -79,6 +79,8 @@ coyote-apple rev_emit <file.cy> [-o net]   gate lowering — NOT/CNOT/Toffoli
                                            netlist + gate-level roundtrip
 coyote-apple revtrain <file.cy> [--steps N] reversible training — inv^N ∘ f^N
                                            = id, exact unlearning over the chain
+coyote-apple therm    <file.cy> [--json]   @budget contract — garbage bits
+                                           + Landauer bound, checked
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -258,7 +260,11 @@ context tape, demanding every intermediate model returns bit-exact
 weights are recoverable from the final weights plus the tape. On the
 tensor stratum the inverse is the activation-recompute primitive.
 `certify` binds `reversible_training` (`chains[]`: stratum, steps,
-tape width, max|Δ|) and `--check` re-derives it.
+tape width, max|Δ|) and `--check` re-derives it. `@budget` directives
+in the source turn the erasure measurement into a checked contract:
+`therm` measures and fails on violation, `rev_emit` enforces it, and
+`certify` binds `thermodynamic_budget`. Unlowerable bodies are
+reported unproven, not passed.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

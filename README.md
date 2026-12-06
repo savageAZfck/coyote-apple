@@ -100,6 +100,8 @@ coyote-apple rev_emit <f.cy> [-o netlist.json]  gate lowering:
 coyote-apple revtrain <f.cy> [--steps N]       reversible training:
                                                inv^N ∘ f^N = id — exact
                                                unlearning over the chain
+coyote-apple therm <f.cy> [--json]             @budget contract:
+                                               garbage bits + Landauer bound
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -183,7 +185,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit revtrain`
+inspect emit replay mind revcheck rev_emit revtrain therm`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -331,6 +333,18 @@ temperature_k }`, and `certify --check` re-derives it. A predicate that
 watches a value its branch mutates falls back to copy-and-select, which
 is correct and reports its residual scratch honestly.
 Details: [REVERSIBLE.md](REVERSIBLE.md).
+
+**Thermodynamic budgets are checked, not reported.** A source-level
+`// @budget garbage_bits 0` (plus `landauer_joules`, `temperature_k`,
+and per-function `fn:name:garbage_bits`) turns the measurement into a
+contract that travels with the program. `coyote-apple therm f.cy`
+measures the netlist and fails on any violation; `rev_emit` enforces
+the same contract; `certify` binds `thermodynamic_budget` and
+`--check` re-derives it. A budget over a body that cannot be
+gate-lowered is reported **unproven**, never passed. `examples/arx.cy`
+and `examples/revtrain.cy` declare zero-garbage budgets and meet them;
+the state-watching `fi` fallback measures 48 bits and 1.378e-19 J at
+300 K, and correctly fails a zero budget.
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

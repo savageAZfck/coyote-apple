@@ -289,6 +289,12 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   for a branch-mutated predicate reports its scratch. The netlist hash and
   the erasure bound are the certificate's `gate_reversible` claim.
 
+- **Thermodynamic contract** — `// @budget garbage_bits 0`,
+  `// @budget landauer_joules 0`, `// @budget temperature_k 300`, and
+  per-function `// @budget fn:name:garbage_bits 0` are checked against
+  the emitted netlist by `coyote-apple therm f.cy`, enforced by
+  `rev_emit`, and bound into `certify` as `thermodynamic_budget`. A
+  bound over an unlowerable body is `unproven`, not passed.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

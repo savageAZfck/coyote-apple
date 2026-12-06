@@ -73,6 +73,7 @@ mod spec;
 mod stfile;
 mod substrate;
 mod test;
+mod therm;
 mod watch;
 mod weights;
 mod wire;
@@ -101,6 +102,7 @@ fn usage() {
     eprintln!("  revcheck <file.cy> [--tol X] [--json]    inversion gate (inv∘f = id)");
     eprintln!("  rev_emit <file.cy> [-o netlist.json]      reversible gate netlist + gate-level roundtrip");
     eprintln!("  revtrain <file.cy> [--steps N] [--fn f]   reversible training chain + exact unlearning proof");
+    eprintln!("  therm    <file.cy> [--json]               @budget contract: garbage bits + Landauer bound");
     eprintln!("  conform  <file.cy> <spec.cyproto>         session conformance");
     eprintln!("  caps     <file.cy> [--deny/--allow/--pure] capability policy gate");
     eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
@@ -181,6 +183,7 @@ fn main() {
         "revcheck" => revcheck::run(&args[2..]),
         "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
         "revtrain" | "rev-train" => revtrain::run(&args[2..]),
+        "therm" => therm::run(&args[2..]),
         "genmask" => genmask::run(&args[2..]),
         "diff" => diff::run(&args[2..]),
         "test" => test::run(&args[2..]),

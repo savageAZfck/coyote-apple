@@ -183,6 +183,14 @@ return value) or *scratch* (true ancilla). Over the deterministic
 - `ancilla_sets_avg` / `ancilla_clears_avg` — 0→1 scratch births and
   1→0 uncomputes. Because scratch starts at zero, the identity
   `sets − clears = garbage` holds every round;
+
+Those numbers become a **checked contract** through source directives:
+`// @budget garbage_bits 0`, `// @budget landauer_joules 0`,
+`// @budget temperature_k 300`, and per-function
+`// @budget fn:name:garbage_bits 0`. `coyote-apple therm` measures and
+fails on violation, `rev_emit` enforces the same bound, and `certify`
+binds `thermodynamic_budget`; `--check` re-derives it. A bound over a
+body that cannot be lowered is reported `unproven`, never passed.
 - `landauer_floor_joules` — `garbage_bits_max × k_B T ln 2` at
   `temperature_k = 300`.
 

@@ -2307,7 +2307,44 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         }
     }
 
-    if held {
+    // thermodynamic contract — a `// @budget` in the source is a
+    // checked bound, not a comment. A violation fails the emit even
+    // when the gate roundtrip itself holds.
+    let budget_fail = match std::fs::read_to_string(file) {
+        Ok(src) => match crate::therm::parse(&src) {
+            Ok(b) if !b.is_empty() => match crate::therm::check_source(&src, &ast) {
+                Ok((bh, claim)) => {
+                    if !json_out {
+                        if bh {
+                            println!("  ✓ therm budget held");
+                        } else {
+                            eprintln!("✗ rev_emit — thermodynamic budget violated");
+                            if let Some(vs) = claim["violations"].as_array() {
+                                for v in vs {
+                                    eprintln!("  {v}");
+                                }
+                            }
+                        }
+                    }
+                    !bh
+                }
+                Err(e) => {
+                    eprintln!("✗ rev_emit — therm: {e}");
+                    true
+                }
+            },
+            Ok(_) => false,
+            Err(e) => {
+                eprintln!("✗ rev_emit — therm: {e}");
+                true
+            }
+        },
+        Err(_) => false,
+    };
+
+    if budget_fail {
+        Err(1)
+    } else if held {
         Ok(())
     } else if supported_count == 0 {
         eprintln!("✗ rev_emit — no gate-lowerable `rev host fn` (see skipped list)");

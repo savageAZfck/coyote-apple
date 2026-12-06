@@ -310,8 +310,8 @@ re-derives it. Run `coyote-apple rev_emit examples/arx.cy -o arx.json`
 (or add `--verilog`). `certify` binds both `reversible` and
 `gate_reversible` alongside compiles/parity/replay. Honest scope:
 straight-line host ARX, the dual-branch `fi` conditional, and
-scalar-state composition of `rev host fn`s; struct-state composition and
-tensor `rev fn` gate lowering are the next rungs. The algorithmic inverse
+scalar- and struct-state composition of `rev host fn`s; tensor `rev fn`
+gate lowering is the remaining rung. The algorithmic inverse
 is already proven on conventional Apple silicon — the gate netlist is the
 artifact a reversible chip consumes. Demos: `examples/seal.cy`,
 `examples/arx.cy`, `examples/arx_mv.cy`, `examples/rev_ops.cy`,

@@ -339,6 +339,13 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   was not just emitted, re-deriving its digest and running its own
   gates. `// @xlate NAME` binds `translation_validation` into
   `certify`.
+- **Lineage-carrying values** — every value carries the set of source
+  atoms (`param:`, `io:`, `state:`, `table:`, `arg:`, `nondet:`) it was
+  computed from, propagated through tensor and host arithmetic.
+  `@lineage fn NAME: …` requires containment; `@lineage fn NAME ! …`
+  proves non-dependence. A param's `lineage <key>` citation expands to
+  the declared provenance key. `certify` records `lineage_carrying`
+  with a per-output manifest and root digest.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

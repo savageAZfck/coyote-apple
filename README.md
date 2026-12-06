@@ -119,6 +119,8 @@ coyote-apple model    prove|verify|inspect     proof-carrying model artifacts:
                                                tensor, params must bind
 coyote-apple xlate    <f.cy> [--netlist n.json] semantic translation validation:
                                                bit netlist vs the host VM
+coyote-apple lineage  <f.cy> [--fn N]          lineage-carrying values:
+                                               per-output provenance + contracts
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -203,7 +205,7 @@ organs are library code now.
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
 inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions
-enc_rev model xlate`
+enc_rev model xlate lineage`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -458,6 +460,16 @@ just emit: it recomputes the digest over that gate list and runs those
 gates. `// @xlate NAME` binds `translation_validation` into `certify`;
 `--check` re-runs the corpus. Details:
 [TRANSLATION_VALIDATION.md](TRANSLATION_VALIDATION.md).
+
+**Values carry their lineage.** `lineage` propagates the set of source
+atoms — params, inputs, state, tables, host arguments — through tensor
+and host arithmetic. Contracts prove containment (`fn mix: io:x,
+lineage:dataset`) or **non-dependence** (`fn mix ! lineage:secret_seed`),
+the fact exact deletion needs. A param's `lineage <key>` citation ties
+it to declared provenance, and the per-output manifest is committed by
+one root. `// @lineage` binds `lineage_carrying` into `certify`;
+`--check` re-propagates and re-derives the root. Details:
+[LINEAGE.md](LINEAGE.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

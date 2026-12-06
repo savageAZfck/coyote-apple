@@ -43,7 +43,6 @@ use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 const DEFAULT_CASES: usize = 24;
-const MAX_EXHAUSTIVE: usize = 1 << 20;
 const MAX_REPORT: usize = 8;
 
 fn mix(seed: u64, i: u64) -> u64 {

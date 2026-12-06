@@ -93,6 +93,8 @@ coyote-apple model    prove|verify|inspect  proof-carrying model artifacts —
                                            one root over files and tensors
 coyote-apple xlate    <file.cy> [--netlist n.json]  translation validation —
                                            bit netlist vs the host VM
+coyote-apple lineage  <file.cy> [--fn NAME]  lineage-carrying values —
+                                           per-output provenance + contracts
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -317,6 +319,12 @@ returned leaf is compared over a deterministic corpus with boundary
 vectors. `--bits K` sweeps a low-bit slice exhaustively; `--netlist`
 validates a netlist from elsewhere by re-deriving its digest and
 running its own gates. `// @xlate NAME` binds `translation_validation`.
+`lineage` propagates source atoms through every value: params, inputs,
+state, tables, host arguments, and nondeterminism. `@lineage fn f: a,b`
+requires containment, `@lineage fn f ! a` proves a value is independent
+of `a` — the deletion property. `param … lineage key` expands to a
+declared provenance key. `certify` records `lineage_carrying` with a
+per-output manifest and root; `--check` re-propagates and re-derives it.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

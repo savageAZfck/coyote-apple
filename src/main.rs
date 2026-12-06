@@ -34,6 +34,7 @@
 mod audit;
 mod modelproof;
 mod xlate;
+mod lineage;
 mod backend_metal;
 mod bench;
 mod caps;
@@ -102,6 +103,7 @@ fn usage() {
     eprintln!("  weights  inspect|slice ...       safetensors checkpoint tooling");
     eprintln!("  model    prove|verify|inspect    proof-carrying model artifacts");
     eprintln!("  xlate    <file.cy> [--fn N]      semantic translation validation: netlist vs VM");
+    eprintln!("  lineage  <file.cy> [--fn N]      lineage-carrying values: per-output provenance + contracts");
     eprintln!("  doc      <file.cy> [-o doc.md]   generated API markdown");
     eprintln!("  gold     record|check <file.cy>  golden-output regression");
     eprintln!("  watch    <file.cy> [--run]       rebuild on save");
@@ -207,6 +209,7 @@ fn main() {
         "weights" => weights::run(&args[2..]),
         "model" | "modelproof" => modelproof::run(&args[2..]),
         "xlate" => xlate::run(&args[2..]),
+        "lineage" => lineage::run(&args[2..]),
         "doc" => doc::run(&args[2..]),
         "gold" => gold::run(&args[2..]),
         // `run` is intercepted: the public pipeline builds the VM

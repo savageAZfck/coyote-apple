@@ -83,6 +83,8 @@ coyote-apple therm    <file.cy> [--json]   @budget contract — garbage bits
                                            + Landauer bound, checked
 coyote-apple flow     <file.cy> [--json]   noninterference — secret internals
                                            stay off public channels
+coyote-apple dp       <file.cy> [--json]   graded differential privacy —
+                                           calibration + composition vs budget
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -275,6 +277,13 @@ a program-counter label through branches, so a secret that only decides
 *which* public value is produced is still caught, and it computes
 interprocedural summaries to a fixed point. `certify` binds
 `noninterference`; `--check` re-derives it.
+`dp` makes the serving boundary spend privacy by grade. A
+`@dp release` declares a mechanism, `(ε, δ, sensitivity)` and its noise
+scale; the checker recomputes the calibration, requires `rand()`, counts
+executions along the serving call graph (loops and recursion are
+unbounded unless a `@dp schedule` caps them), and composes under
+sequential and advanced composition against `@dp budget`. `certify`
+binds `differential_privacy`; `--check` re-derives it.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

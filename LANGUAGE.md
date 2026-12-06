@@ -303,6 +303,12 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   summaries to a fixed point. `// @declassify fn` names an intended
   release; every used release is audited. Bound into `certify` as
   `noninterference`.
+- **Graded differential privacy** — `coyote-apple dp f.cy` checks that
+  each `// @dp release` is calibrated (randomized-response flip,
+  Laplace scale, Gaussian sigma) and randomized, counts release
+  executions along the serving graph, and composes them under
+  sequential and advanced composition against `// @dp budget`.
+  Bound into `certify` as `differential_privacy`.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

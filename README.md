@@ -105,6 +105,9 @@ coyote-apple therm <f.cy> [--json]             @budget contract:
 coyote-apple flow <f.cy> [--json]              noninterference:
                                                secret internals never reach
                                                a public channel undeclassified
+coyote-apple dp <f.cy> [--json]                graded differential privacy:
+                                               calibration + composition
+                                               against a serving budget
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -188,7 +191,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit revtrain therm flow`
+inspect emit replay mind revcheck rev_emit revtrain therm flow dp`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -368,6 +371,24 @@ the intended public channel, every used release is recorded, and
 `examples/noninterference_bad.cy` demonstrates three leaks — explicit,
 implicit and stdout — and fails all three. Details:
 [NONINTERFERENCE.md](NONINTERFERENCE.md).
+
+**Differential privacy is a graded serving contract.** A query over
+private internals spends budget. `// @dp release rr
+mechanism=randomized_response epsilon=0.5 sensitivity=1
+flip=0.3775406687981454` declares the mechanism; `// @dp budget
+epsilon=2.0 delta=1e-9` declares what the organism may spend.
+`coyote-apple dp f.cy` recomputes the mechanism's calibration from the
+declared `(ε, δ, sensitivity)` and demands the source uses exactly that
+noise scale (and calls `rand()`), counts the release executions along the
+serving call graph from `main`/`@serve`, treats a call in a loop or
+recursive cycle as unbounded unless a `// @dp schedule fn=N` caps it,
+and composes the schedule under both **sequential** and **advanced**
+(Dwork–Rothblum–Vadhan) composition, keeping the tighter valid bound. It
+fails if the composed `(ε, δ)` exceeds the budget. `certify` binds
+`differential_privacy`; `--check` re-derives it. `examples/dp_serve.cy`
+spends 3 × 0.5 = 1.5 of a 2.0 budget and passes; `examples/dp_over.cy`
+spends 1.5 against 1.0 and is refused. Details:
+[DIFFERENTIAL_PRIVACY.md](DIFFERENTIAL_PRIVACY.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

@@ -160,9 +160,14 @@ exact arithmetic, and the type system is where that gets enforced.
    interpreter, then reverse the gate list and require every wire
    (ancillas included) to return to its initial value. The netlist hash is
    bound into `certify` as `gate_reversible`.
-4. **certify/replay** — the witness chain of a rev program replays
+4. **revtrain** — chain level: run a `rev` pair forward N times, then its
+   derived inverse backward over the context tape, and require every
+   intermediate state to return bit-exact (`inv^N ∘ f^N = id`). This is
+   exact unlearning, and on the tensor stratum it is the activation-
+   recompute primitive. Bound into `certify` as `reversible_training`.
+5. **certify/replay** — the witness chain of a rev program replays
    backwards: `uncall` of the whole trace uncomputes it.
-5. **referee/conform** — cross-stratum parity: CPU reference vs ANE/GPU
+6. **referee/conform** — cross-stratum parity: CPU reference vs ANE/GPU
    vs `enc` vs `mesh`/`pcc` must agree bit-exact on the reversible
    fragment, or the claim is `parity-unproven`.
 

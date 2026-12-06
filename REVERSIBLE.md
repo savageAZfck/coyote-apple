@@ -9,10 +9,14 @@
 > `certify`'s `reversible` claim, and the Phase 7 gate backend
 > (`rev_emit` → `NOT`/`CNOT`/`Toffoli` netlists, gate-level roundtrip,
 > `gate_reversible` certificate claim) all exist and are verified live
-> on the ARX demos. Open: tensor multi-var state, `revlib` stdlib,
-> struct-state and tensor bodies in gate lowering,
-> oracle/replay/referee rev integration. `RevIf` and scalar-state
-> `uncall` composition lower at the gate level as of Phase 7b.
+> on the ARX demos. **Phase 8 landed: `revtrain`** — multi-step
+> forward/inverse chains prove `inv^N ∘ f^N = id` on both strata, bound
+> into `certify` as `reversible_training`. Open: tensor multi-var state,
+> `revlib` stdlib, struct-state and tensor bodies in gate lowering,
+> oracle/replay/referee rev integration, and teaching `grad`'s tape to
+> prefer the layer inverse over stored activations. `RevIf` and
+> scalar-state `uncall` composition lower at the gate level as of
+> Phase 7b.
 >
 > Mission: make Coyote-Apple the first language/runtime where
 > **reversibility is a compile-time, machine-verified property of the

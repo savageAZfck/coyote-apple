@@ -65,6 +65,7 @@ mod replay;
 mod rev_backend;
 mod rev_emit;
 mod revcheck;
+mod revtrain;
 mod run;
 mod serve;
 mod shardize;
@@ -99,6 +100,7 @@ fn usage() {
     eprintln!("  certify  <file.cy> [-o cert.json]         proof-carrying certificate");
     eprintln!("  revcheck <file.cy> [--tol X] [--json]    inversion gate (inv∘f = id)");
     eprintln!("  rev_emit <file.cy> [-o netlist.json]      reversible gate netlist + gate-level roundtrip");
+    eprintln!("  revtrain <file.cy> [--steps N] [--fn f]   reversible training chain + exact unlearning proof");
     eprintln!("  conform  <file.cy> <spec.cyproto>         session conformance");
     eprintln!("  caps     <file.cy> [--deny/--allow/--pure] capability policy gate");
     eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
@@ -178,6 +180,7 @@ fn main() {
         "oracle" => oracle::run(&args[2..]),
         "revcheck" => revcheck::run(&args[2..]),
         "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
+        "revtrain" | "rev-train" => revtrain::run(&args[2..]),
         "genmask" => genmask::run(&args[2..]),
         "diff" => diff::run(&args[2..]),
         "test" => test::run(&args[2..]),

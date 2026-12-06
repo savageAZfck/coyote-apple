@@ -97,6 +97,9 @@ coyote-apple revcheck <f.cy> [--tol X] [--json]  the inversion gate:
 coyote-apple rev_emit <f.cy> [-o netlist.json]  gate lowering:
                                                NOT/CNOT/Toffoli netlist,
                                                gate-level roundtrip
+coyote-apple revtrain <f.cy> [--steps N]       reversible training:
+                                               inv^N ∘ f^N = id — exact
+                                               unlearning over the chain
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -180,7 +183,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit`
+inspect emit replay mind revcheck rev_emit revtrain`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -292,6 +295,24 @@ artifact a reversible chip consumes. Demos: `examples/seal.cy`,
 `examples/arx.cy`, `examples/arx_mv.cy`, `examples/rev_ops.cy`,
 `examples/rev_if.cy`, `examples/rev_if_nested.cy`,
 `examples/rev_compose.cy`, `examples/revdemo.cy`.
+
+**Reversible training is a language operation.** The same derived
+inverse inverts a training run. `rev host fn sgd_step` is a bijection on
+the model for a fixed gradient; `revtrain` runs it forward N times and
+the derived inverse backward over the gradient tape, demanding every
+intermediate model returns bit-exact — `inv^N ∘ f^N = id`. That is exact
+unlearning: the pre-training weights are recoverable from the final
+weights plus the tape, with no checkpoint. `examples/revtrain.cy` trains
+a fixed-point (Q8) regressor (loss 12,845,056 → 784 over 8 steps), then
+`uncall`s the run to recover the initial weight exactly; the step lowers
+to 2,167 gates with zero garbage. The tensor form is the
+activation-recompute primitive: `examples/revlayer.cy`'s `y = x + ctx`
+layer recovers its input activation exactly from its output, so a
+training stack can recompute instead of store. `certify` binds the proof
+as `reversible_training` (`chains[]` with stratum, steps, tape width,
+max|Δ|), and `certify --check` re-derives every chain. The remaining
+rung is teaching `grad`'s tape to prefer the layer inverse over stored
+activations; the inverse itself is already proved on both strata.
 
 **Zero residual garbage on the emitted corpus.** `rev_emit` classifies
 every wire as observable (input, state, return) or scratch, then reports

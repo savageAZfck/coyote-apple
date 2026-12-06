@@ -146,6 +146,15 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
     // certificate binds the netlist hash, not just a boolean.
     let (gate_held, gate_claim) = crate::rev_emit::gate_claim(&ast);
 
+    // claim 7: reversible_training — run every `rev host fn` trainer
+    // forward 8 steps, then its derived inverse backward over the
+    // stored context tape, and demand every intermediate model returns
+    // bit-exact. Exact unlearning, proved not asserted.
+    let (train_held, train_claim) = crate::revtrain::claim(&ast, &ck, 8).unwrap_or((
+        false,
+        json!({"held": false, "error": "reversible-training proof failed"}),
+    ));
+
     let mut claims = json!({
         "compiles": {"held": true},
         "parity": {
@@ -157,6 +166,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "replay_determinism": {"held": replay},
         "reversible": {"held": rev_held, "tol": 0.0, "pairs": rev_map},
         "gate_reversible": gate_claim,
+        "reversible_training": train_claim,
     });
     let cert_sha = sha256_hex(serde_json::to_string(&claims).unwrap().as_bytes());
     claims["cert_sha256"] = json!(cert_sha);
@@ -172,7 +182,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held && gate_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held && train_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
@@ -187,7 +197,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         }
         None => println!("{s}"),
     }
-    if parity && replay && rev_held && gate_held {
+    if parity && replay && rev_held && gate_held && train_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -306,6 +316,33 @@ fn check(cert_path: &Path) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("gate_reversible", gate_ok);
+    // reversible_training claim — re-run the forward/inverse chain and
+    // compare the recorded per-trainer result.
+    let train_ok = (|| -> Result<bool, String> {
+        let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
+        let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+        let recorded = &claims["reversible_training"];
+        let (fresh_held, fresh) = crate::revtrain::claim(&ast, &ck, 8)?;
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        let rc = recorded["chains"].as_array().cloned().unwrap_or_default();
+        let fc = fresh["chains"].as_array().cloned().unwrap_or_default();
+        if rc.len() != fc.len() {
+            return Ok(false);
+        }
+        for (a, b) in rc.iter().zip(fc.iter()) {
+            if a["forward"] != b["forward"]
+                || a["steps"] != b["steps"]
+                || a["held"] != b["held"]
+            {
+                return Ok(false);
+            }
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("reversible_training", train_ok);
     if ok {
         println!("✓ certificate verified — all claims hold");
         Ok(())

@@ -77,6 +77,8 @@ coyote-apple revcheck <file.cy> [--tol X]  inversion gate — runs inv∘f = id
                                            pair (tensor + struct state)
 coyote-apple rev_emit <file.cy> [-o net]   gate lowering — NOT/CNOT/Toffoli
                                            netlist + gate-level roundtrip
+coyote-apple revtrain <file.cy> [--steps N] reversible training — inv^N ∘ f^N
+                                           = id, exact unlearning over the chain
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -249,6 +251,14 @@ simulates the forward pass against the reference interpreter, then
 reverses the gate list and requires every wire (ancillas included) to
 return — the semantic floor every future substrate must agree with. `coyote-apple rev_emit
 examples/arx.cy -o arx.json` (add `--verilog` for a netlist view).
+`revtrain` lifts the same inverse from one step to a whole training
+run: forward N times, then the derived inverse backward over the
+context tape, demanding every intermediate model returns bit-exact
+(`inv^N ∘ f^N = id`). That is exact unlearning — the pre-training
+weights are recoverable from the final weights plus the tape. On the
+tensor stratum the inverse is the activation-recompute primitive.
+`certify` binds `reversible_training` (`chains[]`: stratum, steps,
+tape width, max|Δ|) and `--check` re-derives it.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

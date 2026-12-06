@@ -248,6 +248,193 @@ pub(crate) fn host_roundtrip(
     Ok((d, 1, 1))
 }
 
+/// deep-copy a host value — struct state is `Rc<RefCell<..>>`, so a
+/// shallow clone aliases the cell. Training chains keep every
+/// intermediate state, so the proof must own its snapshots.
+fn deep_val(v: &Val) -> Val {
+    match v {
+        Val::St(si, fields) => Val::St(
+            *si,
+            std::rc::Rc::new(std::cell::RefCell::new(
+                fields.borrow().iter().map(deep_val).collect(),
+            )),
+        ),
+        other => other.clone(),
+    }
+}
+
+/// A multi-step reversible training proof: run a `rev host fn`
+/// forward `steps` times, then its derived inverse backward over the
+/// stored context tape, and demand every intermediate state returns
+/// bit-exact. This is `inv^k ∘ f^k = id` — exact unlearning.
+pub(crate) struct ChainProof {
+    pub fwd: String,
+    pub inv: String,
+    pub steps: usize,
+    pub recovered: bool,
+    pub max_diff: f64,
+    /// context values stored per step (the gradient tape width)
+    pub ctx_per_step: usize,
+}
+
+/// Execute a reversible training chain through the VM.
+pub(crate) fn host_chain(
+    vm: &mut Vm,
+    fns: &[(String, coyote::hostck::HFnT)],
+    structs: &[(String, Vec<(String, RTy)>)],
+    fwd_name: &str,
+    inv_name: &str,
+    steps: usize,
+    salt: usize,
+) -> Result<ChainProof, String> {
+    let find = |n: &str| fns.iter().find(|(name, _)| name == n).map(|(_, f)| f);
+    let (Some(fwd), Some(inv)) = (find(fwd_name), find(inv_name)) else {
+        return Err(format!("host rev pair incomplete: `{fwd_name}` ↔ `{inv_name}`"));
+    };
+    if fwd.args.len() != inv.args.len() {
+        return Err(format!(
+            "host inverse arity {} != forward {}",
+            inv.args.len(),
+            fwd.args.len()
+        ));
+    }
+    if steps == 0 {
+        return Err("revtrain: --steps must be >= 1".into());
+    }
+    let ctx_per_step = fwd.args.len().saturating_sub(1);
+    let mut state = synth_val(&fwd.args[0].1, salt, structs)?;
+    let mut states: Vec<Val> = vec![deep_val(&state)];
+    let mut ctxs: Vec<Vec<Val>> = Vec::with_capacity(steps);
+
+    for step in 0..steps {
+        // vary the context per step so the chain is not a repeated
+        // identical call — a real training run has a new gradient
+        // every step.
+        let ctx: Vec<Val> = fwd.args[1..]
+            .iter()
+            .enumerate()
+            .map(|(i, (_, ty))| synth_val(ty, salt + step * 97 + i + 1, structs))
+            .collect::<Result<_, _>>()?;
+        let mut args = Vec::with_capacity(fwd.args.len());
+        args.push(deep_val(&state));
+        args.extend(ctx.iter().cloned());
+        let out = vm
+            .call_fn(fwd_name, args)
+            .map_err(|d| format!("forward host call: {d}"))?;
+        states.push(deep_val(&out));
+        ctxs.push(ctx);
+        state = out;
+    }
+
+    let mut cur = states[steps].clone();
+    let mut max_diff = 0f64;
+    for step in (0..steps).rev() {
+        let mut args = Vec::with_capacity(inv.args.len());
+        args.push(deep_val(&cur));
+        args.extend(ctxs[step].iter().cloned());
+        let back = vm
+            .call_fn(inv_name, args)
+            .map_err(|d| format!("inverse host call: {d}"))?;
+        max_diff = max_diff.max(val_diff(&back, &states[step]));
+        cur = back;
+    }
+
+    Ok(ChainProof {
+        fwd: fwd_name.to_string(),
+        inv: inv_name.to_string(),
+        steps,
+        recovered: max_diff == 0.0,
+        max_diff,
+        ctx_per_step,
+    })
+}
+
+/// Multi-step tensor chain: forward a `rev fn` layer N times, then
+/// its derived inverse backward over the stored context tape. A
+/// reversible layer is an invertible checkpoint — the inverse
+/// recovers the input activations from the output, so a training
+/// stack can recompute instead of store.
+pub(crate) fn tensor_chain(
+    fwd: &TProgram,
+    inv: &TProgram,
+    fwd_name: &str,
+    inv_name: &str,
+    steps: usize,
+    salt: usize,
+) -> Result<ChainProof, String> {
+    let fins = in_ports(fwd);
+    let iins = in_ports(inv);
+    if fins.len() != iins.len() {
+        return Err(format!(
+            "inverse arity {} != forward {} — `inv` clause signature mismatch",
+            iins.len(),
+            fins.len()
+        ));
+    }
+    if fins.is_empty() {
+        return Err("revtrain: tensor rev fn has no ports".into());
+    }
+    if steps == 0 {
+        return Err("revtrain: --steps must be >= 1".into());
+    }
+    let ctx_per_step = fins.len() - 1;
+    let mut state = synth(fins[0].1, salt);
+    let mut states: Vec<Vec<f32>> = vec![state.clone()];
+    let mut ctxs: Vec<Vec<Vec<f32>>> = Vec::with_capacity(steps);
+
+    for step in 0..steps {
+        let ctx: Vec<Vec<f32>> = fins[1..]
+            .iter()
+            .enumerate()
+            .map(|(i, (_, ty))| synth(ty, salt + step * 97 + i + 1))
+            .collect();
+        let mut inputs: HashMap<String, Vec<f32>> = HashMap::new();
+        inputs.insert(fins[0].0.clone(), state.clone());
+        for (i, (port, _)) in fins[1..].iter().enumerate() {
+            inputs.insert((*port).clone(), ctx[i].clone());
+        }
+        let mut ev = Evaluator::new(fwd);
+        let out = ev
+            .run(&inputs)
+            .map_err(|d| format!("forward eval: {d}"))?;
+        states.push(out.clone());
+        ctxs.push(ctx);
+        state = out;
+    }
+
+    let mut cur = states[steps].clone();
+    let mut max_diff = 0f64;
+    for step in (0..steps).rev() {
+        let mut inputs: HashMap<String, Vec<f32>> = HashMap::new();
+        inputs.insert(iins[0].0.clone(), cur.clone());
+        for (i, (port, _)) in iins[1..].iter().enumerate() {
+            inputs.insert((*port).clone(), ctxs[step][i].clone());
+        }
+        let mut ev = Evaluator::new(inv);
+        let back = ev
+            .run(&inputs)
+            .map_err(|d| format!("inverse eval: {d}"))?;
+        let expect = &states[step];
+        let n = expect.len().min(back.len());
+        for i in 0..n {
+            max_diff = max_diff.max((back[i] - expect[i]).abs() as f64);
+        }
+        if back.len() != expect.len() {
+            max_diff = f64::INFINITY;
+        }
+        cur = back;
+    }
+
+    Ok(ChainProof {
+        fwd: fwd_name.to_string(),
+        inv: inv_name.to_string(),
+        steps,
+        recovered: max_diff == 0.0,
+        max_diff,
+        ctx_per_step,
+    })
+}
+
 /// verify every `rev host fn` pair in `host` — builds a throwaway
 /// VM (no tensor programs; host rev fns are call-free by revck).
 pub(crate) fn host_pairs_check(

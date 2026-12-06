@@ -289,6 +289,15 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   for a branch-mutated predicate reports its scratch. The netlist hash and
   the erasure bound are the certificate's `gate_reversible` claim.
 
+- **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
+  treats a `rev` pair as a training step: forward N times, then the
+  derived inverse backward over the context tape, demanding every
+  intermediate model returns exactly (`inv^N ∘ f^N = id`). Binds the
+  `reversible_training` certificate claim. On the tensor stratum the
+  same inverse is the activation-recompute primitive — a reversible
+  layer's output determines its input, so activations need not be
+  stored.
+
 Spec: [REV_SPEC.md](REV_SPEC.md). Plan/status: [REVERSIBLE.md](REVERSIBLE.md).
 
 ## The verification verbs

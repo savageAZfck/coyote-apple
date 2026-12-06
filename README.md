@@ -111,6 +111,9 @@ coyote-apple dp <f.cy> [--json]                graded differential privacy:
 coyote-apple sessions <global.mps> [--role R]  multiparty session types:
                 [--trace t.jsonl] [--prefix]   project the global type and
                                                conform the fleet trace
+coyote-apple enc_rev <f.cy> [--fn NAME]        encrypted reversible
+                                               computation: garbled labels,
+                                               inverse in ciphertext space
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -194,7 +197,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions`
+inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions enc_rev`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -409,6 +412,22 @@ binds `session_types` and `--check` re-derives it. `examples/fleet.mps`
 is a four-rank inference pipeline (prefix trace) and
 `examples/auth.mps` is a three-party choice that completes. Details:
 [SESSIONS.md](SESSIONS.md).
+
+**Reversible circuits run on labels, backward too.** `coyote-apple
+enc_rev f.cy` lowers a `rev host fn` to NOT/CNOT/Toffoli, garbles every
+gate into a table of one-time-pad encrypted output labels under 128-bit
+wire labels, and evaluates by table lookup. The evaluator sees no
+plaintext — and because each gate is self-inverse, a backward table per
+gate lets the inverse uncompute **in ciphertext space**, recovering the
+initial labels bit for bit. `faithful` (forward decodes to the plaintext
+result) and `inverse_labels` (the backward pass restores every initial
+label) are checked, not asserted, along with a wrong-key probe over
+every table entry. `// @enc rev NAME` binds the claim into `certify` as
+`encrypted_reversible`; `--check` re-garbles and re-derives it.
+`examples/enc_rev.cy` is 6,364 gates / 69,152 table entries;
+`examples/arx.cy`'s 8-round mixer is 16,876 gates. This is a garbled
+circuit, not FHE; the docs draw the line. Details:
+[ENCRYPTED_REVERSIBLE.md](ENCRYPTED_REVERSIBLE.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

@@ -76,6 +76,7 @@ mod test;
 mod therm;
 mod flow;
 mod dp;
+mod enc_rev;
 mod session;
 mod watch;
 mod weights;
@@ -109,6 +110,7 @@ fn usage() {
     eprintln!("  flow     <file.cy> [--json]               noninterference: secret internals stay off public channels");
     eprintln!("  dp       <file.cy> [--json]               graded differential privacy: calibration + composition vs budget");
     eprintln!("  sessions <global.mps> [--role R] [--trace t]  multiparty session types: project + trace-conform the fleet");
+    eprintln!("  enc_rev  <file.cy> [--fn NAME] [--json]   encrypted reversible computation: garbled labels forward, inverse in ciphertext space");
     eprintln!("  conform  <file.cy> <spec.cyproto>         session conformance");
     eprintln!("  caps     <file.cy> [--deny/--allow/--pure] capability policy gate");
     eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
@@ -193,6 +195,7 @@ fn main() {
         "flow" => flow::run(&args[2..]),
         "dp" => dp::run(&args[2..]),
         "sessions" | "session" => session::run(&args[2..]),
+        "enc_rev" | "encrev" => enc_rev::run(&args[2..]),
         "genmask" => genmask::run(&args[2..]),
         "diff" => diff::run(&args[2..]),
         "test" => test::run(&args[2..]),

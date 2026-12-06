@@ -2150,6 +2150,13 @@ fn emit_all(ast: &coyote::ast::Program) -> (Vec<FnOut>, bool) {
     (outs, held)
 }
 
+/// The lowered netlists (with `gates_ir`) for the encrypted stratum.
+/// Unsupported functions are included with `supported: false`; the
+/// caller decides whether that is fatal.
+pub(crate) fn netlists(ast: &coyote::ast::Program) -> Vec<Value> {
+    emit_all(ast).0.into_iter().map(|o| o.json).collect()
+}
+
 /// `certify` uses this to add a gate-level claim to the certificate.
 pub(crate) fn gate_claim(ast: &coyote::ast::Program) -> (bool, Value) {
     let (outs, held) = emit_all(ast);

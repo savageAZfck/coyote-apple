@@ -317,6 +317,13 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   a JSONL fleet trace against every local type; `--prefix` admits a
   finite prefix of a long-lived session. A `// @session global.mps`
   directive binds the result into `certify` as `session_types`.
+- **Encrypted reversible computation** — `coyote-apple enc_rev f.cy`
+  lowers a `rev host fn` to NOT/CNOT/Toffoli, garbles each gate into
+  128-bit labels with forward and backward tables, and evaluates by
+  table lookup. Forward decodes to the plaintext result; the backward
+  pass recovers every initial label, so uncompute stays in ciphertext
+  space. `// @enc rev NAME` binds it into `certify` as
+  `encrypted_reversible`.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

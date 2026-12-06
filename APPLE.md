@@ -87,6 +87,8 @@ coyote-apple dp       <file.cy> [--json]   graded differential privacy —
                                            calibration + composition vs budget
 coyote-apple sessions <global.mps> [--trace t]  multiparty session types —
                                            project + conform the fleet
+coyote-apple enc_rev  <file.cy> [--fn NAME]  encrypted reversible —
+                                           garbled labels in and out
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -294,6 +296,11 @@ fleet's JSONL message log against every local monitor. A `.cy` program
 binds its fleet with `// @session global.mps [trace=…] [prefix]`, which
 `certify` records as `session_types`; `--check` re-derives the
 projections and the monitor result.
+`enc_rev` lowers a `rev host fn` and garbles it. Each gate becomes a
+table of one-time-pad encrypted output labels under 128-bit wire labels;
+the evaluator runs by lookup. A backward table per gate lets the inverse
+recover the initial labels bit for bit, entirely in ciphertext space.
+`// @enc rev NAME` binds `encrypted_reversible` into `certify`.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

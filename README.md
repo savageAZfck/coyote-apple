@@ -102,6 +102,9 @@ coyote-apple revtrain <f.cy> [--steps N]       reversible training:
                                                unlearning over the chain
 coyote-apple therm <f.cy> [--json]             @budget contract:
                                                garbage bits + Landauer bound
+coyote-apple flow <f.cy> [--json]              noninterference:
+                                               secret internals never reach
+                                               a public channel undeclassified
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -185,7 +188,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit revtrain therm`
+inspect emit replay mind revcheck rev_emit revtrain therm flow`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -345,6 +348,26 @@ gate-lowered is reported **unproven**, never passed. `examples/arx.cy`
 and `examples/revtrain.cy` declare zero-garbage budgets and meet them;
 the state-watching `fi` fallback measures 48 bits and 1.378e-19 J at
 300 K, and correctly fails a zero budget.
+
+**Noninterference is a checked property of organism internals.** The
+High level is sealed weights (secret by default), `@secret param:` /
+`state:` / `arg:` declarations. The Low level is everything that leaves
+the organism: `print`, `witness`, file and checkpoint writes, `die`,
+`migrate`, and the return value of a declared sink (`main` is implicit).
+`coyote-apple flow f.cy` rejects any program where a secret reaches Low.
+It tracks two things value-taint misses: **implicit flows** — a secret
+that only *decides* a branch which writes a public value (a
+program-counter label is joined into every assignment, store, call and
+return under the branch) — and **interprocedural flow** — summaries
+computed to a fixed point, so a callee that reads a secret returns one
+and a secret argument may not enter a parameter the callee treats as
+public. Release is explicit and audited: `// @declassify infer` names
+the intended public channel, every used release is recorded, and
+`certify` binds `noninterference`; `--check` re-derives it.
+`examples/noninterference.cy` declassifies a model output and passes;
+`examples/noninterference_bad.cy` demonstrates three leaks — explicit,
+implicit and stdout — and fails all three. Details:
+[NONINTERFERENCE.md](NONINTERFERENCE.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

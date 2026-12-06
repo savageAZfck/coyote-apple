@@ -155,7 +155,15 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         json!({"held": false, "error": "thermodynamic budget check failed"}),
     ));
 
-    // claim 8: reversible_training — run every `rev host fn` trainer
+    // claim 8: noninterference — no secret internal reaches an
+    // observable channel without an audited `@declassify`. Implicit
+    // flows (secret-conditioned branches) are included.
+    let (flow_held, flow_claim) = crate::flow::check_source(&src, &ast).unwrap_or((
+        false,
+        json!({"held": false, "error": "noninterference check failed"}),
+    ));
+
+    // claim 9: reversible_training — run every `rev host fn` trainer
     // forward 8 steps, then its derived inverse backward over the
     // stored context tape, and demand every intermediate model returns
     // bit-exact. Exact unlearning, proved not asserted.
@@ -176,6 +184,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "reversible": {"held": rev_held, "tol": 0.0, "pairs": rev_map},
         "gate_reversible": gate_claim,
         "thermodynamic_budget": therm_claim,
+        "noninterference": flow_claim,
         "reversible_training": train_claim,
     });
     let cert_sha = sha256_hex(serde_json::to_string(&claims).unwrap().as_bytes());
@@ -192,7 +201,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held && gate_held && therm_held && train_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && train_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
@@ -207,7 +216,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         }
         None => println!("{s}"),
     }
-    if parity && replay && rev_held && gate_held && therm_held && train_held {
+    if parity && replay && rev_held && gate_held && therm_held && flow_held && train_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -347,6 +356,31 @@ fn check(cert_path: &Path) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("thermodynamic_budget", therm_ok);
+    // noninterference claim — re-read the policy and re-derive the
+    // violations/releases, then compare with the recorded claim.
+    let flow_ok = (|| -> Result<bool, String> {
+        let src = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
+        let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
+        coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+        let (fresh_held, fresh) = crate::flow::check_source(&src, &ast)?;
+        let recorded = &claims["noninterference"];
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        let rv = recorded["violations"].as_array().cloned().unwrap_or_default();
+        let fv = fresh["violations"].as_array().cloned().unwrap_or_default();
+        if rv.len() != fv.len() {
+            return Ok(false);
+        }
+        let rr = recorded["releases"].as_array().cloned().unwrap_or_default();
+        let fr = fresh["releases"].as_array().cloned().unwrap_or_default();
+        if rr.len() != fr.len() {
+            return Ok(false);
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("noninterference", flow_ok);
     // reversible_training claim — re-run the forward/inverse chain and
     // compare the recorded per-trainer result.
     let train_ok = (|| -> Result<bool, String> {

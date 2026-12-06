@@ -81,6 +81,8 @@ coyote-apple revtrain <file.cy> [--steps N] reversible training — inv^N ∘ f^
                                            = id, exact unlearning over the chain
 coyote-apple therm    <file.cy> [--json]   @budget contract — garbage bits
                                            + Landauer bound, checked
+coyote-apple flow     <file.cy> [--json]   noninterference — secret internals
+                                           stay off public channels
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -265,6 +267,14 @@ in the source turn the erasure measurement into a checked contract:
 `therm` measures and fails on violation, `rev_emit` enforces it, and
 `certify` binds `thermodynamic_budget`. Unlowerable bodies are
 reported unproven, not passed.
+`flow` makes organism internals noninterfering with the observable
+boundary. Sealed params are High by default; `@secret param:` /
+`state:` / `arg:` extend the label; `@declassify fn` names an intended
+public release and every used release is audited. The checker follows
+a program-counter label through branches, so a secret that only decides
+*which* public value is produced is still caught, and it computes
+interprocedural summaries to a fixed point. `certify` binds
+`noninterference`; `--check` re-derives it.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

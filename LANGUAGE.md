@@ -295,6 +295,14 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   the emitted netlist by `coyote-apple therm f.cy`, enforced by
   `rev_emit`, and bound into `certify` as `thermodynamic_budget`. A
   bound over an unlowerable body is `unproven`, not passed.
+- **Noninterference** — `coyote-apple flow f.cy` checks that organism
+  internals (sealed params, `@secret param:`/`state:`/`arg:`) never
+  reach an observable channel (`print`/`witness`/file writes and the
+  return of a sink; `main` is implicit). It tracks a program-counter
+  label through branches (implicit flows) and computes interprocedural
+  summaries to a fixed point. `// @declassify fn` names an intended
+  release; every used release is audited. Bound into `certify` as
+  `noninterference`.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

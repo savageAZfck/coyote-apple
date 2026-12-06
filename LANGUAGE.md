@@ -331,6 +331,14 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   tree elsewhere. Every `param @ "file::tensor"` must resolve inside the
   artifact with a compatible dtype and shape. `certify` records it as
   `model_artifact` and `--check` re-derives it.
+- **Semantic translation validation** — `coyote-apple xlate f.cy`
+  compares the bit-level `rev_emit` netlist against the host VM's
+  word-level semantics for every returned leaf, on a deterministic
+  corpus with boundary vectors, or exhaustively over a low-`K` slice
+  with `--bits K`. `--netlist proof.json` validates an artifact that
+  was not just emitted, re-deriving its digest and running its own
+  gates. `// @xlate NAME` binds `translation_validation` into
+  `certify`.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

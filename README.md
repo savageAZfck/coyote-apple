@@ -117,6 +117,8 @@ coyote-apple enc_rev <f.cy> [--fn NAME]        encrypted reversible
 coyote-apple model    prove|verify|inspect     proof-carrying model artifacts:
                                                one root over every file and
                                                tensor, params must bind
+coyote-apple xlate    <f.cy> [--netlist n.json] semantic translation validation:
+                                               bit netlist vs the host VM
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -201,7 +203,7 @@ organs are library code now.
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
 inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions
-enc_rev model`
+enc_rev model xlate`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -445,6 +447,17 @@ or a smuggled file is caught. `certify` records `model_artifact` and
 `--check` re-scans and re-derives it. `models/qwen3-0.6b` is 311 tensors
 and 751,632,384 parameters. Details:
 [MODEL_PROOF.md](MODEL_PROOF.md).
+
+**Two semantics, one source.** The host VM runs `i64` word-level;
+`rev_emit` lowers the same function to bits. `coyote-apple xlate f.cy`
+uses the VM as the oracle and the gate list as the artifact, compares
+every returned leaf over a deterministic corpus with boundary vectors,
+and `--bits K` checks every low-`K` assignment exhaustively (up to
+`2^20` cases). `--netlist proof.json` validates an artifact you did not
+just emit: it recomputes the digest over that gate list and runs those
+gates. `// @xlate NAME` binds `translation_validation` into `certify`;
+`--check` re-runs the corpus. Details:
+[TRANSLATION_VALIDATION.md](TRANSLATION_VALIDATION.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

@@ -91,6 +91,8 @@ coyote-apple enc_rev  <file.cy> [--fn NAME]  encrypted reversible —
                                            garbled labels in and out
 coyote-apple model    prove|verify|inspect  proof-carrying model artifacts —
                                            one root over files and tensors
+coyote-apple xlate    <file.cy> [--netlist n.json]  translation validation —
+                                           bit netlist vs the host VM
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -309,6 +311,12 @@ shapes, dtypes, and a contiguous layer-shard cover. `model verify`
 re-hashes the tree on another machine and reports every difference;
 `// @model DIR` binds each `param @ "file::tensor"` into `certify` as
 `model_artifact`, re-derived by `--check`.
+`xlate` checks that a lowered netlist refines the source: the host VM
+is the word-level oracle, the gate list is the artifact, and every
+returned leaf is compared over a deterministic corpus with boundary
+vectors. `--bits K` sweeps a low-bit slice exhaustively; `--netlist`
+validates a netlist from elsewhere by re-deriving its digest and
+running its own gates. `// @xlate NAME` binds `translation_validation`.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

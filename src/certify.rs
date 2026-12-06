@@ -199,7 +199,16 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         json!({"held": false, "error": "model artifact proof failed"}),
     ));
 
-    // claim 13: reversible_training — run every `rev host fn` trainer
+    // claim 13: translation_validation — for every `// @xlate NAME`,
+    // compare the bit-level rev netlist against the VM's word semantics
+    // on a deterministic corpus with boundary coverage. No directive is
+    // a vacuous pass.
+    let (xlate_held, xlate_claim) = crate::xlate::claim(&src, &ast, &ck).unwrap_or((
+        false,
+        json!({"held": false, "error": "translation validation failed"}),
+    ));
+
+    // claim 14: reversible_training — run every `rev host fn` trainer
     // forward 8 steps, then its derived inverse backward over the
     // stored context tape, and demand every intermediate model returns
     // bit-exact. Exact unlearning, proved not asserted.
@@ -225,6 +234,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "session_types": sess_claim,
         "encrypted_reversible": enc_claim,
         "model_artifact": model_claim,
+        "translation_validation": xlate_claim,
         "reversible_training": train_claim,
     });
     let cert_sha = sha256_hex(serde_json::to_string(&claims).unwrap().as_bytes());
@@ -241,7 +251,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && train_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && train_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
@@ -256,7 +266,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         }
         None => println!("{s}"),
     }
-    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && train_held {
+    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && train_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -525,6 +535,37 @@ fn check(cert_path: &Path) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("model_artifact", model_ok);
+    // translation_validation claim — re-run the VM-vs-netlist check and
+    // compare the verdict and each function's corpus facts.
+    let xlate_ok = (|| -> Result<bool, String> {
+        let src = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
+        let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
+        let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+        let (fresh_held, fresh) = crate::xlate::claim(&src, &ast, &ck)?;
+        let recorded = &claims["translation_validation"];
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        let rf = recorded["functions"].as_array().cloned().unwrap_or_default();
+        let ff = fresh["functions"].as_array().cloned().unwrap_or_default();
+        if rf.len() != ff.len() {
+            return Ok(false);
+        }
+        for (a, b) in rf.iter().zip(ff.iter()) {
+            if a["name"] != b["name"]
+                || a["held"] != b["held"]
+                || a["cases"] != b["cases"]
+                || a["netlist_sha256"] != b["netlist_sha256"]
+                || a["mismatches"].as_array().map(|m| m.len())
+                    != b["mismatches"].as_array().map(|m| m.len())
+            {
+                return Ok(false);
+            }
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("translation_validation", xlate_ok);
     // reversible_training claim — re-run the forward/inverse chain and
     // compare the recorded per-trainer result.
     let train_ok = (|| -> Result<bool, String> {

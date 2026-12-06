@@ -1,0 +1,5 @@
+{"from":"Client","to":"Server","label":"login"}
+{"from":"Server","to":"Auditor","label":"audit"}
+{"from":"Server","to":"Client","label":"ok"}
+{"from":"Server","to":"Auditor","label":"outcome"}
+{"from":"Auditor","to":"Server","label":"ack"}

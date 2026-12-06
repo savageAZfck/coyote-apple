@@ -1,0 +1,9 @@
+{"from":"Coord","to":"Rank0","label":"tokens"}
+{"from":"Rank0","to":"Rank1","label":"hidden"}
+{"from":"Rank1","to":"Rank2","label":"hidden"}
+{"from":"Rank2","to":"Coord","label":"logits"}
+{"from":"Coord","to":"Rank0","label":"next"}
+{"from":"Rank0","to":"Rank1","label":"hidden"}
+{"from":"Rank1","to":"Rank2","label":"hidden"}
+{"from":"Rank2","to":"Coord","label":"logits"}
+{"from":"Coord","to":"Rank0","label":"next"}

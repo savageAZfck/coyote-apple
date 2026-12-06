@@ -171,7 +171,17 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         json!({"held": false, "error": "differential privacy check failed"}),
     ));
 
-    // claim 10: reversible_training — run every `rev host fn` trainer
+    // claim 10: session_types — if the program carries a
+    // `// @session <global.mps> [trace=...]` directive, validate and
+    // project the quoted global type and replay the fleet trace. No
+    // directive is a vacuous pass.
+    let base = file.parent().unwrap_or_else(|| Path::new("."));
+    let (sess_held, sess_claim) = crate::session::check_directives(&src, base).unwrap_or((
+        false,
+        json!({"held": false, "error": "session type check failed"}),
+    ));
+
+    // claim 11: reversible_training — run every `rev host fn` trainer
     // forward 8 steps, then its derived inverse backward over the
     // stored context tape, and demand every intermediate model returns
     // bit-exact. Exact unlearning, proved not asserted.
@@ -194,6 +204,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "thermodynamic_budget": therm_claim,
         "noninterference": flow_claim,
         "differential_privacy": dp_claim,
+        "session_types": sess_claim,
         "reversible_training": train_claim,
     });
     let cert_sha = sha256_hex(serde_json::to_string(&claims).unwrap().as_bytes());
@@ -210,7 +221,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && train_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && train_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
@@ -225,7 +236,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         }
         None => println!("{s}"),
     }
-    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && train_held {
+    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && train_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -412,6 +423,30 @@ fn check(cert_path: &Path) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("differential_privacy", dp_ok);
+    // session_types claim — re-read the `@session` directive, re-run
+    // validation/projection/trace, compare verdict and projections.
+    let sess_ok = (|| -> Result<bool, String> {
+        let src = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
+        let base = file.parent().unwrap_or_else(|| Path::new("."));
+        let (fresh_held, fresh) = crate::session::check_directives(&src, base)?;
+        let recorded = &claims["session_types"];
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        let rp = recorded["projections"].as_array().cloned().unwrap_or_default();
+        let fp = fresh["projections"].as_array().cloned().unwrap_or_default();
+        if rp.len() != fp.len() {
+            return Ok(false);
+        }
+        for (a, b) in rp.iter().zip(fp.iter()) {
+            if a["role"] != b["role"] || a["local"] != b["local"] {
+                return Ok(false);
+            }
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("session_types", sess_ok);
     // reversible_training claim — re-run the forward/inverse chain and
     // compare the recorded per-trainer result.
     let train_ok = (|| -> Result<bool, String> {

@@ -309,6 +309,14 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   executions along the serving graph, and composes them under
   sequential and advanced composition against `// @dp budget`.
   Bound into `certify` as `differential_privacy`.
+- **Multiparty session types** — `coyote-apple sessions global.mps`
+  parses a global choreography, validates it, and projects it to a
+  deterministic local type per role. An unobservable choice that does
+  not reconverge is rejected as unprojectable; the surviving type is
+  deadlock-free by the Honda–Yoshida–Carbone theorem. `--trace` replays
+  a JSONL fleet trace against every local type; `--prefix` admits a
+  finite prefix of a long-lived session. A `// @session global.mps`
+  directive binds the result into `certify` as `session_types`.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

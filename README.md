@@ -108,6 +108,9 @@ coyote-apple flow <f.cy> [--json]              noninterference:
 coyote-apple dp <f.cy> [--json]                graded differential privacy:
                                                calibration + composition
                                                against a serving budget
+coyote-apple sessions <global.mps> [--role R]  multiparty session types:
+                [--trace t.jsonl] [--prefix]   project the global type and
+                                               conform the fleet trace
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -191,7 +194,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit revtrain therm flow dp`
+inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -389,6 +392,23 @@ fails if the composed `(ε, δ)` exceeds the budget. `certify` binds
 spends 3 × 0.5 = 1.5 of a 2.0 budget and passes; `examples/dp_over.cy`
 spends 1.5 against 1.0 and is refused. Details:
 [DIFFERENTIAL_PRIVACY.md](DIFFERENTIAL_PRIVACY.md).
+
+**The fleet is a typed session, not a hope.** `coyote-apple sessions
+fleet.mps --trace t.jsonl --prefix` reads a global type (a
+choreography of which role sends which label to which role), validates
+it, and **projects** it to a deterministic local type per rank
+(Honda–Yoshida–Carbone). A choice whose branches a role cannot observe
+is rejected as unprojectable; the surviving global type is
+deadlock-free by the session-types theorem. A JSONL message trace is
+then replayed against every role's local type, so the fleet's actual
+communication is checked against the choreography, not the other way
+round. `--role R` prints one projection; `--json` emits the full claim
+with each role's monitor result. A `.cy` program binds its fleet with
+`// @session global.mps [trace=events.jsonl] [prefix]`; `certify` then
+binds `session_types` and `--check` re-derives it. `examples/fleet.mps`
+is a four-rank inference pipeline (prefix trace) and
+`examples/auth.mps` is a three-party choice that completes. Details:
+[SESSIONS.md](SESSIONS.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

@@ -76,6 +76,7 @@ mod test;
 mod therm;
 mod flow;
 mod dp;
+mod session;
 mod watch;
 mod weights;
 mod wire;
@@ -107,6 +108,7 @@ fn usage() {
     eprintln!("  therm    <file.cy> [--json]               @budget contract: garbage bits + Landauer bound");
     eprintln!("  flow     <file.cy> [--json]               noninterference: secret internals stay off public channels");
     eprintln!("  dp       <file.cy> [--json]               graded differential privacy: calibration + composition vs budget");
+    eprintln!("  sessions <global.mps> [--role R] [--trace t]  multiparty session types: project + trace-conform the fleet");
     eprintln!("  conform  <file.cy> <spec.cyproto>         session conformance");
     eprintln!("  caps     <file.cy> [--deny/--allow/--pure] capability policy gate");
     eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
@@ -190,6 +192,7 @@ fn main() {
         "therm" => therm::run(&args[2..]),
         "flow" => flow::run(&args[2..]),
         "dp" => dp::run(&args[2..]),
+        "sessions" | "session" => session::run(&args[2..]),
         "genmask" => genmask::run(&args[2..]),
         "diff" => diff::run(&args[2..]),
         "test" => test::run(&args[2..]),

@@ -85,6 +85,8 @@ coyote-apple flow     <file.cy> [--json]   noninterference — secret internals
                                            stay off public channels
 coyote-apple dp       <file.cy> [--json]   graded differential privacy —
                                            calibration + composition vs budget
+coyote-apple sessions <global.mps> [--trace t]  multiparty session types —
+                                           project + conform the fleet
 coyote-apple conform  <f> --spec s.cyproto session conformance over the chain
 coyote-apple caps     <f> [--deny/--allow/--pure]  capability policy gate
 
@@ -284,6 +286,14 @@ executions along the serving call graph (loops and recursion are
 unbounded unless a `@dp schedule` caps them), and composes under
 sequential and advanced composition against `@dp budget`. `certify`
 binds `differential_privacy`; `--check` re-derives it.
+`sessions` treats the fleet as a typed choreography. A `.mps` global
+type is validated and projected to a local type per role; an
+unobservable choice that does not reconverge is rejected, and the
+surviving type is deadlock-free by construction. `--trace` replays the
+fleet's JSONL message log against every local monitor. A `.cy` program
+binds its fleet with `// @session global.mps [trace=…] [prefix]`, which
+`certify` records as `session_types`; `--check` re-derives the
+projections and the monitor result.
 Composition (`x = g(x, ctx)` / `x = uncall g(x, ctx)`) inlines the
 callee's gates with wire remapping; `uncall` inlines the derived inverse
 forward. The adder is garbage-free (carry chain built, folded into the

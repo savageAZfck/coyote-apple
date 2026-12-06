@@ -32,6 +32,7 @@
 //! lib/ automatically (user paths still win).
 
 mod audit;
+mod modelproof;
 mod backend_metal;
 mod bench;
 mod caps;
@@ -98,6 +99,7 @@ fn usage() {
     eprintln!("  test     <file.cy> [--cpu]       run host fn test_*() cases");
     eprintln!("  new      <name> [--program]      scaffold a coyote project");
     eprintln!("  weights  inspect|slice ...       safetensors checkpoint tooling");
+    eprintln!("  model    prove|verify|inspect    proof-carrying model artifacts");
     eprintln!("  doc      <file.cy> [-o doc.md]   generated API markdown");
     eprintln!("  gold     record|check <file.cy>  golden-output regression");
     eprintln!("  watch    <file.cy> [--run]       rebuild on save");
@@ -201,6 +203,7 @@ fn main() {
         "test" => test::run(&args[2..]),
         "new" => new::run(&args[2..]),
         "weights" => weights::run(&args[2..]),
+        "model" | "modelproof" => modelproof::run(&args[2..]),
         "doc" => doc::run(&args[2..]),
         "gold" => gold::run(&args[2..]),
         // `run` is intercepted: the public pipeline builds the VM

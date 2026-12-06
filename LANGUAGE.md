@@ -324,6 +324,13 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   pass recovers every initial label, so uncompute stays in ciphertext
   space. `// @enc rev NAME` binds it into `certify` as
   `encrypted_reversible`.
+- **Proof-carrying model artifacts** — `// @model DIR` binds a program
+  to a weight directory. `coyote-apple model prove DIR` builds one root
+  over every file and every safetensors tensor (with span/shape/dtype
+  invariants and a contiguous layer cover); `model verify` re-hashes the
+  tree elsewhere. Every `param @ "file::tensor"` must resolve inside the
+  artifact with a compatible dtype and shape. `certify` records it as
+  `model_artifact` and `--check` re-derives it.
 - **Reversible training** — `coyote-apple revtrain f.cy [--steps N]`
   treats a `rev` pair as a training step: forward N times, then the
   derived inverse backward over the context tape, demanding every

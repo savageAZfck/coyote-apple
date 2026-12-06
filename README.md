@@ -114,6 +114,9 @@ coyote-apple sessions <global.mps> [--role R]  multiparty session types:
 coyote-apple enc_rev <f.cy> [--fn NAME]        encrypted reversible
                                                computation: garbled labels,
                                                inverse in ciphertext space
+coyote-apple model    prove|verify|inspect     proof-carrying model artifacts:
+                                               one root over every file and
+                                               tensor, params must bind
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain
 coyote-apple caps <f.cy> [--deny/--allow/--pure]  capability policy gate
@@ -197,7 +200,8 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions enc_rev`
+inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions
+enc_rev model`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),
 [REV_SPEC.md](REV_SPEC.md) (language spec).
@@ -428,6 +432,19 @@ every table entry. `// @enc rev NAME` binds the claim into `certify` as
 `examples/arx.cy`'s 8-round mixer is 16,876 gates. This is a garbled
 circuit, not FHE; the docs draw the line. Details:
 [ENCRYPTED_REVERSIBLE.md](ENCRYPTED_REVERSIBLE.md).
+
+**The weights are part of the certificate.** `// @model DIR` binds a
+program to a model artifact. `coyote-apple model prove DIR` hashes every
+file and every safetensors tensor into one canonical root, checks that
+tensor spans exactly cover the data section, and checks that layer
+shards form a contiguous cover from 0. Each `param … @ "file::tensor"`
+must resolve inside the artifact with a compatible dtype and shape.
+`model verify proof.json --dir DIR` re-hashes the tree elsewhere and
+reports every discrepancy, so a flipped weight byte, a missing shard,
+or a smuggled file is caught. `certify` records `model_artifact` and
+`--check` re-scans and re-derives it. `models/qwen3-0.6b` is 311 tensors
+and 751,632,384 parameters. Details:
+[MODEL_PROOF.md](MODEL_PROOF.md).
 
 The grammar — `enc fn`, `import "x" as m`, dtype generics (`fn f<D>`),
 and the `?` propagate operator — lives upstream in public `coyote`

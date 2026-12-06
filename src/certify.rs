@@ -190,7 +190,16 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         json!({"held": false, "error": "encrypted reversible claim failed"}),
     ));
 
-    // claim 12: reversible_training — run every `rev host fn` trainer
+    // claim 12: model_artifact — scan the directory named by
+    // `// @model <dir>`, hash every file and safetensors tensor, check
+    // layer-shard totality, and verify that each `param @ "file::tensor"`
+    // resolves to a compatible tensor. No directive is a vacuous pass.
+    let (model_held, model_claim) = crate::modelproof::claim(&src, &ast, base).unwrap_or((
+        false,
+        json!({"held": false, "error": "model artifact proof failed"}),
+    ));
+
+    // claim 13: reversible_training — run every `rev host fn` trainer
     // forward 8 steps, then its derived inverse backward over the
     // stored context tape, and demand every intermediate model returns
     // bit-exact. Exact unlearning, proved not asserted.
@@ -215,6 +224,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "differential_privacy": dp_claim,
         "session_types": sess_claim,
         "encrypted_reversible": enc_claim,
+        "model_artifact": model_claim,
         "reversible_training": train_claim,
     });
     let cert_sha = sha256_hex(serde_json::to_string(&claims).unwrap().as_bytes());
@@ -231,7 +241,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && train_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && train_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
@@ -246,7 +256,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         }
         None => println!("{s}"),
     }
-    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && train_held {
+    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && train_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -486,6 +496,35 @@ fn check(cert_path: &Path) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("encrypted_reversible", enc_ok);
+    // model_artifact claim — re-read `@model`, re-scan the artifact tree
+    // and compare the root, bindings, and violations.
+    let model_ok = (|| -> Result<bool, String> {
+        let src = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
+        let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
+        let base = file.parent().unwrap_or_else(|| Path::new("."));
+        let (fresh_held, fresh) = crate::modelproof::claim(&src, &ast, base)?;
+        let recorded = &claims["model_artifact"];
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        if recorded["root"] != fresh["root"] {
+            return Ok(false);
+        }
+        if recorded["bindings"] != fresh["bindings"] {
+            return Ok(false);
+        }
+        if recorded["violations"] != fresh["violations"] {
+            return Ok(false);
+        }
+        if recorded["files"].as_array().map(|a| a.len())
+            != fresh["files"].as_array().map(|a| a.len())
+        {
+            return Ok(false);
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("model_artifact", model_ok);
     // reversible_training claim — re-run the forward/inverse chain and
     // compare the recorded per-trainer result.
     let train_ok = (|| -> Result<bool, String> {

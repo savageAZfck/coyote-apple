@@ -2,6 +2,9 @@
 coyote_out/
 coyote_bench/
 
+# locally-built legacy oracle (tests build their own in a temp dir)
+examples/legacy_port/ledger_oracle
+
 # model checkpoints — fetched separately, never committed
 models/
 out/

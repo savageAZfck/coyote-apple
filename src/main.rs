@@ -35,6 +35,7 @@ mod audit;
 mod modelproof;
 mod xlate;
 mod lineage;
+mod port;
 mod backend_metal;
 mod bench;
 mod caps;
@@ -109,6 +110,8 @@ fn usage() {
     eprintln!("  watch    <file.cy> [--run]       rebuild on save");
     eprintln!("  referee  <file.cy> [--lie seq:N] [--json]   refereed verification");
     eprintln!("  certify  <file.cy> [-o cert.json]         proof-carrying certificate");
+    eprintln!("  port     <legacy.c> --oracle <bin> -o <o.cy> [--cert c] [--bits K] [--reversible] [--json]");
+    eprintln!("                                            verified legacy C import: oracle parity max|Δ| = 0");
     eprintln!("  revcheck <file.cy> [--tol X] [--json]    inversion gate (inv∘f = id)");
     eprintln!("  rev_emit <file.cy> [-o netlist.json]      reversible gate netlist + gate-level roundtrip");
     eprintln!("  revtrain <file.cy> [--steps N] [--fn f]   reversible training chain + exact unlearning proof");
@@ -210,6 +213,7 @@ fn main() {
         "model" | "modelproof" => modelproof::run(&args[2..]),
         "xlate" => xlate::run(&args[2..]),
         "lineage" => lineage::run(&args[2..]),
+        "port" => port::run(&args[2..]),
         "doc" => doc::run(&args[2..]),
         "gold" => gold::run(&args[2..]),
         // `run` is intercepted: the public pipeline builds the VM

@@ -120,6 +120,11 @@ coyote-apple model    prove|verify|inspect     proof-carrying model artifacts:
 coyote-apple xlate    <f.cy> [--netlist n.json] semantic translation validation:
                                                bit netlist vs the host VM
 coyote-apple lineage  <f.cy> [--fn N]          lineage-carrying values:
+coyote-apple port     <legacy.c> --oracle <bin> -o out.cy
+                                              verified legacy C import: the
+                                              legacy binary must agree
+                                              bit-for-bit (max|Δ| = 0)
+                                              before anything is written
                                                per-output provenance + contracts
 coyote-apple conform <f.cy> --spec s.cyproto   session conformance over
                                                the witness chain

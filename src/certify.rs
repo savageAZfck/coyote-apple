@@ -44,7 +44,17 @@ fn commitment(tr: &[String]) -> String {
     acc
 }
 
-fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
+pub(crate) fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
+    certify_impl(file, out, false)
+}
+
+/// Same proof, no stdout chatter. `port --json` needs machine-readable
+/// output and still wants the certificate written.
+pub(crate) fn certify_quiet(file: &Path, out: Option<&Path>) -> Result<(), String> {
+    certify_impl(file, out, true)
+}
+
+fn certify_impl(file: &Path, out: Option<&Path>, quiet: bool) -> Result<(), String> {
     let src = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
     let src_sha = sha256_hex(src.as_bytes());
 
@@ -226,6 +236,15 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         json!({"held": false, "error": "reversible-training proof failed"}),
     ));
 
+    // claim 16: legacy_port — if the source carries a `// @port` directive,
+    // re-hash the legacy C source, the oracle binary and this `.cy`, then
+    // re-run the oracle parity corpus. No directive is a vacuous pass.
+    let (legacy_held, legacy_claim) =
+        crate::port::claim(&src, &ast, &ck, base).unwrap_or((
+            false,
+            json!({"held": false, "error": "legacy port re-derivation failed"}),
+        ));
+
     let mut claims = json!({
         "compiles": {"held": true},
         "parity": {
@@ -246,6 +265,7 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "translation_validation": xlate_claim,
         "lineage_carrying": lineage_claim,
         "reversible_training": train_claim,
+        "legacy_port": legacy_claim,
     });
     let cert_sha = sha256_hex(serde_json::to_string(&claims).unwrap().as_bytes());
     claims["cert_sha256"] = json!(cert_sha);
@@ -261,22 +281,28 @@ fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && lineage_held && train_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && lineage_held && train_held && legacy_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
         Some(p) => {
             std::fs::write(p, &s).map_err(|e| e.to_string())?;
-            println!("✓ certified → {} ({})", p.display(), &cert_sha[..16]);
-            for (k, c) in claims.as_object().unwrap() {
-                if let Some(h) = c["held"].as_bool() {
-                    println!("  {k}: {}", if h { "held" } else { "BROKEN" });
+            if !quiet {
+                println!("✓ certified → {} ({})", p.display(), &cert_sha[..16]);
+                for (k, c) in claims.as_object().unwrap() {
+                    if let Some(h) = c["held"].as_bool() {
+                        println!("  {k}: {}", if h { "held" } else { "BROKEN" });
+                    }
                 }
             }
         }
-        None => println!("{s}"),
+        None => {
+            if !quiet {
+                println!("{s}");
+            }
+        }
     }
-    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && lineage_held && train_held {
+    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && lineage_held && train_held && legacy_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -636,6 +662,43 @@ fn check(cert_path: &Path) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("reversible_training", train_ok);
+    // legacy_port claim — re-hash the legacy source, oracle and output,
+    // re-run the oracle parity corpus, and compare the recorded facts.
+    let legacy_ok = (|| -> Result<bool, String> {
+        let src = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
+        let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
+        let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+        let base = file.parent().unwrap_or_else(|| Path::new("."));
+        let (fresh_held, fresh) = crate::port::claim(&src, &ast, &ck, base)?;
+        let recorded = &claims["legacy_port"];
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        for key in ["source_sha256", "oracle_sha256", "output_sha256"] {
+            if recorded[key].as_str() != fresh[key].as_str() {
+                return Ok(false);
+            }
+        }
+        if recorded["max_abs_delta"] != fresh["max_abs_delta"] {
+            return Ok(false);
+        }
+        if recorded["bits"] != fresh["bits"] || recorded["cases"] != fresh["cases"] {
+            return Ok(false);
+        }
+        let rf = recorded["functions"].as_array().cloned().unwrap_or_default();
+        let ff = fresh["functions"].as_array().cloned().unwrap_or_default();
+        if rf.len() != ff.len() {
+            return Ok(false);
+        }
+        for (a, b) in rf.iter().zip(ff.iter()) {
+            if a["name"] != b["name"] || a["held"] != b["held"] || a["cases"] != b["cases"] {
+                return Ok(false);
+            }
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("legacy_port", legacy_ok);
     if ok {
         println!("✓ certificate verified — all claims hold");
         Ok(())

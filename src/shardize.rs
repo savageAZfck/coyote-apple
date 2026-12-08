@@ -961,7 +961,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
     let r = (|| -> Result<(), String> {
         let Some(file) = args.iter().find(|a| !a.starts_with('-')) else {
             return Err(
-                "usage: coyote-apple shardize <file.cy> -o <dir> [--rope-base N] [--tmpl <shard.mlmodelc>]"
+                "usage: coyote-apple shardize <file.cy> -o <dir> [--rope-base N] [--tmpl <shard.mlmodelc>] [--tied-embeddings]"
                     .into(),
             );
         };
@@ -987,6 +987,9 @@ pub fn run(args: &[String]) -> Result<(), i32> {
             .windows(2)
             .find(|w| w[0] == "--only")
             .map(|w| w[1].clone());
+        // The head is untied unless the model says otherwise; CY4B keeps
+        // lm_head separate from the embedding table (tie_word_embeddings=false).
+        let tied_embeddings = args.iter().any(|a| a == "--tied-embeddings");
 
         let path = PathBuf::from(file);
         let (src, ast) = coyote::parser::parse_file(&path).map_err(|d| d.to_string())?;
@@ -1113,7 +1116,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
                 "layer_end": lend,
                 "owns_embed": owns_embed,
                 "owns_head": *rank == world - 1,
-                "tied_embeddings": true,
+                "tied_embeddings": tied_embeddings,
                 "wire": "badapple-mesh/1",
             }))
             .map_err(|e| e.to_string())?;

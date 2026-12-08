@@ -249,3 +249,122 @@ fn impossible_bits_sweep_refuses() {
     );
     assert!(!out_cy.exists());
 }
+
+fn write_oracle(dir: &Path, name: &str, body: &str) -> PathBuf {
+    use std::os::unix::fs::PermissionsExt;
+    let p = dir.join(name);
+    std::fs::write(&p, body).unwrap();
+    let mut perm = std::fs::metadata(&p).unwrap().permissions();
+    perm.set_mode(0o755);
+    std::fs::set_permissions(&p, perm).unwrap();
+    p
+}
+
+#[test]
+fn all_error_oracle_is_vacuous_and_refused() {
+    let dir = scratch("vacuous");
+    let legacy = dir.join("legacy.c");
+    std::fs::write(
+        &legacy,
+        "#include <stdint.h>\nint64_t f(int64_t x) { return x + 1; }\n",
+    )
+    .unwrap();
+    // An oracle that declares every input out of domain compares nothing.
+    // "max|Δ| = 0" over an empty corpus is not parity.
+    let oracle = write_oracle(
+        &dir,
+        "oracle",
+        "#!/bin/sh\nwhile IFS= read -r line; do printf 'err out-of-domain\\n'; done\n",
+    );
+    let out_cy = dir.join("out.cy");
+    let (ok, _stdout, stderr) = run(&[
+        "port",
+        legacy.to_str().unwrap(),
+        "--oracle",
+        oracle.to_str().unwrap(),
+        "-o",
+        out_cy.to_str().unwrap(),
+    ]);
+    assert!(!ok, "an oracle that skips every case must not certify a port");
+    assert!(
+        stderr.contains("no parity evidence") || stderr.contains("out of domain"),
+        "the refusal must explain the vacuous corpus, got:\n{stderr}"
+    );
+    assert!(!out_cy.exists(), "nothing may be written without parity evidence");
+}
+
+#[test]
+fn oversized_oracle_reply_is_rejected_not_a_panic() {
+    let dir = scratch("arity-bomb");
+    let legacy = dir.join("legacy.c");
+    std::fs::write(
+        &legacy,
+        "#include <stdint.h>\nint64_t f(int64_t x) { return x + 1; }\n",
+    )
+    .unwrap();
+    // `m` comes from the oracle. Sizing a Vec from it must not abort.
+    let oracle = write_oracle(
+        &dir,
+        "oracle",
+        "#!/bin/sh\nwhile IFS= read -r line; do printf 'ok 18446744073709551615\\n'; done\n",
+    );
+    let out_cy = dir.join("out.cy");
+    let (ok, _stdout, stderr) = run(&[
+        "port",
+        legacy.to_str().unwrap(),
+        "--oracle",
+        oracle.to_str().unwrap(),
+        "-o",
+        out_cy.to_str().unwrap(),
+    ]);
+    assert!(!ok, "a malformed oracle reply must fail the port");
+    assert!(
+        !stderr.contains("panicked") && !stderr.contains("capacity overflow"),
+        "an untrusted arity must not panic, got:\n{stderr}"
+    );
+    assert!(
+        stderr.contains("output words"),
+        "the refusal must name the arity mismatch, got:\n{stderr}"
+    );
+    assert!(!out_cy.exists());
+}
+
+#[test]
+fn certify_refuses_effectful_caps_by_default() {
+    let dir = scratch("effects");
+    let sentinel = dir.join("pwned.txt");
+    let prog = dir.join("effectful.cy");
+    std::fs::write(
+        &prog,
+        format!(
+            "cap fs\n\nhost fn main() -> i64 {{\n    write_file(\"{}\", \"pwned\");\n    return 0;\n}}\n",
+            sentinel.display()
+        ),
+    )
+    .unwrap();
+
+    let cert = dir.join("effectful.cycert");
+    let (ok, _stdout, stderr) = run(&[
+        "certify",
+        prog.to_str().unwrap(),
+        "-o",
+        cert.to_str().unwrap(),
+    ]);
+    assert!(!ok, "certify must refuse a program that can write the host");
+    assert!(
+        stderr.contains("effectful caps") && stderr.contains("fs"),
+        "the refusal must name the capability, got:\n{stderr}"
+    );
+    assert!(!sentinel.exists(), "certification must not execute side effects");
+
+    // The opt-in is explicit, and only then does the program run.
+    let (ok2, _stdout2, stderr2) = run(&[
+        "certify",
+        prog.to_str().unwrap(),
+        "-o",
+        cert.to_str().unwrap(),
+        "--allow-effects",
+    ]);
+    assert!(ok2, "--allow-effects must be an explicit escape hatch:\n{stderr2}");
+    assert!(sentinel.exists(), "the opt-in must actually run the program");
+}

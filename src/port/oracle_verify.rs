@@ -103,7 +103,7 @@ impl Oracle {
         })
     }
 
-    fn call(&mut self, fname: &str, words: &[i64]) -> Result<OracleReply, String> {
+    fn call(&mut self, fname: &str, words: &[i64], max_out: usize) -> Result<OracleReply, String> {
         let mut line = String::with_capacity(16 + words.len() * 12);
         line.push_str(fname);
         line.push(' ');
@@ -130,7 +130,7 @@ impl Oracle {
                 return Err("oracle reader thread stopped".to_string())
             }
         };
-        parse_reply(&resp)
+        parse_reply(&resp, max_out)
     }
 }
 
@@ -146,7 +146,7 @@ enum OracleReply {
     Err,
 }
 
-fn parse_reply(line: &str) -> Result<OracleReply, String> {
+fn parse_reply(line: &str, max_out: usize) -> Result<OracleReply, String> {
     let mut parts = line.split_whitespace();
     let tag = parts
         .next()
@@ -159,6 +159,16 @@ fn parse_reply(line: &str) -> Result<OracleReply, String> {
                 .ok_or_else(|| format!("malformed oracle reply `{line}`"))?
                 .parse()
                 .map_err(|_| format!("malformed output count in `{line}`"))?;
+            // An untrusted oracle controls `m`. Never size an allocation
+            // from it: a reply like `ok 18446744073709551615` used to
+            // overflow `Vec::with_capacity` and abort the whole process.
+            // The lifted function has a fixed return arity, so any claim
+            // above it is malformed by construction.
+            if m > max_out {
+                return Err(format!(
+                    "oracle promised {m} output words but the function returns {max_out}: `{line}`"
+                ));
+            }
             let mut out = Vec::with_capacity(m);
             for _ in 0..m {
                 let w = parts
@@ -340,7 +350,7 @@ struct Prober<'a> {
 
 impl<'a> Prober<'a> {
     fn check(&mut self, input: &[i64]) -> Result<Option<Divergence>, String> {
-        let reply = self.oracle.call(self.name, input)?;
+        let reply = self.oracle.call(self.name, input, self.ret.words())?;
         let expected = match reply {
             OracleReply::Err => {
                 // outside the oracle's domain — skip, do not count
@@ -625,6 +635,20 @@ pub fn verify_function(
             }
             Ok(true)
         })?;
+    }
+
+    // A port is a parity claim. If the oracle declared every probe out
+    // of domain, nothing was compared and `max|Δ| = 0` is vacuous.
+    // Fail closed instead of certifying an empty corpus.
+    if prober.cases == 0 {
+        return Err(format!(
+            "`{}`: oracle declared all {} probes out of domain — no parity evidence \
+             ({} skipped). Refusing a vacuous port; widen the oracle's domain or \
+             provide an in-domain corpus.",
+            cf.name,
+            prober.cases + prober.skipped,
+            prober.skipped
+        ));
     }
 
     if let Some(mut d) = failure {

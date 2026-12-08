@@ -45,16 +45,61 @@ fn commitment(tr: &[String]) -> String {
 }
 
 pub(crate) fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
-    certify_impl(file, out, false)
+    certify_impl(file, out, false, false)
 }
 
 /// Same proof, no stdout chatter. `port --json` needs machine-readable
 /// output and still wants the certificate written.
 pub(crate) fn certify_quiet(file: &Path, out: Option<&Path>) -> Result<(), String> {
-    certify_impl(file, out, true)
+    certify_impl(file, out, true, false)
 }
 
-fn certify_impl(file: &Path, out: Option<&Path>, quiet: bool) -> Result<(), String> {
+/// Capabilities that let a program reach outside the proof sandbox.
+/// Certification *executes* the program — three times for `certify` and
+/// twice more for `--check` — so an effectful program is a confused
+/// deputy: a file that merely claims to be certified can rewrite the
+/// host. These are refused unless the caller explicitly opts in.
+const EFFECTFUL_CAPS: &[&str] = &["fs", "mesh", "pcc", "cortex", "dissect", "secrets"];
+
+fn declared_caps(ck: &coyote::typeck::Checked) -> Vec<String> {
+    let mut caps = ck.caps.clone();
+    if let Some(h) = &ck.host {
+        for f in &h.fns {
+            caps.extend(f.caps.iter().cloned());
+        }
+    }
+    caps.sort();
+    caps.dedup();
+    caps
+}
+
+fn guard_effects(ck: &coyote::typeck::Checked, allow_effects: bool) -> Result<(), String> {
+    if allow_effects {
+        return Ok(());
+    }
+    let caps = declared_caps(ck);
+    let hit: Vec<&str> = caps
+        .iter()
+        .filter(|c| EFFECTFUL_CAPS.contains(&c.as_str()))
+        .map(|s| s.as_str())
+        .collect();
+    if hit.is_empty() {
+        return Ok(());
+    }
+    Err(format!(
+        "refusing to certify a program that declares effectful caps ({}). \
+         Certification executes the program, and it must not touch the host. \
+         Re-run with --allow-effects if you accept those side effects.",
+        hit.join(", ")
+    ))
+}
+
+fn certify_impl(
+    file: &Path,
+    out: Option<&Path>,
+    quiet: bool,
+    allow_effects: bool,
+) -> Result<(), String> {
     let src = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
     let src_sha = sha256_hex(src.as_bytes());
 
@@ -81,6 +126,8 @@ fn certify_impl(file: &Path, out: Option<&Path>, quiet: bool) -> Result<(), Stri
             return Err("does not compile".into());
         }
     };
+
+    guard_effects(&ck, allow_effects)?;
 
     // claims 2-4: dual-backend execution + replay determinism.
     let tmp = std::env::temp_dir().join(format!("cycert-{}", std::process::id()));
@@ -309,7 +356,7 @@ fn certify_impl(file: &Path, out: Option<&Path>, quiet: bool) -> Result<(), Stri
     }
 }
 
-fn check(cert_path: &Path) -> Result<(), String> {
+fn check(cert_path: &Path, allow_effects: bool) -> Result<(), String> {
     let text = std::fs::read_to_string(cert_path).map_err(|e| e.to_string())?;
     let v: Value = serde_json::from_str(&text).map_err(|e| e.to_string())?;
     let prog = v["program"].as_str().ok_or("cert missing program")?;
@@ -319,6 +366,12 @@ fn check(cert_path: &Path) -> Result<(), String> {
     if src_now != claimed_src {
         return Err("source changed since certification — certificate void".into());
     }
+    // `--check` re-executes the program too, so the same effect guard
+    // applies: a certificate is data, but the program it names is code.
+    let src_text = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
+    let ast = coyote::parser::parse(&src_text).map_err(|d| d.to_string())?;
+    let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+    guard_effects(&ck, allow_effects)?;
     let tmp = std::env::temp_dir().join(format!("cycert-check-{}", std::process::id()));
     let (dev_trace, dev_ret) = run_backend(file, &tmp.join("dev"), false)?;
     let (cpu_trace, cpu_ret) = run_backend(file, &tmp.join("cpu"), true)?;
@@ -709,19 +762,25 @@ fn check(cert_path: &Path) -> Result<(), String> {
 
 pub fn run(args: &[String]) -> Result<(), i32> {
     let Some(first) = args.first() else {
-        eprintln!("usage: coyote-apple certify <file.cy> [-o cert.json]");
-        eprintln!("       coyote-apple certify --check <cert.json>");
+        eprintln!("usage: coyote-apple certify <file.cy> [-o cert.json] [--allow-effects]");
+        eprintln!("       coyote-apple certify --check <cert.json> [--allow-effects]");
         return Err(2);
     };
+    let allow_effects = args.iter().any(|a| a == "--allow-effects");
     let r = if first == "--check" {
-        args.get(1).map(|p| check(Path::new(p)))
+        args.get(1).map(|p| check(Path::new(p), allow_effects))
     } else {
         let out = args
             .iter()
             .position(|a| a == "-o")
             .and_then(|i| args.get(i + 1))
             .map(PathBuf::from);
-        Some(certify(Path::new(first), out.as_deref()))
+        Some(certify_impl(
+            Path::new(first),
+            out.as_deref(),
+            false,
+            allow_effects,
+        ))
     };
     match r {
         Some(Ok(())) => Ok(()),

@@ -157,6 +157,10 @@ pub fn run(args: &[String]) -> Result<(), i32> {
     let cases = flag(args, "--cases")
         .and_then(|v| v.parse::<usize>().ok())
         .unwrap_or(64);
+    if cases > 1_000_000 {
+        eprintln!("✗ --cases must be <= 1000000 (a corpus, not a hang)");
+        return Err(2);
+    }
     let reversible = has(args, "--reversible");
     let json_out = has(args, "--json");
     let cert = flag(args, "--cert").map(PathBuf::from);

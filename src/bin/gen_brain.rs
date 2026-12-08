@@ -279,7 +279,7 @@ fn main() {
     w!("provenance {");
     w!("    author: \"savage\"");
     w!("    purpose: \"organism-grown mind — trainable decoder on ANE\"");
-    w!("    license: \"BSL-1.1\"");
+    w!("    license: \"CY4B-SAL-1.0\"");
     w!("}");
     w!("");
 

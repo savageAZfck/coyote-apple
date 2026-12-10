@@ -202,7 +202,7 @@ fn certify_impl(
     // NOT/CNOT/Toffoli and roundtripped at the gate level. This is the
     // `rev_emit` rung: the inverse is the reverse gate list, and the
     // certificate binds the netlist hash, not just a boolean.
-    let (gate_held, gate_claim) = crate::rev_emit::gate_claim(&ast);
+    let (gate_held, gate_claim) = crate::rev_emit::gate_claim_with(&ast, Some(&ck));
 
     // claim 7: thermodynamic_budget — the source's `// @budget`
     // directives checked against the measured netlist. No directives
@@ -446,7 +446,8 @@ fn check(cert_path: &Path, allow_effects: bool) -> Result<(), String> {
     // per-function hashes, not just the recorded boolean.
     let gate_ok = (|| -> Result<bool, String> {
         let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
-        let (held, fresh) = crate::rev_emit::gate_claim(&ast);
+        let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+        let (held, fresh) = crate::rev_emit::gate_claim_with(&ast, Some(&ck));
         let recorded = &claims["gate_reversible"];
         if recorded["held"].as_bool().unwrap_or(false) != held {
             return Ok(false);

@@ -214,7 +214,8 @@ pub fn check(budget: &Budget, measured: &Value) -> (bool, Value) {
 /// measurement attached.
 pub fn check_source(src: &str, ast: &Program) -> Result<(bool, Value), String> {
     let budget = parse(src)?;
-    let (gate_held, measured) = crate::rev_emit::gate_claim(ast);
+    let ck = coyote::typeck::check_all(ast).ok();
+    let (gate_held, measured) = crate::rev_emit::gate_claim_with(ast, ck.as_ref());
     if budget.is_empty() {
         return Ok((
             true,

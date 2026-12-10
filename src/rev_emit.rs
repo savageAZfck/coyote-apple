@@ -38,7 +38,9 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-use coyote::ast::{AssignOp, BinOp, Decl, Expr, HFn, HTy, Stmt, UnOp};
+use coyote::ast::{AssignOp, BinOp, Decl, Expr, HFn, HTy, Stmt, Target, UnOp};
+use coyote::eval::Evaluator;
+use coyote::typeck::{Checked, TExpr, TProgram, TStmt, Typed};
 use serde_json::{json, Value};
 
 const BITS: usize = 64;
@@ -2150,6 +2152,333 @@ fn emit_all(ast: &coyote::ast::Program) -> (Vec<FnOut>, bool) {
     (outs, held)
 }
 
+// =====================================================================
+// Tensor-stratum lowering — Phase 6.
+// =====================================================================
+//
+// A tensor `rev fn` updates a single state thread by xor with aliases of
+// its context arguments. `revck` guarantees the state RHS never reads
+// the state arg, and the only reversible update on this stratum is
+// `v ^= e` (bitwise xor on the f32 bit pattern, `eval.rs`). So the whole
+// body is a sequence of block xors, each exactly 32 CNOTs per lane, and
+// the netlist is a bijection with no ancillas at all: the inverse is the
+// reverse gate list, garbage is 0, and the Landauer floor is 0 J.
+//
+// The pass proves forward equivalence by running every round through the
+// reference `Evaluator` and comparing the resulting f32 bit patterns.
+
+/// Bits per element on the tensor rung. The reference evaluator stores
+/// f32, so the gate lowering matches its arithmetic bit-for-bit only at
+/// this width — regardless of the declared tensor dtype.
+const TENSOR_BITS: usize = 32;
+
+/// Resolve a pure `let`/`assign` RHS to the context alias it names.
+/// v1 scope: an identifier, or an identifier reached through a chain of
+/// `let` aliases. Anything else (float arithmetic, indexing, calls) is
+/// outside the exact-lowering class and is reported, not approximated.
+fn tensor_alias(expr: &Typed, aliases: &HashMap<String, String>) -> Option<String> {
+    match &expr.e {
+        TExpr::Ident(n) => Some(aliases.get(n).cloned().unwrap_or_else(|| n.to_string())),
+        _ => None,
+    }
+}
+
+fn tensor_emit_one(
+    name: &str,
+    tp: &TProgram,
+) -> Result<FnOut, String> {
+    let Some(state_io) = tp.ios.first() else {
+        return Err("tensor rev fn has no io ports".into());
+    };
+    let state_port = state_io.0.clone();
+    let n: usize = state_io.2.dims.iter().copied().product::<i64>().max(1) as usize;
+    let block = n * TENSOR_BITS;
+
+    // Wire map: the state thread then every context argument, each a
+    // contiguous block of `block` wires.
+    let mut wire_of: HashMap<String, Vec<usize>> = HashMap::new();
+    let mut n_wires = 0usize;
+    for (port, _, ty) in &tp.ios {
+        let m: usize = ty.dims.iter().copied().product::<i64>().max(1) as usize;
+        let len = m * TENSOR_BITS;
+        wire_of.insert(port.clone(), (n_wires..n_wires + len).collect());
+        n_wires += len;
+    }
+
+    // Pure `let` aliases: name -> the ctx/let it names.
+    let mut aliases: HashMap<String, String> = HashMap::new();
+    for (port, _, _) in &tp.ios {
+        aliases.insert(port.clone(), port.clone());
+    }
+
+    // The state thread is `var v = st`: the single mutable binding,
+    // seeded by identity from the state argument. Its updates write the
+    // state argument's own wire block — the input is consumed into the
+    // output, exactly as on the host stratum.
+    let state_name = tp
+        .body
+        .iter()
+        .find_map(|s| match s {
+            TStmt::Let { name, expr } => match &expr.e {
+                TExpr::Ident(src) if *src == state_port => Some(name.clone()),
+                _ => None,
+            },
+            _ => None,
+        })
+        .ok_or_else(|| {
+            format!("tensor pass: `{name}` has no `var v = {state_port}` state thread")
+        })?;
+    aliases.insert(state_name.clone(), state_port.clone());
+
+    let mut c = Circuit::new();
+    c.n_wires = n_wires;
+
+    for stmt in &tp.body {
+        match stmt {
+            TStmt::Let { name, expr } => {
+                if let TExpr::Ident(src) = &expr.e {
+                    let target = aliases.get(src).cloned().unwrap_or_else(|| src.clone());
+                    if !wire_of.contains_key(&target) {
+                        return Err(format!(
+                            "tensor pass: let `{name}` reads `{src}`, which is not a context block"
+                        ));
+                    }
+                    aliases.insert(name.clone(), target);
+                }
+                // A `let` that is not a plain alias has no gate lowering
+                // on this rung; it is only legal if nothing uses it as a
+                // mask, which the assign arm below enforces.
+            }
+            TStmt::Assign { name, op, expr } => {
+                if name != &state_name {
+                    return Err(format!(
+                        "tensor pass: update targets `{name}`, not the state thread `{state_port}`"
+                    ));
+                }
+                if !matches!(op, AssignOp::Xor) {
+                    return Err(format!(
+                        "tensor pass: `{name}` update is `{op:?}`, outside the xor-coupling class"
+                    ));
+                }
+                let Some(src) = tensor_alias(expr, &aliases) else {
+                    return Err(
+                        "tensor pass: xor RHS is not a context alias (arithmetic is outside the exact class)"
+                            .into(),
+                    );
+                };
+                let Some(dst) = wire_of.get(&state_port) else {
+                    return Err("tensor pass: state wires missing".into());
+                };
+                let Some(from) = wire_of.get(&src) else {
+                    return Err(format!("tensor pass: mask `{src}` has no wires"));
+                };
+                for i in 0..block.min(dst.len()).min(from.len()) {
+                    c.gates.push(Gate::Cnot {
+                        c: from[i],
+                        t: dst[i],
+                    });
+                }
+            }
+            TStmt::Swap { .. } => {
+                return Err("tensor pass: `<=>` needs two state threads — v1 has one".into());
+            }
+            other => {
+                return Err(format!(
+                    "tensor pass: unsupported statement on the tensor rung: {other:?}"
+                ));
+            }
+        }
+    }
+
+    // Verify forward equivalence against the reference evaluator, and
+    // measure garbage (wires that are neither inputs nor the state).
+    let state_wires: HashSet<usize> = wire_of[&state_port].iter().copied().collect();
+    let mut garbage_max = 0usize;
+    for seed in 0..ROUNDS {
+        let mut inputs: HashMap<String, Vec<f32>> = HashMap::new();
+        for (port, _, ty) in &tp.ios {
+            let m: usize = ty.dims.iter().copied().product::<i64>().max(1) as usize;
+            let vals: Vec<f32> = (0..m)
+                .map(|i| f32::from_bits(mix((seed as u64) + 1, (i as u64) + 1) as u32))
+                .collect();
+            inputs.insert(port.clone(), vals);
+        }
+        let mut ev = Evaluator::new(tp);
+        let expected = ev
+            .run(&inputs)
+            .map_err(|d| format!("tensor evaluator failed: {d}"))?;
+
+        // Seed the wire vector from the same inputs.
+        let mut w = vec![false; n_wires];
+        for (port, wires) in &wire_of {
+            let vals = &inputs[port];
+            for (i, &v) in vals.iter().enumerate() {
+                let bits = v.to_bits();
+                for b in 0..TENSOR_BITS.min(wires.len() - i * TENSOR_BITS) {
+                    w[wires[i * TENSOR_BITS + b]] = ((bits >> b) & 1) != 0;
+                }
+            }
+        }
+        let seed_state = w.clone();
+        for g in &c.gates {
+            g.apply(&mut w);
+        }
+        // The inverse is the reverse gate list. Run it and require every
+        // wire to return to its seeded value — a gate-level proof that
+        // uncomputing is exact, not a claim.
+        let mut back = w.clone();
+        for g in c.gates.iter().rev() {
+            g.apply(&mut back);
+        }
+        if back != seed_state {
+            return Err(format!(
+                "tensor pass: reverse gate list did not restore the wire state in `{name}` (round {seed})"
+            ));
+        }
+        // Compare the state output to the evaluator's return.
+        let got_wires = &wire_of[&state_port];
+        let lanes = expected.len().min(n);
+        for i in 0..lanes {
+            let mut got = 0u32;
+            for b in 0..TENSOR_BITS {
+                if w[got_wires[i * TENSOR_BITS + b]] {
+                    got |= 1u32 << b;
+                }
+            }
+            let want = expected[i].to_bits();
+            if got != want {
+                return Err(format!(
+                    "tensor pass: netlist mismatch lane {i} round {seed} in `{name}`: gate={got:#010x} eval={want:#010x}"
+                ));
+            }
+        }
+        let garbage = w
+            .iter()
+            .enumerate()
+            .filter(|(i, bit)| **bit && !state_wires.contains(i) && !is_input_wire(*i, &wire_of))
+            .count();
+        garbage_max = garbage_max.max(garbage);
+    }
+
+    let gates_json: Vec<Value> = c.gates.iter().map(|g| g.json()).collect();
+    let netlist_sha256 =
+        coyote::lower::sha256_hex(serde_json::to_string(&gates_json).unwrap().as_bytes());
+    let (n_not, n_cnot, n_tof) = gate_counts(&c);
+    let erasure = ErasureStats {
+        wires: n_wires,
+        input_bits: n_wires,
+        ancilla_bits: 0,
+        garbage_bits_max: garbage_max,
+        garbage_bits_avg: garbage_max as f64,
+        ancilla_sets_avg: 0.0,
+        ancilla_clears_avg: 0.0,
+        ancilla_sets_max: 0,
+        ancilla_clears_max: 0,
+        landauer_floor_joules: garbage_max as f64 * K_B * LANDAUER_TEMPERATURE_K * std::f64::consts::LN_2,
+    };
+    let io_json: Vec<Value> = tp
+        .ios
+        .iter()
+        .map(|(port, _, ty)| {
+            let m: usize = ty.dims.iter().copied().product::<i64>().max(1) as usize;
+            json!({"name": port, "wire": wire_of[port][0], "bits": TENSOR_BITS, "lanes": m})
+        })
+        .collect();
+
+    Ok(FnOut {
+        held: true,
+        supported: true,
+        error: None,
+        json: json!({
+            "name": name,
+            "supported": true,
+            "stratum": "tensor",
+            "inputs": io_json,
+            "state": [json!({"name": state_port, "wire": wire_of[&state_port][0], "bits": TENSOR_BITS, "lanes": n})],
+            "outputs": [json!({"name": state_port, "wire": wire_of[&state_port][0], "bits": TENSOR_BITS, "lanes": n})],
+            "wires": n_wires,
+            "ancilla": 0,
+            "bits_per_elem": TENSOR_BITS,
+            "lanes": n,
+            "gates": gates_json.len(),
+            "gate_counts": {"not": n_not, "cnot": n_cnot, "toffoli": n_tof},
+            "netlist_sha256": netlist_sha256,
+            "roundtrips": ROUNDS,
+            "verified": true,
+            "erasure": {
+                "input_bits": erasure.input_bits,
+                "ancilla_bits": 0,
+                "garbage_bits_max": garbage_max,
+                "garbage_bits_avg": round3(erasure.garbage_bits_avg),
+                "ancilla_sets_avg": 0.0,
+                "ancilla_clears_avg": 0.0,
+                "ancilla_sets_max": 0,
+                "ancilla_clears_max": 0,
+                "landauer_floor_joules": erasure.landauer_floor_joules,
+                "temperature_k": LANDAUER_TEMPERATURE_K,
+                "note": "garbage = ancillas left set at forward exit; uncompute is free, erasure costs kT ln2 per bit",
+            },
+            "gates_ir": gates_json,
+        }),
+        name: name.to_string(),
+        gates: c.gates.len(),
+        netlist_sha256,
+        erasure,
+    })
+}
+
+fn is_input_wire(wire: usize, wire_of: &HashMap<String, Vec<usize>>) -> bool {
+    wire_of.values().any(|b| b.contains(&wire))
+}
+
+/// Lower every tensor `rev fn` in the checked program. The derived
+/// `{name}_inv` programs are skipped: the inverse is the reverse gate
+/// list of the forward function, which the harness checks by reversal.
+fn tensor_emit_all(ck: &Checked) -> (Vec<FnOut>, bool) {
+    let mut outs = Vec::new();
+    let mut held = true;
+    for (name, tp) in &ck.ane {
+        if name.ends_with("_inv") {
+            continue;
+        }
+        // Only tensor `rev fn` programs are eligible: target Rev and the
+        // argument is a tensor (has dims). A `rev host fn` never appears
+        // in `ck.ane`, so anything here with dims is a tensor rev fn.
+        let is_tensor_rev = tp.target == Target::Rev
+            && tp.ios.first().map(|(_, _, ty)| !ty.dims.is_empty()).unwrap_or(false);
+        if !is_tensor_rev {
+            continue;
+        }
+        match tensor_emit_one(name, tp) {
+            Ok(o) => {
+                held &= o.held;
+                outs.push(o);
+            }
+            Err(e) => {
+                held = false;
+                outs.push(FnOut {
+                    held: false,
+                    supported: false,
+                    error: Some(e.clone()),
+                    json: json!({
+                        "name": name,
+                        "stratum": "tensor",
+                        "supported": false,
+                        "verified": false,
+                        "gates": 0,
+                        "error": e,
+                    }),
+                    name: name.clone(),
+                    gates: 0,
+                    netlist_sha256: String::new(),
+                    erasure: ErasureStats::default(),
+                });
+            }
+        }
+    }
+    (outs, held)
+}
+
 /// The lowered netlists (with `gates_ir`) for the encrypted stratum.
 /// Unsupported functions are included with `supported: false`; the
 /// caller decides whether that is fatal.
@@ -2158,8 +2487,18 @@ pub(crate) fn netlists(ast: &coyote::ast::Program) -> Vec<Value> {
 }
 
 /// `certify` uses this to add a gate-level claim to the certificate.
-pub(crate) fn gate_claim(ast: &coyote::ast::Program) -> (bool, Value) {
-    let (outs, held) = emit_all(ast);
+/// When a checked program is supplied, tensor `rev fn`s are lowered on
+/// the same claim as the host-stratum functions.
+pub(crate) fn gate_claim_with(
+    ast: &coyote::ast::Program,
+    ck: Option<&Checked>,
+) -> (bool, Value) {
+    let (mut outs, mut held) = emit_all(ast);
+    if let Some(ck) = ck {
+        let (touts, theld) = tensor_emit_all(ck);
+        outs.extend(touts);
+        held &= theld;
+    }
     let functions: Vec<Value> = outs
         .iter()
         .map(|o| {
@@ -2206,6 +2545,11 @@ pub(crate) fn gate_claim(ast: &coyote::ast::Program) -> (bool, Value) {
     )
 }
 
+/// Backwards-compatible entry point: host stratum only.
+pub(crate) fn gate_claim(ast: &coyote::ast::Program) -> (bool, Value) {
+    gate_claim_with(ast, None)
+}
+
 fn parse_file(file: &Path) -> Result<coyote::ast::Program, String> {
     let (_src, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
     // typecheck first: the gate pass assumes the revck discipline has
@@ -2217,11 +2561,12 @@ fn parse_file(file: &Path) -> Result<coyote::ast::Program, String> {
 pub fn run(args: &[String]) -> Result<(), i32> {
     let Some(file) = args.iter().find(|a| !a.starts_with('-')) else {
         eprintln!(
-            "usage: coyote-apple rev_emit <file.cy> [-o netlist.json] [--json] [--verilog f.v]"
+            "usage: coyote-apple rev_emit <file.cy> [-o netlist.json] [--json] [--tensor] [--verilog f.v]"
         );
         return Err(2);
     };
     let json_out = args.iter().any(|a| a == "--json");
+    let tensor = args.iter().any(|a| a == "--tensor");
     let out = args
         .iter()
         .position(|a| a == "-o")
@@ -2240,7 +2585,25 @@ pub fn run(args: &[String]) -> Result<(), i32> {
             return Err(1);
         }
     };
-    let (outs, hard_held) = emit_all(&ast);
+    let ck = if tensor {
+        match coyote::typeck::check_all(&ast) {
+            Ok(ck) => Some(ck),
+            Err(d) => {
+                eprintln!("✗ {d}");
+                return Err(1);
+            }
+        }
+    } else {
+        None
+    };
+    let (outs, hard_held) = if let Some(ck) = &ck {
+        let (mut outs, held) = emit_all(&ast);
+        let (touts, theld) = tensor_emit_all(ck);
+        outs.extend(touts);
+        (outs, held && theld)
+    } else {
+        emit_all(&ast)
+    };
     let supported_count = outs.iter().filter(|o| o.supported).count();
     let held = hard_held && supported_count > 0;
 
@@ -2784,5 +3147,89 @@ mod tests {
         assert_eq!(claim["erasure"]["garbage_bits"], json!(0));
         assert_eq!(claim["erasure"]["landauer_floor_joules"], json!(0.0));
         assert_eq!(claim["erasure"]["temperature_k"], json!(300.0));
+    }
+
+    #[test]
+    fn lowers_tensor_rev_fn_to_cnots_with_zero_garbage() {
+        // a tensor `rev fn` whose body is a sequence of `v ^= <ctx alias>`
+        // lowers to one CNOT column per lane per xor block. 32 bits per
+        // element (the evaluator stores f32), no ancillas, 0 garbage, 0 J,
+        // and the reversed gate list restores every wire.
+        let ast = coyote::parser::parse(
+            r#"
+            rev fn keystream(st: f16[8], k: f16[8], n: f16[8]) -> f16[8] {
+                var v = st;
+                let a = k;
+                let b = n;
+                v ^= a;
+                v ^= b;
+                v ^= a;
+                v
+            }
+            host fn main() -> i64 {
+                let x = zeros(8);
+                let k = onehot(0, 8);
+                let n = onehot(1, 8);
+                let y = keystream(x, k, n);
+                let r = keystream_inv(y, k, n);
+                return argmax(r);
+            }
+            "#,
+        )
+        .expect("parse");
+        let ck = coyote::typeck::check_all(&ast).expect("typecheck");
+        let (held, claim) = gate_claim_with(&ast, Some(&ck));
+        assert!(held, "tensor gate roundtrip should hold");
+        assert_eq!(claim["held"], json!(true));
+        let fns = claim["functions"].as_array().expect("functions");
+        let f = fns
+            .iter()
+            .find(|f| f["name"] == json!("keystream"))
+            .expect("keystream lowered");
+        assert_eq!(f["supported"], json!(true));
+        assert_eq!(f["verified"], json!(true));
+        // 8 lanes × 32 bits × 3 xor blocks = 768 CNOTs, zero ancillas.
+        assert_eq!(f["gates"], json!(8 * 32 * 3));
+        assert_eq!(f["garbage_bits"], json!(0));
+        assert_eq!(f["landauer_floor_joules"], json!(0.0));
+        assert_eq!(claim["erasure"]["garbage_bits"], json!(0));
+        assert_eq!(claim["erasure"]["landauer_floor_joules"], json!(0.0));
+        // the derived inverse must NOT appear as its own netlist entry.
+        assert!(
+            fns.iter().all(|g| g["name"] != json!("keystream_inv")),
+            "inverse should be the reversed gate list, not a separate function"
+        );
+    }
+
+    #[test]
+    fn rejects_tensor_rev_fn_that_is_not_xor_only() {
+        // `v += ...` needs an adder and cannot be lowered to CNOTs; the
+        // pass must surface it as unsupported instead of certifying it.
+        let ast = coyote::parser::parse(
+            r#"
+            rev fn bad(st: f16[8], k: f16[8]) -> f16[8] {
+                var v = st;
+                v += k;
+                v
+            }
+            host fn main() -> i64 {
+                return 0;
+            }
+            "#,
+        )
+        .expect("parse");
+        let ck = match coyote::typeck::check_all(&ast) {
+            Ok(ck) => ck,
+            // if revck already rejects the discipline, that is also a
+            // refusal to lower — either way it must not certify.
+            Err(_) => return,
+        };
+        let (held, claim) = gate_claim_with(&ast, Some(&ck));
+        let fns = claim["functions"].as_array().expect("functions");
+        if let Some(f) = fns.iter().find(|f| f["name"] == json!("bad")) {
+            assert!(!held);
+            assert_eq!(f["supported"], json!(false));
+            assert_eq!(f["verified"], json!(false));
+        }
     }
 }

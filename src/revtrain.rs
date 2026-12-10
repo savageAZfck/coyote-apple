@@ -186,7 +186,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
             coyote::parser::parse_file(Path::new(file)).map_err(|d| d.to_string())?;
         let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
         let (held, chains) = prove(&ast, &ck, steps, only)?;
-        let (gate_held, gate) = crate::rev_emit::gate_claim(&ast);
+        let (gate_held, gate) = crate::rev_emit::gate_claim_with(&ast, Some(&ck));
         let gates = gate["gates"].as_u64().unwrap_or(0);
         let garbage = gate["erasure"]["garbage_bits"].as_u64().unwrap_or(0);
         let landauer = gate["erasure"]["landauer_floor_joules"]

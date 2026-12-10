@@ -2486,6 +2486,13 @@ pub(crate) fn netlists(ast: &coyote::ast::Program) -> Vec<Value> {
     emit_all(ast).0.into_iter().map(|o| o.json).collect()
 }
 
+/// The lowered tensor-stratum netlists (with `gates_ir`) for every
+/// `rev fn` in a checked program. `revscale` runs these gate lists
+/// directly at scale; the shapes are identical to `rev_emit --tensor`.
+pub(crate) fn tensor_netlists(ck: &Checked) -> Vec<Value> {
+    tensor_emit_all(ck).0.into_iter().map(|o| o.json).collect()
+}
+
 /// `certify` uses this to add a gate-level claim to the certificate.
 /// When a checked program is supplied, tensor `rev fn`s are lowered on
 /// the same claim as the host-stratum functions.

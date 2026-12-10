@@ -69,6 +69,7 @@ mod replay;
 mod rev_backend;
 mod rev_emit;
 mod revcheck;
+mod revscale;
 mod revtrain;
 mod run;
 mod serve;
@@ -115,6 +116,8 @@ fn usage() {
     eprintln!("  revcheck <file.cy> [--tol X] [--json]    inversion gate (inv∘f = id)");
     eprintln!("  rev_emit <file.cy> [-o netlist.json]      reversible gate netlist + gate-level roundtrip");
     eprintln!("  revtrain <file.cy> [--steps N] [--fn f]   reversible training chain + exact unlearning proof");
+    eprintln!("  revscale <file.cy> [--lanes N] [--steps N] [--tapes N] [--threads N] [--stream] [--gpu] [--baseline]");
+    eprintln!("                                            tensor rung at scale: bounded memory, streaming digest, parallel tapes");
     eprintln!("  therm    <file.cy> [--json]               @budget contract: garbage bits + Landauer bound");
     eprintln!("  flow     <file.cy> [--json]               noninterference: secret internals stay off public channels");
     eprintln!("  dp       <file.cy> [--json]               graded differential privacy: calibration + composition vs budget");
@@ -200,6 +203,7 @@ fn main() {
         "revcheck" => revcheck::run(&args[2..]),
         "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
         "revtrain" | "rev-train" => revtrain::run(&args[2..]),
+        "revscale" | "rev-scale" => revscale::run(&args[2..]),
         "therm" => therm::run(&args[2..]),
         "flow" => flow::run(&args[2..]),
         "dp" => dp::run(&args[2..]),

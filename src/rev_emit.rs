@@ -38,7 +38,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-use coyote::ast::{AssignOp, BinOp, Decl, DType, Expr, HFn, HTy, Stmt, Target, UnOp};
+use coyote::ast::{sp, AssignOp, BinOp, Decl, DType, Expr, HFn, HTy, Stmt, Target, UnOp};
 use coyote::eval::Evaluator;
 use coyote::typeck::{Checked, TExpr, TProgram, TStmt, Typed};
 use serde_json::{json, Value};
@@ -1990,7 +1990,32 @@ fn emit_fn(
     f: &coyote::ast::HFn,
     structs: &HashMap<String, Vec<(String, HTy)>>,
     fns: &HashMap<String, HFn>,
+    ck: Option<&Checked>,
 ) -> FnOut {
+    if is_tensor_struct_state(f, structs) {
+        return match ck {
+            Some(ck) => tensor_struct_emit(f, structs, ck),
+            None => FnOut {
+                held: true,
+                supported: false,
+                error: Some(
+                    "rev_emit: tensor-struct state requires a checked program (params)"
+                        .to_string(),
+                ),
+                json: json!({
+                    "name": f.name.clone(),
+                    "supported": false,
+                    "verified": null,
+                    "error": "rev_emit: tensor-struct state requires a checked program (params)",
+                    "gates": 0,
+                }),
+                name: f.name.clone(),
+                gates: 0,
+                netlist_sha256: String::new(),
+                erasure: ErasureStats::default(),
+            },
+        };
+    }
     let (net, erasure) = match lower_fn(f, structs, fns) {
         Ok(net) => match verify(&net, f, fns, structs) {
             Ok(stats) => (net, stats),
@@ -2124,7 +2149,10 @@ fn host_rev_fns(ast: &coyote::ast::Program) -> Vec<&coyote::ast::HFn> {
         .collect()
 }
 
-fn emit_all(ast: &coyote::ast::Program) -> (Vec<FnOut>, bool) {
+fn emit_all(
+    ast: &coyote::ast::Program,
+    ck: Option<&Checked>,
+) -> (Vec<FnOut>, bool) {
     let structs = struct_map(ast);
     let rev = host_rev_fns(ast);
     let fns: HashMap<String, HFn> = rev.iter().map(|f| (f.name.clone(), (*f).clone())).collect();
@@ -2143,7 +2171,7 @@ fn emit_all(ast: &coyote::ast::Program) -> (Vec<FnOut>, bool) {
     let mut outs = Vec::new();
     let mut held = true;
     for f in rev {
-        let o = emit_fn(f, &structs, &fns);
+        let o = emit_fn(f, &structs, &fns, ck);
         // unsupported functions are reported but do not falsify the
         // gate claim for the lowerable ones.
         held &= !o.supported || o.held;
@@ -3013,6 +3041,1050 @@ fn i64_apply_op(c: &mut Circuit, dst: &[usize], op: AssignOp, sig: &Sig) -> Resu
     }
 }
 
+// ----- i64 tensor struct-state lowering (rev host composition) -----
+//
+// `rev host fn step(st: Pair) -> Pair` where Pair fields are i64
+// tensors: multi-var state threads on the tensor stratum. Lets may
+// read other state vars (revck's per-var Janus rule), so a whole
+// Verlet step composes inside one rev fn. Lowering mirrors
+// tensor_emit_i64 (same Circuit machinery, same uncompute discipline)
+// over the untyped host AST; unsupported constructs fail closed.
+
+fn i64_load_globals(ck: &Checked) -> Result<HashMap<String, TV>, String> {
+    let mut out: HashMap<String, TV> = HashMap::new();
+    let Some(host) = &ck.host else {
+        return Err("i64 tensor struct pass: no host program in checked input".into());
+    };
+    for (gname, gv, _ty) in &host.globals {
+        let (pname, pdims, src) = match gv {
+            coyote::hostck::GVal::Param { name, ty, src } => {
+                if ty.dt != DType::I64 {
+                    continue;
+                }
+                (name.clone(), ty.dims.clone(), src.clone())
+            }
+            _ => continue,
+        };
+        let Some(src) = src else {
+            return Err(format!(
+                "i64 tensor struct pass: param `{pname}` has no safetensors source to const-fold"
+            ));
+        };
+        let (file, tensor) = src.rsplit_once("::").ok_or_else(|| {
+            format!("i64 tensor struct pass: param source {src:?} is not file::tensor")
+        })?;
+        let buf = std::fs::read(file)
+            .map_err(|e| format!("i64 tensor struct pass: reading {file}: {e}"))?;
+        if buf.len() < 8 {
+            return Err(format!("i64 tensor struct pass: {file} too short"));
+        }
+        let hlen = u64::from_le_bytes(buf[..8].try_into().unwrap()) as usize;
+        if 8 + hlen > buf.len() {
+            return Err(format!("i64 tensor struct pass: {file} header overruns"));
+        }
+        let header: Value = serde_json::from_slice(&buf[8..8 + hlen])
+            .map_err(|e| format!("i64 tensor struct pass: {file} bad JSON: {e}"))?;
+        let entry = header
+            .get(tensor)
+            .ok_or_else(|| format!("i64 tensor struct pass: {file} has no tensor `{tensor}`"))?;
+        if entry.get("dtype").and_then(|v| v.as_str()) != Some("I64") {
+            return Err(format!("i64 tensor struct pass: {file}::{tensor} is not I64"));
+        }
+        let offs = entry
+            .get("data_offsets")
+            .and_then(|v| v.as_array())
+            .ok_or_else(|| format!("i64 tensor struct pass: {file}::{tensor} lacks data_offsets"))?;
+        let base = 8 + hlen;
+        let (s, e) = (
+            base + offs.first().and_then(|v| v.as_u64()).unwrap_or(u64::MAX) as usize,
+            base + offs.get(1).and_then(|v| v.as_u64()).unwrap_or(0) as usize,
+        );
+        if e < s || e > buf.len() || (e - s) % 8 != 0 {
+            return Err(format!("i64 tensor struct pass: {file}::{tensor} bad data_offsets"));
+        }
+        let mut vals: Vec<i64> = Vec::with_capacity((e - s) / 8);
+        for i in (s..e).step_by(8) {
+            vals.push(i64::from_le_bytes(buf[i..i + 8].try_into().unwrap()));
+        }
+        let want: usize = pdims.iter().copied().product::<i64>().max(0) as usize;
+        if vals.len() != want {
+            return Err(format!(
+                "i64 tensor struct pass: {file}::{tensor} holds {} values, param `{pname}` wants {want}",
+                vals.len()
+            ));
+        }
+        let file_shape: Vec<i64> = entry
+            .get("shape")
+            .and_then(|v| v.as_array())
+            .map(|a| a.iter().filter_map(|x| x.as_i64()).collect())
+            .unwrap_or_default();
+        if pdims.len() == 2 {
+            let (k, n) = (pdims[0] as usize, pdims[1] as usize);
+            if file_shape != vec![n as i64, k as i64] {
+                return Err(format!(
+                    "i64 tensor struct pass: {file}::{tensor} shape {file_shape:?} is not the [N,K] storage of declared {pdims:?} for param `{pname}`"
+                ));
+            }
+            let mut t: Vec<i64> = vec![0; vals.len()];
+            for kk in 0..k {
+                for nn in 0..n {
+                    t[kk * n + nn] = vals[nn * k + kk];
+                }
+            }
+            out.insert(pname, TV::C { vals: t, dims: pdims });
+        } else {
+            if file_shape != pdims {
+                return Err(format!(
+                    "i64 tensor struct pass: {file}::{tensor} shape {file_shape:?} != declared {pdims:?}"
+                ));
+            }
+            out.insert(pname, TV::C { vals, dims: pdims });
+        }
+        let _ = gname;
+    }
+    Ok(out)
+}
+
+fn ast_dims(e: &Expr, env: &HashMap<String, TV>) -> Result<Vec<i64>, String> {
+    match e {
+        Expr::Ident(n) => match env.get(n) {
+            Some(TV::W { dims, .. }) | Some(TV::C { dims, .. }) => Ok(dims.clone()),
+            None => Err(format!("i64 tensor struct pass: unbound name `{n}`")),
+        },
+        Expr::Int(_) => Ok(vec![]),
+        Expr::Bin(op, a, b) => match op {
+            BinOp::MatMul => {
+                let da = ast_dims(&a.v, env)?;
+                let db = ast_dims(&b.v, env)?;
+                if da.len() < 2 || db.len() < 2 {
+                    return Err("i64 tensor struct pass: matmul needs rank>=2".into());
+                }
+                let mut d = da[..da.len() - 1].to_vec();
+                d.push(db[db.len() - 1]);
+                Ok(d)
+            }
+            _ => {
+                let da = ast_dims(&a.v, env)?;
+                if da.is_empty() {
+                    ast_dims(&b.v, env)
+                } else {
+                    Ok(da)
+                }
+            }
+        },
+        Expr::Call(name, args, _) if name == "shl" || name == "shr" => {
+            ast_dims(&args[0].v, env)
+        }
+        Expr::Unary(UnOp::Neg, a) => ast_dims(&a.v, env),
+        other => Err(format!(
+            "i64 tensor struct pass: {other:?} is outside the lowering class"
+        )),
+    }
+}
+
+fn i64_eval_elem_ast(
+    c: &mut Circuit,
+    env: &HashMap<String, TV>,
+    e: &Expr,
+    idx: usize,
+) -> Result<(Sig, Vec<i64>, usize), String> {
+    let mark = c.gates.len();
+    match e {
+        Expr::Ident(n) => {
+            let tv = env
+                .get(n)
+                .ok_or_else(|| format!("i64 tensor struct pass: unbound name `{n}`"))?;
+            match tv {
+                TV::C { vals, dims } => {
+                    let v = if vals.len() == 1 {
+                        vals[0]
+                    } else {
+                        *vals.get(idx).ok_or_else(|| {
+                            format!("i64 tensor struct pass: const `{n}` index {idx} out of range")
+                        })?
+                    };
+                    Ok((Sig::C(v as u64), dims.clone(), mark))
+                }
+                TV::W { wires, dims } => {
+                    let elems = wires.len() / BITS;
+                    let ei = if elems == 1 { 0 } else { idx };
+                    if ei >= elems {
+                        return Err(format!(
+                            "i64 tensor struct pass: tensor `{n}` element {idx} out of range"
+                        ));
+                    }
+                    Ok((
+                        Sig::W(wires[ei * BITS..(ei + 1) * BITS].to_vec()),
+                        dims.clone(),
+                        mark,
+                    ))
+                }
+            }
+        }
+        Expr::Int(n) => Ok((Sig::C(*n as u64), vec![], mark)),
+        Expr::Unary(UnOp::Neg, a) => {
+            let (sa, dims, ma) = i64_eval_elem_ast(c, env, &a.v, idx)?;
+            let out = c.block();
+            i64_copy_sig(c, &sa, &out);
+            let mid = c.gates.len();
+            c.not_block(&out);
+            c.add_sig_into(&out, &Sig::C(1))?;
+            c.uncompute_range(ma, mid);
+            Ok((Sig::W(out), dims, mark))
+        }
+        Expr::Bin(op, a, b) => {
+            match op {
+                BinOp::Add | BinOp::Sub | BinOp::And | BinOp::Or => {
+                    let (sa, da, ma) = i64_eval_elem_ast(c, env, &a.v, idx)?;
+                    let (sb, db, mb) = i64_eval_elem_ast(c, env, &b.v, idx)?;
+                    let mid = c.gates.len();
+                    let dims = if da.is_empty() { db.clone() } else { da.clone() };
+                    let out_sig = match (&sa, &sb) {
+                        (Sig::C(x), Sig::C(y)) => Sig::C(match op {
+                            BinOp::Add => x.wrapping_add(*y),
+                            BinOp::Sub => x.wrapping_sub(*y),
+                            BinOp::And => x & y,
+                            _ => x | y,
+                        }),
+                        _ => {
+                            let out = c.block();
+                            match op {
+                                BinOp::Add => {
+                                    i64_copy_sig(c, &sa, &out);
+                                    c.add_sig_into(&out, &sb)?;
+                                }
+                                BinOp::Sub => {
+                                    i64_copy_sig(c, &sa, &out);
+                                    c.sub_sig_into(&out, &sb)?;
+                                }
+                                BinOp::And => {
+                                    for i in 0..BITS {
+                                        c.toffoli_bit(sa.bit(i), sb.bit(i), Bit::W(out[i]))?;
+                                    }
+                                }
+                                _ => {
+                                    for i in 0..BITS {
+                                        let t = c.fresh();
+                                        c.toffoli_bit(sa.bit(i), sb.bit(i), Bit::W(t))?;
+                                        i64_copy_bit(c, sa.bit(i), out[i]);
+                                        i64_copy_bit(c, sb.bit(i), out[i]);
+                                        i64_copy_bit(c, Bit::W(t), out[i]);
+                                        c.toffoli_bit(sa.bit(i), sb.bit(i), Bit::W(t))?;
+                                    }
+                                }
+                            }
+                            Sig::W(out)
+                        }
+                    };
+                    c.uncompute_range(mb, mid);
+                    c.uncompute_range(ma, mb);
+                    Ok((out_sig, dims, mark))
+                }
+                BinOp::Mul => {
+                    let (sa, da, ma) = i64_eval_elem_ast(c, env, &a.v, idx)?;
+                    let (sb, db, mb) = i64_eval_elem_ast(c, env, &b.v, idx)?;
+                    let mid = c.gates.len();
+                    let dims = if da.is_empty() { db.clone() } else { da.clone() };
+                    let out_sig = match (&sa, &sb) {
+                        (Sig::C(x), Sig::C(y)) => Sig::C(x.wrapping_mul(*y)),
+                        (Sig::C(x), _) => Sig::W(i64_mul_const(c, &sb, *x as i64)?),
+                        (_, Sig::C(y)) => Sig::W(i64_mul_const(c, &sa, *y as i64)?),
+                        _ => {
+                            return Err(
+                                "i64 tensor struct pass: elementwise Mul of two non-const operands is outside the lowering class"
+                                    .into(),
+                            )
+                        }
+                    };
+                    c.uncompute_range(mb, mid);
+                    c.uncompute_range(ma, mb);
+                    Ok((out_sig, dims, mark))
+                }
+                BinOp::Div => {
+                    let (sa, da, ma) = i64_eval_elem_ast(c, env, &a.v, idx)?;
+                    let (sb, _db, mb) = i64_eval_elem_ast(c, env, &b.v, idx)?;
+                    let mid = c.gates.len();
+                    let out_sig = match &sb {
+                        Sig::C(d) => {
+                            let d = *d as i64;
+                            if d <= 0 || !(d as u64).is_power_of_two() {
+                                return Err(format!(
+                                    "i64 tensor struct pass: Div by {d} is outside the lowering class (power-of-two divisors only)"
+                                ));
+                            }
+                            let s = d.trailing_zeros() as usize;
+                            let out = c.block();
+                            for i in 0..BITS {
+                                i64_copy_bit(c, sa.bit((i + s).min(BITS - 1)), out[i]);
+                            }
+                            Sig::W(out)
+                        }
+                        _ => {
+                            return Err(
+                                "i64 tensor struct pass: Div divisor must be a constant".into()
+                            )
+                        }
+                    };
+                    c.uncompute_range(mb, mid);
+                    c.uncompute_range(ma, mb);
+                    Ok((out_sig, da, mark))
+                }
+                BinOp::MatMul => Err(
+                    "i64 tensor struct pass: matmul must be a whole-tensor let/assign RHS".into(),
+                ),
+                other => Err(format!(
+                    "i64 tensor struct pass: operator {other:?} is outside the lowering class"
+                )),
+            }
+        }
+        Expr::Call(name, args, named) => {
+            if !named.is_empty() || args.len() != 2 {
+                return Err(format!(
+                    "i64 tensor struct pass: call `{name}` is outside the lowering class"
+                ));
+            }
+            let (sx, dx, mx) = i64_eval_elem_ast(c, env, &args[0].v, idx)?;
+            let (ss, _ds, ms) = i64_eval_elem_ast(c, env, &args[1].v, idx)?;
+            let mid = c.gates.len();
+            let amt = match &ss {
+                Sig::C(v) => *v as i64,
+                _ => {
+                    return Err(format!(
+                        "i64 tensor struct pass: `{name}` amount must be a constant"
+                    ))
+                }
+            };
+            if !(0..64).contains(&amt) {
+                return Err(format!(
+                    "i64 tensor struct pass: `{name}` amount {amt} outside 0..64"
+                ));
+            }
+            let s = amt as usize;
+            let out = c.block();
+            match name.as_str() {
+                "shl" => {
+                    for i in s..BITS {
+                        i64_copy_bit(c, sx.bit(i - s), out[i]);
+                    }
+                }
+                "shr" => {
+                    for i in 0..BITS - s {
+                        i64_copy_bit(c, sx.bit(i + s), out[i]);
+                    }
+                }
+                other => {
+                    return Err(format!(
+                        "i64 tensor struct pass: call `{other}` is outside the lowering class"
+                    ))
+                }
+            }
+            c.uncompute_range(ms, mid);
+            c.uncompute_range(mx, ms);
+            Ok((Sig::W(out), dx, mark))
+        }
+        other => Err(format!(
+            "i64 tensor struct pass: {other:?} is outside the lowering class"
+        )),
+    }
+}
+
+/// Materialize matmul subexpressions into fresh env entries so the
+/// elementwise evaluator only ever sees plain tensor names there.
+/// Returns the rewritten expression; temp blocks are recorded in
+/// `temps` with their production ranges for later uncomputation.
+fn i64_hoist_matmuls(
+    c: &mut Circuit,
+    env: &mut HashMap<String, TV>,
+    e: &Expr,
+    counter: &mut usize,
+    temps: &mut Vec<(usize, usize)>,
+) -> Result<Expr, String> {
+    match e {
+        Expr::Bin(BinOp::MatMul, _, _) => {
+            let mark = c.gates.len();
+            let tv = i64_compute_tensor_ast(c, env, e)?;
+            let end = c.gates.len();
+            *counter += 1;
+            let name = format!("__mm{}", counter);
+            temps.push((mark, end));
+            env.insert(name.clone(), tv);
+            Ok(Expr::Ident(name))
+        }
+        Expr::Bin(op, a, b) => Ok(Expr::Bin(
+            *op,
+            Box::new(sp(i64_hoist_matmuls(c, env, &a.v, counter, temps)?, a.line, a.col)),
+            Box::new(sp(i64_hoist_matmuls(c, env, &b.v, counter, temps)?, b.line, b.col)),
+        )),
+        Expr::Call(name, args, named) => {
+            let mut na = Vec::with_capacity(args.len());
+            for a in args {
+                na.push(sp(
+                    i64_hoist_matmuls(c, env, &a.v, counter, temps)?,
+                    a.line,
+                    a.col,
+                ));
+            }
+            Ok(Expr::Call(name.clone(), na, named.clone()))
+        }
+        Expr::Unary(op, a) => Ok(Expr::Unary(
+            *op,
+            Box::new(sp(i64_hoist_matmuls(c, env, &a.v, counter, temps)?, a.line, a.col)),
+        )),
+        other => Ok(other.clone()),
+    }
+}
+
+fn i64_compute_tensor_ast(
+    c: &mut Circuit,
+    env: &HashMap<String, TV>,
+    e: &Expr,
+) -> Result<TV, String> {
+    if let Expr::Bin(BinOp::MatMul, a, b) = e {
+        let (m, k, mat) = match &a.v {
+            Expr::Ident(n) => match env.get(n) {
+                Some(TV::C { vals, dims }) if dims.len() == 2 => {
+                    (dims[0] as usize, dims[1] as usize, vals.clone())
+                }
+                _ => {
+                    return Err(format!(
+                        "i64 tensor struct pass: matmul lhs `{n}` must be a frozen param matrix"
+                    ))
+                }
+            },
+            _ => {
+                return Err(
+                    "i64 tensor struct pass: matmul lhs must be a frozen param tensor".into(),
+                )
+            }
+        };
+        let rhs_tv = match &b.v {
+            Expr::Ident(n) => env
+                .get(n)
+                .ok_or_else(|| "i64 tensor struct pass: unbound matmul rhs".to_string())?
+                .clone(),
+            _ => i64_compute_tensor_ast(c, env, &b.v)?,
+        };
+        let (bdims, bwires, bconsts): (Vec<i64>, Option<Vec<usize>>, Option<Vec<i64>>) =
+            match &rhs_tv {
+                TV::W { wires, dims } => (dims.clone(), Some(wires.clone()), None),
+                TV::C { vals, dims } => (dims.clone(), None, Some(vals.clone())),
+            };
+        if bdims.len() != 2 || bdims[0] as usize != k {
+            return Err(format!(
+                "i64 tensor struct pass: matmul rhs dims {bdims:?} do not contract K={k}"
+            ));
+        }
+        let nn = bdims[1] as usize;
+        if let Some(bv) = &bconsts {
+            let mut out: Vec<i64> = Vec::with_capacity(m * nn);
+            for i in 0..m {
+                for j in 0..nn {
+                    let mut acc: i64 = 0;
+                    for kk in 0..k {
+                        acc = acc
+                            .checked_add(
+                                mat[i * k + kk]
+                                    .checked_mul(bv[kk * nn + j])
+                                    .ok_or("i64 tensor struct pass: const matmul overflow")?,
+                            )
+                            .ok_or("i64 tensor struct pass: const matmul overflow")?;
+                    }
+                    out.push(acc);
+                }
+            }
+            return Ok(TV::C {
+                vals: out,
+                dims: vec![m as i64, nn as i64],
+            });
+        }
+        let bwires = bwires.unwrap();
+        let mut out_wires: Vec<usize> = Vec::with_capacity(m * nn * BITS);
+        for i in 0..m {
+            for j in 0..nn {
+                let acc = c.block();
+                for kk in 0..k {
+                    let coef = mat[i * k + kk];
+                    if coef == 0 {
+                        continue;
+                    }
+                    let src =
+                        Sig::W(bwires[(kk * nn + j) * BITS..(kk * nn + j + 1) * BITS].to_vec());
+                    let mark = c.gates.len();
+                    let term = i64_mul_const(c, &src, coef)?;
+                    let add_start = c.gates.len();
+                    c.add_sig_into(&acc, &Sig::W(term))?;
+                    c.uncompute_range(mark, add_start);
+                }
+                out_wires.extend(acc);
+            }
+        }
+        return Ok(TV::W {
+            wires: out_wires,
+            dims: vec![m as i64, nn as i64],
+        });
+    }
+    // Elementwise path: materialize any nested matmuls into temp
+    // tensors first, evaluate per element, then uncompute the temps.
+    let mut env2 = env.clone();
+    let mut temps: Vec<(usize, usize)> = Vec::new();
+    let mut counter = 0usize;
+    let e2 = i64_hoist_matmuls(c, &mut env2, e, &mut counter, &mut temps)?;
+    let dims = ast_dims(&e2, &env2)?;
+    let numel: usize = dims.iter().copied().product::<i64>().max(1) as usize;
+    let mut out: Vec<usize> = Vec::with_capacity(numel * BITS);
+    for _ in 0..numel * BITS {
+        out.push(c.fresh());
+    }
+    for idx in 0..numel {
+        let (sig, _d, mark) = i64_eval_elem_ast(c, &env2, &e2, idx)?;
+        let copy_start = c.gates.len();
+        i64_copy_sig(c, &sig, &out[idx * BITS..(idx + 1) * BITS]);
+        c.uncompute_range(mark, copy_start);
+    }
+    for (m, en) in temps.iter().rev() {
+        c.uncompute_range(*m, *en);
+    }
+    Ok(TV::W { wires: out, dims })
+}
+
+fn tensor_struct_emit(
+    f: &coyote::ast::HFn,
+    structs: &HashMap<String, Vec<(String, HTy)>>,
+    ck: &Checked,
+) -> FnOut {
+    let fail = |e: String| FnOut {
+        held: true,
+        supported: false,
+        error: Some(e.clone()),
+        json: json!({
+            "name": f.name.clone(),
+            "supported": false,
+            "verified": null,
+            "error": e,
+            "gates": 0,
+        }),
+        name: f.name.clone(),
+        gates: 0,
+        netlist_sha256: String::new(),
+        erasure: ErasureStats::default(),
+    };
+    let run = |f: &coyote::ast::HFn,
+               structs: &HashMap<String, Vec<(String, HTy)>>,
+               ck: &Checked|
+     -> Result<FnOut, String> {
+        let host = ck
+            .host
+            .as_ref()
+            .ok_or_else(|| "i64 tensor struct pass: no host program".to_string())?;
+        let (state_arg, sname) = match &f.args[0].1.v {
+            HTy::Struct(s) => (f.args[0].0.v.clone(), s.clone()),
+            other => {
+                return Err(format!(
+                    "i64 tensor struct pass: state arg is not a struct ({other:?})"
+                ))
+            }
+        };
+        let fields = structs
+            .get(&sname)
+            .ok_or_else(|| format!("i64 tensor struct pass: unknown struct `{sname}`"))?
+            .clone();
+        let field_dims = |fty: &HTy| -> Result<Vec<i64>, String> {
+            match fty {
+                HTy::I64 => Ok(vec![]),
+                HTy::Tensor(ty) if ty.dt == DType::I64 => {
+                    let mut dims = Vec::new();
+                    for d in &ty.dims {
+                        match d {
+                            coyote::ast::Dim::Lit(n) => dims.push(*n),
+                            _ => {
+                                return Err(
+                                    "i64 tensor struct pass: generic dims unsupported".into()
+                                )
+                            }
+                        }
+                    }
+                    Ok(dims)
+                }
+                other => Err(format!(
+                    "i64 tensor struct pass: field type {other:?} unsupported (i64/tensor only)"
+                )),
+            }
+        };
+        let params = i64_load_globals(ck)?;
+
+        let mut c = Circuit::new();
+        let mut env: HashMap<String, TV> = HashMap::new();
+        for (pn, tv) in &params {
+            env.insert(pn.clone(), tv.clone());
+        }
+        // Wire blocks: state fields first (in decl order), then ctx args.
+        let mut inputs: Vec<(String, Vec<usize>)> = Vec::new();
+        let mut field_blocks: HashMap<String, Vec<usize>> = HashMap::new();
+        let mut alloc = |c: &mut Circuit, elems: usize| -> Vec<usize> {
+            let mut w = Vec::with_capacity(elems * BITS);
+            for _ in 0..elems * BITS {
+                w.push(c.fresh());
+            }
+            w
+        };
+        for (fname, fty) in &fields {
+            let dims = field_dims(fty)?;
+            let elems: usize = dims.iter().copied().product::<i64>().max(1) as usize;
+            let wires = alloc(&mut c, elems);
+            let key = format!("{state_arg}.{fname}");
+            inputs.push((key.clone(), wires.clone()));
+            field_blocks.insert(fname.clone(), wires.clone());
+            env.insert(
+                key,
+                TV::W {
+                    wires,
+                    dims: dims.clone(),
+                },
+            );
+            let _ = dims;
+        }
+        for (an, aty) in f.args.iter().skip(1) {
+            let dims = field_dims(&aty.v)?;
+            let elems: usize = dims.iter().copied().product::<i64>().max(1) as usize;
+            let wires = alloc(&mut c, elems);
+            inputs.push((an.v.clone(), wires.clone()));
+            env.insert(
+                an.v.clone(),
+                TV::W {
+                    wires,
+                    dims,
+                },
+            );
+        }
+        let io_wires: usize = inputs.iter().map(|(_, w)| w.len()).sum();
+
+        let mut state_vars: HashMap<String, String> = HashMap::new(); // var -> field
+        let mut let_stack: Vec<LetRec> = Vec::new();
+        let mut outputs: Vec<(String, Vec<usize>)> = Vec::new();
+        let mut saw_return = false;
+        for stmt in &f.body {
+            match &stmt.v {
+                Stmt::Let {
+                    name,
+                    mutable,
+                    expr,
+                    ..
+                } => {
+                    let seeded = if *mutable {
+                        match &expr.v {
+                            Expr::Field(base, fname)
+                                if matches!(&base.v, Expr::Ident(s) if *s == state_arg) =>
+                            {
+                                Some(fname.v.clone())
+                            }
+                            _ => None,
+                        }
+                    } else {
+                        None
+                    };
+                    if let Some(fname) = seeded {
+                        let tv = env
+                            .get(&format!("{state_arg}.{fname}"))
+                            .ok_or_else(|| {
+                                format!(
+                                    "i64 tensor struct pass: `{}` has no field `{fname}`",
+                                    state_arg
+                                )
+                            })?
+                            .clone();
+                        env.insert(name.v.clone(), tv);
+                        state_vars.insert(name.v.clone(), fname);
+                    } else if *mutable {
+                        return Err(format!(
+                            "i64 tensor struct pass: state var `{}` must seed from a state field",
+                            name.v
+                        ));
+                    } else if let Expr::Ident(src) = &expr.v {
+                        let tv = env.get(src).ok_or_else(|| {
+                            format!("i64 tensor struct pass: let `{}` reads unbound `{src}`", name.v)
+                        })?.clone();
+                        env.insert(name.v.clone(), tv);
+                    } else {
+                        let mark = c.gates.len();
+                        let tv = i64_compute_tensor_ast(&mut c, &env, &expr.v)?;
+                        let end = c.gates.len();
+                        if let TV::W { wires, .. } = &tv {
+                            let_stack.push(LetRec {
+                                block: wires.clone(),
+                                mark,
+                                end,
+                            });
+                        }
+                        env.insert(name.v.clone(), tv);
+                    }
+                }
+                Stmt::Assign { name, op, expr } => {
+                    let Some(fname) = state_vars.get(&name.v).cloned() else {
+                        return Err(format!(
+                            "i64 tensor struct pass: update targets `{}` — not a state var",
+                            name.v
+                        ));
+                    };
+                    let block = field_blocks
+                        .get(&fname)
+                        .ok_or_else(|| "i64 tensor struct pass: state field wires missing".to_string())?
+                        .clone();
+                    let nelems = block.len() / BITS;
+                    match &expr.v {
+                        Expr::Bin(BinOp::MatMul, _, _) => {
+                            let mark = c.gates.len();
+                            let tv = i64_compute_tensor_ast(&mut c, &env, &expr.v)?;
+                            let tvw = match &tv {
+                                TV::W { wires, .. } => wires.clone(),
+                                TV::C { .. } => {
+                                    return Err(
+                                        "i64 tensor struct pass: const matmul cannot update state".into()
+                                    )
+                                }
+                            };
+                            let apply_start = c.gates.len();
+                            for idx in 0..nelems {
+                                let dst: Vec<usize> =
+                                    block[idx * BITS..(idx + 1) * BITS].to_vec();
+                                let sig = Sig::W(tvw[idx * BITS..(idx + 1) * BITS].to_vec());
+                                i64_apply_op(&mut c, &dst, *op, &sig)?;
+                            }
+                            c.uncompute_range(mark, apply_start);
+                        }
+                        _ => {
+                            for idx in 0..nelems {
+                                let (sig, _d, mark) =
+                                    i64_eval_elem_ast(&mut c, &env, &expr.v, idx)?;
+                                let apply_start = c.gates.len();
+                                let dst: Vec<usize> =
+                                    block[idx * BITS..(idx + 1) * BITS].to_vec();
+                                i64_apply_op(&mut c, &dst, *op, &sig)?;
+                                c.uncompute_range(mark, apply_start);
+                            }
+                        }
+                    }
+                }
+                Stmt::Return(Some(e)) => {
+                    saw_return = true;
+                    match &e.v {
+                        Expr::StructLit(_, rfields) => {
+                            for (fname, fe) in rfields {
+                                match &fe.v {
+                                    Expr::Ident(var) => {
+                                        let tv = env.get(var).ok_or_else(|| {
+                                            format!(
+                                                "i64 tensor struct pass: return field `{}` reads unbound `{var}`",
+                                                fname.v
+                                            )
+                                        })?;
+                                        match tv {
+                                            TV::W { wires, .. } => outputs
+                                                .push((format!("ret.{}", fname.v), wires.clone())),
+                                            TV::C { .. } => {
+                                                return Err(format!(
+                                                    "i64 tensor struct pass: return field `{}` is const, not a state var",
+                                                    fname.v
+                                                ))
+                                            }
+                                        }
+                                    }
+                                    _ => {
+                                        return Err(format!(
+                                            "i64 tensor struct pass: return field `{}` is not a plain state var",
+                                            fname.v
+                                        ))
+                                    }
+                                }
+                            }
+                        }
+                        _ => {
+                            return Err(
+                                "i64 tensor struct pass: return must pack the state struct".into(),
+                            )
+                        }
+                    }
+                }
+                other => {
+                    return Err(format!(
+                        "i64 tensor struct pass: unsupported statement {other:?}"
+                    ))
+                }
+            }
+        }
+        if !saw_return {
+            return Err("i64 tensor struct pass: no struct return found".into());
+        }
+
+        let state_blocks: Vec<(String, Vec<usize>)> = fields
+            .iter()
+            .map(|(fname, _)| (fname.clone(), field_blocks[fname].clone()))
+            .collect();
+        let mut observable: HashSet<usize> = HashSet::new();
+        for (_, b) in inputs.iter().chain(state_blocks.iter()).chain(outputs.iter()) {
+            observable.extend(b.iter().copied());
+        }
+        for r in let_stack.into_iter().rev() {
+            if r.block.iter().any(|w| observable.contains(w)) {
+                continue;
+            }
+            c.uncompute_range(r.mark, r.end);
+        }
+
+        // Verify against the VM: sample small ints, run forward through
+        // the host VM, compare gate-simulated state lanes bit-exactly,
+        // and require a clean reverse restoration with zero garbage.
+        let si = host
+            .structs
+            .iter()
+            .position(|(n, _)| *n == sname)
+            .ok_or_else(|| format!("i64 tensor struct pass: struct `{sname}` not in host program"))?;
+        let mut vm = coyote::vm::Vm::new(host, Vec::new(), "rev_emit_struct")
+            .map_err(|e| format!("i64 tensor struct pass: vm build: {e}"))?;
+        let mut garbage_max = 0usize;
+        for seed in 0..ROUNDS {
+            let mut sample: HashMap<String, Vec<i64>> = HashMap::new();
+            let mut scalar_samples: HashMap<String, i64> = HashMap::new();
+            let mut counter = 0u64;
+            let synth = |counter: &mut u64| -> i64 {
+                *counter += 1;
+                (mix((seed as u64) + 1, *counter) % 8193) as i64 - 4096
+            };
+            for (fname, _fty) in &fields {
+                let elems = field_blocks[fname].len() / BITS;
+                let vals: Vec<i64> = (0..elems).map(|_| synth(&mut counter)).collect();
+                sample.insert(fname.clone(), vals);
+            }
+            for (an, _aty) in f.args.iter().skip(1) {
+                scalar_samples.insert(an.v.clone(), synth(&mut counter));
+            }
+            // Build sampled args for the VM.
+            let mut vm_args: Vec<coyote::vm::Val> = Vec::new();
+            let mut field_vals: Vec<coyote::vm::Val> = Vec::new();
+            for (fname, fty) in &fields {
+                let dims = field_dims(fty)?;
+                let vals = &sample[fname];
+                let lanes: Vec<f32> = vals.iter().map(|&v| v as f32).collect();
+                field_vals.push(vm.alloc_tensor_dt(
+                    coyote::typeck::CTy {
+                        dt: DType::I64,
+                        dims,
+                    },
+                    lanes,
+                ));
+            }
+            vm_args.push(coyote::vm::Val::St(
+                si as u32,
+                std::rc::Rc::new(std::cell::RefCell::new(field_vals)),
+            ));
+            for (an, aty) in f.args.iter().skip(1) {
+                match &aty.v {
+                    HTy::I64 => {
+                        vm_args.push(coyote::vm::Val::I(scalar_samples[&an.v]));
+                    }
+                    HTy::Tensor(ty) => {
+                        let dims = field_dims(&aty.v)?;
+                        let elems: usize =
+                            dims.iter().copied().product::<i64>().max(1) as usize;
+                        let lanes: Vec<f32> =
+                            (0..elems).map(|_| synth(&mut counter) as f32).collect();
+                        vm_args.push(vm.alloc_tensor_dt(
+                            coyote::typeck::CTy {
+                                dt: DType::I64,
+                                dims,
+                            },
+                            lanes,
+                        ));
+                        let _ = ty;
+                    }
+                    other => {
+                        return Err(format!(
+                            "i64 tensor struct pass: ctx arg `{}` type {other:?} unsupported",
+                            an.v
+                        ))
+                    }
+                }
+            }
+            let out = vm
+                .call_fn(&f.name, vm_args)
+                .map_err(|e| format!("i64 tensor struct pass: vm forward: {e}"))?;
+            let out_fields = match &out {
+                coyote::vm::Val::St(_, fields) => fields.borrow().clone(),
+                _ => return Err("i64 tensor struct pass: vm output is not a struct".into()),
+            };
+
+            // Seed wires from the same samples and simulate.
+            let mut w = vec![false; c.n_wires];
+            for (fname, block) in &field_blocks {
+                for (i, &v) in sample[fname].iter().enumerate() {
+                    let bits = v as u64;
+                    for b in 0..BITS {
+                        w[block[i * BITS + b]] = ((bits >> b) & 1) != 0;
+                    }
+                }
+            }
+            for (an, block) in inputs.iter().skip(fields.len()) {
+                let v = scalar_samples.get(an).copied().unwrap_or(0) as u64;
+                for b in 0..BITS {
+                    if b < block.len() {
+                        w[block[b]] = ((v >> b) & 1) != 0;
+                    }
+                }
+            }
+            let seed_state = w.clone();
+            for g in &c.gates {
+                g.apply(&mut w);
+            }
+            let mut back = w.clone();
+            for g in c.gates.iter().rev() {
+                g.apply(&mut back);
+            }
+            if back != seed_state {
+                return Err(format!(
+                    "i64 tensor struct pass: reverse gate list did not restore the wire state in `{}` (round {seed})",
+                    f.name
+                ));
+            }
+            // Compare each field block against the VM output lanes.
+            for (fi, (fname, _fty)) in fields.iter().enumerate() {
+                let block = &field_blocks[fname];
+                let ov = &out_fields[fi];
+                let lanes = match ov {
+                    coyote::vm::Val::T(h) => vm
+                        .tensor_slice(*h)
+                        .ok_or_else(|| "i64 tensor struct pass: bad output tensor".to_string())?
+                        .to_vec(),
+                    coyote::vm::Val::I(v) => vec![*v as f32],
+                    _ => {
+                        return Err(format!(
+                            "i64 tensor struct pass: output field `{fname}` is not a tensor/scalar"
+                        ))
+                    }
+                };
+                for (i, &want_f) in lanes.iter().enumerate() {
+                    if want_f.fract() != 0.0 {
+                        return Err(format!(
+                            "i64 tensor struct pass: vm lane non-integral in `{fname}`"
+                        ));
+                    }
+                    let mut got: u64 = 0;
+                    for b in 0..BITS {
+                        if w[block[i * BITS + b]] {
+                            got |= 1u64 << b;
+                        }
+                    }
+                    if got as i64 != want_f as i64 {
+                        return Err(format!(
+                            "i64 tensor struct pass: netlist mismatch field `{fname}` lane {i} round {seed} in `{}`: gate={} eval={}",
+                            f.name,
+                            got as i64,
+                            want_f as i64
+                        ));
+                    }
+                }
+            }
+            let garbage = w
+                .iter()
+                .enumerate()
+                .filter(|(i, bit)| **bit && !observable.contains(i))
+                .count();
+            garbage_max = garbage_max.max(garbage);
+            if garbage_max > 0 {
+                return Err(format!(
+                    "i64 tensor struct pass: `{}` leaves {garbage_max} garbage wires at forward exit",
+                    f.name
+                ));
+            }
+        }
+
+        let gates_json: Vec<Value> = c.gates.iter().map(|g| g.json()).collect();
+        let netlist_sha256 =
+            coyote::lower::sha256_hex(serde_json::to_string(&gates_json).unwrap().as_bytes());
+        let (n_not, n_cnot, n_tof) = gate_counts(&c);
+        let erasure = ErasureStats {
+            wires: c.n_wires,
+            input_bits: io_wires,
+            ancilla_bits: c.n_wires.saturating_sub(io_wires),
+            garbage_bits_max: garbage_max,
+            garbage_bits_avg: garbage_max as f64,
+            ancilla_sets_avg: 0.0,
+            ancilla_clears_avg: 0.0,
+            ancilla_sets_max: 0,
+            ancilla_clears_max: 0,
+            landauer_floor_joules: 0.0,
+        };
+        let io_json: Vec<Value> = inputs
+            .iter()
+            .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS, "lanes": b.len() / BITS}))
+            .collect();
+        let state_json: Vec<Value> = state_blocks
+            .iter()
+            .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS, "lanes": b.len() / BITS}))
+            .collect();
+        Ok(FnOut {
+            held: true,
+            supported: true,
+            error: None,
+            json: json!({
+                "name": f.name.clone(),
+                "supported": true,
+                "stratum": "tensor",
+                "dtype": "i64",
+                "inputs": io_json,
+                "state": state_json,
+                "outputs": state_json,
+                "wires": c.n_wires,
+                "ancilla": c.n_wires.saturating_sub(io_wires),
+                "bits_per_elem": BITS,
+                "gates": gates_json.len(),
+                "gate_counts": {"not": n_not, "cnot": n_cnot, "toffoli": n_tof},
+                "netlist_sha256": netlist_sha256,
+                "roundtrips": ROUNDS,
+                "verified": true,
+                "erasure": {
+                    "input_bits": erasure.input_bits,
+                    "ancilla_bits": erasure.ancilla_bits,
+                    "garbage_bits_max": garbage_max,
+                    "garbage_bits_avg": round3(erasure.garbage_bits_avg),
+                    "ancilla_sets_avg": 0.0,
+                    "ancilla_clears_avg": 0.0,
+                    "ancilla_sets_max": 0,
+                    "ancilla_clears_max": 0,
+                    "landauer_floor_joules": 0.0,
+                    "temperature_k": LANDAUER_TEMPERATURE_K,
+                    "note": "garbage = ancillas left set at forward exit; uncompute is free, erasure costs kT ln2 per bit",
+                },
+                "gates_ir": gates_json,
+            }),
+            name: f.name.clone(),
+            gates: c.gates.len(),
+            netlist_sha256,
+            erasure,
+        })
+    };
+    match run(f, structs, ck) {
+        Ok(o) => o,
+        Err(e) => fail(e),
+    }
+}
+
+fn is_tensor_struct_state(
+    f: &coyote::ast::HFn,
+    structs: &HashMap<String, Vec<(String, HTy)>>,
+) -> bool {
+    let Some((_, aty)) = f.args.first() else {
+        return false;
+    };
+    let HTy::Struct(sname) = &aty.v else {
+        return false;
+    };
+    match structs.get(sname) {
+        Some(fields) => fields
+            .iter()
+            .any(|(_, t)| matches!(t, HTy::Tensor(ty) if ty.dt == DType::I64)),
+        None => false,
+    }
+}
+
 fn tensor_emit_one(
     name: &str,
     tp: &TProgram,
@@ -3318,7 +4390,7 @@ fn tensor_emit_all(ck: &Checked) -> (Vec<FnOut>, bool) {
 /// Unsupported functions are included with `supported: false`; the
 /// caller decides whether that is fatal.
 pub(crate) fn netlists(ast: &coyote::ast::Program) -> Vec<Value> {
-    emit_all(ast).0.into_iter().map(|o| o.json).collect()
+    emit_all(ast, None).0.into_iter().map(|o| o.json).collect()
 }
 
 /// The lowered tensor-stratum netlists (with `gates_ir`) for every
@@ -3335,7 +4407,7 @@ pub(crate) fn gate_claim_with(
     ast: &coyote::ast::Program,
     ck: Option<&Checked>,
 ) -> (bool, Value) {
-    let (mut outs, mut held) = emit_all(ast);
+    let (mut outs, mut held) = emit_all(ast, ck);
     if let Some(ck) = ck {
         let (touts, theld) = tensor_emit_all(ck);
         outs.extend(touts);
@@ -3427,24 +4499,22 @@ pub fn run(args: &[String]) -> Result<(), i32> {
             return Err(1);
         }
     };
-    let ck = if tensor {
-        match coyote::typeck::check_all(&ast) {
-            Ok(ck) => Some(ck),
-            Err(d) => {
-                eprintln!("✗ {d}");
-                return Err(1);
-            }
+    let ck = match coyote::typeck::check_all(&ast) {
+        Ok(ck) => ck,
+        Err(d) => {
+            eprintln!("✗ {d}");
+            return Err(1);
         }
-    } else {
-        None
     };
-    let (outs, hard_held) = if let Some(ck) = &ck {
-        let (mut outs, held) = emit_all(&ast);
-        let (touts, theld) = tensor_emit_all(ck);
-        outs.extend(touts);
-        (outs, held && theld)
-    } else {
-        emit_all(&ast)
+    let (outs, hard_held) = {
+        let (mut outs, held) = emit_all(&ast, Some(&ck));
+        if tensor {
+            let (touts, theld) = tensor_emit_all(&ck);
+            outs.extend(touts);
+            (outs, held && theld)
+        } else {
+            (outs, held)
+        }
     };
     let supported_count = outs.iter().filter(|o| o.supported).count();
     let held = hard_held && supported_count > 0;

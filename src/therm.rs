@@ -217,6 +217,30 @@ pub fn check_source(src: &str, ast: &Program) -> Result<(bool, Value), String> {
     let ck = coyote::typeck::check_all(ast).ok();
     let (gate_held, measured) = crate::rev_emit::gate_claim_with(ast, ck.as_ref());
     if budget.is_empty() {
+        // A file with rev fns that lowered to zero gates is not a
+        // vacuous pass — it means lowering failed or was unsupported
+        // (e.g. tensor-struct state without a checked program).
+        let has_rev = ast.decls.iter().any(|d| match d {
+            coyote::ast::Decl::Fn(f) => f.v.target == coyote::ast::Target::Rev,
+            coyote::ast::Decl::HostFn(f) => f.v.rev,
+            _ => false,
+        });
+        let gates_zero = measured["gates"].as_u64().unwrap_or(0) == 0;
+        if has_rev && gates_zero {
+            return Ok((
+                false,
+                json!({
+                    "held": false,
+                    "note": "rev fns present but zero gates measured — lowering unsupported or failed (see rev_emit)",
+                    "gate_measured": gate_held,
+                    "measured": {
+                        "gates": measured["gates"],
+                        "garbage_bits": measured["erasure"]["garbage_bits"],
+                        "landauer_floor_joules": measured["erasure"]["landauer_floor_joules"],
+                    },
+                }),
+            ));
+        }
         return Ok((
             true,
             json!({

@@ -138,6 +138,7 @@ fn synth_val(
     ty: &RTy,
     salt: usize,
     structs: &[(String, Vec<(String, RTy)>)],
+    vm: &mut Vm,
 ) -> Result<Val, String> {
     let n = (salt * 37 + 11) as i64;
     Ok(match ty {
@@ -145,15 +146,21 @@ fn synth_val(
         RTy::F64 => Val::F((n % 200 - 100) as f64 / 4.0),
         RTy::Bool => Val::B(salt % 2 == 0),
         RTy::Str => Val::S(std::rc::Rc::from(format!("s{salt}"))),
+        RTy::Tensor(cty) => {
+            let count = cty.numel().max(1) as usize;
+            let lanes: Vec<f32> = (0..count)
+                .map(|i| (((i * 7 + salt * 13 + 3) % 17) as i64 - 8) as f32)
+                .collect();
+            vm.alloc_tensor_dt(cty.clone(), lanes)
+        }
         RTy::Struct(si) => {
             let Some((_, fields)) = structs.get(*si as usize) else {
                 return Err(format!("revcheck: unknown struct index {si}"));
             };
-            let vals: Vec<Val> = fields
-                .iter()
-                .enumerate()
-                .map(|(i, (_, fty))| synth_val(fty, salt + i + 1, structs))
-                .collect::<Result<_, _>>()?;
+            let mut vals: Vec<Val> = Vec::with_capacity(fields.len());
+            for (i, (_, fty)) in fields.iter().enumerate() {
+                vals.push(synth_val(fty, salt + i + 1, structs, vm)?);
+            }
             Val::St(
                 *si,
                 std::rc::Rc::new(std::cell::RefCell::new(vals)),
@@ -167,7 +174,7 @@ fn synth_val(
     })
 }
 
-fn val_diff(a: &Val, b: &Val) -> f64 {
+fn val_diff(a: &Val, b: &Val, vm: &Vm) -> f64 {
     match (a, b) {
         (Val::I(x), Val::I(y)) => (*x - *y).unsigned_abs() as f64,
         (Val::F(x), Val::F(y)) => (x - y).abs(),
@@ -192,7 +199,22 @@ fn val_diff(a: &Val, b: &Val) -> f64 {
             }
             xa.iter()
                 .zip(xb.iter())
-                .map(|(u, v)| val_diff(u, v))
+                .map(|(u, v)| val_diff(u, v, vm))
+                .fold(0.0, f64::max)
+        }
+        (Val::T(ta), Val::T(tb)) => {
+            let (Some(tya), Some(tyb)) = (vm.tensor_ty(*ta), vm.tensor_ty(*tb)) else {
+                return f64::INFINITY;
+            };
+            let (Some(da), Some(db)) = (vm.tensor_slice(*ta), vm.tensor_slice(*tb)) else {
+                return f64::INFINITY;
+            };
+            if tya != tyb || da.len() != db.len() {
+                return f64::INFINITY;
+            }
+            da.iter()
+                .zip(db.iter())
+                .map(|(x, y)| (*x - *y).abs() as f64)
                 .fold(0.0, f64::max)
         }
         _ => f64::INFINITY,
@@ -224,8 +246,9 @@ pub(crate) fn host_roundtrip(
     // forward args, positional — arg[0] is the state thread
     let mut fwd_args = Vec::with_capacity(fwd.args.len());
     for (i, (_, ty)) in fwd.args.iter().enumerate() {
-        fwd_args.push(synth_val(ty, salt + i, structs)?);
+        fwd_args.push(synth_val(ty, salt + i, structs, vm)?);
     }
+    let expected_snap = snap_val(&fwd_args[0], vm);
     let out = vm
         .call_fn(fwd_name, fwd_args.clone())
         .map_err(|d| format!("forward host call: {d}"))?;
@@ -244,22 +267,104 @@ pub(crate) fn host_roundtrip(
         .call_fn(inv_name, inv_args)
         .map_err(|d| format!("inverse host call: {d}"))?;
 
-    let d = val_diff(&back, &fwd_args[0]);
+    let d = snap_diff(&snap_val(&back, vm), &expected_snap);
     Ok((d, 1, 1))
 }
 
 /// deep-copy a host value — struct state is `Rc<RefCell<..>>`, so a
 /// shallow clone aliases the cell. Training chains keep every
 /// intermediate state, so the proof must own its snapshots.
-fn deep_val(v: &Val) -> Val {
+fn deep_val(v: &Val, vm: &mut Vm) -> Val {
     match v {
-        Val::St(si, fields) => Val::St(
-            *si,
-            std::rc::Rc::new(std::cell::RefCell::new(
-                fields.borrow().iter().map(deep_val).collect(),
-            )),
-        ),
+        Val::St(si, fields) => {
+            let copied: Vec<Val> = fields.borrow().iter().map(|f| deep_val(f, vm)).collect();
+            Val::St(
+                *si,
+                std::rc::Rc::new(std::cell::RefCell::new(copied)),
+            )
+        }
+        Val::T(h) => {
+            let ty = vm
+                .tensor_ty(*h)
+                .expect("deep_val: bad tensor handle")
+                .clone();
+            let data = vm.tensor_slice(*h).map(|d| d.to_vec()).unwrap_or_default();
+            vm.alloc_tensor_dt(ty, data)
+        }
         other => other.clone(),
+    }
+}
+
+/// Value snapshot of a host Val, captured by lanes *before* any VM
+/// call truncates the tensor store. Comparing handles after calls
+/// would alias rehoused slots (a vacuous pass) — snapshots compare
+/// numbers, never handles.
+#[derive(Clone)]
+enum Snap {
+    I(i64),
+    F(f64),
+    B(bool),
+    S(String),
+    T(Vec<f32>),
+    St(Vec<Snap>),
+    Bad,
+}
+
+fn snap_val(v: &Val, vm: &Vm) -> Snap {
+    match v {
+        Val::I(x) => Snap::I(*x),
+        Val::F(x) => Snap::F(*x),
+        Val::B(x) => Snap::B(*x),
+        Val::S(x) => Snap::S(x.to_string()),
+        Val::T(h) => Snap::T(
+            vm.tensor_slice(*h)
+                .map(|d| d.to_vec())
+                .unwrap_or_default(),
+        ),
+        Val::St(_, fields) => {
+            Snap::St(fields.borrow().iter().map(|f| snap_val(f, vm)).collect())
+        }
+        _ => Snap::Bad,
+    }
+}
+
+fn snap_diff(a: &Snap, b: &Snap) -> f64 {
+    match (a, b) {
+        (Snap::I(x), Snap::I(y)) => (*x - *y).unsigned_abs() as f64,
+        (Snap::F(x), Snap::F(y)) => (x - y).abs(),
+        (Snap::B(x), Snap::B(y)) => {
+            if x == y {
+                0.0
+            } else {
+                f64::INFINITY
+            }
+        }
+        (Snap::S(x), Snap::S(y)) => {
+            if x == y {
+                0.0
+            } else {
+                f64::INFINITY
+            }
+        }
+        (Snap::T(x), Snap::T(y)) => {
+            if x.len() != y.len() {
+                return f64::INFINITY;
+            }
+            x.iter()
+                .zip(y.iter())
+                .map(|(u, v)| (*u - *v).abs() as f64)
+                .fold(0.0, f64::max)
+        }
+        (Snap::St(x), Snap::St(y)) => {
+            if x.len() != y.len() {
+                return f64::INFINITY;
+            }
+            x.iter()
+                .zip(y.iter())
+                .map(|(u, v)| snap_diff(u, v))
+                .fold(0.0, f64::max)
+        }
+        _ => f64::INFINITY,
     }
 }
 
@@ -302,8 +407,8 @@ pub(crate) fn host_chain(
         return Err("revtrain: --steps must be >= 1".into());
     }
     let ctx_per_step = fwd.args.len().saturating_sub(1);
-    let mut state = synth_val(&fwd.args[0].1, salt, structs)?;
-    let mut states: Vec<Val> = vec![deep_val(&state)];
+    let mut state = synth_val(&fwd.args[0].1, salt, structs, vm)?;
+    let mut states: Vec<Snap> = vec![snap_val(&state, vm)];
     let mut ctxs: Vec<Vec<Val>> = Vec::with_capacity(steps);
 
     for step in 0..steps {
@@ -313,29 +418,29 @@ pub(crate) fn host_chain(
         let ctx: Vec<Val> = fwd.args[1..]
             .iter()
             .enumerate()
-            .map(|(i, (_, ty))| synth_val(ty, salt + step * 97 + i + 1, structs))
+            .map(|(i, (_, ty))| synth_val(ty, salt + step * 97 + i + 1, structs, vm))
             .collect::<Result<_, _>>()?;
         let mut args = Vec::with_capacity(fwd.args.len());
-        args.push(deep_val(&state));
+        args.push(deep_val(&state, vm));
         args.extend(ctx.iter().cloned());
         let out = vm
             .call_fn(fwd_name, args)
             .map_err(|d| format!("forward host call: {d}"))?;
-        states.push(deep_val(&out));
+        states.push(snap_val(&out, vm));
         ctxs.push(ctx);
         state = out;
     }
 
-    let mut cur = states[steps].clone();
+    let mut cur = state.clone();
     let mut max_diff = 0f64;
     for step in (0..steps).rev() {
         let mut args = Vec::with_capacity(inv.args.len());
-        args.push(deep_val(&cur));
+        args.push(deep_val(&cur, vm));
         args.extend(ctxs[step].iter().cloned());
         let back = vm
             .call_fn(inv_name, args)
             .map_err(|d| format!("inverse host call: {d}"))?;
-        max_diff = max_diff.max(val_diff(&back, &states[step]));
+        max_diff = max_diff.max(snap_diff(&snap_val(&back, vm), &states[step]));
         cur = back;
     }
 

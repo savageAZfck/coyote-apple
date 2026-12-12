@@ -435,6 +435,7 @@ impl<'a> HCtx<'a> {
             }
             HE::Global(i) => out.extend(self.global_atom(*i as usize)),
             HE::Un(_, x) => out.extend(self.ev(x, env)),
+            HE::Transpose(x) => out.extend(self.ev(x, env)),
             HE::Bin(_, a, b) => {
                 out.extend(self.ev(a, env));
                 out.extend(self.ev(b, env));

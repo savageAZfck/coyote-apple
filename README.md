@@ -487,6 +487,18 @@ verification verbs) and the toolchain surface.
 from `~/.coyote/pkg`. Build with a sibling `coyote` checkout:
 `cargo build --release`.
 
+**Build topology (important):** the sibling checkout must be the
+**private dirty tree** (`coyote-rev`, branch `rev-core`) — it carries
+the reversible grammar, `revck`/`rev_lower`, the i64 dtype/evaluator
+support, and the native binary-emission builtins this profile's
+engines compile against. Building against the public MIT `coyote`
+alone currently fails with a census of rev-AST references
+(`rev_lower`, `TStmt::Swap`, `DType::I64`, …) — that is the intended
+split (MIT release stays rev-free; rev work lives in the dirty tree
+and in this profile), not a broken checkout. Feature-gating the
+profile so the public pair builds standalone is tracked roadmap work
+in the ANASTASIS plan (MEGAPLAN Phase 16).
+
 ## license
 
 Source-available, proprietary — see [LICENSE](LICENSE). Personal,

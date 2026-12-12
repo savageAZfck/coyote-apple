@@ -499,6 +499,19 @@ and in this profile), not a broken checkout. Feature-gating the
 profile so the public pair builds standalone is tracked roadmap work
 in the ANASTASIS plan (MEGAPLAN Phase 16).
 
+Bootstrap (full profile, one command sequence):
+
+```bash
+git clone https://github.com/savageAZfck/coyote-rev.git ../coyote
+git -C ../coyote checkout rev-core
+cargo build --release   # in this repo; path dependency resolves to ../coyote
+```
+
+The public MIT `coyote` is the clean-room language subset on purpose:
+no rev grammar, no rev passes, no i64 tensor rung. Everything
+reversible — grammar, checker, inverse derivation, gate lowering,
+encryption — lives in the dirty tree and in this profile.
+
 ## license
 
 Source-available, proprietary — see [LICENSE](LICENSE). Personal,

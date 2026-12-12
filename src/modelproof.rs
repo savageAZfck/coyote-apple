@@ -407,6 +407,7 @@ fn dtype_ok(decl: &coyote::ast::DType, art: &str) -> bool {
         DType::F16 => art == "F16" || art == "BF16",
         DType::F32 => art == "F32",
         DType::I32 => art == "I32",
+        DType::I64 => art == "I64",
         DType::Q4 => art == "U8" || art == "Q4",
     }
 }

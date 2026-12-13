@@ -97,6 +97,9 @@ coyote-apple revcheck <f.cy> [--tol X] [--json]  the inversion gate:
 coyote-apple rev_emit <f.cy> [-o netlist.json]  gate lowering:
                                                NOT/CNOT/Toffoli netlist,
                                                gate-level roundtrip
+coyote-apple adiabatic <f.cy> [--tensor] [--json]  power-clock pricing:
+                                               energy-recovery simulation
+                                               over the emitted netlist
 coyote-apple revtrain <f.cy> [--steps N]       reversible training:
                                                inv^N ∘ f^N = id — exact
                                                unlearning over the chain
@@ -209,7 +212,7 @@ organs are library code now.
 
 plus the full distribution surface — `new doc test spec watch gold
 weights genmask oracle audit diff bench prof package verify unpack
-inspect emit replay mind revcheck rev_emit revtrain therm flow dp sessions
+inspect emit replay mind revcheck rev_emit adiabatic revtrain therm flow dp sessions
 enc_rev model xlate lineage`
 — documented in [APPLE.md](APPLE.md). Language guide: [LANGUAGE.md](LANGUAGE.md).
 Reversible stratum: [REVERSIBLE.md](REVERSIBLE.md) (plan + status),

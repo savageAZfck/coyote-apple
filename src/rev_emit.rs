@@ -1971,19 +1971,19 @@ fn gate_counts(c: &Circuit) -> (usize, usize, usize) {
     (n, cnot, tof)
 }
 
-struct FnOut {
-    held: bool,
+pub(crate) struct FnOut {
+    pub(crate) held: bool,
     /// false when the function uses a construct `rev_emit` does not yet
     /// lower (uncall, loops, non-i64 fields). An unsupported function is
     /// reported, not silently certified — but it does not falsify the
     /// gate claim for the functions that did lower.
-    supported: bool,
-    error: Option<String>,
-    json: Value,
-    name: String,
-    gates: usize,
-    netlist_sha256: String,
-    erasure: ErasureStats,
+    pub(crate) supported: bool,
+    pub(crate) error: Option<String>,
+    pub(crate) json: Value,
+    pub(crate) name: String,
+    pub(crate) gates: usize,
+    pub(crate) netlist_sha256: String,
+    pub(crate) erasure: ErasureStats,
 }
 
 fn emit_fn(
@@ -2149,7 +2149,7 @@ fn host_rev_fns(ast: &coyote::ast::Program) -> Vec<&coyote::ast::HFn> {
         .collect()
 }
 
-fn emit_all(
+pub(crate) fn emit_all(
     ast: &coyote::ast::Program,
     ck: Option<&Checked>,
 ) -> (Vec<FnOut>, bool) {
@@ -4341,7 +4341,7 @@ fn is_input_wire(wire: usize, wire_of: &HashMap<String, Vec<usize>>) -> bool {
 /// Lower every tensor `rev fn` in the checked program. The derived
 /// `{name}_inv` programs are skipped: the inverse is the reverse gate
 /// list of the forward function, which the harness checks by reversal.
-fn tensor_emit_all(ck: &Checked) -> (Vec<FnOut>, bool) {
+pub(crate) fn tensor_emit_all(ck: &Checked) -> (Vec<FnOut>, bool) {
     let mut outs = Vec::new();
     let mut held = true;
     for (name, tp) in &ck.ane {
@@ -4464,7 +4464,7 @@ pub(crate) fn gate_claim(ast: &coyote::ast::Program) -> (bool, Value) {
     gate_claim_with(ast, None)
 }
 
-fn parse_file(file: &Path) -> Result<coyote::ast::Program, String> {
+pub(crate) fn parse_file(file: &Path) -> Result<coyote::ast::Program, String> {
     let (_src, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
     // typecheck first: the gate pass assumes the revck discipline has
     // been applied. A program that does not compile must not emit.
@@ -4746,7 +4746,7 @@ mod tests {
 
     fn emit(src: &str) -> (Vec<FnOut>, bool) {
         let ast = coyote::parser::parse(src).expect("parse");
-        emit_all(&ast)
+        emit_all(&ast, None)
     }
 
     #[test]

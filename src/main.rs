@@ -31,6 +31,7 @@
 //! resolves through CYO_PATH, which this binary extends with its own
 //! lib/ automatically (user paths still win).
 
+mod adiabatic;
 mod audit;
 mod modelproof;
 mod xlate;
@@ -115,6 +116,7 @@ fn usage() {
     eprintln!("                                            verified legacy C import: oracle parity max|Δ| = 0");
     eprintln!("  revcheck <file.cy> [--tol X] [--json]    inversion gate (inv∘f = id)");
     eprintln!("  rev_emit <file.cy> [-o netlist.json]      reversible gate netlist + gate-level roundtrip");
+    eprintln!("  adiabatic <file.cy> [--tensor] [--json]   power-clock energy-recovery simulation over the netlist");
     eprintln!("  revtrain <file.cy> [--steps N] [--fn f]   reversible training chain + exact unlearning proof");
     eprintln!("  revscale <file.cy> [--lanes N] [--steps N] [--tapes N] [--threads N] [--stream] [--gpu] [--baseline]");
     eprintln!("                                            tensor rung at scale: bounded memory, streaming digest, parallel tapes");
@@ -202,6 +204,7 @@ fn main() {
         "oracle" => oracle::run(&args[2..]),
         "revcheck" => revcheck::run(&args[2..]),
         "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
+        "adiabatic" => adiabatic::run(&args[2..]),
         "revtrain" | "rev-train" => revtrain::run(&args[2..]),
         "revscale" | "rev-scale" => revscale::run(&args[2..]),
         "therm" => therm::run(&args[2..]),

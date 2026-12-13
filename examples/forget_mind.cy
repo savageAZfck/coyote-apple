@@ -36,7 +36,11 @@ rev host fn learn_step(st: Mind, g: Grad) -> Mind {
     w1 -= g.g1;
     w2 -= g.g2;
     b -= g.gb;
-    b += g.fl * (w2 / 64);
+    if g.fl == 1 {
+        b += shr(w2, 6) - shl(shr(w2, 63), 58);
+    } else {
+        b -= shr(w2, 6) - shl(shr(w2, 63), 58);
+    } fi (g.fl == 1);
     return Mind { w1: w1, w2: w2, b: b };
 }
 

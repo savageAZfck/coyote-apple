@@ -77,7 +77,7 @@ will to attempt it. This is the moonshot the whole stack was secretly for.
 ### Languages — the semantic prior art
 
 - **Janus** (Lutz & Derby 1982; Yokoyama & Glück): the canonical clean
-  reversible language. Constructs we adopt:
+  reversible language. Constructs adopted here:
   - Reversible updates only: `+=`, `-=`, `^=` — **the LHS variable may not
     appear in the RHS expression** (the bijectivity rule).
   - `x <=> y` swap — trivially reversible.
@@ -86,7 +86,7 @@ will to attempt it. This is the moonshot the whole stack was secretly for.
     (Coyote's `If` has a single cond — rev needs the dual form.)
   - `from e do S loop T until e` — counted loop, reversible counter.
   - `call f` / `uncall f` — **uncall executes the procedure's inverse
-    automatically**: reverse statement order, invert each op. We productize
+    automatically**: reverse statement order, invert each op. I productize
     this — but *verify* the derived inverse instead of trusting it.
 - **Theseus** (James & Sabry): strongly-typed functional reversible language
   via type isomorphisms — "all well-typed programs are reversible." Proof

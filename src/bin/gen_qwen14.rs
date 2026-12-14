@@ -87,7 +87,7 @@ fn main() {
     let qual = if has("--train") { "trainable" } else { "frozen" };
     let model_dir = get("--model-dir").unwrap_or_else(|| {
         let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-        home.join("models/qwen3-14b-4bit-mlx").display().to_string()
+        home.join("models/qwen14-hf").display().to_string()
     });
     // tensor name -> shard file, from a safetensors index.json. When
     // absent, every binding points at the single --model file.

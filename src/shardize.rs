@@ -1208,6 +1208,10 @@ fn emit_rank(
         let out = coyote::emit_program(src, prog, &edir, true)?;
         let rel = format!("layer_{i:02}.mlmodelc");
         write_shard(out_dir, rel.trim_end_matches(".mlmodelc"), &out, tmpl)?;
+        // Free the staging copy now that the shard is written: keeping
+        // every layer's emit dir until the end doubles peak disk use
+        // (measured: 13G staging + 13G shards killed a 14B shardize).
+        let _ = std::fs::remove_dir_all(&edir);
         shard_entries.push(format!(
             "{{\"name\":\"layer_{i:02}\",\"layer_start\":{i},\"layer_end\":{},\"status\":\"compiled\",\"compiled_path\":\"{rel}\"}}",
             i + 1
@@ -1221,6 +1225,7 @@ fn emit_rank(
         let edir = stage.join(name);
         let out = coyote::emit_program(src, prog, &edir, true)?;
         head_entries.extend(write_head_shards(out_dir, &out, vocab, tmpl)?);
+        let _ = std::fs::remove_dir_all(&edir);
     }
 
     let (hidden, seq, rope_dim) = if let Some(&l0n) = layers.first() {

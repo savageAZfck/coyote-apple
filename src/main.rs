@@ -76,6 +76,7 @@ mod run;
 mod serve;
 mod shardize;
 mod spec;
+mod specdec;
 mod stfile;
 mod substrate;
 mod test;
@@ -244,6 +245,7 @@ fn main() {
         "fmt" => fmt::run(&args[2..]),
         "pkg" => registry::run(&args[2..]),
         "shardize" => shardize::run(&args[2..]),
+        "specdec" => specdec::run(&args[2..]),
         "meshnode" => {
             let listen = args
                 .iter()

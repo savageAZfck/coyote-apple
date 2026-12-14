@@ -78,6 +78,9 @@ coyote-apple revtrain <f.cy> [--steps N]      reversible training chains
 coyote-apple therm <f.cy>                     garbage bits + Landauer bound (@budget-checked)
 coyote-apple adiabatic <f.cy>                 power-clock energy-recovery simulation
 coyote-apple enc_rev <f.cy>                   garbled labels; inverse in ciphertext space
+coyote-apple specdec --draft D --target T --ids "1,2,.."
+                                               speculative decoding: draft proposes, target verifies
+                                               (KV-rewind rollback), tape-logged, lossless-checked in-process
 coyote-apple certify <f.cy> [--check c.json]  proof-carrying certificate (15 claims)
 coyote-apple flow <f.cy>                      noninterference: secrets never reach Low
 coyote-apple dp <f.cy>                        graded differential-privacy contracts

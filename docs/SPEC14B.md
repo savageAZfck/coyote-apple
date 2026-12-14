@@ -1,0 +1,158 @@
+# SPEC-14B — Split-silicon speculative streaming for a 14B model (design record)
+
+Status: **plan + measured phases**. Literature formulations first; every
+mechanism below either reuses shipped code (named) or is gated by a
+measurement that can kill it.
+
+## 1. Grounding papers and the formulations we actually use
+
+### 1.1 Speculative decoding (Leviathan et al., ICML 2023; Chen et al. 2023)
+
+Draft model M_p proposes K tokens; target M_q verifies in one parallel
+pass. Rejection sampling: accept draft token x ~ p with probability
+min(1, q(x)/p(x)); on first rejection sample from
+`norm(max(0, q − p))` — output distribution is *identical* to target
+sampling (lossless). Expected tokens per round with per-token acceptance
+α: **E[T] = (1 − α^(K+1)) / (1 − α)**. With draft/target latency ratio c,
+speedup ≈ **(1 − α^(K+1)) / ((1 − α)(Kc + 1))**. Optimal K is small
+(3–5); draft 10–20× smaller than target. Greedy verification (argmax
+match) is the T=0 special case and is what `specdec` implements;
+stochastic rejection sampling requires per-token probabilities (logits),
+available via `Decoder::logits()`.
+
+### 1.2 Disaggregated prefill/decode and split execution (Splitwise, ISCA 2024; DistServe, OSDI 2024; MacPaw Research 2026; FusionML 2026)
+
+Prefill is compute-bound (arithmetic intensity grows with prompt length);
+decode is bandwidth-bound (intensity ≈ 1–2 FLOP/byte at batch 1).
+MacPaw's Apple-silicon measurements: ANE weight reads are energy-cheap
+but per-call overhead dominates single-token decode; tree-speculative
+ANE decode reaches 138.9 tok/s vs 32.2 plain (M4 Pro); split *prefill*
+(ANE layers 1–20 ∥ GPU 21–30 pipelined over 128-token chunks) reaches
+2,630 tok/s ≈ sum of both units; split *execution* (weights on ANE,
+attention core on GPU) wins from ~8K context because ANE attention cost
+grows superlinearly in KV bytes while weight reads stay flat.
+FusionML's boundary: CPU+GPU row-split gains 1.15–1.38× on *prefill
+only*; decode cannot benefit (shared bandwidth). Crossover consequence
+for this design: **split helps time-to-first-token and long-context
+attention; decode speed comes from speculation (amortizing weight reads
+over accepted tokens), not from splitting.**
+
+### 1.3 Streaming, paging, KV recompute (LLM in a Flash, Ke et al. 2024; StreamingLLM, Xiao et al. ICLR 2024; KV-Direct, arXiv:2603.19664; FlexGen/H2O line)
+
+Flash-resident weights with predictor-selected FFN rows + windowing +
+row-column bundling run models up to 2× DRAM (M1 Max flash >6 GiB/s
+sequential). KV cache is redundant state: K/V are deterministic
+projections of the residual stream, so checkpointing residual vectors
+(~5 KB/token) and recomputing KV on demand is bit-identical (KV-Direct)
+vs ~136 KB/token stored. StreamingLLM (attention-sink + rolling window)
+is the lossy-but-stable variant (22.2× vs recompute baselines).
+
+### 1.4 Memory-free training (RevNet, Gomez et al. NeurIPS 2017; gradient checkpointing, Chen et al. 2016; Reformer, Kitaev et al. 2020; MeZO, Malladi et al. NeurIPS 2023)
+
+Reversible blocks reconstruct activations from the next layer exactly —
+activation storage O(1) in depth at ~33% recompute overhead (training).
+BDIA-Transformer (2025) achieves exact bit-level reversibility with the
+*standard inference architecture* unchanged. MeZO replaces backprop with
+SPSA zeroth-order gradient estimates: memory = inference memory, suited
+to frozen-graph NPUs. BCD (block coordinate descent, per-layer
+objectives) is the regime already measured on-ANE in `mil_spec`
+(ANE_WHITEPAPER §4.3/5.3).
+
+### 1.5 Quantization retention (GPTQ, Frantar et al. ICLR 2023; AWQ, Lin et al. MLSys 2024)
+
+Grouped 4-bit weight-only: ≤0.25 PPL loss at 175B (GPTQ), ~97–99%
+benchmark recovery at 70B, ~96% at 8B (ACL 2025 comparative study).
+3-bit is the cliff (RTN collapses; GPTQ/AWQ degrade measurably).
+**Serving artifact stays 4-bit grouped.** Ternary (BitNet b1.58,
+Ma et al. 2024) matches FP16 only when trained ternary from scratch —
+not a post-training transform of an fp16 checkpoint.
+
+## 2. Target architecture (what exists, what is new)
+
+```
+prompt ──► ANE draft (Qwen3-4B resident Pipeline, CpuAndNeuralEngine)
+              │  K draft tokens (tape-logged)
+              ▼
+        GPU target verify (14B: ANE-resident stages + GPU attention core)
+              │  accept prefix / correct first mismatch (+bonus)
+              ▼
+        tape: prompt + seed + per-round decisions ──► replay = probe
+```
+
+- **Draft:** existing Bad Apple ANE second brain concept — a trained
+  4B-class Pipeline (`shardize`d Qwen3-4B, vocab 151936, matched to the
+  14B target tokenizer). `ComputeUnits::CpuAndNeuralEngine` in
+  `mil_infer` is documented in-tree as *"the number that matters for
+  the drafter."*
+- **Target:** 14B organism `.cy` (gen_cy4b path, `--qwen` preset family)
+  shardized per-layer under the measured ANE op ceiling
+  (3,164–3,284 ops, `ANE_WHITEPAPER` §5.2); resident via
+  `ane_pipeline::Pipeline`; fleet `--world 2` split across two ranks
+  (ANE rank + GPU-attention rank) via `ranknode`/`lane_forward` hidden
+  handoff.
+- **Verify:** batched T-dimension verification is the missing piece:
+  current `Decoder::push` is T=1 (one `execute_sync` per position), so
+  verification is serial pushes — lossless but no amortization.
+  Phase 3 measures α with serial verify first (diagnosis), then
+  implements batched verify over prefill-shaped graphs
+  (batch-(T,D) strict forms already emitted by `shardize`
+  canonicalization; `Decoder` push_row internals — embedding slot,
+  rope-at-position, kv_write_mask, attn_mask rows — are the template).
+- **Footprint:** weights paged from NVMe per layer-shard (shard dirs are
+  already per-layer files; `Pipeline::open` per group + `lane_forward`
+  hidden handoff = single-host paging), KV via residual checkpointing
+  in `ane_decode` (store token ids + residual rows, recompute K/V).
+- **Tape:** every specdec round already emits JSONL; generation replay
+  from prompt+seed+tape is the provability surface (Bad Apple tiering
+  consumes it as the deep-brain audit log).
+
+## 3. Phases and gates (pre-declared)
+
+| phase | deliverable | gate to proceed |
+|---|---|---|
+| 0 | 14B-4bit MLX baseline: tok/s, peak RSS, PPL | measured (any value) |
+| 1 | 14B `.cy` generated + shardized; resident ANE decode via `anepush`/`specdec` target path | greedy token agreement vs P0 ≥99% (256 tok); per-shard ops ≤3,284 |
+| 2 | `--world 2` split (ANE linear stages + GPU attention) on one host; context sweep 512→8K | TTFT + decode crossover curves recorded; no gate (measurement phase) |
+| 3 | Real draft (4B) → 14B verify, K∈{2,4,6,8}; α diagnosed if <0.4 (logit divergence, T/p alignment, KV offset via `position()`/rewind audit) | measured speedup vs Leviathan curve with fitted α,c; lossless=true |
+| 4 | NVMe layer paging + KV residual recompute in `ane_decode` | peak RSS ≤4 GB @8K ctx **and** token identity vs P0; tok/s reported |
+| 5 | Training bake-off: on-ANE BCD (existing §4.3 machinery) vs Unsloth QLoRA (off-box CUDA; protocol + memory math recorded, run where hardware exists) | PPL Δ ≤2%, bench Δ ≤1 pt vs P0 4-bit; loser rejected |
+
+Capability is a gate at every phase, not an afterthought: token
+agreement (greedy), PPL on held text, and a fixed mini-benchmark are
+measured before/after each mechanism. A phase that wins speed or
+footprint by losing capability is recorded as a failure of that phase.
+
+## 4. Known blockers (measured, not hypothetical)
+
+- ANE plan-builder op ceiling 3,164–3,284 ops/shard group
+  (ANE_WHITEPAPER §5.2) — mitigated by per-layer sharding, verified.
+- `Decoder::open_dir` graph load ≈54 s for a 28-layer model on this
+  machine — paging must amortize opens (open per group per token is
+  prohibitive); paged mode therefore reopens only on group switch
+  across *rounds*, not per token, or caches compiled graphs.
+- Batched verify needs T>1 decode graphs; current decode graphs are
+  T=1 resident forms. Prefill-shaped graphs exist in the ecosystem
+  (ranknode generate ingests prompts token-wise today).
+- Unsloth training needs CUDA ≥24 GB VRAM (QLoRA 14B); this machine
+  (M4, 16 GB unified) cannot run it — Phase 5's Unsloth arm runs
+  off-box or is recorded as hardware-blocked with exact requirements.
+
+## 5. Measured blockers (added during execution)
+
+- **Batched verify needs T>1 graphs.** Resident decode shards are compiled
+  T=1: layer signature `x [1,1,1,D]`, `kv_write_mask [1,1,S,1]`,
+  `attn_mask [1,1,1,S]`, `rope [1,1,1,64]` (verified in
+  `layer_00.mlmodelc/model.mil`, qwen28 shards). `Decoder::push` advances
+  one position per `execute_sync`. Batched K+1 verification therefore
+  requires prefill-shaped shard emission (T=K+1 inputs, causal mask over
+  T×S) in `shardize` + a batched push in `ane_decode` — scoped as new
+  work in mil_spec/coyote-apple, not a specdec loop change.
+- **Graph open cost dominates paging.** `Decoder::open_dir` measured
+  54 s (qwen28, 28 shards) and 162 s (CY4B 36 shards, anepush) on this
+  machine. Per-token layer paging is therefore infeasible with cold
+  opens; paging must cache compiled graphs and evict only weight
+  surfaces, or reopen per round-block amortized over ≥K tokens.
+- **Draft quality is the α bottleneck, not sync.** `specdec` with a
+  2-layer truncated draft: α=0.000, lossless=true (sync/rewind correct);
+  identical draft/target: α=1.000. Real-pair α (0.6B→14B, MLX batched
+  verify) measured in Phase 3.

@@ -156,6 +156,23 @@ footprint by losing capability is recorded as a failure of that phase.
   2-layer truncated draft: α=0.000, lossless=true (sync/rewind correct);
   identical draft/target: α=1.000. Real-pair α (0.6B→14B, MLX batched
   verify) measured in Phase 3.
+- **Compiler-free load route is the graph scheduler, not e5 bundles.**
+  `emit_from_mil` covers single-op/small-fusion skeletons only (a full
+  layer is rejected: "not on a covered skeleton family"), and
+  `e5rt_program_library_create` requires an e5 composite bundle
+  (flatbuffer `.e5` manifest + segment dirs) that mil_infer cannot
+  write. The general-DAG route is `graph::compile_graph` +
+  `GraphRuntime` (per-op HWX via `EspressoProgram::load_precompiled`),
+  already wired as the `milc --emit-hwx` fallback; `graph_probe`
+  executes a 2-layer transformer with 0 mismatches on ANE.
+- **State pattern gap.** `compile_graph` rejects `read_state`
+  ("op `read_state` not on a graph route", measured on a coyote
+  kv_write_mask layer MIL), and `ane_lower` rejects the same graphs
+  ("no slice_update chains on read_state values" — it expects the
+  pos/`slice_update` pattern). P1's missing piece is a
+  read_state/write_state route in the graph scheduler: state params
+  become persistent external binds, `read_state` reads the bind,
+  `write_state` writes it back.
 
 ## 6. Composite stack: beating the bandwidth wall (added after literature sweep)
 
@@ -171,7 +188,7 @@ measured separately (ablation), capability-gated at every step.
 | FFN activation sparsity loading | LLM-in-a-Flash (ACL'24), DejaVu/PowerInfer, oFFN (2026) | predictor loads only active FFN rows; windowing caches hot neurons | FFN bytes ÷2–5 (measure on Qwen3 SwiGLU first) |
 | KV residual recompute | KV-Direct (arXiv:2603.19664), StreamingLLM | KV bytes/token ~136KB → ~5KB checkpoint; recompute on demand | footprint flat vs context; attention reads ↓ |
 | Batched T-dim verify | prefill-shaped graphs (this repo, new) | K+1 positions in 1 submission | verify ≈ 1 forward, not K+1 dispatches |
-| HWX bundle load (no Apple compiler) | mil_spec hwx emitter + e5rt from_e5_bundle | bypasses e5_compiler_compile limits at 14B shapes | enables P1 at all |
+| HWX graph load (no Apple compiler) | mil_spec graph scheduler (`compile_graph` + `GraphRuntime`/`EspressoProgram`) | bypasses e5_compiler_compile limits at 14B shapes | enables P1 at all |
 
 Modeled composite (to be verified per-mechanism, not promised):
 int8-resident baseline ~2.4 tok/s → ×1.6 speculative (α=0.65,K=4,c=0.15)
@@ -184,8 +201,8 @@ an fp16 checkpoint collapses (GPTQ tables). 4-bit grouped serving
 weights with measured retention (~97–99% at scale, ACL'25 study) are
 the capability-safe artifact; ternary stays a research track.
 
-Revised phase order: P0 baseline → P1 HWX-bundle shardize +
-Pipeline::open_bundles (fixes e5_compiler_compile → 11 at 14B) →
+Revised phase order: P0 baseline → P1 HWX graph shardize +
+graph-scheduler load (fixes e5_compiler_compile → 11 at 14B) →
 P2 split-prefill curves (fleet world=2, existing) → P3 batched-verify
 specdec (prefill-shaped graphs + early-exit self-draft + n-gram pool;
 α diagnosed per Leviathan fit) → P4 paging + KV-residual recompute →

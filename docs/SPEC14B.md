@@ -191,3 +191,61 @@ specdec (prefill-shaped graphs + early-exit self-draft + n-gram pool;
 α diagnosed per Leviathan fit) → P4 paging + KV-residual recompute →
 P5 training bake-off (on-ANE BCD/MeZO-style vs Unsloth QLoRA off-box;
 FATReLU sparsity-inducing fine-tune feeds P3's FFN loader).
+
+## 7. Off-label synthesis: borrowings across fields, intertwined
+
+Each mechanism below is proven in its home field and transplanted.
+Stacked multiplicatively, gated independently (ablation per mechanism,
+capability gates per §3):
+
+1. **OS paging → weight residency.** Belady-optimal eviction and
+   page-cache theory (Belady 1966; PagedAttention, Kwon et al. 2023)
+   applied to layer shards and FFN neuron rows: evict the shard/row
+   whose next use is farthest. Oracle future-use comes from the draft
+   trajectory itself (see 5).
+2. **Speculative execution (CPU architecture) → decoding.** Leviathan
+   et al. (2023): E[T] = (1−α^(K+1))/(1−α) tokens per verified read;
+   speedup = (1−α^(K+1))/((1−α)(Kc+1)). Draft cost ratio c is the
+   design knob: smaller/cheaper drafters raise the ceiling.
+3. **Cascaded drafters (CAS-Spec, NeurIPS 2025; CS-Drafting 2023;
+   PipeSpec 2025).** Three tiers at distinct c: PLD n-gram lookup
+   (c≈0) → early-exit self-draft (c≈0.1) → ANE 4B draft (c≈0.3).
+   DyTC-style routing by measured acceptance/latency per tier.
+   PipeSpec's lesson: overlap draft of round r+1 with verify of
+   round r instead of serializing stages.
+4. **Jacobi fixed-point iteration (numerical PDEs) → free drafts.**
+   Lookahead decoding (Fu et al., ICML 2024): parallel Jacobi
+   trajectories harvest n-grams verified in the same batched pass;
+   1.5–2.3× alone, more stacked on PLD. No auxiliary model.
+5. **Speculative prefetching (Fiddler/SpecOffload transplant).** The
+   draft pass *predicts weight demand*: while ANE drafts K tokens,
+   page in the exact FFN rows/layers the verify pass will touch
+   (predictor from LLM-in-a-Flash windowing), evicting by
+   farthest-next-use (Belady) using the draft as oracle. Compute and
+   transfer overlap instead of serializing.
+6. **Checkpoint/recompute duality (databases → inference).**
+   KV-Direct: K/V are projections of the residual stream — checkpoint
+   residuals (~5 KB/token), recompute KV bit-identically. StreamingLLM
+   sink+window as the cheap fallback policy beyond the crossover
+   measured in Phase 2. RevNet/BDIA reversible blocks extend the same
+   duality to training activations (O(1) depth storage).
+7. **Zero-order optimization (control theory → NPU training).**
+   MeZO/SPSA perturbation updates need no backward graph — only
+   forward evaluations — fitting mutable IOSurface weights on ANE
+   (§4.3 kernels: fwd/bwd/update already execute there). BCD
+   per-layer objectives (already measured) remain the baseline;
+   MeZO-LoRA is the challenger for adapter-only updates.
+8. **Multi-token heads as free drafters (Meta MTP, ICML 2024).**
+   4-token prediction heads fine-tuned via Unsloth turn the target
+   into its own drafter (c≈0.05); DeepSeek-V3's production MTP
+   (D=1, 85–90% second-token acceptance) is the existence proof.
+   Stacks with 2/3/4: heads propose, n-grams extend, ANE draft
+   adjudicates — one batched verify pass checks all.
+
+Modeled composite (assumptions stated, to be verified per mechanism):
+baseline int8 resident ~2.4 tok/s → speculative cascade α_eff≈0.7,
+c_eff≈0.15 ⇒ ×1.9 → FFN-row paging (bytes/token ÷1.8 on FFN share)
+⇒ ~7–8 tok/s effective at ≤4 GB DRAM, token-identical greedy output
+by construction (every mechanism above is exact or losslessly
+verified; the only lossy knob is 4-bit quantization itself, gated
+at PPL Δ ≤2%).

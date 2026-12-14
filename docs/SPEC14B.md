@@ -156,3 +156,38 @@ footprint by losing capability is recorded as a failure of that phase.
   2-layer truncated draft: α=0.000, lossless=true (sync/rewind correct);
   identical draft/target: α=1.000. Real-pair α (0.6B→14B, MLX batched
   verify) measured in Phase 3.
+
+## 6. Composite stack: beating the bandwidth wall (added after literature sweep)
+
+Decode is bandwidth-bound: one token = one full weight read. No single
+technique beats that; the stack below multiplies independent factors, each
+measured separately (ablation), capability-gated at every step.
+
+| mechanism | source | effect on bytes/token or tokens/read | expected factor |
+|---|---|---|---|
+| Speculative verify (ANE draft → target) | Leviathan et al. ICML'23; Chen et al. | E[T]=(1−α^(K+1))/(1−α) tokens per verified read | 1.3–2.5× (α, c dependent) |
+| Early-exit self-draft (first E layers) | LayerSkip (ACL'24), Kangaroo | draft cost c≈0.08–0.13 of target; draft activations reused in verify | raises α efficiency, no second model memory |
+| N-gram/Jacobi free drafts | Lookahead (ICML'24), PLD/REST | c≈0 draft tokens from context pool | +0.2–0.5 tok/round on repetitive/code text |
+| FFN activation sparsity loading | LLM-in-a-Flash (ACL'24), DejaVu/PowerInfer, oFFN (2026) | predictor loads only active FFN rows; windowing caches hot neurons | FFN bytes ÷2–5 (measure on Qwen3 SwiGLU first) |
+| KV residual recompute | KV-Direct (arXiv:2603.19664), StreamingLLM | KV bytes/token ~136KB → ~5KB checkpoint; recompute on demand | footprint flat vs context; attention reads ↓ |
+| Batched T-dim verify | prefill-shaped graphs (this repo, new) | K+1 positions in 1 submission | verify ≈ 1 forward, not K+1 dispatches |
+| HWX bundle load (no Apple compiler) | mil_spec hwx emitter + e5rt from_e5_bundle | bypasses e5_compiler_compile limits at 14B shapes | enables P1 at all |
+
+Modeled composite (to be verified per-mechanism, not promised):
+int8-resident baseline ~2.4 tok/s → ×1.6 speculative (α=0.65,K=4,c=0.15)
+→ ~3.8 tok/s → ×1.5 FFN-sparsity bytes reduction → ~5.7 tok/s →
+×1.2 n-gram drafts → ~6–8 tok/s effective on favorable workloads,
+footprint ≤4 GB via paging + KV recompute. Ternary training
+(BitNet b1.58) is explicitly out of the serving path: it requires
+training from scratch ternary; post-training ternary quantization of
+an fp16 checkpoint collapses (GPTQ tables). 4-bit grouped serving
+weights with measured retention (~97–99% at scale, ACL'25 study) are
+the capability-safe artifact; ternary stays a research track.
+
+Revised phase order: P0 baseline → P1 HWX-bundle shardize +
+Pipeline::open_bundles (fixes e5_compiler_compile → 11 at 14B) →
+P2 split-prefill curves (fleet world=2, existing) → P3 batched-verify
+specdec (prefill-shaped graphs + early-exit self-draft + n-gram pool;
+α diagnosed per Leviathan fit) → P4 paging + KV-residual recompute →
+P5 training bake-off (on-ANE BCD/MeZO-style vs Unsloth QLoRA off-box;
+FATReLU sparsity-inducing fine-tune feeds P3's FFN loader).

@@ -777,11 +777,28 @@ fn split_args(s: &str) -> Vec<String> {
 /// Every shard shares the emitted graph text with two patches: the
 /// head-weight const becomes `[w, hidden]` and the logits out shape
 /// `[1, 1, 1, vocab]` becomes `[1, 1, 1, w]`.
+/// Emit a shard's `model.mil` (+ `weights/`) through `mil_infer::hwx`
+/// and write the resulting HWX Mach-O as `<name>.bundle/main.hwx`.
+/// Errors from `emit_from_mil` propagate verbatim (unsupported op
+/// sequences are reported, not stubbed).
+fn emit_hwx_bundle(shard_dir: &Path, name: &str) -> Result<PathBuf, String> {
+    let parent = shard_dir.parent().unwrap_or(Path::new("."));
+    let mil = shard_dir.join("model.mil");
+    let tmp = parent.join(format!(".{name}.hwx"));
+    let img = mil_infer::hwx::emit_from_mil(&mil.to_string_lossy(), &tmp.to_string_lossy())
+        .map_err(|e| format!("emit_from_mil {name}: {e}"))?;
+    let bdir = parent.join(format!("{name}.bundle"));
+    std::fs::create_dir_all(&bdir).map_err(|e| e.to_string())?;
+    std::fs::write(bdir.join("main.hwx"), &img).map_err(|e| e.to_string())?;
+    Ok(bdir)
+}
+
 fn write_head_shards(
     dir: &Path,
     mil_out: &MilOut,
     vocab: usize,
     tmpl: &Path,
+    hwx: bool,
 ) -> Result<Vec<String>, String> {
     const SHARD_W: usize = 37984; // Apple's head-shard width
     let n_shards = vocab.div_ceil(SHARD_W).max(1);
@@ -928,6 +945,9 @@ fn write_head_shards(
                 std::fs::copy(&src, sd.join(extra)).map_err(|e| e.to_string())?;
             }
         }
+        if hwx {
+            emit_hwx_bundle(&sd, &format!("head_{s:02}"))?;
+        }
         entries.push(format!(
             "{{\"vocab_start\":{start},\"compiled_path\":\"{rel}\"}}"
         ));
@@ -961,7 +981,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
     let r = (|| -> Result<(), String> {
         let Some(file) = args.iter().find(|a| !a.starts_with('-')) else {
             return Err(
-                "usage: coyote-apple shardize <file.cy> -o <dir> [--rope-base N] [--tmpl <shard.mlmodelc>] [--tied-embeddings]"
+                "usage: coyote-apple shardize <file.cy> -o <dir> [--rope-base N] [--tmpl <shard.mlmodelc>] [--tied-embeddings] [--hwx]"
                     .into(),
             );
         };
@@ -990,6 +1010,10 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         // The head is untied unless the model says otherwise; CY4B keeps
         // lm_head separate from the embedding table (tie_word_embeddings=false).
         let tied_embeddings = args.iter().any(|a| a == "--tied-embeddings");
+        // --hwx: additionally emit each shard's MIL through
+        // mil_infer::hwx::emit_from_mil into <name>.bundle/main.hwx;
+        // the .mlmodelc MIL shards are still written.
+        let hwx = args.iter().any(|a| a == "--hwx");
 
         let path = PathBuf::from(file);
         let (src, ast) = coyote::parser::parse_file(&path).map_err(|d| d.to_string())?;
@@ -1094,6 +1118,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
                 &tmpl,
                 rope_base,
                 vocab_of(&emb_src, &path),
+                hwx,
             )?;
 
             let host = hosts
@@ -1198,6 +1223,7 @@ fn emit_rank(
     tmpl: &Path,
     rope_base: f64,
     vocab: usize,
+    hwx: bool,
 ) -> Result<(), String> {
     std::fs::create_dir_all(out_dir).map_err(|e| e.to_string())?;
     let stage = out_dir.join(".emit");
@@ -1207,7 +1233,10 @@ fn emit_rank(
         let edir = stage.join(name);
         let out = coyote::emit_program(src, prog, &edir, true)?;
         let rel = format!("layer_{i:02}.mlmodelc");
-        write_shard(out_dir, rel.trim_end_matches(".mlmodelc"), &out, tmpl)?;
+        let sd = write_shard(out_dir, rel.trim_end_matches(".mlmodelc"), &out, tmpl)?;
+        if hwx {
+            emit_hwx_bundle(&sd, &format!("layer_{i:02}"))?;
+        }
         // Free the staging copy now that the shard is written: keeping
         // every layer's emit dir until the end doubles peak disk use
         // (measured: 13G staging + 13G shards killed a 14B shardize).
@@ -1224,7 +1253,7 @@ fn emit_rank(
         let prog = by_name[*name];
         let edir = stage.join(name);
         let out = coyote::emit_program(src, prog, &edir, true)?;
-        head_entries.extend(write_head_shards(out_dir, &out, vocab, tmpl)?);
+        head_entries.extend(write_head_shards(out_dir, &out, vocab, tmpl, hwx)?);
         let _ = std::fs::remove_dir_all(&edir);
     }
 

@@ -131,7 +131,7 @@ fn usage() {
     eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
     eprintln!("  fmt      <file.cy> [--check]               canonical formatter");
     eprintln!("  pkg      install|list|remove|search        package registry");
-    eprintln!("  shardize <file.cy> -o <dir> [--world N]   resident-ANE shard directory");
+    eprintln!("  shardize <file.cy> -o <dir> [--world N] [--hwx]   resident-ANE shard directory");
     eprintln!("  meshnode|pccnode|peernode --listen h:p    execution sites (treaty/attest)");
     eprintln!("  ranknode --shard <dir> --listen h:p        weight-carrying ANE rank");
     eprintln!("  serve|ask|fleet|fleetcheck|mind           serving tier + fleet + minds");

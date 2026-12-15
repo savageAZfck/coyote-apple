@@ -1249,7 +1249,14 @@ fn emit_rank(
     }
 
     let mut head_entries = Vec::new();
-    for name in heads.iter() {
+    // --only mode emits just the requested layer(s): skipping the head
+    // emit avoids its multi-GB fp16 staging transient on tight disks.
+    let head_iter: Vec<&String> = if only.is_some() {
+        Vec::new()
+    } else {
+        heads.iter().collect()
+    };
+    for name in head_iter {
         let prog = by_name[*name];
         let edir = stage.join(name);
         let out = coyote::emit_program(src, prog, &edir, true)?;

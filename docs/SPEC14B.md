@@ -173,6 +173,39 @@ footprint by losing capability is recorded as a failure of that phase.
   read_state/write_state route in the graph scheduler: state params
   become persistent external binds, `read_state` reads the bind,
   `write_state` writes it back.
+- **Scheduler routes added (local, uncommitted in mil_spec dirty
+  tree).** read_state/write_state state binds; coyote expanded
+  RMSNorm collapsed onto `__rsqrt_bcast`; untransposed outer /
+  scores / attn·V spellings; packed-add `[1,1,T,D]`; host softmax
+  and host sigmoid past skeleton extents. Measured on one coyote
+  layer MIL (D=2560, FF=10240): compiles to 1092 nodes / 191
+  externals in 3.1 s and executes two decode steps on ANE via
+  `GraphRuntime` (~4–5 s/step, per-op dispatch bound; KV state
+  persists across steps).
+- **stage_tensor axis-role fix + 14B layer parity (measured).**
+  Elementwise staging mapped dst tuple indices onto src directly,
+  scrambling tensors whose element axis sits on different roles
+  (dst batch=strided-N vs src channel=N). Staging now maps by
+  logical row-major index through each descriptor's own dims.
+  A full Qwen3-14B layer (D=5120, FF=17408, from
+  `qwen14b_q8.safetensors` via gen_qwen14 + shardize) compiles to
+  1309 nodes / 222 externals in 8.4 s with zero Apple compilation
+  and executes on ANE matching a CPU f32 reference: corr 0.999956,
+  max|Δ| 0.0144, 0/5120 elements outside tolerance (residual diff
+  is blockwise-vs-per-row requant noise). `graph_probe` and the
+  mil_infer lib tests (33) still pass.
+- **Full 40-layer chain executed (measured).** Streaming per layer
+  (shardize → scheduler compile → ANE step → delete; ~2 GB peak)
+  drives one token through all 40 layers on ANE: ~13 s/layer
+  including per-layer graph emit + program loads (~5 s eval-only
+  at 4B scale; emit dominates — persistent plans are P4). Final
+  hidden vs CPU f32 full forward on the same input: corr 0.999999,
+  rms 130.4 (ANE) vs 131.6 (CPU); lm_head top-1 identical
+  (token 9640, logit 4.141 ANE vs 4.133 CPU), top-5 identical in
+  order. Greedy multi-token agreement (P1 gate: 256 tok ≥99%) and
+  resident/persistent plans remain open; disk pressure during the
+  run cost two regenerable shard sets (`work/base_shards`,
+  `d14b_cy_shards`, both reproducible from the q8 checkpoint).
 
 ## 6. Composite stack: beating the bandwidth wall (added after literature sweep)
 

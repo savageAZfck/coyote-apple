@@ -1257,7 +1257,7 @@ fn emit_rank(
         heads.iter().copied().collect()
     };
     for name in head_iter {
-        let prog = by_name[*name];
+        let prog = by_name[name];
         let edir = stage.join(name);
         let out = coyote::emit_program(src, prog, &edir, true)?;
         head_entries.extend(write_head_shards(out_dir, &out, vocab, tmpl, hwx)?);

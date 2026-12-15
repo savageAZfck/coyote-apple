@@ -1251,10 +1251,10 @@ fn emit_rank(
     let mut head_entries = Vec::new();
     // --only mode emits just the requested layer(s): skipping the head
     // emit avoids its multi-GB fp16 staging transient on tight disks.
-    let head_iter: Vec<&String> = if only.is_some() {
+    let head_iter: Vec<&str> = if only.is_some() {
         Vec::new()
     } else {
-        heads.iter().collect()
+        heads.iter().copied().collect()
     };
     for name in head_iter {
         let prog = by_name[*name];

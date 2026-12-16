@@ -79,6 +79,7 @@ mod spec;
 mod specdec;
 mod stfile;
 mod substrate;
+mod tribrain;
 mod test;
 mod therm;
 mod flow;
@@ -131,7 +132,8 @@ fn usage() {
     eprintln!("  replay   --journal <f>                    re-execute committed witness entries");
     eprintln!("  fmt      <file.cy> [--check]               canonical formatter");
     eprintln!("  pkg      install|list|remove|search        package registry");
-    eprintln!("  shardize <file.cy> -o <dir> [--world N] [--hwx]   resident-ANE shard directory");
+    eprintln!("  shardize <file.cy> -o <dir> [--world N]   resident-ANE shard directory");
+    eprintln!("  tribrain <layout|split|route|leviathan|switch|revkv|gate|stream|verify-receipts> ...");
     eprintln!("  meshnode|pccnode|peernode --listen h:p    execution sites (treaty/attest)");
     eprintln!("  ranknode --shard <dir> --listen h:p        weight-carrying ANE rank");
     eprintln!("  serve|ask|fleet|fleetcheck|mind           serving tier + fleet + minds");
@@ -246,6 +248,10 @@ fn main() {
         "pkg" => registry::run(&args[2..]),
         "shardize" => shardize::run(&args[2..]),
         "specdec" => specdec::run(&args[2..]),
+        "tribrain" => tribrain::run(&args[2..]).map_err(|e| {
+            eprintln!("tribrain: {e}");
+            1i32
+        }),
         "meshnode" => {
             let listen = args
                 .iter()

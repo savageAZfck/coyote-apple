@@ -83,7 +83,6 @@ mod shardize;
 mod spec;
 mod specdec;
 mod stfile;
-mod tribrain;
 mod test;
 mod therm;
 mod flow;
@@ -137,7 +136,6 @@ fn usage() {
     eprintln!("  fmt      <file.cy> [--check]               canonical formatter");
     eprintln!("  pkg      install|list|remove|search        package registry");
     eprintln!("  shardize <file.cy> -o <dir> [--world N]   resident-ANE shard directory");
-    eprintln!("  tribrain <layout|split|route|leviathan|switch|revkv|gate|stream|verify-receipts> ...");
     eprintln!("  meshnode|pccnode|peernode --listen h:p    execution sites (treaty/attest)");
     eprintln!("  ranknode --shard <dir> --listen h:p        weight-carrying ANE rank");
     eprintln!("  serve|ask|fleet|fleetcheck|mind           serving tier + fleet + minds");
@@ -199,7 +197,13 @@ fn main() {
         usage();
         std::process::exit(2);
     };
-    let r = match cmd {
+    let r: Result<(), i32> = if let Some(r) = plugins::cli(cmd, &args[2..]) {
+        r.map_err(|e| {
+            eprintln!("{cmd}: {e}");
+            1i32
+        })
+    } else {
+        match cmd {
         "spec" => spec::run(&args[2..]),
         "audit" => audit::run(&args[2..]),
         "inspect" => inspect::run(&args[2..]),
@@ -252,10 +256,6 @@ fn main() {
         "pkg" => registry::run(&args[2..]),
         "shardize" => shardize::run(&args[2..]),
         "specdec" => specdec::run(&args[2..]),
-        "tribrain" => tribrain::run(&args[2..]).map_err(|e| {
-            eprintln!("tribrain: {e}");
-            1i32
-        }),
         "meshnode" => {
             let listen = args
                 .iter()
@@ -320,6 +320,7 @@ fn main() {
         }),
         "lsp" => lsp::run().map_err(|_| 1i32),
         _ => coyote::cli::run(&args),
+        }
     };
     if let Err(code) = r {
         if code == 2 {

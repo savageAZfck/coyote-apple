@@ -33,7 +33,8 @@ fn main() {
     }
     fs::write(
         &dst,
-        "pub fn bind_all(_vm: &mut coyote::vm::Vm, _source: Option<&std::path::Path>) {}\n",
+        "pub fn bind_all(_vm: &mut coyote::vm::Vm, _source: Option<&std::path::Path>) {}\n\
+pub fn cli(_cmd: &str, _args: &[String]) -> Option<Result<(), String>> { None }\n",
     )
     .expect("write plugin.rs");
 }

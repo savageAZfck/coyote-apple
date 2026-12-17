@@ -62,7 +62,8 @@ const VERSION: u8 = 1;
 const KIND_TELEMETRY: u8 = 0;
 const KIND_ACTUATION: u8 = 1;
 const SENSOR_BOUND: i32 = 2048; // Q8.8 fixed point: ±8.0 world units
-const FIELD_SEED: i64 = 0x1f2e_3d4c_5b6a_7988;
+/// Reversible swarm core state: per drone x, y, vx, vy (Q8.8), 4×AGENTS words.
+const STATE_WORDS: usize = AGENTS * 4;
 
 #[inline]
 fn put_u32(buf: &mut [u8; FRAME_LEN], off: usize, v: u32) {
@@ -95,35 +96,60 @@ fn frame_crc(buf: &[u8; FRAME_LEN]) -> u32 {
 }
 
 // ── reversible fixed-point swarm core (mirror of `.cy` swarm_step) ─────
+// State layout: [x0..x15, y0..y15, vx0..vx15, vy0..vy15], Q8.8 fixed point.
+// Signed right shift by 8 (Q8.8 force gain); mirrors `.cy` kick8.
 #[inline]
-fn mirror_step(state: &mut [i64; AGENTS], field: i64, tick: i64, valid: i64) {
+fn ashr8(x: i64) -> i64 {
+    let sign = ((x as u64) >> 63) as i64;
+    let mask = 0i64.wrapping_sub(sign.wrapping_shl(8));
+    (((x as u64) >> 8) as i64) | mask
+}
+
+// Harmonic repulsive potential field U = sum_{i<j} ||p_i - p_j||^2:
+// F_i = sum_{j != i} (p_i - p_j) = 16*p_i - sum_j p_j. Symplectic Euler:
+// v += F >> 8, then p += v. Mirrors `.cy` swarm_step bit-for-bit.
+#[inline]
+fn mirror_step(state: &mut [i64; STATE_WORDS], valid: i64) {
     if valid != 1 {
         return;
     }
-    let k = field ^ tick.rotate_left(17);
+    let (mut sx, mut sy) = (0i64, 0i64);
     for i in 0..AGENTS {
-        let next = state[(i + 1) % AGENTS];
-        state[i] = state[i].wrapping_add(next.rotate_left(5) ^ k);
-        state[i] ^= state[(i + AGENTS - 1) % AGENTS].rotate_left(11);
+        sx = sx.wrapping_add(state[i]);
+        sy = sy.wrapping_add(state[AGENTS + i]);
+    }
+    for i in 0..AGENTS {
+        let spread_x = state[i].wrapping_shl(4).wrapping_sub(sx);
+        let spread_y = state[AGENTS + i].wrapping_shl(4).wrapping_sub(sy);
+        state[2 * AGENTS + i] = state[2 * AGENTS + i].wrapping_add(ashr8(spread_x));
+        state[3 * AGENTS + i] = state[3 * AGENTS + i].wrapping_add(ashr8(spread_y));
+    }
+    for i in 0..AGENTS {
+        state[i] = state[i].wrapping_add(state[2 * AGENTS + i]);
+        state[AGENTS + i] = state[AGENTS + i].wrapping_add(state[3 * AGENTS + i]);
     }
 }
 
 #[inline]
-fn mirror_step_inv(state: &mut [i64; AGENTS], field: i64, tick: i64, valid: i64) {
+fn mirror_step_inv(state: &mut [i64; STATE_WORDS], valid: i64) {
     if valid != 1 {
         return;
     }
-    let k = field ^ tick.rotate_left(17);
-    for i in (0..AGENTS).rev() {
-        state[i] ^= state[(i + AGENTS - 1) % AGENTS].rotate_left(11);
-        let next = state[(i + 1) % AGENTS];
-        state[i] = state[i].wrapping_sub(next.rotate_left(5) ^ k);
+    for i in 0..AGENTS {
+        state[i] = state[i].wrapping_sub(state[2 * AGENTS + i]);
+        state[AGENTS + i] = state[AGENTS + i].wrapping_sub(state[3 * AGENTS + i]);
     }
-}
-
-#[inline]
-fn field_for(tick: i64) -> i64 {
-    FIELD_SEED ^ tick.rotate_left(13)
+    let (mut sx, mut sy) = (0i64, 0i64);
+    for i in 0..AGENTS {
+        sx = sx.wrapping_add(state[i]);
+        sy = sy.wrapping_add(state[AGENTS + i]);
+    }
+    for i in 0..AGENTS {
+        let spread_x = state[i].wrapping_shl(4).wrapping_sub(sx);
+        let spread_y = state[AGENTS + i].wrapping_shl(4).wrapping_sub(sy);
+        state[2 * AGENTS + i] = state[2 * AGENTS + i].wrapping_sub(ashr8(spread_x));
+        state[3 * AGENTS + i] = state[3 * AGENTS + i].wrapping_sub(ashr8(spread_y));
+    }
 }
 
 // ── frame validation / sanitization ────────────────────────────────────
@@ -596,7 +622,7 @@ fn run_hot_loop() -> Result<i64, String> {
             .eval_in_place(&w.in_port, &zeros, &mut warm)
             .map_err(|e| format!("synapse: policy warmup: {e}"))?;
 
-        let mut state = [0i64; AGENTS];
+        let mut state = [0i64; STATE_WORDS];
         for (a, slot) in state.iter_mut().enumerate() {
             *slot = 0x0102_0304_0506_0708i64
                 .wrapping_mul(a as i64 + 1)
@@ -667,10 +693,8 @@ fn run_hot_loop() -> Result<i64, String> {
                     w.rx_rejected += 1;
                     // instant rollback of a tentative update on local copy
                     let mut trial = state;
-                    let tick_i = i as i64;
-                    let f = field_for(tick_i);
-                    mirror_step(&mut trial, f, tick_i, 1);
-                    mirror_step_inv(&mut trial, f, tick_i, 1);
+                    mirror_step(&mut trial, 1);
+                    mirror_step_inv(&mut trial, 1);
                     if trial != state {
                         err = Some(format!("synapse: rollback mismatch at tick {i}"));
                         break;
@@ -695,13 +719,12 @@ fn run_hot_loop() -> Result<i64, String> {
                     inputs,
                     sanitized,
                 } => {
-                    let f = field_for(tick);
                     if sanitized {
                         w.rx_sanitized += 1;
-                        mirror_step(&mut state, f, tick, 0);
+                        mirror_step(&mut state, 0);
                     } else {
                         w.rx_valid += 1;
-                        mirror_step(&mut state, f, tick, 1);
+                        mirror_step(&mut state, 1);
                     }
                     last_tick = tick;
                     if let Err(e) = w.gpu.eval_in_place(&w.in_port, &inputs, &mut y_out) {
@@ -839,19 +862,17 @@ pub fn bind_all(vm: &mut Vm, source: Option<&Path>) {
         }
     });
 
-    // syn_mirror(words: [i64], field: i64, tick: i64, valid: i64) -> [i64]
-    // one reversible swarm-core step, used by the `.cy` parity check
+    // syn_mirror(words: [i64], valid: i64) -> [i64]
+    // one reversible potential-field swarm step, used by the `.cy` parity check
     vm.bind_extern("syn_mirror", |args| {
         let words = arg_vec_i64(args, 0)?;
-        let field = arg_i64(args, 1)?;
-        let tick = arg_i64(args, 2)?;
-        let valid = arg_i64(args, 3)?;
-        if words.len() != AGENTS {
-            return Err(format!("synapse: syn_mirror wants {AGENTS} words"));
+        let valid = arg_i64(args, 1)?;
+        if words.len() != STATE_WORDS {
+            return Err(format!("synapse: syn_mirror wants {STATE_WORDS} words"));
         }
-        let mut state = [0i64; AGENTS];
+        let mut state = [0i64; STATE_WORDS];
         state.copy_from_slice(&words);
-        mirror_step(&mut state, field, tick, valid);
+        mirror_step(&mut state, valid);
         let out: Vec<Val> = state.iter().map(|&v| Val::I(v)).collect();
         Ok(Val::V(Rc::new(RefCell::new(out))))
     });

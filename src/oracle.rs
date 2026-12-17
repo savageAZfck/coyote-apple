@@ -245,9 +245,11 @@ pub fn run(args: &[String]) -> Result<(), i32> {
             let mut va = coyote::load_vm(std::path::Path::new(file), &dir_ane, false, false, true)?;
             crate::mind::bind_all(&mut va);
             crate::peer::bind_all(&mut va);
+            crate::synapse::bind_all(&mut va, Some(std::path::Path::new(file)));
             let mut vc = coyote::load_vm(std::path::Path::new(file), &dir_cpu, true, false, true)?;
             crate::mind::bind_all(&mut vc);
             crate::peer::bind_all(&mut vc);
+            crate::synapse::bind_all(&mut vc, Some(std::path::Path::new(file)));
             let ra = va.run_main()?;
             let rc = vc.run_main()?;
             let ar = va.stringify(&ra);

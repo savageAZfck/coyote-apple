@@ -73,6 +73,10 @@ mod revcheck;
 mod revscale;
 mod revtrain;
 mod run;
+mod synapse;
+
+#[global_allocator]
+static GLOBAL_ALLOC: synapse::CountingAlloc = synapse::CountingAlloc;
 mod serve;
 mod shardize;
 mod spec;

@@ -862,6 +862,116 @@ impl GpuRuntime {
         Ok(out)
     }
 
+    /// Allocation-free single-input dispatch: stage `inp` straight into
+    /// the resident input-port buffer, run the kernel chain, and copy the
+    /// result into the caller-provided `out` slice. No Rust heap
+    /// allocation on this path (programs with indirect buffers are
+    /// rejected so no residency `Vec` is built). Used by the SYNAPSE
+    /// real-time actuation loop.
+    pub fn eval_in_place(
+        &mut self,
+        in_port: &str,
+        inp: &[f32],
+        out: &mut [f32],
+    ) -> Result<(), String> {
+        let &(bi, off) = self
+            .slot
+            .get(in_port)
+            .ok_or_else(|| format!("gpu eval: no buffer for {in_port}"))?;
+        let want = *self
+            .sizes
+            .get(in_port)
+            .ok_or_else(|| format!("gpu eval: no size for {in_port}"))?;
+        if inp.len() != want {
+            return Err(format!(
+                "gpu eval {in_port}: {} elems staged, buffer wants {}",
+                inp.len(),
+                want
+            ));
+        }
+        if out.len() != self.out_n {
+            return Err(format!(
+                "gpu eval: output slice {} elems, buffer wants {}",
+                out.len(),
+                self.out_n
+            ));
+        }
+        if self.pipes.iter().any(|p| !p.4.is_empty()) {
+            return Err("gpu eval: indirect buffers unsupported on the zero-alloc path".into());
+        }
+        unsafe {
+            std::ptr::copy_nonoverlapping(
+                inp.as_ptr(),
+                (self.bufs[bi].contents() as *mut f32).add(off),
+                want,
+            );
+        }
+        fn dispatch(
+            enc: &metal::ComputeCommandEncoderRef,
+            pipe: &metal::ComputePipelineState,
+            disp: &crate::gpu_emit::Dispatch,
+        ) {
+            match disp {
+                crate::gpu_emit::Dispatch::Linear(numel) => {
+                    let n = *numel as u64;
+                    let tg = (pipe.max_total_threads_per_threadgroup() as u64)
+                        .min(n)
+                        .max(1);
+                    enc.dispatch_threads(MTLSize::new(n, 1, 1), MTLSize::new(tg, 1, 1));
+                }
+                crate::gpu_emit::Dispatch::Group(threads) => {
+                    let t = *threads as u64;
+                    enc.dispatch_threads(MTLSize::new(t, 1, 1), MTLSize::new(t, 1, 1));
+                }
+                crate::gpu_emit::Dispatch::Gemv(n) => {
+                    let tg = 64u64;
+                    let groups = (*n as u64).div_ceil(tg);
+                    enc.dispatch_threads(MTLSize::new(groups * tg, 1, 1), MTLSize::new(tg, 1, 1));
+                }
+                crate::gpu_emit::Dispatch::Tiled { m, n, t, mt } => {
+                    let (tt, mt) = (*t as u64, *mt as u64);
+                    let gx = (*n as u64).div_ceil(tt * mt) * tt;
+                    let gy = (*m as u64).div_ceil(tt * mt) * tt;
+                    enc.dispatch_threads(MTLSize::new(gx, gy, 1), MTLSize::new(tt, tt, 1));
+                }
+                crate::gpu_emit::Dispatch::Simdgemm { m, n } => {
+                    let gx = (*n as u64).div_ceil(64) * 128;
+                    let gy = (*m as u64).div_ceil(64);
+                    enc.dispatch_threads(MTLSize::new(gx, gy, 1), MTLSize::new(128, 1, 1));
+                }
+            }
+        }
+        for chunk in self.pipes.chunks(512) {
+            objc::rc::autoreleasepool(|| {
+                let cb = self.queue.new_command_buffer();
+                for (pipe, disp, _, uses, _) in chunk {
+                    let enc = cb.new_compute_command_encoder();
+                    enc.set_compute_pipeline_state(pipe);
+                    for (li, &gi) in uses.iter().enumerate() {
+                        let bi = if gi == u32::MAX {
+                            self.ptrs_i
+                        } else {
+                            gi as usize
+                        };
+                        enc.set_buffer(li as u64, Some(&self.bufs[bi]), 0);
+                    }
+                    dispatch(enc, pipe, disp);
+                    enc.end_encoding();
+                }
+                cb.commit();
+                cb.wait_until_completed();
+            });
+        }
+        unsafe {
+            std::ptr::copy_nonoverlapping(
+                self.bufs[0].contents() as *const f32,
+                out.as_mut_ptr(),
+                self.out_n,
+            );
+        }
+        Ok(())
+    }
+
     /// read a resident buffer (param `p`, io port, or scratch name)
     /// back to the host — the trained-weight export path: kernels
     /// mutate `b_param` in place across dispatches, so the owner's

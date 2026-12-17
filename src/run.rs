@@ -38,6 +38,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         let mut vm = coyote::load_vm(&file, &dir, use_cpu, rebuild, false)?;
         mind::bind_all(&mut vm);
         crate::peer::bind_all(&mut vm);
+        crate::synapse::bind_all(&mut vm, Some(&file));
         let ret = if let Some(snap) = resume {
             vm.resume(snap.to_str().unwrap_or(""))?;
             vm.run_resumed()?

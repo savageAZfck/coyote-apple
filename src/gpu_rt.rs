@@ -866,8 +866,7 @@ impl GpuRuntime {
     /// the resident input-port buffer, run the kernel chain, and copy the
     /// result into the caller-provided `out` slice. No Rust heap
     /// allocation on this path (programs with indirect buffers are
-    /// rejected so no residency `Vec` is built). Used by the SYNAPSE
-    /// real-time actuation loop.
+    /// rejected so no residency `Vec` is built). For real-time loops.
     pub fn eval_in_place(
         &mut self,
         in_port: &str,

@@ -32,6 +32,7 @@
 //! lib/ automatically (user paths still win).
 
 mod adiabatic;
+mod alloc_count;
 mod audit;
 mod modelproof;
 mod xlate;
@@ -61,6 +62,7 @@ mod oracle;
 mod package;
 mod pcc;
 mod peer;
+mod plugins;
 mod prof;
 mod ranknode;
 mod referee;
@@ -73,10 +75,9 @@ mod revcheck;
 mod revscale;
 mod revtrain;
 mod run;
-mod synapse;
 
 #[global_allocator]
-static GLOBAL_ALLOC: synapse::CountingAlloc = synapse::CountingAlloc;
+static GLOBAL_ALLOC: alloc_count::CountingAlloc = alloc_count::CountingAlloc;
 mod serve;
 mod shardize;
 mod spec;

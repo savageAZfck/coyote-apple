@@ -3,7 +3,6 @@
 //! `host fn main`), plus this distribution's extern layer bound onto
 //! the VM before `main` executes.
 
-use crate::mind;
 use std::path::PathBuf;
 
 fn out_dir(args: &[String]) -> PathBuf {
@@ -36,7 +35,6 @@ pub fn run(args: &[String]) -> Result<(), i32> {
 
     let r = (|| -> Result<(), String> {
         let mut vm = coyote::load_vm(&file, &dir, use_cpu, rebuild, false)?;
-        mind::bind_all(&mut vm);
         crate::peer::bind_all(&mut vm);
         crate::plugins::bind_all(&mut vm, Some(&file));
         let ret = if let Some(snap) = resume {

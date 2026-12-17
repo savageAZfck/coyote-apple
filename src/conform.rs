@@ -104,8 +104,8 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         let dir = std::env::temp_dir().join(format!("cyconform-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let mut vm = coyote::load_vm(cy, &dir, false, false, true)?;
-        crate::mind::bind_all(&mut vm);
         crate::peer::bind_all(&mut vm);
+        crate::plugins::bind_all(&mut vm, None);
         let ret = vm
             .run_main()
             .map(|r| vm.stringify(&r))

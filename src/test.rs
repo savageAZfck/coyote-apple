@@ -45,7 +45,6 @@ pub fn run(args: &[String]) -> Result<(), i32> {
             ));
         }
         let mut vm = coyote::load_vm(path, &dir, use_cpu, rebuild, true)?;
-        crate::mind::bind_all(&mut vm);
         crate::peer::bind_all(&mut vm);
         crate::plugins::bind_all(&mut vm, Some(path));
         println!(

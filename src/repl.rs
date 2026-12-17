@@ -10,11 +10,10 @@
 //!     prompt.
 //!
 //! This distribution's copy exists for one reason: every VM built
-//! here — live, bare, or per-line scratch — gets the `mind` extern
-//! layer bound before it executes, so `mind::think` works at the
-//! prompt exactly like it does under `run`.
+//! here — live, bare, or per-line scratch — gets the extern plugin
+//! layer bound before it executes, so plugin externs work at the
+//! prompt exactly like they do under `run`.
 
-use crate::mind;
 use coyote::lower::sha256_hex;
 use coyote::vm::{Val, Vm};
 use coyote::{load_vm, parser, typeck};
@@ -203,8 +202,8 @@ struct Session {
 impl Session {
     fn load(file: &Path, out: &Path, cpu: bool, rebuild: bool) -> Result<Self, String> {
         let mut vm = load_vm(file, out, cpu, rebuild, false)?;
-        mind::bind_all(&mut vm);
         crate::peer::bind_all(&mut vm);
+        crate::plugins::bind_all(&mut vm, None);
         let src = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
         Ok(Self {
             vm,
@@ -225,8 +224,8 @@ impl Session {
         let h = check_src(&anchor, &src)?;
         let host = h.host.ok_or("internal: no host stratum")?;
         let mut vm = Vm::new(&host, Vec::new(), &sha256_hex(src.as_bytes()))?;
-        mind::bind_all(&mut vm);
         crate::peer::bind_all(&mut vm);
+        crate::plugins::bind_all(&mut vm, None);
         Ok(Self {
             vm,
             src,
@@ -481,7 +480,7 @@ fn shell(file: Option<&Path>, out: &Path, cpu: bool, rebuild: bool) -> Result<()
                 Ok(h) => {
                     let host = h.host.ok_or("internal: no host stratum")?;
                     let mut vm = Vm::new(&host, Vec::new(), &sha256_hex(eval_src.as_bytes()))?;
-                    mind::bind_all(&mut vm);
+                    crate::plugins::bind_all(&mut vm, None);
                     crate::peer::bind_all(&mut vm);
                     let v = vm.call_fn(&format!("__repl_eval_{n}"), Vec::new())?;
                     println!("{}", vm.stringify(&v));

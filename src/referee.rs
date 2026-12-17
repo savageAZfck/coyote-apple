@@ -34,8 +34,8 @@ struct RunOut {
 fn run_backend(file: &Path, dir: &Path, cpu: bool) -> Result<RunOut, String> {
     let _ = std::fs::remove_dir_all(dir);
     let mut vm = coyote::load_vm(file, dir, cpu, false, true)?;
-    crate::mind::bind_all(&mut vm);
     crate::peer::bind_all(&mut vm);
+    crate::plugins::bind_all(&mut vm, None);
     let r = vm.run_main()?;
     let ret = vm.stringify(&r);
     let trace = vm

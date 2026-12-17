@@ -54,9 +54,9 @@ mod gold;
 mod gpu_emit;
 mod gpu_rt;
 mod inspect;
+mod live_mind;
 mod lsp;
 mod mesh;
-mod mind;
 mod new;
 mod oracle;
 mod package;
@@ -83,7 +83,6 @@ mod shardize;
 mod spec;
 mod specdec;
 mod stfile;
-mod substrate;
 mod tribrain;
 mod test;
 mod therm;
@@ -170,9 +169,9 @@ fn main() {
     // to attested nodes. Both ride the Bad Apple mesh wire (wire.rs).
     mesh::register();
     pcc::register();
-    // every Vm-building verb binds the mind externs on the Vm it
+    // every Vm-building verb binds extern plugins on the Vm it
     // constructs — run.rs / bench.rs / test.rs / oracle.rs / prof.rs
-    // / repl.rs each call mind::bind_all before executing.
+    // / repl.rs each call plugins::bind_all before executing.
     // the distribution's stdlib rides on CYO_PATH — user's own entries
     // come first, our lib/ last, so project modules always win.
     if let Ok(exe) = std::env::current_exe() {
@@ -303,7 +302,7 @@ fn main() {
             eprintln!("ask: {e}");
             1i32
         }),
-        "mind" => mind::mind(&args[2..]).map_err(|e| {
+        "mind" => live_mind::mind(&args[2..]).map_err(|e| {
             eprintln!("mind: {e}");
             1i32
         }),

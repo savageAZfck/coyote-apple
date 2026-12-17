@@ -156,6 +156,11 @@ cargo build --release
 ## Repository map
 
 ```
+Application extern layers do not live here. Set `COYOTE_PLUGIN_SRC` to a
+Rust file at build time; it must expose
+`bind_all(vm, source)` and is bound on every VM path. The default build has
+no plugin.
+
 src/        engines + verbs (adiabatic, certify, enc_rev, fleet, flow, dp,
             lineage, lsp, mesh, modelproof, oracle, pcc, peer, ranknode,
             referee, rev_emit/revcheck/revtrain, sessions, therm, …)

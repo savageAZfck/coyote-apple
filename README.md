@@ -39,7 +39,7 @@ Measured, shipped headlines:
 - **Resident ANE decode:** Qwen3-0.6B reference, fanless MacBook Air —
   CPU ~4,300 ms/tok · GPU ~140 ms/tok · per-op ANE ~48,000 ms/tok ·
   **resident ANE 31 ms/tok (32 tok/s), token-identical to the CPU
-  reference.** Verified by `coyote-apple oracle --resident`.
+  reference.** Verified by `coyote-apple oracle <file.cy> --resident <dir>`.
 - **CY4B:** the ~4B decoder this toolchain grew — 36 layers, d=2560,
   distilled from a Qwen3-14B-4bit teacher, exported and seated as resident
   ANE shards (`d14b_cy_shards`, `d14b_ane_v3`). Training, export, and ANE
@@ -63,10 +63,13 @@ Core execution:
 
 ```
 coyote-apple run <file.cy> [--cpu]            organism decode (witness chain)
-coyote-apple shardize <f.cy> -o <dir>         resident-ANE shard directory
+coyote-apple shardize <f.cy> -o <dir> [--rope-base N] [--tmpl <shard.mlmodelc>] [--tied-embeddings]
+                                              resident-ANE .mlmodelc shard directory
+                                              (--hwx bundle emission was removed)
+coyote-apple oracle <f.cy> [--steps N] [--json]   CPU-vs-spec/silicon parity gate
 coyote-apple oracle <f.cy> --resident <dir>   CPU-vs-resident parity gate
-diffprobe <file.cy> <shard_dir> [steps]       tensor-level CPU-vs-ANE diff
-anepush <shard_dir> <tok,ids> [n]             resident decode smoke
+diffprobe <file.cy> <shard_dir> [steps]       tensor-level CPU-vs-ANE diff (helper binary)
+anepush <shard_dir> <tok,ids> [n]             resident decode smoke (helper binary)
 ```
 
 Verification stack (each binds into `certify`; `--check` re-derives):
@@ -75,6 +78,9 @@ Verification stack (each binds into `certify`; `--check` re-derives):
 coyote-apple revcheck <f.cy> [--tol X]        inv∘f = id on every rev pair
 coyote-apple rev_emit <f.cy> [-o netlist.json] gate lowering + roundtrip proof
 coyote-apple revtrain <f.cy> [--steps N]      reversible training chains
+coyote-apple revscale <f.cy> [--lanes N] [--steps N] [--tapes N] [--threads N] [--stream] [--naive] [--gpu] [--baseline] [--json]
+                                               tensor-scale reversible rung: bounded memory,
+                                               streaming digest, parallel tapes
 coyote-apple therm <f.cy>                     garbage bits + Landauer bound (@budget-checked)
 coyote-apple adiabatic <f.cy>                 power-clock energy-recovery simulation
 coyote-apple enc_rev <f.cy>                   garbled labels; inverse in ciphertext space
@@ -99,9 +105,11 @@ Federation & serving:
 coyote-apple meshnode  --listen h:p           serve bound programs (mesh site)
 coyote-apple pccnode   --listen h:p           attested node (signed exec, enc×pcc)
 coyote-apple peernode  --listen h:p --treaty t.json
-coyote-apple shardize <f.cy> -o d --world N   per-rank dirs + world.json
-coyote-apple fleet up|down|status|check       fleet lifecycle + conformance
-coyote-apple serve --ranks h1,h2 --listen h:p serving tier (KV lanes, failover)
+coyote-apple shardize <f.cy> -o d --world N [--hosts h1,h2,...]  per-rank dirs + world.json
+coyote-apple fleet up|down|status --world <w> fleet lifecycle
+coyote-apple fleetcheck --world <w>           plan-vs-live-ranks conformance
+coyote-apple serve --world world.json [--listen h:p]  serving tier (KV lanes, failover)
+coyote-apple serve --ranks h1,h2 --listen h:p  serving tier from an explicit host list
 coyote-apple ranknode --shard <dir> --listen h:p   ANE-resident rank serving
 coyote-apple ask "prompt" --to h:p            serving-tier client (streaming)
 ```
@@ -158,16 +166,22 @@ cargo build --release
 ```
 Application extern layers do not live here. Set `COYOTE_PLUGIN_SRC` to a
 Rust file at build time; it must expose `bind_all(vm, source)` and may
-expose `cli(cmd, args)`. Both are dispatched on every path. The default
-build has no plugin.
+expose `cli(cmd, args)`. The CLI hook runs before all built-in verbs, so
+application commands (for example the Bad Apple tribrain command) live in
+their own repos. The default build has no plugin. The binary always installs
+an opt-in global allocation counter (`COUNTING` / `ALLOC_COUNT` in
+`src/alloc_count.rs`) for plugins and tests; it is off by default.
 
-src/        engines + verbs (adiabatic, certify, enc_rev, fleet, flow, dp,
-            lineage, lsp, mesh, modelproof, oracle, pcc, peer, ranknode,
-            referee, rev_emit/revcheck/revtrain, sessions, therm, …)
-examples/   69 .cy programs: rev demos (arx, seal, revtrain, enc_rev),
+src/        engines + verbs (adiabatic, alloc_count, certify, enc_rev, fleet,
+            flow, dp, lineage, lsp, mesh, modelproof, oracle, pcc, peer,
+            plugins, ranknode, referee, rev_emit/revcheck/revscale/revtrain,
+            serve, sessions, shardize, therm, …)
+examples/   70 .cy programs: rev demos (arx, seal, revtrain, enc_rev),
             prod_md mirror, ballistic_gas, revmind, models (qwen*, cy4b)
 demo/       five_strata.sh live stack, films and renderers
 lib/std     standard library ports
+docs/       MEGAPLAN-14B-SPLIT.md, MEGAPLAN_14B.md, MEGAPLAN_TRIBRAIN.md,
+            HANDOFF-14B.md, SPEC14B.md
 *.md        APPLE, LANGUAGE, REVERSIBLE/REV_SPEC, ADIABATIC, BRAIN,
             BALLISTIC, REVMIND, FORGETTING, BACKWARD_UNIVERSE,
             NONINTERFERENCE, DIFFERENTIAL_PRIVACY, SESSIONS,

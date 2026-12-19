@@ -61,7 +61,57 @@ the original CNF.
 This closes `revtrain/sgd_step`, `arx_mv/arx`, `seal/seal` (about 3 s),
 `arx/arx8` (about 3 s), `rev_if_nested/nest` (about 10 s, guarded nested
 branches), `rev_if/branchmix`, `rev_compose/round_fn`,
-`rev_compose/ladder`, and `hp3d_anneal/apply`.
+`rev_compose/ladder`, and `hp3d_anneal/apply`. Bounded control flow is
+also in the closed set: constant-trip `for` loops (`rev_bounded/loopmix`)
+are unrolled with a cut point at every iteration boundary, and `switch`
+becomes mutually exclusive guarded arm paths (`rev_bounded/swmix`).
+
+## Self-contained proofs and the independent checker
+
+`prove -o proof.json` embeds the miter CNF and the gate list next to the
+RUP proof. `tools/verify_proof.c` is a second, zero-dependency checker
+written in C with only libc and no shared code with `src/rup.rs`; it
+re-checks the CNF range, every RUP lemma, and the gate involution rule.
+Build it with `cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`. `--drat` and
+`--cnf` export DIMACS CNF and DRAT for external tools such as
+`drat-trim`. The format is documented in [PROOF_FORMAT.md](PROOF_FORMAT.md).
+
+## Theoretical boundaries and honest guarantees
+
+Each limit below is a mathematical or physical boundary, not a missing
+feature. The toolchain works inside the boundary or fails closed.
+
+1. **Halting problem and Rice's theorem.** Arbitrary data-dependent loops
+   cannot be all-input proved. `prove` accepts only constant-trip `for`
+   loops and bounded recursion; `while` and data-dependent loop bounds
+   are rejected by `revck` with a bounded-termination diagnostic. This is
+   what makes the fragment decidable.
+2. **coNP-completeness of equivalence.** Combinational circuit
+   equivalence is coNP-complete and SAT proof search is NP-hard. The
+   sub-15-second runtimes hold for the structured cut-point circuits in
+   `tests/gateproof.sh`, not for arbitrary unstructured boolean
+   functions.
+3. **No-cloning and no-deletion (Landauer/unitarity).** Reversible
+   execution forbids duplicating or erasing unknown state. `revck`
+   rejects irreversible updates; every gate is an involution; ancillas
+   must uncompute. `rev_emit` reports residual garbage bits and the
+   Landauer floor; the closed proofs emit 0 garbage bits.
+4. **Cryptographic and homomorphic limits.** Reusable-key encryption
+   leaks length and equality unless those are bounded; CKKS is
+   approximate with a finite noise budget; arbitrary-depth FHE remains
+   far slower than garbled or leveled execution.
+5. **Differential privacy utility-privacy trade-off.** Exact answers on
+   arbitrary queries violate differential privacy. `@dp` enforces
+   conservative, fail-closed budgets and rejects non-finite or
+   non-positive epsilon.
+6. **FLP and CAP on the mesh.** Under a network partition, the mesh and
+   fleet layers must choose between strong consistency and availability.
+   They fail closed rather than claim both.
+7. **Gödel's incompleteness and the trusted base.** No consistent formal
+   system proves its own consistency. The tiny `src/rup.rs` kernel is
+   the minimal trusted base. It is cross-checked by an independent
+   implementation (`tools/verify_proof.c`) and by DRAT export, not
+   eliminated.
 
 ## Verified results
 

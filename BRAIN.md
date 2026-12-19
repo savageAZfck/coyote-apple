@@ -141,8 +141,7 @@ the ANE for compile tests. `finetune.cy` already proves ANE-CPU
 gradient parity ~1e-3 on a training graph.
 
 ### Phase 1 started — the generator exists and depth works
-`src/bin/gen_brain.rs` (pure Rust — `tools/gen_brain.py` deleted, zero
-Python in the project) emits parameterized multi-layer decoder organisms:
+`src/bin/gen_brain.rs` (pure Rust) emits parameterized multi-layer decoder organisms:
 `--layers --dmodel --qheads --kvheads --ffn-branches --ffn-dim
 --vocab --seq-len --positions --epochs`. Matmul convention verified
 against eval.rs (`x @ w`, w declared f16[in,out]). The generator now

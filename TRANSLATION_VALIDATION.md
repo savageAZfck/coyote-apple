@@ -62,12 +62,10 @@ In this mode the tool:
 Tampering with one gate produces both a digest failure and concrete
 counterexamples:
 
+Make a copy of `enc.net.json`, set `functions[0].gates_ir[0]` to
+`["n", 0]`, and re-check the modified artifact:
+
 ```
-$ python3 - <<'EOF'
-import json; d=json.load(open("enc.net.json"))
-d["functions"][0]["gates_ir"][0] = ["n", 0]
-json.dump(d, open("enc.bad.json", "w"))
-EOF
 $ coyote-apple xlate examples/enc_rev.cy --netlist enc.bad.json
   ✗ enc_mix · artifact digest does not match its gate list
 ✗ fail — artifact and source semantics disagree

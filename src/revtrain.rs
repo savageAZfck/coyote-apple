@@ -180,6 +180,10 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         .windows(2)
         .find(|w| w[0] == "--fn")
         .map(|w| w[1].as_str());
+    let certify = args
+        .windows(2)
+        .find(|w| w[0] == "--certify")
+        .map(|w| w[1].clone());
 
     let r = (|| -> Result<(), String> {
         let (_src, ast) =
@@ -195,6 +199,33 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         // keep zero printable as `0`, not `-0`
         let landauer = if landauer.abs() < 1e-30 { 0.0 } else { landauer };
         let pass = held && gate_held;
+        if pass {
+            if let Some(ref cp) = certify {
+                let max_diff = chains
+                    .iter()
+                    .filter_map(|c| c["max_diff"].as_f64())
+                    .fold(0.0_f64, f64::max);
+                let mut cert = json!({
+                    "spec": "cyunlearn/0.1",
+                    "file": file,
+                    "program_sha256": coyote::lower::sha256_hex(_src.as_bytes()),
+                    "steps": steps,
+                    "chains": chains,
+                    "gates": gates,
+                    "garbage_bits": garbage,
+                    "max_diff": max_diff,
+                    "all_bit_exact": max_diff == 0.0 && held,
+                    "claim": "inv^N o f^N = id — rewound weights equal birth weights bit-for-bit",
+                });
+                let body = serde_json::to_string(&cert).unwrap();
+                cert["cert_sha256"] = json!(coyote::lower::sha256_hex(body.as_bytes()));
+                std::fs::write(cp, serde_json::to_string_pretty(&cert).unwrap())
+                    .map_err(|e| format!("{cp}: {e}"))?;
+                if !json_out {
+                    println!("  ✓ unlearning certificate → {cp} (max_diff {max_diff})");
+                }
+            }
+        }
 
         if json_out {
             let v = json!({

@@ -59,7 +59,8 @@ beat "reset lane 3 — the receipt will record a clean start (shared=0)"
 run "$CA" mind resume --to "$SERVE" --lane 3 -i /tmp/empty.bin
 beat "a fresh deterministic ask lands a replayable receipt"
 run "$CA" ask "The capital of Japan is" --serve "$SERVE" --lane 3 --max-tokens 10 --temp 0
-SEQ=$(tail -3 "$J" | python3 -c "import json,sys; [print(json.loads(l)['seq']) for l in sys.stdin if json.loads(l)['tag']=='serve-request']" | tail -1)
+SEQ=$(tail -3 "$J" | grep '"tag"[[:space:]]*:[[:space:]]*"serve-request"' | tail -1 | sed -E 's/.*"seq"[[:space:]]*:[[:space:]]*([0-9]+).*/\1/')
+[ -n "$SEQ" ] || { echo "no serve-request receipt in journal" >&2; exit 1; }
 echo "  journaling seq $SEQ"
 sleep "$BEAT"
 beat "replay seq $SEQ — chain verify, pre-state restore, hash diff"

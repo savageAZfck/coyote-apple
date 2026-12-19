@@ -50,7 +50,4 @@ extra; on floats with stored activations it is not available at all.
 ```
 coyote-apple run examples/forget_mind.cy > /tmp/forget.out
 coyote-apple revcheck examples/forget_mind.cy
-python3 demo/render_forgetting.py /tmp/forget.out
 ```
-
-Renderer needs Pillow, numpy, imageio + imageio-ffmpeg.

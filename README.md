@@ -130,9 +130,17 @@ coyote-apple prove examples/seal.cy --fn seal -o /tmp/seal.proof.json
 coyote-apple prove examples/seal.cy --fn seal --check /tmp/seal.proof.json
 ```
 
-`tests/gateproof.sh` proves `sgd_step`, `arx_mv`, `seal`, `arx8`, and `nest`,
-then re-checks each stored proof. Every prove and check must finish under a
-strict 15-second limit.
+`tests/gateproof.sh` proves `sgd_step`, `arx_mv`, `seal`, `arx8`, `nest`,
+bounded `loopmix`, `swmix`, and nested `ladder`, then re-checks each stored
+proof. Every prove and check must finish under a strict 15-second limit.
+
+Proof artifacts embed the CNF and gate list. Re-check one with the
+independent C checker (`tools/verify_proof.c`, C11 with libc only, no shared
+code with `src/rup.rs`) or export DIMACS/DRAT with `--cnf` / `--drat`.
+Build the checker with `cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`,
+then run `/tmp/verify-proof proof.json`. Format:
+[PROOF_FORMAT.md](PROOF_FORMAT.md). Limits and guarantees:
+[PROOF.md § Theoretical boundaries](PROOF.md#theoretical-boundaries-and-honest-guarantees).
 
 ---
 

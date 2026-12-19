@@ -8,27 +8,30 @@ if [ ! -x "$BIN" ]; then
 fi
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
+CHECKER="$TMP/verify-proof"
+cc -O2 -std=c11 -Wall -Wextra tools/verify_proof.c -o "$CHECKER"
 
 time_limited() {
     local limit="$1" out="$2"
     shift 2
-    python3 - "$limit" "$out" "$@" <<'PY'
-import subprocess, sys, time
-limit = float(sys.argv[1])
-out = sys.argv[2]
-cmd = sys.argv[3:]
-t0 = time.monotonic()
-p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-dt = time.monotonic() - t0
-open(out, "wb").write(p.stdout)
-if p.returncode != 0:
-    sys.stderr.write(p.stdout.decode(errors="ignore"))
-    sys.exit(p.returncode or 1)
-if dt >= limit:
-    sys.stderr.write(f"TIME FAIL: {dt:.3f}s >= {limit}s: {' '.join(cmd)}\n")
-    sys.exit(1)
-print(f"  proved in {dt:.3f}s (< {limit}s)")
-PY
+    local tf="$TMP/time.txt"
+    local rc=0
+    /usr/bin/time -p -o "$tf" "$@" >"$out" 2>&1 || rc=$?
+    if [ "$rc" -ne 0 ]; then
+        cat "$out" >&2
+        return "$rc"
+    fi
+    local dt
+    dt=$(awk '$1 == "real" { print $2; exit }' "$tf")
+    if [ -z "$dt" ]; then
+        echo "TIME FAIL: no time output for: $*" >&2
+        return 1
+    fi
+    if awk -v t="$dt" -v l="$limit" 'BEGIN { exit !(t + 0 >= l + 0) }'; then
+        echo "TIME FAIL: ${dt}s >= ${limit}s: $*" >&2
+        return 1
+    fi
+    printf '  proved in %ss (< %ss)\n' "$dt" "$limit"
 }
 
 prove_target() {
@@ -36,6 +39,7 @@ prove_target() {
     local proof="$TMP/$label.proof.json"
     local gen="$TMP/$label.gen.out"
     local chk="$TMP/$label.check.out"
+    local vchk="$TMP/$label.verify.out"
     echo "== $label: $file --fn $fn (ceiling < 15s) =="
     time_limited 15 "$gen" "$BIN" prove "$file" --fn "$fn" -o "$proof"
     grep -q "machine-checked for all inputs" "$gen"
@@ -45,6 +49,8 @@ prove_target() {
     grep -q "solver: skipped" "$chk"
     grep -q "rup kernel: proof checked" "$chk"
     grep -q "machine-checked for all inputs" "$chk"
+    "$CHECKER" "$proof" > "$vchk"
+    grep -q "PASS verify_proof" "$vchk"
     echo "  PASS $label"
 }
 
@@ -53,4 +59,7 @@ prove_target arx_mv   examples/arx_mv.cy       arx
 prove_target seal     examples/seal.cy         seal
 prove_target arx8     examples/arx.cy          arx8
 prove_target nest     examples/rev_if_nested.cy nest
-echo "PASS gateproof: sgd_step, arx_mv, seal, arx8, nest proved for all inputs under 15s and re-checked from stored proofs"
+prove_target loopmix  examples/rev_bounded.cy   loopmix
+prove_target swmix    examples/rev_bounded.cy   swmix
+prove_target ladder   examples/rev_compose.cy   ladder
+echo "PASS gateproof: bounded rev, switch, nested composition, and core kernels proved for all inputs under 15s, re-checked from stored proofs, and checked by the independent C verifier"

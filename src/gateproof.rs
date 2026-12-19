@@ -626,6 +626,28 @@ fn exec_stmts(
                 }
                 *env = merged;
             }
+            Stmt::For { var, lo, hi, body } => {
+                let (Expr::Int(a), Expr::Int(b)) = (&lo.v, &hi.v) else {
+                    return Err(
+                        "prove: `for` needs constant literal bounds (bounded termination is required)"
+                            .into(),
+                    );
+                };
+                if *b < *a || *b - *a > 4096 {
+                    return Err("prove: `for` trip count outside the bounded fragment".into());
+                }
+                for k in *a..*b {
+                    env.insert(var.v.clone(), BV::const_u64(k as u64));
+                    for bs in body {
+                        let one = std::slice::from_ref(bs);
+                        let r = exec_stmts(enc, ctx, env, one, ret_ty, stack, snaps.as_deref_mut())?;
+                        if r.is_some() {
+                            return Err("prove: mid-body return inside for is not supported".into());
+                        }
+                    }
+                }
+                env.remove(&var.v);
+            }
             Stmt::Return(Some(e)) => {
                 let mut out = HashMap::new();
                 match ret_ty {
@@ -1634,9 +1656,41 @@ fn read_flag(args: &[String], name: &str) -> Option<String> {
 
 fn usage() -> ! {
     eprintln!(
-        "usage: coyote-apple prove <file.cy> [--fn NAME] [--json] [-o proof.json] [--check proof.json]"
+        "usage: coyote-apple prove <file.cy> [--fn NAME] [--json] [-o proof.json] [--check proof.json] [--drat proof.drat] [--cnf proof.cnf]"
     );
     std::process::exit(2);
+}
+
+fn proof_to_cnf_json(cnf: &[Vec<i32>]) -> Value {
+    Value::Array(
+        cnf.iter()
+            .map(|cl| Value::Array(cl.iter().map(|&l| json!(l)).collect()))
+            .collect(),
+    )
+}
+
+fn write_dimacs_cnf(path: &PathBuf, nvars: usize, cnf: &[Vec<i32>]) -> Result<(), String> {
+    let mut s = format!("p cnf {} {}\n", nvars, cnf.len());
+    for cl in cnf {
+        for l in cl {
+            s.push_str(&l.to_string());
+            s.push(' ');
+        }
+        s.push_str("0\n");
+    }
+    std::fs::write(path, s).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+fn write_drat(path: &PathBuf, proof: &[Vec<i32>]) -> Result<(), String> {
+    let mut s = String::new();
+    for cl in proof {
+        for l in cl {
+            s.push_str(&l.to_string());
+            s.push(' ');
+        }
+        s.push_str("0\n");
+    }
+    std::fs::write(path, s).map_err(|e| format!("{}: {e}", path.display()))
 }
 
 fn run_one(
@@ -1644,6 +1698,8 @@ fn run_one(
     fn_name: Option<String>,
     check: Option<PathBuf>,
     out: Option<PathBuf>,
+    drat: Option<PathBuf>,
+    cnf_out: Option<PathBuf>,
     json_out: bool,
 ) -> Result<(), String> {
     let _src = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
@@ -1731,10 +1787,21 @@ fn run_one(
         let checked = rup::check(enc.nvars, &enc.cnf, &proof)
             .map_err(|e| format!("prove: {name}: {e}"))?;
 
+        if let Some(ref df) = drat {
+            write_drat(df, &proof)?;
+        }
+        if let Some(ref cf) = cnf_out {
+            write_dimacs_cnf(cf, enc.nvars, &enc.cnf)?;
+        }
+
         if let Some(ref of) = out {
             if from_artifact {
                 return Err("prove: -o is only for fresh proofs, not --check".into());
             }
+            let gate_list: Vec<Value> = gate_recs
+                .iter()
+                .map(|&(kind, a, b, t)| json!([kind, a, b, t]))
+                .collect();
             let doc = json!({
                 "spec": "cygateproof/0.1",
                 "file": file.display().to_string(),
@@ -1749,6 +1816,8 @@ fn run_one(
                 "cutpoints": enc.cutpoints.len(),
                 "theorems": ["equiv_forward", "reversing_restores_every_wire"],
                 "proof": proof_to_json(&proof),
+                "cnf": proof_to_cnf_json(&enc.cnf),
+                "netlist_gates": gate_list,
             });
             std::fs::write(of, serde_json::to_string(&doc).unwrap())
                 .map_err(|e| format!("{}: {e}", of.display()))?;
@@ -1821,7 +1890,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
     let mut i = 0;
     while i < args.len() {
         match args[i].as_str() {
-            "--json" | "--fn" | "-o" | "--out" | "--check" => i += 2,
+            "--json" | "--fn" | "-o" | "--out" | "--check" | "--drat" | "--cnf" => i += 2,
             s if s.starts_with('-') => i += 1,
             s => {
                 if file.is_none() {
@@ -1836,7 +1905,9 @@ pub fn run(args: &[String]) -> Result<(), i32> {
     let fn_name = read_flag(args, "--fn");
     let out = read_flag(args, "-o").or_else(|| read_flag(args, "--out")).map(PathBuf::from);
     let check = read_flag(args, "--check").map(PathBuf::from);
-    if let Err(e) = run_one(&file, fn_name, check, out, json_out) {
+    let drat = read_flag(args, "--drat").map(PathBuf::from);
+    let cnf_out = read_flag(args, "--cnf").map(PathBuf::from);
+    if let Err(e) = run_one(&file, fn_name, check, out, drat, cnf_out, json_out) {
         eprintln!("✗ {e}");
         return Err(1);
     }

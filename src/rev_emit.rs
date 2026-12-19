@@ -378,6 +378,60 @@ impl Circuit {
     }
 }
 
+fn subst_for_expr(e: &Expr, var: &str, val: i64) -> Expr {
+    match e {
+        Expr::Ident(n) if n == var => Expr::Int(val),
+        Expr::Unary(op, a) => Expr::Unary(*op, Box::new(sp(subst_for_expr(&a.v, var, val), a.line, a.col))),
+        Expr::Bin(op, a, b) => Expr::Bin(
+            *op,
+            Box::new(sp(subst_for_expr(&a.v, var, val), a.line, a.col)),
+            Box::new(sp(subst_for_expr(&b.v, var, val), b.line, b.col)),
+        ),
+        Expr::Call(n, args, named) => Expr::Call(
+            n.clone(),
+            args.iter().map(|a| sp(subst_for_expr(&a.v, var, val), a.line, a.col)).collect(),
+            named.iter().map(|(k, a)| (k.clone(), sp(subst_for_expr(&a.v, var, val), a.line, a.col))).collect(),
+        ),
+        Expr::Uncall(n, args) => Expr::Uncall(
+            n.clone(),
+            args.iter().map(|a| sp(subst_for_expr(&a.v, var, val), a.line, a.col)).collect(),
+        ),
+        Expr::StructLit(n, fields) => Expr::StructLit(
+            n.clone(),
+            fields.iter().map(|(k, a)| (k.clone(), sp(subst_for_expr(&a.v, var, val), a.line, a.col))).collect(),
+        ),
+        Expr::Field(base, f) => Expr::Field(Box::new(sp(subst_for_expr(&base.v, var, val), base.line, base.col)), f.clone()),
+        other => other.clone(),
+    }
+}
+
+fn subst_for_stmt(st: &coyote::ast::Sp<Stmt>, var: &str, val: i64) -> coyote::ast::Sp<Stmt> {
+    let r = match &st.v {
+        Stmt::Let { name, hty, ty, mutable, expr } => Stmt::Let {
+            name: name.clone(), hty: hty.clone(), ty: ty.clone(), mutable: *mutable,
+            expr: sp(subst_for_expr(&expr.v, var, val), expr.line, expr.col),
+        },
+        Stmt::Assign { name, op, expr } => Stmt::Assign {
+            name: name.clone(), op: *op,
+            expr: sp(subst_for_expr(&expr.v, var, val), expr.line, expr.col),
+        },
+        Stmt::RevIf { test, assertion, then, els } => Stmt::RevIf {
+            test: sp(subst_for_expr(&test.v, var, val), test.line, test.col),
+            assertion: sp(subst_for_expr(&assertion.v, var, val), assertion.line, assertion.col),
+            then: then.iter().map(|x| subst_for_stmt(x, var, val)).collect(),
+            els: els.iter().map(|x| subst_for_stmt(x, var, val)).collect(),
+        },
+        Stmt::For { var: fv, lo, hi, body } => Stmt::For {
+            var: fv.clone(),
+            lo: sp(subst_for_expr(&lo.v, var, val), lo.line, lo.col),
+            hi: sp(subst_for_expr(&hi.v, var, val), hi.line, hi.col),
+            body: if fv.v == var { body.clone() } else { body.iter().map(|x| subst_for_stmt(x, var, val)).collect() },
+        },
+        other => other.clone(),
+    };
+    sp(r, st.line, st.col)
+}
+
 /// Names assigned (or swapped) anywhere in `stmts`, recursing into `fi`.
 fn collect_writes(stmts: &[coyote::ast::Sp<Stmt>], out: &mut HashSet<String>) {
     for s in stmts {
@@ -397,6 +451,7 @@ fn collect_writes(stmts: &[coyote::ast::Sp<Stmt>], out: &mut HashSet<String>) {
                 collect_writes(then, out);
                 collect_writes(els, out);
             }
+            Stmt::For { body, .. } => collect_writes(body, out),
             _ => {}
         }
     }
@@ -1351,6 +1406,25 @@ impl Circuit {
         fns: &HashMap<String, HFn>,
     ) -> Result<(), String> {
         match s {
+            Stmt::For { var, lo, hi, body } => {
+                let (Expr::Int(a), Expr::Int(b)) = (&lo.v, &hi.v) else {
+                    return Err(
+                        "rev_emit: `for` needs constant literal bounds (bounded termination is required)"
+                            .into(),
+                    );
+                };
+                if *b < *a || *b - *a > 4096 {
+                    return Err("rev_emit: `for` trip count outside bounded fragment".into());
+                }
+                for k in *a..*b {
+                    for bs in body {
+                        let sub = subst_for_stmt(bs, &var.v, k);
+                        self.lower_stmt(&sub.v, env, fns)?;
+                        self.record_trace(env);
+                    }
+                }
+                Ok(())
+            }
             Stmt::Let {
                 name,
                 mutable,
@@ -1721,6 +1795,17 @@ fn eval_stmt(
                 ));
             }
             *vars = local;
+            Ok(())
+        }
+        Stmt::For { var, lo, hi, body } => {
+            let a = eval_expr(&lo.v, vars, fns, structs)?;
+            let b = eval_expr(&hi.v, vars, fns, structs)?;
+            for k in a..b {
+                vars.insert(var.v.clone(), k);
+                for bs in body {
+                    eval_stmt(&bs.v, vars, fns, structs)?;
+                }
+            }
             Ok(())
         }
         Stmt::Return(_) | Stmt::Expr(_) => Ok(()),
@@ -4519,6 +4604,35 @@ pub(crate) fn tensor_emit_all(ck: &Checked) -> (Vec<FnOut>, bool) {
 /// caller decides whether that is fatal.
 pub(crate) fn netlists(ast: &coyote::ast::Program) -> Vec<Value> {
     emit_all(ast, None).0.into_iter().map(|o| o.json).collect()
+}
+
+/// Emit the netlist of the compiler-derived inverse `f_inv` for `f`
+/// through the same lowering used for forward functions. The proof layer
+/// uses this to check `compiler_inverse_exact`.
+pub(crate) fn inverse_netlist(ast: &coyote::ast::Program, f: &HFn) -> Result<Value, String> {
+    let structs = struct_map(ast);
+    let rev = host_rev_fns(ast);
+    let field_names: HashMap<String, Vec<String>> = structs
+        .iter()
+        .map(|(k, v)| (k.clone(), v.iter().map(|(n, _)| n.clone()).collect()))
+        .collect();
+    let mut fns: HashMap<String, HFn> = rev.iter().map(|g| (g.name.clone(), (*g).clone())).collect();
+    for g in &rev {
+        if let Some(inv) = coyote::rev_lower::inverse_hfn(g, &field_names) {
+            fns.insert(inv.name.clone(), inv);
+        }
+    }
+    let inv = coyote::rev_lower::inverse_hfn(f, &field_names)
+        .ok_or_else(|| "rev_emit: cannot derive inverse for netlist".to_string())?;
+    let o = emit_fn(&inv, &structs, &fns, None);
+    if !o.supported {
+        return Err(format!(
+            "rev_emit: inverse `{}` not supported: {}",
+            inv.name,
+            o.error.unwrap_or_default()
+        ));
+    }
+    Ok(o.json)
 }
 
 /// The lowered tensor-stratum netlists (with `gates_ir`) for every

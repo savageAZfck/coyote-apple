@@ -50,7 +50,4 @@ of any weights was ever stored."
 coyote-apple run examples/revmind.cy
 coyote-apple revcheck examples/revmind.cy
 coyote-apple rev_emit examples/revmind.cy 2>/dev/null | grep -E '"gates":|garbage_bits_max'
-python3 demo/render_revmind.py /tmp/revmind.out
 ```
-
-Renderer needs Pillow, numpy, imageio + imageio-ffmpeg.

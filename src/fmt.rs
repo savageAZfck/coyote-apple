@@ -81,6 +81,7 @@ fn tok_text(t: &Tok) -> String {
         Struct => "struct".into(),
         Enum => "enum".into(),
         Match => "match".into(),
+        Switch => "switch".into(),
         Let => "let".into(),
         Var => "var".into(),
         If => "if".into(),

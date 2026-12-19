@@ -131,6 +131,10 @@ struct Circuit {
     /// false while lowering `fi` branches: branch scratch is uncomputed
     /// wholesale, so inner lets must not be recorded for a later pass.
     record_lets: bool,
+    /// statement-boundary snapshots for cutpoint equivalence proofs
+    trace: Vec<TraceStep>,
+    /// active branch-condition wire indices for guarded cut points
+    guard_stack: Vec<usize>,
 }
 
 #[derive(Clone, Debug)]
@@ -148,6 +152,8 @@ impl Circuit {
             inline_stack: Vec::new(),
             let_stack: Vec::new(),
             record_lets: true,
+            trace: Vec::new(),
+            guard_stack: Vec::new(),
         }
     }
 
@@ -315,6 +321,58 @@ impl Circuit {
                     self.multi_control(&[ctrl, Bit::W(a), Bit::W(b)], t)?
                 }
             }
+        }
+        Ok(())
+    }
+
+    fn record_trace(&mut self, env: &Env) {
+        let guard = if self.guard_stack.is_empty() {
+            None
+        } else {
+            Some(self.guard_stack.clone())
+        };
+        self.trace.push(TraceStep {
+            gate_end: self.gates.len(),
+            vars: mutable_snapshot(env),
+            guard,
+        });
+    }
+
+    fn replay_controlled(
+        &mut self,
+        gates: &[Gate],
+        ctrl: Bit,
+        base_old: usize,
+        pending: Vec<TraceStep>,
+    ) -> Result<(), String> {
+        let mut pi = 0usize;
+        while pi < pending.len() && pending[pi].gate_end <= base_old {
+            let mut st = pending[pi].clone();
+            st.gate_end = self.gates.len();
+            self.trace.push(st);
+            pi += 1;
+        }
+        for (i, g) in gates.iter().enumerate() {
+            match *g {
+                Gate::Not { t } => self.multi_control(&[ctrl], t)?,
+                Gate::Cnot { c, t } => self.multi_control(&[ctrl, Bit::W(c)], t)?,
+                Gate::Toffoli { a, b, t } => {
+                    self.multi_control(&[ctrl, Bit::W(a), Bit::W(b)], t)?
+                }
+            }
+            let old_cur = base_old + i + 1;
+            while pi < pending.len() && pending[pi].gate_end <= old_cur {
+                let mut st = pending[pi].clone();
+                st.gate_end = self.gates.len();
+                self.trace.push(st);
+                pi += 1;
+            }
+        }
+        while pi < pending.len() {
+            let mut st = pending[pi].clone();
+            st.gate_end = self.gates.len();
+            self.trace.push(st);
+            pi += 1;
         }
         Ok(())
     }
@@ -880,26 +938,54 @@ impl Circuit {
         let not_test = self.complement(test_bit)?;
 
         let then_mark = self.gates.len();
+        let then_trace = self.trace.len();
+        let test_guard = match test_bit {
+            Bit::W(w) => {
+                self.guard_stack.push(w);
+                true
+            }
+            Bit::C(_) => false,
+        };
         let let_base = self.let_stack.len();
         let mut tenv = env.clone();
         for s in then {
             self.lower_stmt(&s.v, &mut tenv, fns)?;
+            self.record_trace(&tenv);
         }
         self.uncompute_lets(let_base, &state_wires);
+        if test_guard {
+            self.guard_stack.pop();
+        }
         let then_gates: Vec<Gate> = self.gates[then_mark..].to_vec();
+        let then_pending: Vec<TraceStep> = self.trace[then_trace..].to_vec();
         self.gates.truncate(then_mark);
-        self.emit_controlled(&then_gates, test_bit)?;
+        self.trace.truncate(then_trace);
+        self.replay_controlled(&then_gates, test_bit, then_mark, then_pending)?;
 
         let else_mark = self.gates.len();
+        let else_trace = self.trace.len();
+        let not_guard = match not_test {
+            Bit::W(w) => {
+                self.guard_stack.push(w);
+                true
+            }
+            Bit::C(_) => false,
+        };
         let let_base = self.let_stack.len();
         let mut eenv = env.clone();
         for s in els {
             self.lower_stmt(&s.v, &mut eenv, fns)?;
+            self.record_trace(&eenv);
         }
         self.uncompute_lets(let_base, &state_wires);
+        if not_guard {
+            self.guard_stack.pop();
+        }
         let else_gates: Vec<Gate> = self.gates[else_mark..].to_vec();
+        let else_pending: Vec<TraceStep> = self.trace[else_trace..].to_vec();
         self.gates.truncate(else_mark);
-        self.emit_controlled(&else_gates, not_test)?;
+        self.trace.truncate(else_trace);
+        self.replay_controlled(&else_gates, not_test, else_mark, else_pending)?;
 
         self.record_lets = was_recording;
         self.clear_complement(test_bit, not_test)?;
@@ -1165,10 +1251,12 @@ impl Circuit {
                             mutable: true,
                         },
                     );
+                    self.record_trace(&env);
                     continue;
                 }
             }
             self.lower_stmt(&s.v, &mut env, fns)?;
+            self.record_trace(&env);
         }
         // the callee's pure lets are local scratch: uncompute them now,
         // before the constant context seeds are cleared (the uncompute
@@ -1400,12 +1488,36 @@ impl Circuit {
     }
 }
 
+#[derive(Clone, Debug)]
+struct TraceStep {
+    gate_end: usize,
+    vars: Vec<(String, Vec<usize>)>,
+    guard: Option<Vec<usize>>,
+}
+
+fn mutable_snapshot(env: &Env) -> Vec<(String, Vec<usize>)> {
+    let mut mutable_blocks: HashSet<Vec<usize>> = HashSet::new();
+    for v in env.values() {
+        if v.mutable {
+            mutable_blocks.insert(v.block.clone());
+        }
+    }
+    let mut vars: Vec<(String, Vec<usize>)> = env
+        .iter()
+        .filter(|(_, v)| v.mutable || !mutable_blocks.contains(&v.block))
+        .map(|(n, v)| (n.clone(), v.block.clone()))
+        .collect();
+    vars.sort_by(|a, b| a.0.cmp(&b.0));
+    vars
+}
+
 struct FnNet {
     name: String,
     inputs: Vec<(String, Vec<usize>)>,
     state: Vec<(String, Vec<usize>)>,
     outputs: Vec<(String, Vec<usize>)>,
     circuit: Circuit,
+    trace: Vec<TraceStep>,
 }
 
 /// Names that are pure bitwise natives for the rev host subset.
@@ -1756,6 +1868,7 @@ fn lower_fn(
     let let_base = c.let_stack.len();
     for s in &f.body {
         c.lower_stmt(&s.v, &mut env, fns)?;
+        c.record_trace(&env);
     }
 
     let mut state: Vec<(String, Vec<usize>)> = env
@@ -1798,12 +1911,14 @@ fn lower_fn(
     }
     c.uncompute_lets(let_base, &observable);
 
+    let trace = std::mem::take(&mut c.trace);
     Ok(FnNet {
         name: f.name.clone(),
         inputs,
         state,
         outputs,
         circuit: c,
+        trace,
     })
 }
 
@@ -2079,6 +2194,18 @@ fn emit_fn(
         .iter()
         .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS}))
         .collect();
+    let trace_json: Vec<Value> = net
+        .trace
+        .iter()
+        .map(|t| {
+            let vars: Vec<Value> = t
+                .vars
+                .iter()
+                .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS}))
+                .collect();
+            json!({"gate_end": t.gate_end, "vars": vars, "guard": t.guard})
+        })
+        .collect();
 
     FnOut {
         held: verified,
@@ -2090,6 +2217,7 @@ fn emit_fn(
             "inputs": input_json,
             "state": state_json,
             "outputs": output_json,
+            "trace": trace_json,
             "wires": net.circuit.n_wires,
             "ancilla": net.circuit.n_wires.saturating_sub(input_len(&net)),
             "gates": gates_json.len(),

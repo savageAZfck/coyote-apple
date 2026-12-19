@@ -18,6 +18,8 @@
 //!   coyote-apple rev_emit <file.cy> [-o net.json] [--verilog f.v]
 //!                                            NOT/CNOT/Toffoli gate netlist
 //!                                            + gate-level roundtrip
+//!   coyote-apple prove    <file.cy> [-o proof.json] [--check proof.json]
+//!                                            all-input RUP-checked gate proof
 //!   coyote-apple genmask  <name>:<rank>:<dim>  rank-selector mask → safetensors
 //!   coyote-apple diff     <dirA> <dirB>        build-vs-build artifact delta
 //!   coyote-apple test     <file.cy>            run host fn test_*() cases
@@ -32,6 +34,8 @@
 //! lib/ automatically (user paths still win).
 
 mod adiabatic;
+mod gateproof;
+mod rup;
 mod alloc_count;
 mod audit;
 mod modelproof;
@@ -214,6 +218,7 @@ fn main() {
         "prof" => prof::run(&args[2..]),
         "oracle" => oracle::run(&args[2..]),
         "revcheck" => revcheck::run(&args[2..]),
+        "prove" | "gateproof" => gateproof::run(&args[2..]),
         "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
         "adiabatic" => adiabatic::run(&args[2..]),
         "revtrain" | "rev-train" => revtrain::run(&args[2..]),

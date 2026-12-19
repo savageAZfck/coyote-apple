@@ -77,6 +77,10 @@ coyote-apple revcheck <file.cy> [--tol X]  inversion gate — runs inv∘f = id
                                            pair (tensor + struct state)
 coyote-apple rev_emit <file.cy> [-o net]   gate lowering — NOT/CNOT/Toffoli
                                            netlist + gate-level roundtrip
+coyote-apple prove    <file.cy> [--fn N] [-o proof.json] [--check proof.json]
+                                           all-input machine-checked gate proof —
+                                           operation/branch cut-point CNF + lifted
+                                           RUP proof + tiny kernel
 coyote-apple revtrain <file.cy> [--steps N] reversible training — inv^N ∘ f^N
                                            = id, exact unlearning over the chain
 coyote-apple therm    <file.cy> [--json]   @budget contract — garbage bits

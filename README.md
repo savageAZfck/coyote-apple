@@ -28,7 +28,7 @@ requires consent. The public Coyote language stays MIT and clean-room.
 | `gpu fn` | Metal programs | per-layer GPU execution |
 | `host fn` / `reflex` | CPU organism VM | deterministic replay (`det`/`stoch` constitution) |
 | `enc fn` | LWE/CKKS ciphertext | encrypted evaluation; `enc_rev` garbles reversible circuits with a ciphertext-space inverse |
-| `rev fn` / `rev host fn` | compiler-derived inverse | `uncall f` executes the inverse; `revcheck` proves `inv∘f = id`; `rev_emit` lowers to NOT/CNOT/Toffoli with measured zero garbage |
+| `rev fn` / `rev host fn` | compiler-derived inverse | `uncall f` executes the inverse; `revcheck` proves `inv∘f = id`; `rev_emit` lowers to NOT/CNOT/Toffoli with measured zero garbage; `prove` checks the netlist and reversal for all inputs with a RUP proof kernel |
 
 **Sites** — `mesh fn` (treaty'd peer), `pcc fn` (attested remote),
 `pcc enc fn` (ciphertext on that node), ranknodes + `serve` + `fleet`
@@ -77,6 +77,8 @@ Verification stack (each binds into `certify`; `--check` re-derives):
 ```
 coyote-apple revcheck <f.cy> [--tol X]        inv∘f = id on every rev pair
 coyote-apple rev_emit <f.cy> [-o netlist.json] gate lowering + roundtrip proof
+coyote-apple prove <f.cy> [--fn NAME] [-o proof.json] [--check proof.json]
+                                              all-input machine-checked gate proof (RUP kernel)
 coyote-apple revtrain <f.cy> [--steps N]      reversible training chains
 coyote-apple revscale <f.cy> [--lanes N] [--steps N] [--tapes N] [--threads N] [--stream] [--naive] [--gpu] [--baseline] [--json]
                                                tensor-scale reversible rung: bounded memory,
@@ -143,7 +145,7 @@ in host code; `cap` permissions are checked across the call graph;
 `det`/`stoch` separates deterministic replay from sampling; `revck`
 rejects irreversible statements in `rev` bodies before they compile.
 Grammar upstream (MIT): [LANGUAGE.md](LANGUAGE.md). Reversible stratum:
-[REV_SPEC.md](REV_SPEC.md), status in [REVERSIBLE.md](REVERSIBLE.md).
+[REV_SPEC.md](REV_SPEC.md), status in [REVERSIBLE.md](REVERSIBLE.md). Machine-checked gate proofs: [PROOF.md](PROOF.md).
 
 ---
 
@@ -174,7 +176,7 @@ an opt-in global allocation counter (`COUNTING` / `ALLOC_COUNT` in
 
 src/        engines + verbs (adiabatic, alloc_count, certify, enc_rev, fleet,
             flow, dp, lineage, lsp, mesh, modelproof, oracle, pcc, peer,
-            plugins, ranknode, referee, rev_emit/revcheck/revscale/revtrain,
+            plugins, ranknode, referee, rev_emit/revcheck/revscale/revtrain, gateproof/rup,
             serve, sessions, shardize, therm, …)
 examples/   70 .cy programs: rev demos (arx, seal, revtrain, enc_rev),
             prod_md mirror, ballistic_gas, revmind, models (qwen*, cy4b)
@@ -182,7 +184,7 @@ demo/       five_strata.sh live stack, films and renderers
 lib/std     standard library ports
 docs/       MEGAPLAN-14B-SPLIT.md, MEGAPLAN_14B.md, MEGAPLAN_TRIBRAIN.md,
             HANDOFF-14B.md, SPEC14B.md
-*.md        APPLE, LANGUAGE, REVERSIBLE/REV_SPEC, ADIABATIC, BRAIN,
+*.md        APPLE, LANGUAGE, REVERSIBLE/REV_SPEC, PROOF, ADIABATIC, BRAIN,
             BALLISTIC, REVMIND, FORGETTING, BACKWARD_UNIVERSE,
             NONINTERFERENCE, DIFFERENTIAL_PRIVACY, SESSIONS,
             ENCRYPTED_REVERSIBLE, MODEL_PROOF, TRANSLATION_VALIDATION,

@@ -1,9 +1,10 @@
 # PROOF — machine-checked gate equivalence
 
-`coyote-apple prove <file.cy>` proves properties of a lowered reversible
-gate netlist for **all inputs**, with a proof object checked by a small
-independent kernel. It is the first proof layer in the toolchain: static
-CNF miter + RUP refutation + tiny checker, rather than sampled tests.
+`coyote-apple prove <file.cy> [--fn NAME]` proves properties of a lowered
+reversible gate netlist for **all inputs**, with a proof object checked by a
+small independent kernel. Without `--fn`, it proves every supported
+`rev host fn` in the file. It is the first proof layer in the toolchain:
+static CNF miter + RUP refutation + tiny checker, rather than sampled tests.
 
 ## What is proved
 
@@ -18,8 +19,8 @@ For a `rev host fn` whose netlist `rev_emit` marks supported:
    every wire, ancillas included, to its initial value.
 
 `equiv_forward` is encoded as a CNF miter (an assertion that some output
-bit differs). The solver produces RUP refutations at statement-boundary
-cut points; the kernel checks every lifted lemma, and the final empty
+bit differs). The solver produces RUP refutations at operation and guarded
+branch cut points; the kernel checks every lifted lemma, and the final empty
 clause refutes the miter assertion. `reversing_restores_every_wire` is
 checked by a small kernel rule: every gate is a valid involution
 (NOT, CNOT, or Toffoli with distinct controls and target), so the reverse

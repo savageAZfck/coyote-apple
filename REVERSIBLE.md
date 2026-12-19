@@ -353,6 +353,16 @@ the ISA spec Vaire-class hardware needs.**
   `uncall` inlines the compiler-derived inverse `g_inv` forward. Recursive
   composition is rejected with a diagnostic. Struct-state callers compose
   each field independently.
+- **All-input proof.** `prove` goes past sampled simulation: it builds a CNF
+  miter against an independent reference lowering, cuts the trace at
+  operation and `RevIf` branch-arm boundaries, and lifts local RUP proofs
+  into one global proof checked by `src/rup.rs`. Branch-arm equalities carry
+  the branch guard path; unconditional cut points also form a frontier for
+  later cone pruning. Closed examples include `revtrain/sgd_step`,
+  `arx_mv/arx`, `seal/seal` (~3 s), `arx/arx8` (~3 s), guarded nested
+  `rev_if_nested/nest` (~10 s), `rev_if/branchmix`, `rev_compose/round_fn`,
+  `rev_compose/ladder`, and `hp3d_anneal/apply`. Stored proofs re-check with
+  `--check` without the solver. See `PROOF.md`.
 - **Certificate.** `certify` adds `gate_reversible`
   (`held`/`supported`/`unsupported`/`gates`/per-function hash) and
   `certify --check` re-derives the hash. Unsupported constructs are
@@ -382,9 +392,9 @@ the ISA spec Vaire-class hardware needs.**
   `gate_reversible.erasure { garbage_bits, landauer_floor_joules,
   temperature_k }`. The clean adder, per-function pure-let cleanup, and
   controlled-branch `fi` drive `garbage_bits` to zero across the corpus.
-- **Still open.** Struct-state composition and tensor `rev fn` gate
-  lowering. A predicate that watches a branch-mutated value still uses
-  the copy-and-select fallback and reports its residual scratch.
+- **Still open.** Tensor `rev fn` gate lowering. A predicate that watches a
+  branch-mutated value still uses the copy-and-select fallback and reports
+  its residual scratch.
 
 ### Phase 8 — Ship it
 - `coyote` + `coyote-apple` crate publishes with `rev` feature; examples/

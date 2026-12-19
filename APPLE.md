@@ -271,6 +271,11 @@ simulates the forward pass against the reference interpreter, then
 reverses the gate list and requires every wire (ancillas included) to
 return — the semantic floor every future substrate must agree with. `coyote-apple rev_emit
 examples/arx.cy -o arx.json` (add `--verilog` for a netlist view).
+`coyote-apple prove` builds a CNF miter against an independent reference
+lowering and checks an all-input RUP proof with `src/rup.rs`; operation cut
+points and guarded `RevIf` branch cut points close `seal`, `arx8`, guarded
+nested `nest`, `arx_mv`, and `sgd_step` under 15 s, and `--check` re-verifies
+the stored proof with the solver skipped (details: `PROOF.md`).
 `revtrain` lifts the same inverse from one step to a whole training
 run: forward N times, then the derived inverse backward over the
 context tape, demanding every intermediate model returns bit-exact

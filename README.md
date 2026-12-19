@@ -36,29 +36,73 @@ failover, and a witness journal.
 
 ## Measured highlights
 
-- **Resident ANE decode:** Qwen3-0.6B reference on a fanless MacBook Air —
-  CPU ~4,300 ms/token · GPU ~140 ms/token · per-op ANE ~48,000 ms/token ·
-  **resident ANE 31 ms/token (32 tok/s), token-identical to the CPU
-  reference.** Measured with `coyote-apple oracle <file.cy> --resident <dir>`.
-- **CY4B:** the ~4B decoder this toolchain grew — 36 layers, d=2560,
-  distilled from a Qwen3-14B-4bit teacher, exported and seated as resident
-  ANE shards (`d14b_cy_shards`, `d14b_ane_v3`). Training, export, and ANE
-  conversion use the same language (`gpu fn` phases plus `shardize`).
-- **Reversible corpus:** `rev_emit` produces zero-garbage netlists — for
-  example `arx` 16,876 gates, `seal` 16,492 gates, `rev_if_nested` 63,788
-  gates, and `revtrain` step 2,167 gates. `revtrain` chains recover bit-exact
-  (`inv^N ∘ f^N = id`, exact unlearning over the chain).
-- **All-input gate proofs:** `seal` closes in ~2.9 s, `arx8` in ~3.1 s, and
-  guarded nested `nest` in ~10.4 s, all under the 15 s ceiling. Stored proofs
-  re-check without the solver. Details and transcripts: [PROOF.md](PROOF.md).
-- **ANASTASIS runtime:** `examples/prod_md.cy` mirrors the production
-  reversible-MD engine — blind fold at **2.258 Å** on Trp-cage, all phases
-  rewound exact. See [anastasis](https://github.com/savageAZfck/anastasis).
-- **Adiabatic pricing:** `coyote-apple adiabatic` simulates power-clock
-  energy over real emitted netlists (recovery factors up to ~15.7× at 1 µs;
-  model in [ADIABATIC.md](ADIABATIC.md)).
+- **All-input gate proofs:** `prove` closes `seal` (~2.9 s), `arx8` (~3.1 s),
+  and guarded nested `nest` (~10.4 s) under a strict 15 s ceiling. Stored
+  proofs re-check without the solver. The closed set also includes `sgd_step`,
+  `arx_mv`, `branchmix`, `round_fn`, `ladder`, and `apply`.
+  Details: [PROOF.md](PROOF.md).
+- **Reversible programs and exact unlearning:** `rev_emit` lowers programs to
+  zero-garbage NOT/CNOT/Toffoli netlists with compiler-derived inverses.
+  `revtrain` proves `inv^N ∘ f^N = id`. Reversible Mind (`revmind`) lowers to
+  50,326 gates with zero garbage and returns bit-identically to its birth
+  state after training; Perfect Forgetting trains for 10,000 steps and rewinds
+  bit-exact (`xor_diff = 0`); Backward Universe runs 20,000 generations in
+  5.8 s and matches all 200 backward snapshots to forward ones; Ballistic
+  Computer conserves 29 balls across 600 generations. See
+  [REVERSIBLE.md](REVERSIBLE.md), [REVMIND.md](REVMIND.md),
+  [FORGETTING.md](FORGETTING.md), [BACKWARD_UNIVERSE.md](BACKWARD_UNIVERSE.md),
+  and [BALLISTIC.md](BALLISTIC.md).
+- **One verification stack across domains:** `certify` emits proof-carrying
+  certificates (15 claims), and `--check` re-derives them. Separate gates cover
+  model artifacts with file and tensor roots, noninterference with
+  program-counter labels, graded differential-privacy contracts, multiparty
+  session types, lineage, translation validation, capability policy, and RDoC
+  referee bisection over hash-chained witness logs. See [MODEL_PROOF.md](MODEL_PROOF.md),
+  [NONINTERFERENCE.md](NONINTERFERENCE.md),
+  [DIFFERENTIAL_PRIVACY.md](DIFFERENTIAL_PRIVACY.md), [SESSIONS.md](SESSIONS.md),
+  [LINEAGE.md](LINEAGE.md), [TRANSLATION_VALIDATION.md](TRANSLATION_VALIDATION.md),
+  and [APPLE.md](APPLE.md).
+- **Encrypted reversible circuits:** `enc_rev` garbles reversible netlists and
+  evaluates forward and backward in ciphertext space. `arx8` becomes 16,876
+  gates / 171,328 table entries / 4,352 wires and runs in about 5 s with
+  171,328 wrong-key probes and 0 collisions; `enc_mix` is 6,364 gates and
+  69,152 entries. See [ENCRYPTED_REVERSIBLE.md](ENCRYPTED_REVERSIBLE.md).
+- **ANASTASIS reversible MD:** `examples/prod_md.cy` mirrors the production
+  reversible molecular-dynamics engine: blind fold at **2.258 Å** on Trp-cage,
+  all phases rewound exact. See
+  [anastasis](https://github.com/savageAZfck/anastasis).
+- **Adiabatic energy recovery:** the simulator prices power-clock recovery on
+  real shipped netlists. At 1 µs, `hp3d_anneal.apply` recovers 15.68×,
+  `ballistic step_gas` recovers 10.10× even at 181,943,520 gates,
+  `revmind.train_step` recovers 6.93×, and `cipher.coupling` recovers 4.77×.
+  Model: [ADIABATIC.md](ADIABATIC.md).
+- **Federated execution and attested serving:** `demo/five_strata.sh` runs
+  treaty'd mesh execution, attested remote nodes, treaty exchange, a witness
+  chain shared across nodes, and ciphertext × remote evaluation live. The wire
+  uses mutual HMAC authentication and AES-256-GCM. `pcc` verifies a
+  nonce-bound manifest before secrets cross and signs each result. `shardize
+  --world`, `ranknode`, `serve`, and `fleet` split ANE layers across ranks with
+  KV lanes, admission control, failover, and a witness journal.
 
 ---
+
+## Physics and aerospace projects
+
+Nine exact-reversible projects built in Rust and `coyote-apple` `.cy` kernels,
+with fail-closed proof harnesses and no Python, CoreML, or external scientific
+libraries:
+
+| Project | What it does |
+|---|---|
+| [anastasis](https://github.com/savageAZfck/anastasis) | Exact-reversible molecular dynamics: blind fold at **2.258 Å Kabsch / contact F1 0.676** on Trp-cage, 21/21 proof checks, zero garbage bits, encrypted pose screening |
+| [tokamak-rev](https://github.com/savageAZfck/tokamak-rev) | Reversible tokamak disruption-control stack with bit-exact control kernels and shot-trace verification |
+| [fission-rev](https://github.com/savageAZfck/fission-rev) | Exact-reversible 3D fission reactor kinetics, Xenon-135 transient control, and blind warhead treaty verification |
+| [quantum-rev](https://github.com/savageAZfck/quantum-rev) | Exact-reversible QEC: sub-150 µs surface-code syndrome decoder, cosmic-ray phonon burst rewind, 4 MiB constant-memory noise calibrator, blind quantum-cloud protocol, 512-qubit dual-shard mesh |
+| [hologram-rev](https://github.com/savageAZfck/hologram-rev) | Exact-reversible AdS/CFT bulk reconstruction, black-hole Page-curve unitarity, Hayden-Preskill scrambling, and 128-qubit boundary mesh; NASA-STD-7009A / NPR 7150.2D assurance mapping |
+| [grid-rev](https://github.com/savageAZfck/grid-rev) | Reversible power-grid assurance: 9-bus 3-machine AC/DC flow and RK4 swing dynamics, TMR PLC Verilog with 192 SEU trials and 0 silent corruptions, zero-heap no_std DNP3/GOOSE SCADA, SIL-4 bundle |
+| [reentry-rev](https://github.com/savageAZfck/reentry-rev) | Exact-reversible hypersonic reentry: zero-drift 3D entry dynamics, plasma-sheath blackout rewind, 4 MiB constant-memory TPS fitting, encrypted range-safety screening |
+| [orbit-rev](https://github.com/savageAZfck/orbit-rev) | Real-time exact-reversible 3D orbital mechanics, adjoint orbital parameters, and Kessler-syndrome space-debris collision prediction and avoidance |
+| [sonar-rev](https://github.com/savageAZfck/sonar-rev) | Real-time exact-reversible 3D acoustic and elastic wave propagation with full-waveform inversion and reverse-time migration |
 
 ## Machine-checked gate proofs
 
@@ -220,7 +264,7 @@ src/          engines and verbs: adiabatic, certify, enc_rev, fleet, flow, dp,
               ranknode, referee, rev_emit/revcheck/revscale/revtrain,
               gateproof/rup, serve, sessions, shardize, therm, ...
 examples/     .cy corpus: reversible demos (arx, seal, rev_if_nested, revtrain,
-              enc_rev), prod_md mirror, ballistic_gas, revmind, qwen*/cy4b models
+              enc_rev), prod_md mirror, ballistic_gas, revmind
 demo/         five_strata.sh live stack, films and renderers
 lib/std/      standard library ports
 docs/         MEGAPLAN-14B-SPLIT.md, MEGAPLAN_14B.md, MEGAPLAN_TRIBRAIN.md,

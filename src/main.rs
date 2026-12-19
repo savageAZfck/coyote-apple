@@ -33,6 +33,8 @@
 //! resolves through CYO_PATH, which this binary extends with its own
 //! lib/ automatically (user paths still win).
 
+#![allow(unexpected_cfgs)]
+
 mod adiabatic;
 mod gateproof;
 mod rup;
@@ -78,6 +80,7 @@ mod rev_emit;
 mod revcheck;
 mod revscale;
 mod revtrain;
+mod debugger;
 mod run;
 
 #[global_allocator]
@@ -127,6 +130,7 @@ fn usage() {
     eprintln!("  rev_emit <file.cy> [-o netlist.json]      reversible gate netlist + gate-level roundtrip");
     eprintln!("  adiabatic <file.cy> [--tensor] [--json]   power-clock energy-recovery simulation over the netlist");
     eprintln!("  revtrain <file.cy> [--steps N] [--fn f]   reversible training chain + exact unlearning proof");
+    eprintln!("  debug    <file.cy> [--fn NAME] [--steps N] [--script \"cmd1;cmd2\"]  reversible time-travel debugger");
     eprintln!("  revscale <file.cy> [--lanes N] [--steps N] [--tapes N] [--threads N] [--stream] [--gpu] [--baseline]");
     eprintln!("                                            tensor rung at scale: bounded memory, streaming digest, parallel tapes");
     eprintln!("  therm    <file.cy> [--json]               @budget contract: garbage bits + Landauer bound");
@@ -222,6 +226,7 @@ fn main() {
         "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
         "adiabatic" => adiabatic::run(&args[2..]),
         "revtrain" | "rev-train" => revtrain::run(&args[2..]),
+        "debug" => debugger::run(&args[2..]),
         "revscale" | "rev-scale" => revscale::run(&args[2..]),
         "therm" => therm::run(&args[2..]),
         "flow" => flow::run(&args[2..]),

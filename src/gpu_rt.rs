@@ -867,6 +867,7 @@ impl GpuRuntime {
     /// result into the caller-provided `out` slice. No Rust heap
     /// allocation on this path (programs with indirect buffers are
     /// rejected so no residency `Vec` is built). For real-time loops.
+    #[allow(dead_code)]
     pub fn eval_in_place(
         &mut self,
         in_port: &str,

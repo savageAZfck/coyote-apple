@@ -21,7 +21,6 @@
 
 use mil_infer::ane_decode::Decoder;
 use mil_infer::e5rt::DeviceMask;
-use std::io::Write;
 use std::path::Path;
 use std::time::Instant;
 
@@ -95,15 +94,13 @@ fn go(args: &[String]) -> Result<(), String> {
     // have consumed exactly `prompt`; `expected` is the target prediction
     // and `draft_next` the draft prediction for the next position.
     let (mut expected, mut draft_next) = {
-        let mut e = 0u32;
-        let mut d = 0u32;
         for &t in &prompt[..prompt.len() - 1] {
             target.push(t, false).map_err(|e| format!("target prefill: {e}"))?;
             draft.push(t, false).map_err(|e| format!("draft prefill: {e}"))?;
         }
         let last = *prompt.last().unwrap();
-        e = pred(target.push(last, true).map_err(|e| format!("target prefill: {e}"))?)?;
-        d = pred(draft.push(last, true).map_err(|e| format!("draft prefill: {e}"))?)?;
+        let e = pred(target.push(last, true).map_err(|e| format!("target prefill: {e}"))?)?;
+        let d = pred(draft.push(last, true).map_err(|e| format!("draft prefill: {e}"))?)?;
         (e, d)
     };
 

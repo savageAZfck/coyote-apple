@@ -58,6 +58,7 @@ struct TensorLoc {
 
 /// streaming safetensors reader — header parsed once, tensor payloads
 /// fetched by seek+read. Never holds the file in memory.
+#[allow(dead_code)]
 struct St {
     file: File,
     base: u64,
@@ -155,6 +156,7 @@ impl St {
         Ok(St { file, base, index })
     }
 
+    #[allow(dead_code)]
     fn has(&self, name: &str) -> bool {
         self.index.contains_key(name)
     }
@@ -340,7 +342,7 @@ fn run(args: &[String]) -> Result<(), String> {
     // (name, shape, dtype, data_offset, nbytes) recorded as we stream.
     let mut meta: Vec<(String, Vec<usize>, String, u64, u64)> = Vec::new();
     let mut cursor = 8 + HREG;
-    let mut emit = |w: &mut File,
+    let emit = |w: &mut File,
                     meta: &mut Vec<(String, Vec<usize>, String, u64, u64)>,
                     cursor: &mut u64,
                     name: String,

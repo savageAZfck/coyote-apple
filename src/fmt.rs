@@ -250,7 +250,7 @@ fn fmt_source(src: &str) -> Result<String, String> {
             }
         };
 
-    for (i, Lexed { tok, line: tl, .. }) in toks.iter().enumerate() {
+    for (_i, Lexed { tok, line: tl, .. }) in toks.iter().enumerate() {
         if matches!(tok, Tok::Eof) {
             break;
         }

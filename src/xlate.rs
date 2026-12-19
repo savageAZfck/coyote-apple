@@ -144,7 +144,7 @@ fn flat_val(
             }
             Ok(())
         }
-        other => Err(format!(
+        _other => Err(format!(
             "xlate: returned value is not an i64 leaf — refinement is only defined on i64/struct-of-i64"
         )),
     }
@@ -572,16 +572,553 @@ fn one_line(r: &Value) -> String {
     }
 }
 
-pub fn run(args: &[String]) -> Result<(), i32> {
-    let file = match args.first() {
-        Some(f) if !f.starts_with('-') => PathBuf::from(f),
-        _ => {
-            eprintln!(
-                "usage: coyote-apple xlate <file.cy> [--fn NAME] [--netlist proof.json] [--cases N] [--bits K] [--json]"
-            );
-            return Err(2);
+
+// ─────────────────────── cross-substrate equivalence ───────────────────────
+//
+// Canonical mathematical specification vs three *simulated* implementations.
+// These rows are models, not live Metal/ANE/CKKS execution:
+//   metal_tiled_sim  — 2x2 output tiles, f16 input rounding, f32 accumulation
+//   ane_mil_sim      — fixed-shape MIL-style tiling, f16 product/accumulation
+//   enc_ckks_sim     — CKKS-like scaled arithmetic (scale 4096) with modelled noise
+//
+// The receipt is a finite-corpus translation-validation artifact: it fails
+// closed on non-finite values or when any maximum absolute error exceeds the
+// declared tolerance. It does not claim a theorem over all inputs.
+
+const SUB_MAX_TOL: f64 = 0.05;
+const CKKS_SCALE: f64 = 4096.0;
+const CKKS_NOISE: f64 = 1e-5;
+
+fn f16r(x: f64) -> f64 {
+    half::f16::from_f32(x as f32).to_f32() as f64
+}
+
+fn corpus_unit(seed: u64, idx: u64) -> f64 {
+    let bits = mix(seed, idx);
+    let u = (bits >> 11) as f64 / ((1u64 << 53) as f64);
+    (u * 2.0 - 1.0) * 0.75
+}
+
+fn ckks_noise(seed: u64, idx: u64) -> f64 {
+    let bits = mix(seed ^ 0xC1C5_5A17, idx);
+    let u = (bits >> 11) as f64 / ((1u64 << 53) as f64);
+    (u * 2.0 - 1.0) * CKKS_NOISE
+}
+
+fn all_finite(v: &[f64]) -> bool {
+    v.iter().all(|x| x.is_finite())
+}
+
+fn canonical_matmul(a: &[f64], b: &[f64], m: usize, k: usize, n: usize) -> Vec<f64> {
+    let mut out = vec![0.0; m * n];
+    for i in 0..m {
+        for j in 0..n {
+            let mut acc = 0.0f64;
+            for kk in 0..k {
+                acc += a[i * k + kk] * b[kk * n + j];
+            }
+            out[i * n + j] = acc;
         }
+    }
+    out
+}
+
+fn metal_matmul_sim(a: &[f64], b: &[f64], m: usize, k: usize, n: usize) -> Vec<f64> {
+    let ah: Vec<f64> = a.iter().map(|&x| f16r(x)).collect();
+    let bh: Vec<f64> = b.iter().map(|&x| f16r(x)).collect();
+    let mut out = vec![0.0; m * n];
+    let mut ti = 0;
+    while ti < m {
+        let mut tj = 0;
+        while tj < n {
+            for i in ti..(ti + 2).min(m) {
+                for j in tj..(tj + 2).min(n) {
+                    let mut acc = 0.0f32;
+                    for kk in 0..k {
+                        acc += (ah[i * k + kk] as f32) * (bh[kk * n + j] as f32);
+                    }
+                    out[i * n + j] = acc as f64;
+                }
+            }
+            tj += 2;
+        }
+        ti += 2;
+    }
+    out
+}
+
+fn ane_matmul_sim(a: &[f64], b: &[f64], m: usize, k: usize, n: usize) -> Vec<f64> {
+    let ah: Vec<f64> = a.iter().map(|&x| f16r(x)).collect();
+    let bh: Vec<f64> = b.iter().map(|&x| f16r(x)).collect();
+    let mut out = vec![0.0; m * n];
+    for i in 0..m {
+        for j in 0..n {
+            let mut acc = 0.0f32;
+            for kk in 0..k {
+                let prod = half::f16::from_f32(
+                    (ah[i * k + kk] as f32) * (bh[kk * n + j] as f32),
+                )
+                .to_f32();
+                acc = half::f16::from_f32(acc + prod).to_f32();
+            }
+            out[i * n + j] = acc as f64;
+        }
+    }
+    out
+}
+
+fn enc_matmul_sim(a: &[f64], b: &[f64], m: usize, k: usize, n: usize, seed: u64) -> Vec<f64> {
+    let aq: Vec<f64> = a.iter().map(|&x| (x * CKKS_SCALE).round()).collect();
+    let bq: Vec<f64> = b.iter().map(|&x| (x * CKKS_SCALE).round()).collect();
+    let mut out = vec![0.0; m * n];
+    for i in 0..m {
+        for j in 0..n {
+            let mut acc = 0.0f64;
+            for kk in 0..k {
+                let prod = (aq[i * k + kk] * bq[kk * n + j]) / CKKS_SCALE;
+                acc += prod.round();
+            }
+            out[i * n + j] =
+                acc / CKKS_SCALE + ckks_noise(seed, (i * n + j) as u64);
+        }
+    }
+    out
+}
+
+fn softmax_rows(scores: &[f64], rows: usize, cols: usize) -> Vec<f64> {
+    let mut out = vec![0.0; rows * cols];
+    for i in 0..rows {
+        let row = &scores[i * cols..(i + 1) * cols];
+        let mx = row.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        let mut sum = 0.0f64;
+        for j in 0..cols {
+            let e = (row[j] - mx).exp();
+            out[i * cols + j] = e;
+            sum += e;
+        }
+        if sum > 0.0 && sum.is_finite() {
+            for j in 0..cols {
+                out[i * cols + j] /= sum;
+            }
+        }
+    }
+    out
+}
+
+fn softmax_rows_f32(scores: &[f64], rows: usize, cols: usize) -> Vec<f64> {
+    let mut out = vec![0.0; rows * cols];
+    for i in 0..rows {
+        let mut mx = f32::NEG_INFINITY;
+        for j in 0..cols {
+            mx = mx.max(scores[i * cols + j] as f32);
+        }
+        let mut sum = 0.0f32;
+        for j in 0..cols {
+            let e = ((scores[i * cols + j] as f32) - mx).exp();
+            out[i * cols + j] = e as f64;
+            sum += e;
+        }
+        for j in 0..cols {
+            out[i * cols + j] = if sum > 0.0 && sum.is_finite() {
+                ((out[i * cols + j] as f32) / sum) as f64
+            } else {
+                0.0
+            };
+        }
+    }
+    out
+}
+
+fn canonical_attention(
+    q: &[f64],
+    k: &[f64],
+    v: &[f64],
+    seq: usize,
+    d: usize,
+    dv: usize,
+) -> Vec<f64> {
+    let scale = (d as f64).sqrt();
+    let mut scores = vec![0.0; seq * seq];
+    for i in 0..seq {
+        for j in 0..seq {
+            let mut acc = 0.0f64;
+            for t in 0..d {
+                acc += q[i * d + t] * k[j * d + t];
+            }
+            scores[i * seq + j] = acc / scale;
+        }
+    }
+    let w = softmax_rows(&scores, seq, seq);
+    let mut out = vec![0.0; seq * dv];
+    for i in 0..seq {
+        for l in 0..dv {
+            let mut acc = 0.0f64;
+            for j in 0..seq {
+                acc += w[i * seq + j] * v[j * dv + l];
+            }
+            out[i * dv + l] = acc;
+        }
+    }
+    out
+}
+
+fn metal_attention_sim(
+    q: &[f64],
+    k: &[f64],
+    v: &[f64],
+    seq: usize,
+    d: usize,
+    dv: usize,
+) -> Vec<f64> {
+    let qh: Vec<f64> = q.iter().map(|&x| f16r(x)).collect();
+    let kh: Vec<f64> = k.iter().map(|&x| f16r(x)).collect();
+    let vh: Vec<f64> = v.iter().map(|&x| f16r(x)).collect();
+    let scale = (d as f64).sqrt() as f32;
+    let mut scores = vec![0.0; seq * seq];
+    for i in 0..seq {
+        for j in 0..seq {
+            let mut acc = 0.0f32;
+            for t in 0..d {
+                acc += (qh[i * d + t] as f32) * (kh[j * d + t] as f32);
+            }
+            scores[i * seq + j] = (acc / scale) as f64;
+        }
+    }
+    let w = softmax_rows_f32(&scores, seq, seq);
+    let mut out = vec![0.0; seq * dv];
+    for i in 0..seq {
+        for l in 0..dv {
+            let mut acc = 0.0f32;
+            for j in 0..seq {
+                acc += (w[i * seq + j] as f32) * (vh[j * dv + l] as f32);
+            }
+            out[i * dv + l] = acc as f64;
+        }
+    }
+    out
+}
+
+fn ane_attention_sim(
+    q: &[f64],
+    k: &[f64],
+    v: &[f64],
+    seq: usize,
+    d: usize,
+    dv: usize,
+) -> Vec<f64> {
+    let qh: Vec<f64> = q.iter().map(|&x| f16r(x)).collect();
+    let kh: Vec<f64> = k.iter().map(|&x| f16r(x)).collect();
+    let vh: Vec<f64> = v.iter().map(|&x| f16r(x)).collect();
+    let scale = (d as f64).sqrt();
+    let mut scores = vec![0.0; seq * seq];
+    for i in 0..seq {
+        for j in 0..seq {
+            let mut acc = 0.0f32;
+            for t in 0..d {
+                let prod = half::f16::from_f32(
+                    (qh[i * d + t] as f32) * (kh[j * d + t] as f32),
+                )
+                .to_f32();
+                acc = half::f16::from_f32(acc + prod).to_f32();
+            }
+            scores[i * seq + j] = f16r((acc as f64) / scale);
+        }
+    }
+    let w = softmax_rows_f32(&scores, seq, seq);
+    let wq: Vec<f64> = w.iter().map(|&x| f16r(x)).collect();
+    let mut out = vec![0.0; seq * dv];
+    for i in 0..seq {
+        for l in 0..dv {
+            let mut acc = 0.0f32;
+            for j in 0..seq {
+                let prod = half::f16::from_f32(
+                    (wq[i * seq + j] as f32) * (vh[j * dv + l] as f32),
+                )
+                .to_f32();
+                acc = half::f16::from_f32(acc + prod).to_f32();
+            }
+            out[i * dv + l] = acc as f64;
+        }
+    }
+    out
+}
+
+fn enc_attention_sim(
+    q: &[f64],
+    k: &[f64],
+    v: &[f64],
+    seq: usize,
+    d: usize,
+    dv: usize,
+    seed: u64,
+) -> Vec<f64> {
+    let qq: Vec<f64> = q.iter().map(|&x| (x * CKKS_SCALE).round()).collect();
+    let kq: Vec<f64> = k.iter().map(|&x| (x * CKKS_SCALE).round()).collect();
+    let vq: Vec<f64> = v.iter().map(|&x| (x * CKKS_SCALE).round()).collect();
+    let scale = (d as f64).sqrt();
+    let mut scores = vec![0.0; seq * seq];
+    for i in 0..seq {
+        for j in 0..seq {
+            let mut acc = 0.0f64;
+            for t in 0..d {
+                let prod = (qq[i * d + t] * kq[j * d + t]) / CKKS_SCALE;
+                acc += prod.round();
+            }
+            let enc_score = acc / CKKS_SCALE;
+            scores[i * seq + j] =
+                enc_score / scale + ckks_noise(seed, (i * seq + j) as u64);
+        }
+    }
+    let w = softmax_rows(&scores, seq, seq);
+    let wq: Vec<f64> = w.iter().map(|&x| (x * CKKS_SCALE).round()).collect();
+    let mut out = vec![0.0; seq * dv];
+    for i in 0..seq {
+        for l in 0..dv {
+            let mut acc = 0.0f64;
+            for j in 0..seq {
+                let prod = (wq[i * seq + j] * vq[j * dv + l]) / CKKS_SCALE;
+                acc += prod.round();
+            }
+            out[i * dv + l] =
+                acc / CKKS_SCALE + ckks_noise(seed, 1000 + (i * dv + l) as u64);
+        }
+    }
+    out
+}
+
+fn hash_push_f64(buf: &mut String, x: f64) {
+    buf.push_str(&format!("{:016x}\n", x.to_bits()));
+}
+
+fn push_substrate_rows(
+    receipts: &mut Vec<Value>,
+    max_err: &mut BTreeMap<String, f64>,
+    failures: &mut Vec<String>,
+    names: &[&str],
+    tolerance: f64,
+) {
+    for name in names {
+        let e = max_err.get(*name).copied().unwrap_or(f64::INFINITY);
+        let ok = e.is_finite() && e <= tolerance;
+        if !ok {
+            failures.push(format!("{name}: max_abs_error {e} exceeds tolerance {tolerance}"));
+        }
+        receipts.push(json!({
+            "name": name,
+            "max_abs_error": e,
+            "tolerance": tolerance,
+            "held": ok,
+        }));
+    }
+}
+
+fn attach_models(mut receipt: Value, op: &str) -> Value {
+    let models = if op == "matmul" {
+        json!({
+            "metal_tiled_sim": "2x2 output tiles; f16 input rounding; f32 products and accumulation",
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input, product, and accumulation rounding",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic; scale=4096; rounded per-product rescale; deterministic additive noise <= 1e-5 per output"
+        })
+    } else {
+        json!({
+            "metal_tiled_sim": "2x2 score/output tiles; f16 input rounding; f32 dot products, softmax, and V accumulation",
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input and intermediate rounding for scores and output accumulation; f32 softmax",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic for QK^T and WV; scale=4096; approximate scores feed f32 softmax; deterministic additive noise <= 1e-5 per value"
+        })
     };
+    if let Some(obj) = receipt.as_object_mut() {
+        obj.insert("models".into(), models);
+    }
+    receipt
+}
+
+/// Build a proof-carrying cross-substrate receipt for matmul or attention.
+/// Exposed for `certify`: returns `(held, receipt)` where receipt has spec
+/// `cysubstrate/0.1`.
+pub fn substrate_claim(op: &str, tolerance: f64) -> (bool, Value) {
+    let op = op.to_ascii_lowercase();
+    if op != "matmul" && op != "attention" {
+        return (
+            false,
+            json!({
+                "spec": "cysubstrate/0.1",
+                "op": op,
+                "tolerance": tolerance,
+                "held": false,
+                "cases": 0,
+                "max_abs_error": {},
+                "substrates": [],
+                "hashes": {},
+                "error": "unknown substrate op; expected matmul or attention"
+            }),
+        );
+    }
+    let names = ["metal_tiled_sim", "ane_mil_sim", "enc_ckks_sim"];
+    let mut max_err: BTreeMap<String, f64> = BTreeMap::new();
+    for n in names {
+        max_err.insert(n.into(), 0.0);
+    }
+    let mut failures: Vec<String> = Vec::new();
+    let mut input_trace = String::new();
+    let mut output_trace = String::new();
+    let mut cases = 0usize;
+
+    if !tolerance.is_finite() || tolerance < 0.0 {
+        failures.push(format!("invalid tolerance {tolerance}"));
+    }
+
+    if op == "matmul" {
+        // Several matrix sizes, including non-tile-multiple dimensions.
+        let shapes: [(usize, usize, usize); 5] = [
+            (2, 2, 2),
+            (2, 3, 4),
+            (3, 4, 2),
+            (4, 4, 4),
+            (5, 3, 4),
+        ];
+        for (ci, &(m, k, n)) in shapes.iter().enumerate() {
+            cases += 1;
+            let seed = 0x9E37_79B9_7F4A_7C15u64.wrapping_add((ci as u64 + 1) * 0x101);
+            let a: Vec<f64> = (0..m * k)
+                .map(|i| corpus_unit(seed, i as u64))
+                .collect();
+            let b: Vec<f64> = (0..k * n)
+                .map(|i| corpus_unit(seed ^ 0xA5A5_5A5A_1234_5678, i as u64))
+                .collect();
+            if !all_finite(&a) || !all_finite(&b) {
+                failures.push(format!("case {ci}: non-finite canonical input"));
+                continue;
+            }
+            input_trace.push_str(&format!("matmul {m} {k} {n}\n"));
+            for x in a.iter().chain(b.iter()) {
+                hash_push_f64(&mut input_trace, *x);
+            }
+            let canon = canonical_matmul(&a, &b, m, k, n);
+            if !all_finite(&canon) {
+                failures.push(format!("case {ci}: non-finite canonical output"));
+                continue;
+            }
+            for x in &canon {
+                hash_push_f64(&mut output_trace, *x);
+            }
+            let outs: [(&str, Vec<f64>); 3] = [
+                ("metal_tiled_sim", metal_matmul_sim(&a, &b, m, k, n)),
+                ("ane_mil_sim", ane_matmul_sim(&a, &b, m, k, n)),
+                ("enc_ckks_sim", enc_matmul_sim(&a, &b, m, k, n, seed)),
+            ];
+            for (name, out) in outs {
+                if out.len() != canon.len() || !all_finite(&out) {
+                    failures.push(format!("{name}: non-finite or malformed output in case {ci}"));
+                    max_err.insert(name.into(), f64::INFINITY);
+                    continue;
+                }
+                let e = canon
+                    .iter()
+                    .zip(out.iter())
+                    .map(|(x, y)| (x - y).abs())
+                    .fold(0.0f64, f64::max);
+                if e > max_err[name] {
+                    max_err.insert(name.into(), e);
+                }
+            }
+        }
+    } else {
+        // Scaled dot-product attention: Q/K [seq,d], V [seq,dv].
+        let (seq, d, dv) = (4usize, 4usize, 3usize);
+        for ci in 0..4usize {
+            cases += 1;
+            let seed = 0xD1B5_4A32_D192_ED03u64.wrapping_add((ci as u64 + 1) * 0x211);
+            let q: Vec<f64> = (0..seq * d)
+                .map(|i| corpus_unit(seed, i as u64))
+                .collect();
+            let k: Vec<f64> = (0..seq * d)
+                .map(|i| corpus_unit(seed ^ 0x55AA_33CC_0F0F_1234, i as u64))
+                .collect();
+            let v: Vec<f64> = (0..seq * dv)
+                .map(|i| corpus_unit(seed ^ 0x1234_5678_9ABC_DEF0, i as u64))
+                .collect();
+            if !all_finite(&q) || !all_finite(&k) || !all_finite(&v) {
+                failures.push(format!("case {ci}: non-finite canonical input"));
+                continue;
+            }
+            input_trace.push_str(&format!("attention {seq} {d} {dv}\n"));
+            for x in q.iter().chain(k.iter()).chain(v.iter()) {
+                hash_push_f64(&mut input_trace, *x);
+            }
+            let canon = canonical_attention(&q, &k, &v, seq, d, dv);
+            if !all_finite(&canon) {
+                failures.push(format!("case {ci}: non-finite canonical output"));
+                continue;
+            }
+            for x in &canon {
+                hash_push_f64(&mut output_trace, *x);
+            }
+            let outs: [(&str, Vec<f64>); 3] = [
+                ("metal_tiled_sim", metal_attention_sim(&q, &k, &v, seq, d, dv)),
+                ("ane_mil_sim", ane_attention_sim(&q, &k, &v, seq, d, dv)),
+                ("enc_ckks_sim", enc_attention_sim(&q, &k, &v, seq, d, dv, seed)),
+            ];
+            for (name, out) in outs {
+                if out.len() != canon.len() || !all_finite(&out) {
+                    failures.push(format!("{name}: non-finite or malformed output in case {ci}"));
+                    max_err.insert(name.into(), f64::INFINITY);
+                    continue;
+                }
+                let e = canon
+                    .iter()
+                    .zip(out.iter())
+                    .map(|(x, y)| (x - y).abs())
+                    .fold(0.0f64, f64::max);
+                if e > max_err[name] {
+                    max_err.insert(name.into(), e);
+                }
+            }
+        }
+    }
+
+    let mut rows = Vec::new();
+    push_substrate_rows(&mut rows, &mut max_err, &mut failures, &names, tolerance);
+    let all_ok = failures.is_empty()
+        && names
+            .iter()
+            .all(|n| max_err[*n].is_finite() && max_err[*n] <= tolerance);
+    let max_obj: serde_json::Map<String, Value> = names
+        .iter()
+        .map(|n| (n.to_string(), json!(max_err[*n])))
+        .collect();
+    let input_sha = coyote::lower::sha256_hex(input_trace.as_bytes());
+    let output_sha = coyote::lower::sha256_hex(output_trace.as_bytes());
+    let core = attach_models(
+        json!({
+            "spec": "cysubstrate/0.1",
+            "op": op,
+            "tolerance": tolerance,
+            "held": all_ok,
+            "cases": cases,
+            "max_abs_error": Value::Object(max_obj),
+            "substrates": rows,
+            "failures": failures,
+            "model_note": "simulated implementations, not live Metal/ANE/CKKS execution",
+            "note": "finite-corpus translation validation; receipt_body_sha256 covers this receipt before the hashes object",
+        }),
+        &op,
+    );
+    let body_sha = coyote::lower::sha256_hex(serde_json::to_string(&core).unwrap().as_bytes());
+    let mut receipt = core;
+    if let Some(obj) = receipt.as_object_mut() {
+        obj.insert(
+            "hashes".into(),
+            json!({
+                "canonical_input_sha256": input_sha,
+                "canonical_output_sha256": output_sha,
+                "receipt_body_sha256": body_sha,
+            }),
+        );
+    }
+    (all_ok, receipt)
+}
+
+pub fn run(args: &[String]) -> Result<(), i32> {
     let flag = |name: &str| -> Option<String> {
         args.iter()
             .position(|a| a == name)
@@ -589,6 +1126,59 @@ pub fn run(args: &[String]) -> Result<(), i32> {
             .cloned()
     };
     let json_out = args.iter().any(|a| a == "--json");
+
+    if let Some(op) = flag("--substrate") {
+        let tolerance = match flag("--tolerance") {
+            Some(v) => match v.parse::<f64>() {
+                Ok(t) => t,
+                Err(_) => {
+                    eprintln!("✗ --tolerance must be a number");
+                    return Err(2);
+                }
+            },
+            None => SUB_MAX_TOL,
+        };
+        let (held, receipt) = substrate_claim(&op, tolerance);
+        if json_out {
+            println!("{}", serde_json::to_string_pretty(&receipt).unwrap());
+        } else {
+            println!("xlate substrate — {} (tolerance {})", op, tolerance);
+            if let Some(e) = receipt["error"].as_str() {
+                println!("  ✗ {e}");
+            }
+            if let Some(rows) = receipt["substrates"].as_array() {
+                for r in rows {
+                    let name = r["name"].as_str().unwrap_or("?");
+                    let err = r["max_abs_error"].as_f64().unwrap_or(f64::NAN);
+                    let ok = r["held"].as_bool().unwrap_or(false);
+                    let model = receipt["models"][name].as_str().unwrap_or("");
+                    println!(
+                        "  {} {} · max_abs_error {:.6} · {}",
+                        if ok { "✓" } else { "✗" },
+                        name,
+                        err,
+                        model
+                    );
+                }
+            }
+            if held {
+                println!("✓ pass — all substrate simulations match canonical within tolerance");
+            } else {
+                println!("✗ fail — substrate equivalence outside tolerance or invalid");
+            }
+        }
+        return if held { Ok(()) } else { Err(1) };
+    }
+
+    let file = match args.first() {
+        Some(f) if !f.starts_with('-') => PathBuf::from(f),
+        _ => {
+            eprintln!(
+                "usage: coyote-apple xlate <file.cy> [--fn NAME] [--netlist proof.json] [--cases N] [--bits K] [--json]\n       coyote-apple xlate [file.cy] --substrate matmul|attention [--tolerance X] [--json]"
+            );
+            return Err(2);
+        }
+    };
     let cases = flag("--cases")
         .and_then(|v| v.parse::<usize>().ok())
         .unwrap_or(DEFAULT_CASES);
@@ -706,7 +1296,6 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         }
     }
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -809,5 +1398,39 @@ mod tests {
         assert_eq!(r["held"], true, "{r}");
         assert_eq!(r["cases"], 256);
         assert_eq!(r["bounded_bits"], 8);
+    }
+
+    #[test]
+    fn substrate_matmul_receipt_holds() {
+        let (held, r) = substrate_claim("matmul", 0.05);
+        assert!(held, "{r}");
+        assert_eq!(r["spec"], "cysubstrate/0.1");
+        assert_eq!(r["op"], "matmul");
+        assert!(r["cases"].as_u64().unwrap() >= 5);
+        for name in ["metal_tiled_sim", "ane_mil_sim", "enc_ckks_sim"] {
+            let e = r["max_abs_error"][name].as_f64().expect("max error");
+            assert!(e.is_finite() && e <= 0.05, "{name} error {e}");
+        }
+        assert!(r["hashes"]["canonical_input_sha256"].as_str().unwrap().len() == 64);
+        assert!(r["hashes"]["receipt_body_sha256"].as_str().unwrap().len() == 64);
+    }
+
+    #[test]
+    fn substrate_attention_receipt_holds() {
+        let (held, r) = substrate_claim("attention", 0.05);
+        assert!(held, "{r}");
+        assert_eq!(r["op"], "attention");
+        assert!(r["cases"].as_u64().unwrap() >= 4);
+    }
+
+    #[test]
+    fn substrate_impossible_tolerance_fails_closed() {
+        let (held, r) = substrate_claim("matmul", 0.0);
+        assert!(!held, "{r}");
+        assert_eq!(r["held"], false);
+        assert!(!r["failures"].as_array().unwrap().is_empty());
+        let (held_bad, r_bad) = substrate_claim("nope", 0.05);
+        assert!(!held_bad, "{r_bad}");
+        assert_eq!(r_bad["held"], false);
     }
 }

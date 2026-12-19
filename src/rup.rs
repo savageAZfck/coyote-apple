@@ -28,10 +28,11 @@ fn lit_index(l: i32) -> usize {
 }
 
 struct State {
-    /// The growing formula: original CNF plus accepted lemmas.
+    /// The growing formula: original CNF plus accepted lemmas. Literal order
+    /// inside a clause changes as watched positions are swapped.
     clauses: Vec<Vec<i32>>,
-    /// Occurrence lists keyed by literal index.
-    occ: Vec<Vec<usize>>,
+    /// Two-watched-literal lists keyed by literal index.
+    watches: Vec<Vec<usize>>,
     units: Vec<i32>,
     has_empty: bool,
     /// Epoch-marked assignment arrays: 0 = unassigned, 1 = true, -1 = false.
@@ -66,48 +67,76 @@ impl State {
         }
     }
 
-    /// Unit propagation from `queue`. Returns true on conflict.
+    /// Unit propagation from `queue` using two watched literals. Returns
+    /// true on conflict.
     fn propagate(&mut self, queue: &mut Vec<i32>) -> bool {
         let mut head = 0usize;
         while head < queue.len() {
             let p = queue[head];
             head += 1;
             self.propagations += 1;
-            // Clauses that contain the literal now known to be false.
-            let false_idx = lit_index(-p);
-            let n = self.occ[false_idx].len();
-            for k in 0..n {
-                let ci = self.occ[false_idx][k];
-                let cl = &self.clauses[ci];
-                let mut sat = false;
-                let mut unassigned: i32 = 0;
-                let mut count = 0usize;
-                for &q in cl {
-                    let v = q.unsigned_abs() as usize;
-                    let a = self.value(v);
-                    if a == 0 {
-                        unassigned = q;
-                        count += 1;
-                        if count > 1 {
-                            break;
-                        }
-                    } else {
-                        let lit_true = (a == 1) == (q > 0);
-                        if lit_true {
-                            sat = true;
-                            break;
-                        }
-                    }
-                }
-                if sat {
+            let false_lit = -p;
+            let wi = lit_index(false_lit);
+            let ws = std::mem::take(&mut self.watches[wi]);
+            let mut keep: Vec<usize> = Vec::with_capacity(ws.len());
+            let mut conflict = false;
+            let mut i = 0usize;
+            while i < ws.len() {
+                let ci = ws[i];
+                i += 1;
+                let clen = self.clauses[ci].len();
+                if clen < 2 {
                     continue;
                 }
-                if count == 0 {
-                    return true;
+                let (false_at_1, other) = if self.clauses[ci][1] == false_lit {
+                    (true, self.clauses[ci][0])
+                } else if self.clauses[ci][0] == false_lit {
+                    (false, self.clauses[ci][1])
+                } else {
+                    keep.push(ci);
+                    continue;
+                };
+                if self.value(other.unsigned_abs() as usize) == (if other > 0 { 1 } else { -1 }) {
+                    keep.push(ci);
+                    continue;
                 }
-                if count == 1 && self.assign(unassigned, queue).is_err() {
-                    return true;
+                let mut repl: Option<usize> = None;
+                for k in 2..clen {
+                    let lit = self.clauses[ci][k];
+                    let a = self.value(lit.unsigned_abs() as usize);
+                    if a != (if lit > 0 { -1 } else { 1 }) {
+                        repl = Some(k);
+                        break;
+                    }
                 }
+                if let Some(k) = repl {
+                    let new_lit = self.clauses[ci][k];
+                    if false_at_1 {
+                        self.clauses[ci].swap(1, k);
+                    } else {
+                        self.clauses[ci].swap(0, 1);
+                        self.clauses[ci].swap(1, k);
+                    }
+                    self.watches[lit_index(new_lit)].push(ci);
+                    continue;
+                }
+                keep.push(ci);
+                let a_other = self.value(other.unsigned_abs() as usize);
+                let other_false = a_other == (if other > 0 { -1 } else { 1 });
+                let other_unassigned = a_other == 0;
+                if other_false {
+                    conflict = true;
+                } else if other_unassigned && self.assign(other, queue).is_err() {
+                    conflict = true;
+                }
+                if conflict {
+                    keep.extend_from_slice(&ws[i..]);
+                    break;
+                }
+            }
+            self.watches[wi] = keep;
+            if conflict {
+                return true;
             }
         }
         false
@@ -142,10 +171,10 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
         return Err("rup: proof does not end with the empty clause".into());
     }
 
-    let n_occ = 2 * nvars;
+    let n_watch = 2 * nvars;
     let mut st = State {
         clauses: Vec::with_capacity(cnf.len() + proof.len()),
-        occ: vec![Vec::new(); n_occ],
+        watches: vec![Vec::new(); n_watch],
         units: Vec::new(),
         has_empty: false,
         val: vec![0; nvars + 1],
@@ -161,8 +190,9 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
         if track_unit && cl.len() == 1 {
             st.units.push(cl[0]);
         }
-        for &l in cl {
-            st.occ[lit_index(l)].push(ci);
+        if cl.len() >= 2 {
+            st.watches[lit_index(cl[0])].push(ci);
+            st.watches[lit_index(cl[1])].push(ci);
         }
         st.clauses.push(cl.clone());
     };
@@ -189,8 +219,9 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
             }
         }
         if !conflict {
-            let units = st.units.clone();
-            for u in units {
+            let nu = st.units.len();
+            for ui in 0..nu {
+                let u = st.units[ui];
                 if st.assign(u, &mut queue).is_err() {
                     conflict = true;
                     break;

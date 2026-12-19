@@ -205,6 +205,8 @@ pub fn run(args: &[String]) -> Result<(), i32> {
                     .iter()
                     .filter_map(|c| c["max_diff"].as_f64())
                     .fold(0.0_f64, f64::max);
+                let (proof_held, proof_claim) = crate::gateproof::proof_claim(Path::new(file))
+                    .unwrap_or((false, json!({"held": false, "error": "proof binding failed"})));
                 let mut cert = json!({
                     "spec": "cyunlearn/0.1",
                     "file": file,
@@ -215,10 +217,25 @@ pub fn run(args: &[String]) -> Result<(), i32> {
                     "garbage_bits": garbage,
                     "max_diff": max_diff,
                     "all_bit_exact": max_diff == 0.0 && held,
+                    "gate_proof": proof_claim,
+                    "all_input_proved": proof_held,
                     "claim": "inv^N o f^N = id — rewound weights equal birth weights bit-for-bit",
                 });
                 let body = serde_json::to_string(&cert).unwrap();
-                cert["cert_sha256"] = json!(coyote::lower::sha256_hex(body.as_bytes()));
+                let cert_sha = coyote::lower::sha256_hex(body.as_bytes());
+                cert["cert_sha256"] = json!(cert_sha);
+                let key = std::env::var("COYOTE_CERT_KEY")
+                    .unwrap_or_else(|_| "coyote-apple-unlearning-cert-v1".to_string());
+                let key_id = if std::env::var_os("COYOTE_CERT_KEY").is_some() {
+                    "env:COYOTE_CERT_KEY"
+                } else {
+                    "builtin-test-key"
+                };
+                cert["cert_signature"] = json!({
+                    "alg": "hmac-sha256",
+                    "key_id": key_id,
+                    "value": crate::wire::hmac_hex(key.as_bytes(), &cert_sha),
+                });
                 std::fs::write(cp, serde_json::to_string_pretty(&cert).unwrap())
                     .map_err(|e| format!("{cp}: {e}"))?;
                 if !json_out {

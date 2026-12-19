@@ -27,7 +27,7 @@ cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof
 | `wires` | int | number of wires in the netlist |
 | `lemmas` | int | number of clauses in `proof` |
 | `cutpoints` | int | number of cut-point equivalence obligations |
-| `theorems` | array | `["equiv_forward", "reversing_restores_every_wire"]` |
+| `theorems` | array | `["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"]` |
 | `proof` | array of clauses | RUP refutation, each clause a list of DIMACS literals; ends with `[]` |
 | `cnf` | array of clauses | miter CNF; the first `cnf_clauses` clauses of the formula |
 | `netlist_gates` | array | `[kind, a, b, t]` per gate: `0` NOT(`t`); `1` CNOT(`a`,`b`) with fourth field `0`; `2` Toffoli(`a`,`b`,`t`) |
@@ -40,6 +40,11 @@ cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof
    plus the lemmas before it.
 3. Every gate in `netlist_gates` is a valid NOT/CNOT/Toffoli involution
    over `0..wires`; the reversed gate list therefore restores every wire.
+4. `compiler_inverse_exact` holds for the compiler-derived inverse
+   netlist: its gate sequence is the forward update gate list in reverse
+   order, excluding the state-seed copies. The kernel reversal rule
+   certifies that every gate is an involution, so the reverse list
+   restores every wire, including ancillas, for every input.
 
 The checker trusts the CNF encoding as the statement of the theorem. The
 CDCL solver is untrusted. `src/rup.rs` remains the small trusted kernel;

@@ -174,6 +174,7 @@ fn synth_val(
     })
 }
 
+#[allow(dead_code)]
 fn val_diff(a: &Val, b: &Val, vm: &Vm) -> f64 {
     match (a, b) {
         (Val::I(x), Val::I(y)) => (*x - *y).unsigned_abs() as f64,

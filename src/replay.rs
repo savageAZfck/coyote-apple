@@ -162,8 +162,8 @@ pub fn run(args: &[String]) -> Result<(), String> {
                 }
             }
             wire::write_packet(&mut s, &f, ids.as_deref().unwrap_or(&[]), c.as_ref())?;
-            let mut text = String::new();
-            let mut toks = 0usize;
+            let text: String;
+            let mut toks: usize;
             loop {
                 let (rf, rp) = wire::read_packet(&mut s, c.as_ref())?;
                 if let Some(err) = rf.error {

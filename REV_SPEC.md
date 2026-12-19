@@ -148,6 +148,20 @@ and cannot appear in tensor signatures:
 This mirrors `enc_ckks`'s fixed-point discipline: reversibility wants
 exact arithmetic, and the type system is where that gets enforced.
 
+## 6.1 Static ownership, shape, and index rules
+
+`revck` also enforces these fail-closed rules:
+
+- **Linear ownership.** In one reversible update, a state variable may
+  occur at most once in the right-hand side. Duplicating it is fanout
+  and is rejected.
+- **Fixed tensor shapes.** Tensor `rev fn` arguments must use literal
+  dimensions. Symbolic dimensions are rejected because the proof and
+  gate lowering need a fixed lane count.
+- **Static index bounds.** Indexing a known tensor shape accepts only
+  constant integer indices and slices. Out-of-range indices, wrong
+  index rank, and dynamic indices are rejected.
+
 ## 7. Verification ladder
 
 1. **revck** (Phase 2) — static: SSA discipline, bijective updates,

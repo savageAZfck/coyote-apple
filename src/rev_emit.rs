@@ -63,7 +63,8 @@ const LANDAUER_TEMPERATURE_K: f64 = 300.0;
 /// Invariant: over one forward pass ancillas start at zero, so
 /// `ancilla_sets - ancilla_clears == garbage_bits` for every round.
 #[derive(Clone, Debug, Default)]
-struct ErasureStats {
+pub(crate) struct ErasureStats {
+    #[allow(dead_code)]
     wires: usize,
     input_bits: usize,
     /// true scratch space: wires that are not inputs, state, or returns
@@ -165,6 +166,10 @@ impl Circuit {
 
     fn block(&mut self) -> Vec<usize> {
         (0..BITS).map(|_| self.fresh()).collect()
+    }
+
+    fn block_n(&mut self, n: usize) -> Vec<usize> {
+        (0..n).map(|_| self.fresh()).collect()
     }
 
     fn not_block(&mut self, b: &[usize]) {
@@ -312,6 +317,7 @@ impl Circuit {
     /// becomes CNOT, each CNOT becomes Toffoli, each Toffoli becomes a
     /// 3-control Toffoli folded through a clean ancilla. When `ctrl` is
     /// false the whole block is a no-op; when true it is the original.
+    #[allow(dead_code)]
     fn emit_controlled(&mut self, gates: &[Gate], ctrl: Bit) -> Result<(), String> {
         for g in gates {
             match *g {
@@ -503,15 +509,58 @@ fn branch_is_clean(
 #[derive(Clone, Debug)]
 enum Sig {
     W(Vec<usize>),
-    C(u64),
+    C(u128),
 }
 
 impl Sig {
     fn bit(&self, i: usize) -> Bit {
         match self {
-            Sig::W(w) => Bit::W(w[i]),
-            Sig::C(c) => Bit::C(((c >> i) & 1) != 0),
+            Sig::W(w) => w.get(i).copied().map(Bit::W).unwrap_or(Bit::C(false)),
+            Sig::C(c) => Bit::C(c.checked_shr(i as u32).map(|v| v & 1 != 0).unwrap_or(false)),
         }
+    }
+
+    fn width(&self) -> Option<usize> {
+        match self {
+            Sig::W(w) => Some(w.len()),
+            Sig::C(_) => None,
+        }
+    }
+}
+
+fn sig_len(x: &Sig, y: &Sig) -> usize {
+    x.width().or_else(|| y.width()).unwrap_or(BITS)
+}
+
+fn const_signed(c: u128, width: usize) -> i128 {
+    if width >= 128 {
+        return c as i128;
+    }
+    let mask = (1u128 << width) - 1;
+    let v = c & mask;
+    let sign = 1u128 << (width - 1);
+    if v & sign != 0 {
+        (v as i128) - (1i128 << width)
+    } else {
+        v as i128
+    }
+}
+
+fn expr_width(e: &Expr, env: &Env) -> Option<usize> {
+    match e {
+        Expr::Int(_) => None,
+        Expr::Ident(n) => env.get(n).map(|v| v.block.len()),
+        Expr::Field(base, f) => {
+            if let Expr::Ident(b) = &base.v {
+                env.get(&format!("{}.{}", b, f.v)).map(|v| v.block.len())
+            } else {
+                None
+            }
+        }
+        Expr::Unary(_, x) => expr_width(&x.v, env),
+        Expr::Bin(_, a, b) => expr_width(&a.v, env).or_else(|| expr_width(&b.v, env)),
+        Expr::Call(_, args, _) => args.iter().find_map(|a| expr_width(&a.v, env)),
+        _ => None,
     }
 }
 
@@ -530,7 +579,7 @@ struct Mat {
 
 fn simple_signal(e: &Expr, env: &Env) -> Option<Sig> {
     match e {
-        Expr::Int(c) => Some(Sig::C(*c as u64)),
+        Expr::Int(c) => Some(Sig::C(*c as i128 as u128)),
         Expr::Ident(n) => env.get(n).map(|v| Sig::W(v.block.clone())),
         Expr::Field(base, field) => {
             if let Expr::Ident(b) = &base.v {
@@ -603,7 +652,8 @@ impl Circuit {
             return Ok(Mat { sig, clean: None });
         }
         let mark = self.gates.len();
-        let block = self.block();
+        let width = expr_width(e, env).unwrap_or(BITS);
+        let block = self.block_n(width);
         self.lower_expr(e, env, &block)?;
         let end = self.gates.len();
         Ok(Mat {
@@ -621,9 +671,9 @@ impl Circuit {
     fn lower_expr(&mut self, e: &Expr, env: &Env, t: &[usize]) -> Result<(), String> {
         match e {
             Expr::Int(c) => {
-                let bits = *c as u64;
-                for i in 0..BITS {
-                    if (bits >> i) & 1 == 1 {
+                let bits = *c as i128 as u128;
+                for i in 0..t.len() {
+                    if bits.checked_shr(i as u32).map(|v| v & 1 == 1).unwrap_or(false) {
                         self.gates.push(Gate::Not { t: t[i] });
                     }
                 }
@@ -632,7 +682,7 @@ impl Circuit {
             Expr::Ident(_) | Expr::Field(_, _) => {
                 let sig = simple_signal(e, env)
                     .ok_or_else(|| format!("rev_emit: unknown variable in {e:?}"))?;
-                for i in 0..BITS {
+                for i in 0..t.len() {
                     self.cnot_bit(sig.bit(i), Bit::W(t[i]))?;
                 }
                 Ok(())
@@ -666,18 +716,20 @@ impl Circuit {
                 let a: Vec<&Expr> = args.iter().map(|x| &x.v).collect();
                 match name.as_str() {
                     "bitxor" if a.len() == 2 => {
+                        let w = t.len();
                         self.lower_expr(a[0], env, t)?;
                         let m = self.materialize(a[1], env)?;
-                        for i in 0..BITS {
+                        for i in 0..w {
                             self.cnot_bit(m.sig.bit(i), Bit::W(t[i]))?;
                         }
                         self.cleanup(&m);
                         Ok(())
                     }
                     "bitand" if a.len() == 2 => {
+                        let w = t.len();
                         let x = self.materialize(a[0], env)?;
                         let y = self.materialize(a[1], env)?;
-                        for i in 0..BITS {
+                        for i in 0..w {
                             self.toffoli_bit(x.sig.bit(i), y.sig.bit(i), Bit::W(t[i]))?;
                         }
                         self.cleanup(&y);
@@ -685,9 +737,10 @@ impl Circuit {
                         Ok(())
                     }
                     "bitor" if a.len() == 2 => {
+                        let w = t.len();
                         let x = self.materialize(a[0], env)?;
                         let y = self.materialize(a[1], env)?;
-                        for i in 0..BITS {
+                        for i in 0..w {
                             self.cnot_bit(x.sig.bit(i), Bit::W(t[i]))?;
                             self.cnot_bit(y.sig.bit(i), Bit::W(t[i]))?;
                             self.toffoli_bit(x.sig.bit(i), y.sig.bit(i), Bit::W(t[i]))?;
@@ -705,9 +758,10 @@ impl Circuit {
                                 ))
                             }
                         };
+                        let w = t.len();
                         let rot = name == "rotl" || name == "ror";
                         let n = if rot {
-                            raw.rem_euclid(BITS as i64) as usize
+                            raw.rem_euclid(w as i64) as usize
                         } else {
                             if raw < 0 {
                                 return Err(format!("rev_emit: `{name}` shift is negative"));
@@ -715,24 +769,24 @@ impl Circuit {
                             raw as usize
                         };
                         let m = self.materialize(a[0], env)?;
-                        for i in 0..BITS {
+                        for i in 0..w {
                             let src = match name.as_str() {
                                 "shl" => {
-                                    if n < BITS && i >= n {
+                                    if n < w && i >= n {
                                         Some(i - n)
                                     } else {
                                         None
                                     }
                                 }
                                 "shr" => {
-                                    if n < BITS && i + n < BITS {
+                                    if n < w && i + n < w {
                                         Some(i + n)
                                     } else {
                                         None
                                     }
                                 }
-                                "rotl" => Some((i + BITS - n) % BITS),
-                                "ror" => Some((i + n) % BITS),
+                                "rotl" => Some((i + w - n) % w),
+                                "ror" => Some((i + n) % w),
                                 _ => unreachable!(),
                             };
                             if let Some(s) = src {
@@ -817,8 +871,10 @@ impl Circuit {
     }
 
     fn cmp_into(&mut self, op: &BinOp, x: &Sig, y: &Sig, w: usize) -> Result<(), String> {
+        let width = sig_len(x, y);
         if let (Sig::C(a), Sig::C(b)) = (x, y) {
-            let (a, b) = (*a as i64, *b as i64);
+            let a = const_signed(*a, width);
+            let b = const_signed(*b, width);
             let held = match op {
                 BinOp::Eq => a == b,
                 BinOp::Ne => a != b,
@@ -861,8 +917,9 @@ impl Circuit {
     /// `d = x - y` as a fresh block. The caller leaves it for the
     /// predicate's Bennett cleanup.
     fn diff_block(&mut self, x: &Sig, y: &Sig) -> Result<Vec<usize>, String> {
-        let d = self.block();
-        for i in 0..BITS {
+        let width = sig_len(x, y);
+        let d = self.block_n(width);
+        for i in 0..width {
             self.cnot_bit(x.bit(i), Bit::W(d[i]))?;
         }
         self.sub_sig_into(&d, y)?;
@@ -884,16 +941,17 @@ impl Circuit {
     /// negative operand is smaller; if they agree, the difference's sign
     /// is exact.
     fn lt_bits(&mut self, x: &Sig, y: &Sig, w: usize) -> Result<(), String> {
+        let width = sig_len(x, y);
         if let (Sig::C(a), Sig::C(b)) = (x, y) {
-            if (*a as i64) < (*b as i64) {
+            if const_signed(*a, width) < const_signed(*b, width) {
                 self.gates.push(Gate::Not { t: w });
             }
             return Ok(());
         }
         let d = self.diff_block(x, y)?;
-        let xs = x.bit(BITS - 1);
-        let ys = y.bit(BITS - 1);
-        let ds = Bit::W(d[BITS - 1]);
+        let xs = x.bit(width - 1);
+        let ys = y.bit(width - 1);
+        let ds = Bit::W(d[width - 1]);
         let diff = self.fresh();
         self.cnot_bit(xs, Bit::W(diff))?;
         self.cnot_bit(ys, Bit::W(diff))?;
@@ -1077,7 +1135,7 @@ impl Circuit {
         for (_, orig) in &state {
             let a = self.block();
             let b = self.block();
-            for i in 0..BITS {
+            for i in 0..orig.len() {
                 self.cnot_bit(Bit::W(orig[i]), Bit::W(a[i]))?;
                 self.cnot_bit(Bit::W(orig[i]), Bit::W(b[i]))?;
             }
@@ -1118,7 +1176,7 @@ impl Circuit {
         let not_test = self.complement(test_bit)?;
 
         for (idx, (_, orig)) in state.iter().enumerate() {
-            for j in 0..BITS {
+            for j in 0..orig.len() {
                 // orig ^= test & (then ^ orig)
                 let tmp = self.fresh();
                 self.cnot_bit(Bit::W(orig[j]), Bit::W(tmp))?;
@@ -1179,9 +1237,9 @@ impl Circuit {
                 "rev_emit: `{fn_name}` is not an available rev host fn — composition needs a reversible callee"
             )
         })?;
-        if g.args.is_empty() || !matches!(&g.args[0].1.v, HTy::I64) {
+        if g.args.is_empty() || !g.args[0].1.v.is_int_scalar() {
             return Err(format!(
-                "rev_emit: composition needs a scalar i64 state callee — `{callee}` is not"
+                "rev_emit: composition needs a scalar integer state callee — `{callee}` is not"
             ));
         }
         if args.len() != g.args.len() {
@@ -1233,11 +1291,20 @@ impl Circuit {
         fns: &HashMap<String, HFn>,
     ) -> Result<(), String> {
         let state_arg = g.args[0].0.v.clone();
+        let state_bits = g.args[0].1.v.int_bits().unwrap();
+        if state_block.len() != state_bits {
+            return Err(format!(
+                "rev_emit: composed callee `{}` state width mismatch ({} vs {})",
+                g.name,
+                state_block.len(),
+                state_bits
+            ));
+        }
         match &g.ret {
-            Some(r) if matches!(&r.v, HTy::I64) => {}
+            Some(r) if r.v.int_bits().is_some() => {}
             _ => {
                 return Err(format!(
-                    "rev_emit: composed callee `{}` must return i64",
+                    "rev_emit: composed callee `{}` must return an integer scalar",
                     g.name
                 ))
             }
@@ -1252,14 +1319,22 @@ impl Circuit {
         );
         let mut const_blocks: Vec<Vec<usize>> = Vec::new();
         for ((an, aty), sig) in g.args.iter().skip(1).zip(ctx.iter()) {
-            if !matches!(&aty.v, HTy::I64) {
+            let Some(bits) = aty.v.int_bits() else {
                 return Err(format!(
-                    "rev_emit: composed callee context arg `{}` must be i64",
+                    "rev_emit: composed callee context arg `{}` must be an integer scalar",
                     an.v
                 ));
-            }
+            };
             match sig {
                 Sig::W(b) => {
+                    if b.len() != bits {
+                        return Err(format!(
+                            "rev_emit: composed callee context arg `{}` width mismatch ({} vs {})",
+                            an.v,
+                            b.len(),
+                            bits
+                        ));
+                    }
                     env.insert(
                         an.v.clone(),
                         Var {
@@ -1269,9 +1344,9 @@ impl Circuit {
                     );
                 }
                 Sig::C(c) => {
-                    let b = self.block();
-                    for i in 0..BITS {
-                        if (c >> i) & 1 == 1 {
+                    let b = self.block_n(bits);
+                    for i in 0..bits {
+                        if c.checked_shr(i as u32).map(|v| v & 1 == 1).unwrap_or(false) {
                             self.gates.push(Gate::Not { t: b[i] });
                         }
                     }
@@ -1333,11 +1408,12 @@ impl Circuit {
     /// adder adds no Landauer garbage. `a` and `b` must not alias; `b`
     /// is preserved.
     fn add_sig_into(&mut self, a: &[usize], b: &Sig) -> Result<(), String> {
+        let width = a.len();
         // Phase 1 — carry chain c[i+1] = majority(a[i], b[i], c[i]).
-        // c[0] is the constant carry-in 0; c[1..=BITS] are fresh.
-        let mut c: Vec<Bit> = Vec::with_capacity(BITS + 1);
+        // c[0] is the constant carry-in 0; c[1..=width] are fresh.
+        let mut c: Vec<Bit> = Vec::with_capacity(width + 1);
         c.push(Bit::C(false));
-        for i in 0..BITS {
+        for i in 0..width {
             let ai = Bit::W(a[i]);
             let bi = b.bit(i);
             let ci = c[i];
@@ -1348,7 +1424,7 @@ impl Circuit {
             c.push(Bit::W(carry));
         }
         // Phase 2 — fold the carry into a: a[i] = orig_a ^ b ^ c.
-        for i in 0..BITS {
+        for i in 0..width {
             self.cnot_bit(b.bit(i), Bit::W(a[i]))?;
             self.cnot_bit(c[i], Bit::W(a[i]))?;
         }
@@ -1356,7 +1432,7 @@ impl Circuit {
         // the lower carry c[i] is still live, so orig_a[i] and hence
         // c[i+1] are recoverable from the sum. The temp wires for the
         // reconstruction are themselves uncomputed, so nothing is left.
-        for i in (0..BITS).rev() {
+        for i in (0..width).rev() {
             let ai = Bit::W(a[i]);
             let bi = b.bit(i);
             let ci = c[i];
@@ -1385,8 +1461,9 @@ impl Circuit {
     /// complement block is uncomputed; both additions are garbage-free.
     fn sub_sig_into(&mut self, a: &[usize], b: &Sig) -> Result<(), String> {
         let mark = self.gates.len();
-        let mut nc = Vec::with_capacity(BITS);
-        for i in 0..BITS {
+        let width = a.len();
+        let mut nc = Vec::with_capacity(width);
+        for i in 0..width {
             let w = self.fresh();
             self.cnot_bit(b.bit(i), Bit::W(w))?;
             self.gates.push(Gate::Not { t: w });
@@ -1427,12 +1504,18 @@ impl Circuit {
             }
             Stmt::Let {
                 name,
+                hty,
                 mutable,
                 expr,
                 ..
             } => {
                 let mark = self.gates.len();
-                let block = self.block();
+                let width = hty
+                    .as_ref()
+                    .and_then(|t| t.v.int_bits())
+                    .or_else(|| expr_width(&expr.v, env))
+                    .unwrap_or(BITS);
+                let block = self.block_n(width);
                 self.lower_expr(&expr.v, env, &block)?;
                 if !*mutable && self.record_lets {
                     self.let_stack.push(LetRec {
@@ -1467,10 +1550,10 @@ impl Circuit {
                 match op {
                     AssignOp::Xor => {
                         let mark = self.gates.len();
-                        let temp = self.block();
+                        let temp = self.block_n(block.len());
                         self.lower_expr(&expr.v, env, &temp)?;
                         let end = self.gates.len();
-                        for i in 0..BITS {
+                        for i in 0..block.len() {
                             self.cnot_bit(Bit::W(temp[i]), Bit::W(block[i]))?;
                         }
                         self.uncompute_range(mark, end);
@@ -1478,7 +1561,7 @@ impl Circuit {
                     }
                     AssignOp::Add | AssignOp::Sub => {
                         let mark = self.gates.len();
-                        let temp = self.block();
+                        let temp = self.block_n(block.len());
                         self.lower_expr(&expr.v, env, &temp)?;
                         let end = self.gates.len();
                         let sig = Sig::W(temp);
@@ -1502,7 +1585,10 @@ impl Circuit {
                 let (Sig::W(aw), Sig::W(bw)) = (&a.sig, &b.sig) else {
                     return Err("rev_emit: `<=>` needs two variables".into());
                 };
-                for i in 0..BITS {
+                if aw.len() != bw.len() {
+                    return Err("rev_emit: `<=>` operands must have equal width".into());
+                }
+                for i in 0..aw.len() {
                     self.cnot_bit(Bit::W(aw[i]), Bit::W(bw[i]))?;
                     self.cnot_bit(Bit::W(bw[i]), Bit::W(aw[i]))?;
                     self.cnot_bit(Bit::W(aw[i]), Bit::W(bw[i]))?;
@@ -1605,14 +1691,41 @@ fn is_rev_native(n: &str) -> bool {
 /// A tiny reference interpreter over the same subset, used to check the
 /// gate netlist against the language's arithmetic (not just against
 /// itself).
+fn mask_w(v: u128, width: usize) -> u128 {
+    if width >= 128 {
+        v
+    } else {
+        v & ((1u128 << width) - 1)
+    }
+}
+
+fn width_of_expr(e: &Expr, widths: &HashMap<String, usize>) -> Option<usize> {
+    match e {
+        Expr::Int(_) => None,
+        Expr::Ident(n) => widths.get(n).copied(),
+        Expr::Field(base, f) => {
+            if let Expr::Ident(b) = &base.v {
+                widths.get(&format!("{}.{}", b, f.v)).copied()
+            } else {
+                None
+            }
+        }
+        Expr::Unary(_, x) => width_of_expr(&x.v, widths),
+        Expr::Bin(_, a, b) => width_of_expr(&a.v, widths).or_else(|| width_of_expr(&b.v, widths)),
+        Expr::Call(_, args, _) => args.iter().find_map(|a| width_of_expr(&a.v, widths)),
+        _ => None,
+    }
+}
+
 fn eval_expr(
     e: &Expr,
-    vars: &HashMap<String, u64>,
+    vars: &HashMap<String, u128>,
+    widths: &HashMap<String, usize>,
     fns: &HashMap<String, HFn>,
     structs: &HashMap<String, Vec<String>>,
-) -> Result<u64, String> {
+) -> Result<u128, String> {
     match e {
-        Expr::Int(c) => Ok(*c as u64),
+        Expr::Int(c) => Ok(*c as i128 as u128),
         Expr::Ident(n) => vars
             .get(n)
             .copied()
@@ -1626,48 +1739,80 @@ fn eval_expr(
                 Err("rev_emit: nested field access unsupported".into())
             }
         }
-        Expr::Unary(UnOp::Not, x) => Ok(!eval_expr(&x.v, vars, fns, structs)?),
-        Expr::Unary(UnOp::Neg, x) => Ok(eval_expr(&x.v, vars, fns, structs)?.wrapping_neg()),
+        Expr::Unary(UnOp::Not, x) => {
+            let w = width_of_expr(&x.v, widths).unwrap_or(BITS);
+            Ok(mask_w(!eval_expr(&x.v, vars, widths, fns, structs)?, w))
+        }
+        Expr::Unary(UnOp::Neg, x) => {
+            let w = width_of_expr(&x.v, widths).unwrap_or(BITS);
+            Ok(mask_w(eval_expr(&x.v, vars, widths, fns, structs)?.wrapping_neg(), w))
+        }
         Expr::Bin(BinOp::Add, a, b) => {
-            Ok(eval_expr(&a.v, vars, fns, structs)?
-                .wrapping_add(eval_expr(&b.v, vars, fns, structs)?))
+            let w = width_of_expr(e, widths).unwrap_or(BITS);
+            Ok(mask_w(
+                eval_expr(&a.v, vars, widths, fns, structs)?
+                    .wrapping_add(eval_expr(&b.v, vars, widths, fns, structs)?),
+                w,
+            ))
         }
         Expr::Bin(BinOp::Sub, a, b) => {
-            Ok(eval_expr(&a.v, vars, fns, structs)?
-                .wrapping_sub(eval_expr(&b.v, vars, fns, structs)?))
+            let w = width_of_expr(e, widths).unwrap_or(BITS);
+            Ok(mask_w(
+                eval_expr(&a.v, vars, widths, fns, structs)?
+                    .wrapping_sub(eval_expr(&b.v, vars, widths, fns, structs)?),
+                w,
+            ))
         }
         Expr::Call(name, args, _) if is_rev_native(name) && args.len() == 2 => {
-            let a = eval_expr(&args[0].v, vars, fns, structs)?;
-            let b = eval_expr(&args[1].v, vars, fns, structs)?;
-            Ok(match name.as_str() {
+            let w = width_of_expr(&args[0].v, widths).unwrap_or(BITS);
+            let a = mask_w(eval_expr(&args[0].v, vars, widths, fns, structs)?, w);
+            let b = eval_expr(&args[1].v, vars, widths, fns, structs)?;
+            let k = if w >= 128 { (b % 128) as u32 } else { (b % w as u128) as u32 };
+            Ok(mask_w(match name.as_str() {
                 "bitand" => a & b,
                 "bitor" => a | b,
                 "bitxor" => a ^ b,
                 "shl" => {
-                    if b >= 64 {
+                    if b >= w as u128 {
                         0
                     } else {
                         a << b
                     }
                 }
                 "shr" => {
-                    if b >= 64 {
+                    if b >= w as u128 {
                         0
                     } else {
                         a >> b
                     }
                 }
-                "rotl" => a.rotate_left((b % 64) as u32),
-                "ror" => a.rotate_right((b % 64) as u32),
+                "rotl" => {
+                    if w >= 128 {
+                        a.rotate_left(k)
+                    } else if k == 0 {
+                        a
+                    } else {
+                        ((a << k) | (a >> (w as u32 - k))) & mask_w(u128::MAX, w)
+                    }
+                }
+                "ror" => {
+                    if w >= 128 {
+                        a.rotate_right(k)
+                    } else if k == 0 {
+                        a
+                    } else {
+                        ((a >> k) | (a << (w as u32 - k))) & mask_w(u128::MAX, w)
+                    }
+                }
                 _ => unreachable!(),
-            })
+            }, w))
         }
         // reversible composition — the gate pass inlines these calls.
         Expr::Call(name, args, named) if named.is_empty() => {
             let g = fns
                 .get(name)
                 .ok_or_else(|| format!("rev_emit: interpreter: unknown fn `{name}`"))?;
-            eval_call(g, args, vars, fns, structs)
+            eval_call(g, args, vars, widths, fns, structs)
         }
         Expr::Uncall(name, args) => {
             let g = fns
@@ -1676,7 +1821,7 @@ fn eval_expr(
             let inv = coyote::rev_lower::inverse_hfn(g, structs).ok_or_else(|| {
                 format!("rev_emit: interpreter: cannot derive inverse of `{name}`")
             })?;
-            eval_call(&inv, args, vars, fns, structs)
+            eval_call(&inv, args, vars, widths, fns, structs)
         }
         _ => Err(format!(
             "rev_emit: interpreter: unsupported expression {e:?}"
@@ -1688,10 +1833,11 @@ fn eval_expr(
 fn eval_call(
     g: &HFn,
     args: &[coyote::ast::Sp<Expr>],
-    vars: &HashMap<String, u64>,
+    vars: &HashMap<String, u128>,
+    widths: &HashMap<String, usize>,
     fns: &HashMap<String, HFn>,
     structs: &HashMap<String, Vec<String>>,
-) -> Result<u64, String> {
+) -> Result<u128, String> {
     if args.len() != g.args.len() {
         return Err(format!(
             "rev_emit: interpreter: `{}` expects {} args, found {}",
@@ -1701,19 +1847,24 @@ fn eval_call(
         ));
     }
     let mut inputs = HashMap::new();
+    let mut in_widths = HashMap::new();
     for ((an, aty), a) in g.args.iter().zip(args) {
-        if !matches!(&aty.v, HTy::I64) {
+        let Some(bits) = aty.v.int_bits() else {
             return Err(format!(
-                "rev_emit: interpreter: composition needs i64 params (`{}` has {aty:?})",
+                "rev_emit: interpreter: composition needs integer scalar params (`{}` has {aty:?})",
                 an.v
             ));
-        }
-        inputs.insert(an.v.clone(), eval_expr(&a.v, vars, fns, structs)?);
+        };
+        inputs.insert(
+            an.v.clone(),
+            mask_w(eval_expr(&a.v, vars, widths, fns, structs)?, bits),
+        );
+        in_widths.insert(an.v.clone(), bits);
     }
-    let out = eval_fn(g, &inputs, fns, structs)?;
+    let (out, out_widths) = eval_fn(g, &inputs, &in_widths, fns, structs)?;
     for s in g.body.iter().rev() {
         if let Stmt::Return(Some(e)) = &s.v {
-            return eval_expr(&e.v, &out, fns, structs);
+            return eval_expr(&e.v, &out, &out_widths, fns, structs);
         }
     }
     Err(format!("rev_emit: interpreter: `{}` has no return", g.name))
@@ -1721,15 +1872,17 @@ fn eval_call(
 
 fn eval_fn(
     f: &coyote::ast::HFn,
-    inputs: &HashMap<String, u64>,
+    inputs: &HashMap<String, u128>,
+    widths: &HashMap<String, usize>,
     fns: &HashMap<String, HFn>,
     structs: &HashMap<String, Vec<String>>,
-) -> Result<HashMap<String, u64>, String> {
+) -> Result<(HashMap<String, u128>, HashMap<String, usize>), String> {
     let mut vars = inputs.clone();
+    let mut ws = widths.clone();
     for s in &f.body {
-        eval_stmt(&s.v, &mut vars, fns, structs)?;
+        eval_stmt(&s.v, &mut vars, &mut ws, fns, structs)?;
     }
-    Ok(vars)
+    Ok((vars, ws))
 }
 
 /// Reference semantics for the same subset the gate emitter lowers.
@@ -1737,21 +1890,31 @@ fn eval_fn(
 /// equal the branch test — the source-level reversibility contract.
 fn eval_stmt(
     s: &Stmt,
-    vars: &mut HashMap<String, u64>,
+    vars: &mut HashMap<String, u128>,
+    widths: &mut HashMap<String, usize>,
     fns: &HashMap<String, HFn>,
     structs: &HashMap<String, Vec<String>>,
 ) -> Result<(), String> {
     match s {
-        Stmt::Let { name, expr, .. } => {
-            let v = eval_expr(&expr.v, vars, fns, structs)?;
+        Stmt::Let {
+            name, hty, expr, ..
+        } => {
+            let w = hty
+                .as_ref()
+                .and_then(|t| t.v.int_bits())
+                .or_else(|| width_of_expr(&expr.v, widths))
+                .unwrap_or(BITS);
+            let v = mask_w(eval_expr(&expr.v, vars, widths, fns, structs)?, w);
             vars.insert(name.v.clone(), v);
+            widths.insert(name.v.clone(), w);
             Ok(())
         }
         Stmt::Assign { name, op, expr } => {
-            let rhs = eval_expr(&expr.v, vars, fns, structs)?;
+            let rhs = eval_expr(&expr.v, vars, widths, fns, structs)?;
             let cur = *vars
                 .get(&name.v)
                 .ok_or_else(|| format!("rev_emit: interpreter: unknown `{}`", name.v))?;
+            let w = widths.get(&name.v).copied().unwrap_or(BITS);
             let next = match op {
                 AssignOp::Set => rhs,
                 AssignOp::Add => cur.wrapping_add(rhs),
@@ -1759,7 +1922,7 @@ fn eval_stmt(
                 AssignOp::Xor => cur ^ rhs,
                 other => return Err(format!("rev_emit: interpreter: unsupported op {other:?}")),
             };
-            vars.insert(name.v.clone(), next);
+            vars.insert(name.v.clone(), mask_w(next, w));
             Ok(())
         }
         Stmt::Swap { left, right } => {
@@ -1774,6 +1937,10 @@ fn eval_stmt(
                 .ok_or_else(|| format!("rev_emit: unknown `{b}`"))?;
             vars.insert(a.clone(), bv);
             vars.insert(b.clone(), av);
+            if let (Some(aw), Some(bw)) = (widths.get(a).copied(), widths.get(b).copied()) {
+                widths.insert(a.clone(), bw);
+                widths.insert(b.clone(), aw);
+            }
             Ok(())
         }
         Stmt::RevIf {
@@ -1782,12 +1949,13 @@ fn eval_stmt(
             then,
             els,
         } => {
-            let took = eval_bool(&test.v, vars, fns, structs)?;
+            let took = eval_bool(&test.v, vars, widths, fns, structs)?;
             let mut local = vars.clone();
+            let mut lw = widths.clone();
             for st in if took { then } else { els } {
-                eval_stmt(&st.v, &mut local, fns, structs)?;
+                eval_stmt(&st.v, &mut local, &mut lw, fns, structs)?;
             }
-            let asserted = eval_bool(&assertion.v, &local, fns, structs)?;
+            let asserted = eval_bool(&assertion.v, &local, &lw, fns, structs)?;
             if asserted != took {
                 return Err(format!(
                     "rev_emit: interpreter: `fi` assertion is {asserted}, expected {took} \
@@ -1795,15 +1963,20 @@ fn eval_stmt(
                 ));
             }
             *vars = local;
+            *widths = lw;
             Ok(())
         }
         Stmt::For { var, lo, hi, body } => {
-            let a = eval_expr(&lo.v, vars, fns, structs)?;
-            let b = eval_expr(&hi.v, vars, fns, structs)?;
+            let a = eval_expr(&lo.v, vars, widths, fns, structs)?;
+            let b = eval_expr(&hi.v, vars, widths, fns, structs)?;
+            let w = width_of_expr(&hi.v, widths)
+                .or_else(|| width_of_expr(&lo.v, widths))
+                .unwrap_or(BITS);
             for k in a..b {
-                vars.insert(var.v.clone(), k);
+                vars.insert(var.v.clone(), mask_w(k, w));
+                widths.insert(var.v.clone(), w);
                 for bs in body {
-                    eval_stmt(&bs.v, vars, fns, structs)?;
+                    eval_stmt(&bs.v, vars, widths, fns, structs)?;
                 }
             }
             Ok(())
@@ -1817,22 +1990,26 @@ fn eval_stmt(
 
 fn eval_bool(
     e: &Expr,
-    vars: &HashMap<String, u64>,
+    vars: &HashMap<String, u128>,
+    widths: &HashMap<String, usize>,
     fns: &HashMap<String, HFn>,
     structs: &HashMap<String, Vec<String>>,
 ) -> Result<bool, String> {
     match e {
         Expr::Bool(b) => Ok(*b),
-        Expr::Unary(UnOp::Not, x) => Ok(!eval_bool(&x.v, vars, fns, structs)?),
-        Expr::Bin(BinOp::And, a, b) => {
-            Ok(eval_bool(&a.v, vars, fns, structs)? && eval_bool(&b.v, vars, fns, structs)?)
-        }
-        Expr::Bin(BinOp::Or, a, b) => {
-            Ok(eval_bool(&a.v, vars, fns, structs)? || eval_bool(&b.v, vars, fns, structs)?)
-        }
+        Expr::Unary(UnOp::Not, x) => Ok(!eval_bool(&x.v, vars, widths, fns, structs)?),
+        Expr::Bin(BinOp::And, a, b) => Ok(
+            eval_bool(&a.v, vars, widths, fns, structs)?
+                && eval_bool(&b.v, vars, widths, fns, structs)?,
+        ),
+        Expr::Bin(BinOp::Or, a, b) => Ok(
+            eval_bool(&a.v, vars, widths, fns, structs)?
+                || eval_bool(&b.v, vars, widths, fns, structs)?,
+        ),
         Expr::Bin(op, a, b) => {
-            let x = eval_expr(&a.v, vars, fns, structs)? as i64;
-            let y = eval_expr(&b.v, vars, fns, structs)? as i64;
+            let w = width_of_expr(e, widths).unwrap_or(BITS);
+            let x = const_signed(eval_expr(&a.v, vars, widths, fns, structs)?, w);
+            let y = const_signed(eval_expr(&b.v, vars, widths, fns, structs)?, w);
             Ok(match op {
                 BinOp::Eq => x == y,
                 BinOp::Ne => x != y,
@@ -1857,10 +2034,11 @@ fn eval_bool(
 /// netlist records outputs (`ret` or `ret.<field>`).
 fn return_values(
     f: &coyote::ast::HFn,
-    vars: &HashMap<String, u64>,
+    vars: &HashMap<String, u128>,
+    widths: &HashMap<String, usize>,
     fns: &HashMap<String, HFn>,
     structs: &HashMap<String, Vec<String>>,
-) -> Result<HashMap<String, u64>, String> {
+) -> Result<HashMap<String, u128>, String> {
     let mut out = HashMap::new();
     for s in f.body.iter().rev() {
         if let Stmt::Return(Some(e)) = &s.v {
@@ -1869,12 +2047,15 @@ fn return_values(
                     for (fname, fe) in fields {
                         out.insert(
                             format!("ret.{}", fname.v),
-                            eval_expr(&fe.v, vars, fns, structs)?,
+                            eval_expr(&fe.v, vars, widths, fns, structs)?,
                         );
                     }
                 }
                 _ => {
-                    out.insert("ret".into(), eval_expr(&e.v, vars, fns, structs)?);
+                    out.insert(
+                        "ret".into(),
+                        eval_expr(&e.v, vars, widths, fns, structs)?,
+                    );
                 }
             }
             break;
@@ -1895,6 +2076,12 @@ fn mix(seed: u64, i: u64) -> u64 {
     x ^ (x >> 31)
 }
 
+fn mix128(seed: u64, i: u64) -> u128 {
+    let lo = mix(seed, i) as u128;
+    let hi = mix(seed ^ 0xA5A5_A5A5_A5A5_A5A5, i ^ 0x5A5A_5A5A_5A5A_5A5A) as u128;
+    lo | (hi << 64)
+}
+
 fn lower_fn(
     f: &coyote::ast::HFn,
     structs: &HashMap<String, Vec<(String, HTy)>>,
@@ -1909,8 +2096,8 @@ fn lower_fn(
 
     for (an, aty) in &f.args {
         match &aty.v {
-            HTy::I64 => {
-                let b = c.block();
+            t if t.is_int_scalar() => {
+                let b = c.block_n(t.int_bits().unwrap());
                 inputs.push((an.v.clone(), b.clone()));
                 env.insert(
                     an.v.clone(),
@@ -1925,12 +2112,12 @@ fn lower_fn(
                     .get(sname)
                     .ok_or_else(|| format!("rev_emit: unknown struct `{sname}`"))?;
                 for (fname, fty) in fields {
-                    if !matches!(fty, HTy::I64) {
+                    let Some(bits) = fty.int_bits() else {
                         return Err(format!(
-                            "rev_emit: struct `{sname}` field `{fname}` is not i64"
+                            "rev_emit: struct `{sname}` field `{fname}` is not a fixed-width integer scalar"
                         ));
-                    }
-                    let b = c.block();
+                    };
+                    let b = c.block_n(bits);
                     let key = format!("{}.{}", an.v, fname);
                     inputs.push((key.clone(), b.clone()));
                     env.insert(
@@ -1944,7 +2131,7 @@ fn lower_fn(
             }
             other => {
                 return Err(format!(
-                    "rev_emit: unsupported host rev arg type {other:?} (i64/struct only)"
+                    "rev_emit: unsupported host rev arg type {other:?} (fixed-width int/struct only)"
                 ))
             }
         }
@@ -2040,18 +2227,22 @@ fn verify(
     let mut sets_max = 0usize;
     let mut clears_max = 0usize;
 
+    let mut in_widths: HashMap<String, usize> = HashMap::new();
+    for (name, block) in &net.inputs {
+        in_widths.insert(name.clone(), block.len());
+    }
     for seed in 0..ROUNDS {
-        let mut vals: HashMap<String, u64> = HashMap::new();
+        let mut vals: HashMap<String, u128> = HashMap::new();
         let mut initial: Vec<bool> = vec![false; net.circuit.n_wires];
         for (i, (name, block)) in net.inputs.iter().enumerate() {
-            let v = mix(seed as u64 + 1, i as u64 + 1);
+            let v = mask_w(mix128(seed as u64 + 1, i as u64 + 1), block.len());
             vals.insert(name.clone(), v);
-            for b in 0..BITS {
+            for b in 0..block.len() {
                 initial[block[b]] = ((v >> b) & 1) != 0;
             }
         }
 
-        let expected = eval_fn(f, &vals, fns, &field_names)?;
+        let (expected, exp_widths) = eval_fn(f, &vals, &in_widths, fns, &field_names)?;
 
         let mut w = initial.clone();
         let mut sets = 0usize;
@@ -2076,15 +2267,18 @@ fn verify(
 
         // forward state must match the language interpreter
         for (name, block) in &net.state {
-            let mut got = 0u64;
-            for b in 0..BITS {
+            let mut got = 0u128;
+            for b in 0..block.len() {
                 if w[block[b]] {
-                    got |= 1u64 << b;
+                    got |= 1u128 << b;
                 }
             }
-            let want = *expected
-                .get(name)
-                .ok_or_else(|| format!("rev_emit: interpreter did not define state `{name}`"))?;
+            let want = mask_w(
+                *expected
+                    .get(name)
+                    .ok_or_else(|| format!("rev_emit: interpreter did not define state `{name}`"))?,
+                block.len(),
+            );
             if got != want {
                 return Err(format!(
                     "rev_emit: netlist mismatch for `{name}` on round {seed}: gate={got:#x} eval={want:#x}"
@@ -2094,17 +2288,20 @@ fn verify(
 
         // returned values must match too — a pure-`let` return is not a
         // mutable state wire, and it is the function's observable result.
-        let rets = return_values(f, &expected, fns, &field_names)?;
+        let rets = return_values(f, &expected, &exp_widths, fns, &field_names)?;
         for (name, block) in &net.outputs {
-            let mut got = 0u64;
-            for b in 0..BITS {
+            let mut got = 0u128;
+            for b in 0..block.len() {
                 if w[block[b]] {
-                    got |= 1u64 << b;
+                    got |= 1u128 << b;
                 }
             }
-            let want = *rets
-                .get(name)
-                .ok_or_else(|| format!("rev_emit: interpreter did not define return `{name}`"))?;
+            let want = mask_w(
+                *rets
+                    .get(name)
+                    .ok_or_else(|| format!("rev_emit: interpreter did not define return `{name}`"))?,
+                block.len(),
+            );
             if got != want {
                 return Err(format!(
                     "rev_emit: return mismatch for `{name}` on round {seed}: gate={got:#x} eval={want:#x}"
@@ -2267,17 +2464,17 @@ fn emit_fn(
     let input_json: Vec<Value> = net
         .inputs
         .iter()
-        .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS}))
+        .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": b.len()}))
         .collect();
     let state_json: Vec<Value> = net
         .state
         .iter()
-        .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS}))
+        .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": b.len()}))
         .collect();
     let output_json: Vec<Value> = net
         .outputs
         .iter()
-        .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS}))
+        .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": b.len()}))
         .collect();
     let trace_json: Vec<Value> = net
         .trace
@@ -2286,7 +2483,7 @@ fn emit_fn(
             let vars: Vec<Value> = t
                 .vars
                 .iter()
-                .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": BITS}))
+                .map(|(n, b)| json!({"name": n, "wire": b[0], "bits": b.len()}))
                 .collect();
             json!({"gate_end": t.gate_end, "vars": vars, "guard": t.guard})
         })
@@ -2623,7 +2820,7 @@ fn i64_eval_elem(
                             format!("i64 tensor pass: const `{n}` index {idx} out of range")
                         })?
                     };
-                    Ok((Sig::C(v as u64), mark))
+                    Ok((Sig::C(v as u128), mark))
                 }
                 TV::W { wires, .. } => {
                     let elems = wires.len() / BITS;
@@ -2637,7 +2834,7 @@ fn i64_eval_elem(
                 }
             }
         }
-        TExpr::Int(n) => Ok((Sig::C(*n as u64), mark)),
+        TExpr::Int(n) => Ok((Sig::C(*n as i128 as u128), mark)),
         TExpr::Unary(UnOp::Neg, a) => {
             let (sa, ma) = i64_eval_elem(c, env, a, idx)?;
             let out = c.block();
@@ -3416,7 +3613,7 @@ fn i64_eval_elem_ast(
                             format!("i64 tensor struct pass: const `{n}` index {idx} out of range")
                         })?
                     };
-                    Ok((Sig::C(v as u64), dims.clone(), mark))
+                    Ok((Sig::C(v as u128), dims.clone(), mark))
                 }
                 TV::W { wires, dims } => {
                     let elems = wires.len() / BITS;
@@ -3434,7 +3631,7 @@ fn i64_eval_elem_ast(
                 }
             }
         }
-        Expr::Int(n) => Ok((Sig::C(*n as u64), vec![], mark)),
+        Expr::Int(n) => Ok((Sig::C(*n as i128 as u128), vec![], mark)),
         Expr::Unary(UnOp::Neg, a) => {
             let (sa, dims, ma) = i64_eval_elem_ast(c, env, &a.v, idx)?;
             let out = c.block();
@@ -3833,7 +4030,7 @@ fn tensor_struct_emit(
         // Wire blocks: state fields first (in decl order), then ctx args.
         let mut inputs: Vec<(String, Vec<usize>)> = Vec::new();
         let mut field_blocks: HashMap<String, Vec<usize>> = HashMap::new();
-        let mut alloc = |c: &mut Circuit, elems: usize| -> Vec<usize> {
+        let alloc = |c: &mut Circuit, elems: usize| -> Vec<usize> {
             let mut w = Vec::with_capacity(elems * BITS);
             for _ in 0..elems * BITS {
                 w.push(c.fresh());
@@ -4609,6 +4806,7 @@ pub(crate) fn netlists(ast: &coyote::ast::Program) -> Vec<Value> {
 /// Emit the netlist of the compiler-derived inverse `f_inv` for `f`
 /// through the same lowering used for forward functions. The proof layer
 /// uses this to check `compiler_inverse_exact`.
+#[allow(dead_code)]
 pub(crate) fn inverse_netlist(ast: &coyote::ast::Program, f: &HFn) -> Result<Value, String> {
     let structs = struct_map(ast);
     let rev = host_rev_fns(ast);

@@ -713,7 +713,7 @@ fn gen(dir: &Path, layers: u64) -> Result<(), String> {
         return Err(format!("{}: exists and is not a directory", dir.display()));
     }
     std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
-    let mut mix = |seed: u64, n: usize| -> Vec<f32> {
+    let mix = |seed: u64, n: usize| -> Vec<f32> {
         let mut x = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15).wrapping_add(1);
         (0..n)
             .map(|_| {

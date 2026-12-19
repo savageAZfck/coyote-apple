@@ -45,9 +45,11 @@ prove_target() {
     grep -q "machine-checked for all inputs" "$gen"
     grep -q "theorem equiv_forward" "$gen"
     grep -q "theorem reversing_restores_every_wire" "$gen"
+    grep -q "theorem compiler_inverse_exact" "$gen"
     time_limited 15 "$chk" "$BIN" prove "$file" --fn "$fn" --check "$proof"
     grep -q "solver: skipped" "$chk"
     grep -q "rup kernel: proof checked" "$chk"
+    grep -q "theorem compiler_inverse_exact" "$chk"
     grep -q "machine-checked for all inputs" "$chk"
     "$CHECKER" "$proof" > "$vchk"
     grep -q "PASS verify_proof" "$vchk"
@@ -62,4 +64,11 @@ prove_target nest     examples/rev_if_nested.cy nest
 prove_target loopmix  examples/rev_bounded.cy   loopmix
 prove_target swmix    examples/rev_bounded.cy   swmix
 prove_target ladder   examples/rev_compose.cy   ladder
+prove_target w32      examples/rev_widths.cy    w32
+prove_target w128u    examples/rev_widths.cy    w128u
+echo "== tensor_args: examples/rev_tensor_args.cy (fixed-shape tensor lowering) =="
+"$BIN" rev_emit examples/rev_tensor_args.cy --tensor --json > "$TMP/tensor.out"
+grep -q '"verdict": "pass"' "$TMP/tensor.out"
+grep -q '"lanes": 4' "$TMP/tensor.out"
+echo "  PASS tensor_args"
 echo "PASS gateproof: bounded rev, switch, nested composition, and core kernels proved for all inputs under 15s, re-checked from stored proofs, and checked by the independent C verifier"

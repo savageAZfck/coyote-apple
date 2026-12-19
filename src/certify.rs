@@ -44,6 +44,7 @@ fn commitment(tr: &[String]) -> String {
     acc
 }
 
+#[allow(dead_code)]
 pub(crate) fn certify(file: &Path, out: Option<&Path>) -> Result<(), String> {
     certify_impl(file, out, false, false)
 }
@@ -274,6 +275,24 @@ fn certify_impl(
         json!({"held": false, "error": "lineage contract check failed"}),
     ));
 
+    // claim 14b: gate_proof — bind the all-input RUP proof digest for
+    // every supported rev host function.
+    let (proof_held, proof_claim) = crate::gateproof::proof_claim(file).unwrap_or((
+        false,
+        json!({"held": false, "error": "all-input proof binding failed"}),
+    ));
+
+    // claim 14c: cross_substrate — proof-carrying receipts comparing the
+    // canonical matmul and attention references with the three simulated
+    // substrates under a fixed tolerance.
+    let (sub_m_held, sub_m) = crate::xlate::substrate_claim("matmul", 0.05);
+    let (sub_a_held, sub_a) = crate::xlate::substrate_claim("attention", 0.05);
+    let sub_held = sub_m_held && sub_a_held;
+    let sub_claim = json!({
+        "held": sub_held,
+        "receipts": {"matmul": sub_m, "attention": sub_a},
+    });
+
     // claim 15: reversible_training — run every `rev host fn` trainer
     // forward 8 steps, then its derived inverse backward over the
     // stored context tape, and demand every intermediate model returns
@@ -310,6 +329,8 @@ fn certify_impl(
         "encrypted_reversible": enc_claim,
         "model_artifact": model_claim,
         "translation_validation": xlate_claim,
+        "gate_proof": proof_claim,
+        "cross_substrate": sub_claim,
         "lineage_carrying": lineage_claim,
         "reversible_training": train_claim,
         "legacy_port": legacy_claim,
@@ -328,7 +349,7 @@ fn certify_impl(
         "built": std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0),
         "claims": claims,
-        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && lineage_held && train_held && legacy_held { "CERTIFIED" } else { "BROKEN" },
+        "verdict": if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && proof_held && sub_held && lineage_held && train_held && legacy_held { "CERTIFIED" } else { "BROKEN" },
     });
     let s = serde_json::to_string_pretty(&v).unwrap();
     match out {
@@ -349,7 +370,7 @@ fn certify_impl(
             }
         }
     }
-    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && lineage_held && train_held && legacy_held {
+    if parity && replay && rev_held && gate_held && therm_held && flow_held && dp_held && sess_held && enc_held && model_held && xlate_held && proof_held && sub_held && lineage_held && train_held && legacy_held {
         Ok(())
     } else {
         Err("certificate claims broken".into())
@@ -532,14 +553,10 @@ fn check(cert_path: &Path, allow_effects: bool) -> Result<(), String> {
         if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
             return Ok(false);
         }
-        let re = recorded["composition"]["chosen"]["epsilon"].as_f64().unwrap_or(0.0);
-        let fe = fresh["composition"]["chosen"]["epsilon"].as_f64().unwrap_or(0.0);
-        if (re - fe).abs() > 1e-9 {
+        if recorded != &fresh {
             return Ok(false);
         }
-        let rr = recorded["violations"].as_array().map(|a| a.len()).unwrap_or(0);
-        let fr = fresh["violations"].as_array().map(|a| a.len()).unwrap_or(0);
-        Ok(rr == fr && fresh_held)
+        Ok(fresh_held)
     })()
     .unwrap_or(false);
     check("differential_privacy", dp_ok);
@@ -578,19 +595,8 @@ fn check(cert_path: &Path, allow_effects: bool) -> Result<(), String> {
         if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
             return Ok(false);
         }
-        let rf = recorded["functions"].as_array().cloned().unwrap_or_default();
-        let ff = fresh["functions"].as_array().cloned().unwrap_or_default();
-        if rf.len() != ff.len() {
+        if recorded != &fresh {
             return Ok(false);
-        }
-        for (a, b) in rf.iter().zip(ff.iter()) {
-            if a["name"] != b["name"]
-                || a["faithful"] != b["faithful"]
-                || a["inverse_labels"] != b["inverse_labels"]
-                || a["table_entries"] != b["table_entries"]
-            {
-                return Ok(false);
-            }
         }
         Ok(fresh_held)
     })()
@@ -656,6 +662,57 @@ fn check(cert_path: &Path, allow_effects: bool) -> Result<(), String> {
     })()
     .unwrap_or(false);
     check("translation_validation", xlate_ok);
+    // gate_proof claim — re-run the all-input proof for every supported
+    // rev host function and compare the stored proof digests, not just
+    // the recorded boolean.
+    let proof_ok = (|| -> Result<bool, String> {
+        let recorded = &claims["gate_proof"];
+        let (fresh_held, fresh) = crate::gateproof::proof_claim(file)?;
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        let rf = recorded["functions"].as_array().cloned().unwrap_or_default();
+        let ff = fresh["functions"].as_array().cloned().unwrap_or_default();
+        if rf.len() != ff.len() {
+            return Ok(false);
+        }
+        for (a, b) in rf.iter().zip(ff.iter()) {
+            if a["name"] != b["name"]
+                || a["supported"] != b["supported"]
+                || a["held"] != b["held"]
+                || a["proof_sha256"] != b["proof_sha256"]
+                || a["netlist_sha256"] != b["netlist_sha256"]
+            {
+                return Ok(false);
+            }
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("gate_proof", proof_ok);
+    // cross_substrate claim — rebuild both receipts and compare every
+    // field, including the canonical input/output and receipt digests.
+    let sub_ok = (|| -> Result<bool, String> {
+        let recorded = &claims["cross_substrate"];
+        let (m_held, m) = crate::xlate::substrate_claim("matmul", 0.05);
+        let (a_held, a) = crate::xlate::substrate_claim("attention", 0.05);
+        let fresh_held = m_held && a_held;
+        if recorded["held"].as_bool().unwrap_or(false) != fresh_held {
+            return Ok(false);
+        }
+        if recorded["receipts"]["matmul"]["held"] != m["held"]
+            || recorded["receipts"]["attention"]["held"] != a["held"]
+            || recorded["receipts"]["matmul"]["hashes"] != m["hashes"]
+            || recorded["receipts"]["attention"]["hashes"] != a["hashes"]
+            || recorded["receipts"]["matmul"]["cases"] != m["cases"]
+            || recorded["receipts"]["attention"]["cases"] != a["cases"]
+        {
+            return Ok(false);
+        }
+        Ok(fresh_held)
+    })()
+    .unwrap_or(false);
+    check("cross_substrate", sub_ok);
     // lineage_carrying claim — re-propagate provenance and compare the
     // root, verdict, and each contract's outcome.
     let lineage_ok = (|| -> Result<bool, String> {

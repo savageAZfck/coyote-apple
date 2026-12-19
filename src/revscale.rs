@@ -238,7 +238,9 @@ struct TapeResult {
     forward_s: f64,
     inverse_s: f64,
     digest: Option<String>,
+    #[allow(dead_code)]
     state_bytes: usize,
+    #[allow(dead_code)]
     gpu: bool,
     gpu_matches_cpu: bool,
 }

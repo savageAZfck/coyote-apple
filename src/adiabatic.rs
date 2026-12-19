@@ -210,7 +210,6 @@ fn event_heat(c: f64, period: f64, p: &Params) -> f64 {
     let tr = period / 4.0;
     let tau = p.r_ohm * c;
     let frac = (std::f64::consts::PI.powi(2) / 8.0) * (tau / tr);
-    let conventional = 0.5 * c * p.vdd * p.vdd;
     frac.min(0.5) * c * p.vdd * p.vdd
 }
 

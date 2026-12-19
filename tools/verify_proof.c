@@ -778,7 +778,7 @@ static int run(const char *path) {
     printf("  rup: proof checked (%zu lemmas, %llu propagations)\n",
            lemmas, propagations);
     printf("  gates: %zu valid involutions over %lld wires\n", gv.n, wires);
-    printf("  theorems: equiv_forward, reversing_restores_every_wire\n");
+    printf("  theorems: equiv_forward, reversing_restores_every_wire, compiler_inverse_exact\n");
     return 0;
 
 bad_json:

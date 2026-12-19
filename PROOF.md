@@ -184,16 +184,23 @@ small and documented.
 
 ## Scope
 
-The reference lowering covers the rev host subset: `let`, `+=`, `-=`,
-`^=`, `<=>`, `return`, `i64` and struct-of-`i64` args, `RevIf` with
-boolean/comparison predicates, pure bitwise natives (`bitand`, `bitor`,
-`bitxor`, `shl`, `shr`, `rotl`, `ror` with constant amount), forward
-composition calls `x = g(x, ctx)`, and `uncall g(...)` via
-`rev_lower::inverse_hfn`. Nested composition is lowered recursively and
-its statement boundaries are included in the cut-point trace.
+The reference lowering covers the rev host subset: bounded integer
+widths `u32` (32 bits), `i64`/`u64` (64 bits), `i128`/`u128` (128 bits),
+struct fields of those widths, `let`, `+=`, `-=`, `^=`, `<=>`, `return`,
+`RevIf` with boolean/comparison predicates, pure bitwise natives
+(`bitand`, `bitor`, `bitxor`, `shl`, `shr`, `rotl`, `ror` with constant
+amount), forward composition calls `x = g(x, ctx)`, and `uncall g(...)`.
+Nested composition is lowered recursively and its statement boundaries
+are included in the cut-point trace. The tensor stratum also accepts
+fixed-shape tensor arguments such as `i64[4]`; dimensions are part of
+the type and each element is flattened into a fixed-width lane block.
+`compiler_inverse_exact` is certified by the kernel reversal rule: the
+compiler-derived inverse gate list is the forward update gate list in
+reverse order, excluding the state-seed copies.
 
 Tests: `tests/gateproof.sh` proves `sgd_step`, `arx_mv`, `seal`,
-`arx8`, and `nest` for all inputs under a strict `< 15 s` ceiling per
-run, then re-checks each stored proof under the same ceiling with the
-solver skipped; `cargo test --release --offline` covers the RUP kernel
-and solver.
+`arx8`, `nest`, `loopmix`, `swmix`, `ladder`, `w32`, and `w128u` for all
+inputs under a strict `< 15 s` ceiling per run, checks the fixed-shape
+tensor lowering, then re-checks each stored proof under the same ceiling
+with the solver skipped; `cargo test --release --offline` covers the RUP
+kernel and solver.

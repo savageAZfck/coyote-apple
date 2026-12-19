@@ -255,7 +255,7 @@ fn pt_bin(
 
 fn v_bin(op: BinOp, x: &V, y: &V, env: &Env) -> Result<V, String> {
     let out = match (x, y) {
-        (V::Ct(a, ash), V::Ct(b, bsh)) if a.len() == b.len() => {
+        (V::Ct(a, ash), V::Ct(b, _bsh)) if a.len() == b.len() => {
             let r: Vec<Ct> = match op {
                 BinOp::Add => a.iter().zip(b).map(|(u, v)| ct_add(u, v)).collect(),
                 BinOp::Sub => a

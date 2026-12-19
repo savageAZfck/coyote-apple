@@ -1207,7 +1207,7 @@ fn emit_rank(
         let edir = stage.join(name);
         let out = coyote::emit_program(src, prog, &edir, true)?;
         let rel = format!("layer_{i:02}.mlmodelc");
-        let sd = write_shard(out_dir, rel.trim_end_matches(".mlmodelc"), &out, tmpl)?;
+        let _sd = write_shard(out_dir, rel.trim_end_matches(".mlmodelc"), &out, tmpl)?;
         // Free the staging copy now that the shard is written: keeping
         // every layer's emit dir until the end doubles peak disk use
         // (measured: 13G staging + 13G shards killed a 14B shardize).

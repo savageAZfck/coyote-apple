@@ -131,8 +131,10 @@ coyote-apple prove examples/seal.cy --fn seal --check /tmp/seal.proof.json
 ```
 
 `tests/gateproof.sh` proves `sgd_step`, `arx_mv`, `seal`, `arx8`, `nest`,
-bounded `loopmix`, `swmix`, and nested `ladder`, then re-checks each stored
-proof. Every prove and check must finish under a strict 15-second limit.
+bounded `loopmix`, `swmix`, nested `ladder`, and the `w32`/`w128u` width
+kernels, then re-checks each stored proof. It also checks fixed-shape tensor
+argument lowering. Every prove and check must finish under a strict 15-second
+limit.
 
 Proof artifacts embed the CNF and gate list. Re-check one with the
 independent C checker (`tools/verify_proof.c`, C11 with libc only, no shared

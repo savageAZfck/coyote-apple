@@ -2375,7 +2375,7 @@ impl Ge {
                         let d = args[0].ty.dims[0];
                         let k_ = args[1].ty.dims[0];
                         let p_ = args[2].ty.dims[1];
-                        let (qn, _kn, dqn, dkn) = self.decide_pre(e, args, adj)?;
+                        let (_qn, _kn, dqn, dkn) = self.decide_pre(e, args, adj)?;
                         let mut out = None;
                         if self.can_grad(&args[0], wrt) {
                             let (dq2, a2) = (dqn.clone(), args[2].clone());
@@ -4353,7 +4353,7 @@ pub fn emit(src: &str, name: &str, p: &TProgram) -> Result<GpuOut, String> {
                 );
             let mut merged = false;
             if can_fuse {
-                let last = fused.last().unwrap();
+                let _last = fused.last().unwrap();
                 let reads = body_idents(&ek.body);
                 let ok = wsets.last().unwrap().iter().all(|b| {
                     if !reads.contains(b.as_str()) {

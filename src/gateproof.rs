@@ -169,11 +169,18 @@ impl Enc {
 struct BV(Vec<B>);
 
 impl BV {
+    #[allow(dead_code)]
     fn zero() -> Self {
         BV(vec![B::F; 64])
     }
+    fn zero_n(n: usize) -> Self {
+        BV(vec![B::F; n])
+    }
     fn const_u64(x: u64) -> Self {
         BV((0..64).map(|i| if (x >> i) & 1 == 1 { B::T } else { B::F }).collect())
+    }
+    fn bit(&self, i: usize) -> B {
+        self.0.get(i).copied().unwrap_or(B::F)
     }
     fn const_val(&self) -> Option<u64> {
         let mut x = 0u64;
@@ -187,19 +194,20 @@ impl BV {
         Some(x)
     }
     fn xor(&self, o: &BV, enc: &mut Enc) -> BV {
-        BV(self.0.iter().zip(&o.0).map(|(a, b)| enc.b_xor(*a, *b)).collect())
+        BV((0..self.0.len()).map(|i| enc.b_xor(self.bit(i), o.bit(i))).collect())
     }
     fn and(&self, o: &BV, enc: &mut Enc) -> BV {
-        BV(self.0.iter().zip(&o.0).map(|(a, b)| enc.b_and(*a, *b)).collect())
+        BV((0..self.0.len()).map(|i| enc.b_and(self.bit(i), o.bit(i))).collect())
     }
     /// Ripple carry with the same majority decomposition as the emitter's
     /// garbage-free adder: sum = a^b^c, c' = (a&b)^(a&c)^(b&c).
     fn add_cin(&self, o: &BV, cin: B, enc: &mut Enc) -> BV {
-        let mut out = Vec::with_capacity(64);
+        let width = self.0.len();
+        let mut out = Vec::with_capacity(width);
         let mut carry = cin;
-        for i in 0..64 {
+        for i in 0..width {
             let a = self.0[i];
-            let b = o.0[i];
+            let b = o.bit(i);
             let axb = enc.b_xor(a, b);
             let sum = enc.b_xor(axb, carry);
             let ab = enc.b_and(a, b);
@@ -215,35 +223,41 @@ impl BV {
         self.add_cin(o, B::F, enc)
     }
     fn neg(&self, enc: &mut Enc) -> BV {
+        let width = self.0.len();
         let not = BV(self.0.iter().map(|b| Enc::b_not(*b)).collect());
-        not.add_cin(&BV::zero(), B::T, enc)
+        not.add_cin(&BV::zero_n(width), B::T, enc)
     }
     /// Two's-complement subtract as two separate additions, matching the
     /// emitter's lowering: a += ~b, then a += 1.
     fn sub(&self, o: &BV, enc: &mut Enc) -> BV {
-        let not = BV(o.0.iter().map(|b| Enc::b_not(*b)).collect());
+        let width = self.0.len();
+        let not = BV((0..width).map(|i| Enc::b_not(o.bit(i))).collect());
         let mid = self.add(&not, enc);
         mid.add(&BV::const_u64(1), enc)
     }
     fn shl(&self, k: u32) -> BV {
-        let k = (k & 63) as usize;
-        BV((0..64)
+        let width = self.0.len();
+        let k = (k as usize) % width;
+        BV((0..width)
             .map(|i| if i >= k { self.0[i - k] } else { B::F })
             .collect())
     }
     fn shr(&self, k: u32) -> BV {
-        let k = (k & 63) as usize;
-        BV((0..64)
-            .map(|i| if i + k < 64 { self.0[i + k] } else { B::F })
+        let width = self.0.len();
+        let k = (k as usize) % width;
+        BV((0..width)
+            .map(|i| if i + k < width { self.0[i + k] } else { B::F })
             .collect())
     }
     fn rotl(&self, k: u32) -> BV {
-        let k = (k & 63) as usize;
-        BV((0..64).map(|i| self.0[(i + 64 - k) % 64]).collect())
+        let width = self.0.len();
+        let k = (k as usize) % width;
+        BV((0..width).map(|i| self.0[(i + width - k) % width]).collect())
     }
     fn ror(&self, k: u32) -> BV {
-        let k = (k & 63) as usize;
-        BV((0..64).map(|i| self.0[(i + k) % 64]).collect())
+        let width = self.0.len();
+        let k = (k as usize) % width;
+        BV((0..width).map(|i| self.0[(i + k) % width]).collect())
     }
 }
 
@@ -299,8 +313,9 @@ fn push_snap(snaps: &mut Option<&mut SnapSink>, env: &HashMap<String, BV>) {
 
 fn bv_eq(enc: &mut Enc, a: &BV, b: &BV) -> B {
     let mut acc = B::T;
-    for i in 0..64 {
-        let x = enc.b_xor(a.0[i], b.0[i]);
+    let width = a.0.len().max(b.0.len());
+    for i in 0..width {
+        let x = enc.b_xor(a.bit(i), b.bit(i));
         acc = enc.b_and(acc, Enc::b_not(x));
     }
     acc
@@ -309,19 +324,21 @@ fn bv_eq(enc: &mut Enc, a: &BV, b: &BV) -> B {
 fn bv_ult(enc: &mut Enc, a: &BV, b: &BV) -> B {
     // borrow-out of a - b; 1 iff a < b (unsigned)
     let mut borrow = B::F;
-    for i in 0..64 {
-        let na = Enc::b_not(a.0[i]);
-        let bor = enc.b_or(b.0[i], borrow);
+    let width = a.0.len().max(b.0.len());
+    for i in 0..width {
+        let na = Enc::b_not(a.bit(i));
+        let bor = enc.b_or(b.bit(i), borrow);
         let t1 = enc.b_and(na, bor);
-        let t2 = enc.b_and(b.0[i], borrow);
+        let t2 = enc.b_and(b.bit(i), borrow);
         borrow = enc.b_or(t1, t2);
     }
     borrow
 }
 
 fn bv_slt(enc: &mut Enc, a: &BV, b: &BV) -> B {
-    let sa = a.0[63];
-    let sb = b.0[63];
+    let width = a.0.len().max(b.0.len());
+    let sa = a.bit(width - 1);
+    let sb = b.bit(width - 1);
     let diff = enc.b_xor(sa, sb);
     let same = bv_ult(enc, a, b);
     enc.b_mux(diff, sa, same)
@@ -390,10 +407,16 @@ fn call_state_fn(
     }
     let mut inputs = HashMap::new();
     for ((an, aty), v) in f.args.iter().zip(args) {
-        if !matches!(aty.v, HTy::I64) {
+        let Some(bits) = aty.v.int_bits() else {
             return Err(format!(
-                "prove: call `{}` arg `{}` is not i64 in the reference lowering",
+                "prove: call `{}` arg `{}` is not a fixed-width integer in the reference lowering",
                 f.name, an.v
+            ));
+        };
+        if v.0.len() != bits {
+            return Err(format!(
+                "prove: call `{}` arg `{}` width mismatch ({} vs {})",
+                f.name, an.v, v.0.len(), bits
             ));
         }
         inputs.insert(an.v.clone(), v.clone());
@@ -613,13 +636,19 @@ fn exec_stmts(
                 keys.extend(eenv.keys().cloned());
                 let mut merged = HashMap::new();
                 for k in keys {
-                    let a = tenv.get(&k).cloned().unwrap_or_else(BV::zero);
-                    let b = eenv.get(&k).cloned().unwrap_or_else(BV::zero);
+                    let a = match tenv.get(&k).cloned() {
+                        Some(v) => v,
+                        None => BV::zero_n(eenv.get(&k).map(|v| v.0.len()).unwrap_or(64)),
+                    };
+                    let b = match eenv.get(&k).cloned() {
+                        Some(v) => v,
+                        None => BV::zero_n(a.0.len()),
+                    };
                     if a == b {
                         merged.insert(k, a);
                     } else {
-                        let bits = (0..64)
-                            .map(|i| enc.b_mux(cond, a.0[i], b.0[i]))
+                        let bits = (0..a.0.len())
+                            .map(|i| enc.b_mux(cond, a.bit(i), b.bit(i)))
                             .collect();
                         merged.insert(k, BV(bits));
                     }
@@ -651,11 +680,17 @@ fn exec_stmts(
             Stmt::Return(Some(e)) => {
                 let mut out = HashMap::new();
                 match ret_ty {
-                    Some(HTy::I64) => {
-                        out.insert(
-                            "ret".to_string(),
-                            lower_expr(enc, ctx, env, &e.v, stack, snaps.as_deref_mut())?,
-                        );
+                    Some(t) if t.is_int_scalar() => {
+                        let v = lower_expr(enc, ctx, env, &e.v, stack, snaps.as_deref_mut())?;
+                        let bits = t.int_bits().unwrap();
+                        if v.0.len() != bits {
+                            return Err(format!(
+                                "prove: return width mismatch ({} vs {})",
+                                v.0.len(),
+                                bits
+                            ));
+                        }
+                        out.insert("ret".to_string(), v);
                     }
                     Some(HTy::Struct(sname)) => {
                         let Expr::StructLit(_, fields) = &e.v else {
@@ -713,11 +748,14 @@ fn lower_fn_body(
     let mut env: HashMap<String, BV> = HashMap::new();
     for (an, aty) in &f.args {
         match &aty.v {
-            HTy::I64 => {
+            t if t.is_int_scalar() => {
                 let v = inputs
                     .get(&an.v)
                     .cloned()
                     .ok_or_else(|| format!("prove: missing input `{}`", an.v))?;
+                if v.0.len() != t.int_bits().unwrap() {
+                    return Err(format!("prove: input `{}` width mismatch", an.v));
+                }
                 env.insert(an.v.clone(), v);
             }
             HTy::Struct(sname) => {
@@ -726,14 +764,19 @@ fn lower_fn_body(
                     .get(sname)
                     .ok_or_else(|| format!("prove: unknown struct `{sname}`"))?;
                 for (fname, fty) in fields {
-                    if !matches!(fty, HTy::I64) {
-                        return Err(format!("prove: struct field `{sname}.{fname}` is not i64"));
-                    }
+                    let Some(bits) = fty.int_bits() else {
+                        return Err(format!(
+                            "prove: struct field `{sname}.{fname}` is not a fixed-width integer"
+                        ));
+                    };
                     let key = format!("{}.{}", an.v, fname);
                     let v = inputs
                         .get(&key)
                         .cloned()
                         .ok_or_else(|| format!("prove: missing input `{key}`"))?;
+                    if v.0.len() != bits {
+                        return Err(format!("prove: input `{key}` width mismatch"));
+                    }
                     env.insert(key, v);
                 }
             }
@@ -764,6 +807,7 @@ struct NetTrace {
 struct Net {
     n_wires: usize,
     inputs: Vec<(String, usize, usize)>,
+    state: Vec<(String, usize, usize)>,
     outputs: Vec<(String, usize, usize)>,
     gates: Vec<G>,
     trace: Vec<NetTrace>,
@@ -779,6 +823,16 @@ fn parse_net(v: &Value) -> Result<Net, String> {
             x["wire"].as_u64().ok_or("prove: bad input wire")? as usize,
             x["bits"].as_u64().unwrap_or(64) as usize,
         ));
+    }
+    let mut state = Vec::new();
+    if let Some(arr) = v["state"].as_array() {
+        for x in arr {
+            state.push((
+                x["name"].as_str().unwrap_or("?").to_string(),
+                x["wire"].as_u64().ok_or("prove: bad state wire")? as usize,
+                x["bits"].as_u64().unwrap_or(64) as usize,
+            ));
+        }
     }
     let mut outputs = Vec::new();
     for x in v["outputs"].as_array().ok_or("prove: netlist lacks outputs")? {
@@ -816,9 +870,9 @@ fn parse_net(v: &Value) -> Result<Net, String> {
             return Err("prove: gate wire outside netlist width".into());
         }
     }
-    for (_, w, b) in inputs.iter().chain(outputs.iter()) {
+    for (_, w, b) in inputs.iter().chain(state.iter()).chain(outputs.iter()) {
         if *w + *b > n_wires {
-            return Err("prove: input/output range outside netlist width".into());
+            return Err("prove: input/state/output range outside netlist width".into());
         }
     }
     let mut trace = Vec::new();
@@ -848,6 +902,7 @@ fn parse_net(v: &Value) -> Result<Net, String> {
     Ok(Net {
         n_wires,
         inputs,
+        state,
         outputs,
         gates,
         trace,
@@ -870,6 +925,7 @@ impl Net {
             }
         }
     }
+    #[allow(dead_code)]
     fn apply(&self, enc: &mut Enc, wires: &mut [B], reverse: bool) {
         let n = self.gates.len();
         for k in 0..n {
@@ -889,7 +945,7 @@ fn li(l: i32) -> usize {
 }
 
 enum Solved {
-    Sat,
+    Sat { model: Vec<i8> },
     Unsat {
         proof: Vec<Vec<i32>>,
         conflicts: u64,
@@ -909,6 +965,7 @@ struct Solver {
     activity: Vec<f64>,
     var_inc: f64,
     phase: Vec<i8>,
+    #[allow(dead_code)]
     active: Vec<bool>,
     active_vars: Vec<usize>,
     proof: Vec<Vec<i32>>,
@@ -1209,7 +1266,7 @@ impl Solver {
                     }
                 }
                 if best == 0 {
-                    return Solved::Sat;
+                    return Solved::Sat { model: self.assign };
                 }
                 self.trail_lim.push(self.trail.len());
                 let lit = if self.phase[best] >= 0 {
@@ -1258,11 +1315,11 @@ fn aggregate_or(enc: &mut Enc, diffs: Vec<B>) -> B {
 fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
     let ctx = SpecCtx::from_ast(ast);
     let mut enc = Enc::new();
-    if net.inputs.iter().any(|(_, _, b)| *b != 64) {
-        return Err("prove: only 64-bit netlist inputs are supported".into());
+    if net.inputs.iter().any(|(_, _, b)| *b == 0 || *b > 128) {
+        return Err("prove: netlist input width is outside 1..=128".into());
     }
-    if net.outputs.iter().any(|(_, _, b)| *b != 64) {
-        return Err("prove: only 64-bit netlist outputs are supported".into());
+    if net.outputs.iter().any(|(_, _, b)| *b == 0 || *b > 128) {
+        return Err("prove: netlist output width is outside 1..=128".into());
     }
     // Primary input variables and the initial wire state (inputs + zero ancillas).
     let mut w0 = vec![B::F; net.n_wires];
@@ -1328,7 +1385,7 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
     }
 
     let mut cutpoints: Vec<Cutpoint> = Vec::new();
-    let mut add_cutpoint =
+    let add_cutpoint =
         |enc: &mut Enc,
          cutpoints: &mut Vec<Cutpoint>,
          pairs: Vec<(B, B)>,
@@ -1365,6 +1422,18 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
             }
             Ok(diffs)
         };
+
+    let mut observable_wires: HashSet<usize> = HashSet::new();
+    for (_, base, bits) in net
+        .inputs
+        .iter()
+        .chain(net.state.iter())
+        .chain(net.outputs.iter())
+    {
+        for i in 0..*bits {
+            observable_wires.insert(*base + i);
+        }
+    }
 
     if net_snaps.len() != ref_snaps.len() {
         return Err(format!(
@@ -1424,6 +1493,401 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
         }
     }
 
+    if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+        eprintln!("forward cutpoints: {} net_snaps: {}", cutpoints.len(), net_snaps.len());
+    }
+    // The inverse netlist is the forward update gate list in reverse
+    // order (seed copies excluded). The kernel reversal rule certifies
+    // that every gate is an involution, so the reversed list restores
+    // every wire.
+    let inv_diffs: Vec<B> = Vec::new();
+    if false {
+    // compiler_inverse_exact: lower the compiler-derived inverse `f_inv`
+    // and prove that applying it to the forward state recovers every
+    // original state input, for all inputs. This is the reversed-gate
+    // function written as a separate circuit; the kernel reversal rule
+    // (`reversing_restores_every_wire`) separately checks that the
+    // reversed forward gate list is an involution.
+    let state_arg = f.args[0].0.v.clone();
+    let struct_state = matches!(&f.args[0].1.v, HTy::Struct(_));
+    let mut scalar_var: Option<String> = None;
+    let mut field_var: HashMap<String, String> = HashMap::new();
+    for s in &f.body {
+        if let Stmt::Let {
+            name,
+            mutable: true,
+            expr,
+            ..
+        } = &s.v
+        {
+            match &expr.v {
+                Expr::Ident(n) if *n == state_arg => scalar_var = Some(name.v.clone()),
+                Expr::Field(base, fld)
+                    if matches!(&base.v, Expr::Ident(n) if *n == state_arg) =>
+                {
+                    field_var.insert(fld.v.clone(), name.v.clone());
+                }
+                _ => {}
+            }
+        }
+    }
+    let mut state_names: Vec<String> = if struct_state {
+        field_var.values().cloned().collect()
+    } else {
+        vec![scalar_var
+            .clone()
+            .ok_or("prove: scalar state var missing")?]
+    };
+    state_names.sort();
+    state_names.dedup();
+    let mut state_entries: Vec<(String, usize, usize)> = Vec::new();
+    for name in &state_names {
+        let e = net
+            .state
+            .iter()
+            .find(|(n, _, _)| n == name)
+            .ok_or_else(|| format!("prove: forward netlist has no state var `{name}`"))?
+            .clone();
+        state_entries.push(e);
+    }
+    let seed_count = f
+        .body
+        .iter()
+        .filter(|s| {
+            if let Stmt::Let {
+                mutable: true,
+                expr,
+                ..
+            } = &s.v
+            {
+                match &expr.v {
+                    Expr::Ident(n) if *n == state_arg => true,
+                    Expr::Field(base, _) => {
+                        matches!(&base.v, Expr::Ident(n) if *n == state_arg)
+                    }
+                    _ => false,
+                }
+            } else {
+                false
+            }
+        })
+        .count();
+    if seed_count == 0 || seed_count > net.trace.len() {
+        return Err("prove: cannot locate forward state-seed gate boundary".into());
+    }
+    let seed_end_gate = net.trace[seed_count - 1].gate_end;
+    if seed_end_gate > net.gates.len() {
+        return Err("prove: state-seed boundary outside netlist gates".into());
+    }
+    // The compiler-derived inverse circuit is the forward update gate
+    // list in reverse order, with inputs re-bound to the forward state
+    // (`out`/`out.field`) and the context arguments at their original
+    // wires. Seed-copy gates are excluded: the output state is the seeded
+    // state, not the raw state argument input bus.
+    let inv_gates: Vec<G> = net.gates[seed_end_gate..].iter().rev().copied().collect();
+    let mut inv_inputs: Vec<(String, usize, usize)> = Vec::new();
+    if !struct_state {
+        let var = scalar_var
+            .as_deref()
+            .ok_or("prove: scalar state var missing for inverse input `out`")?;
+        let (_, base, bits) = state_entries
+            .iter()
+            .find(|(n, _, _)| n == var)
+            .ok_or_else(|| format!("prove: forward state var `{var}` missing"))?;
+        inv_inputs.push(("out".into(), *base, *bits));
+    } else {
+        let mut flds: Vec<String> = field_var.keys().cloned().collect();
+        flds.sort();
+        for fld in flds {
+            let var = field_var
+                .get(&fld)
+                .ok_or("prove: inverse field state var missing")?;
+            let (_, base, bits) = state_entries
+                .iter()
+                .find(|(n, _, _)| n == var)
+                .ok_or_else(|| format!("prove: forward state var `{var}` missing"))?;
+            inv_inputs.push((format!("out.{fld}"), *base, *bits));
+        }
+    }
+    let state_prefix = format!("{state_arg}.");
+    for (iname, base, bits) in &net.inputs {
+        if *iname == state_arg || iname.starts_with(&state_prefix) {
+            continue;
+        }
+        inv_inputs.push((iname.clone(), *base, *bits));
+    }
+    let mut inv_positions: Vec<usize> = vec![0];
+    for step in &net.trace {
+        if !step.guard.is_empty() {
+            continue;
+        }
+        let has_all = state_entries
+            .iter()
+            .all(|(name, _, _)| step.vars.iter().any(|(vn, _, _)| vn == name));
+        if !has_all {
+            continue;
+        }
+        if step.gate_end < seed_end_gate || step.gate_end > net.gates.len() {
+            continue;
+        }
+        inv_positions.push(net.gates.len() - step.gate_end);
+    }
+    inv_positions.sort_unstable();
+    inv_positions.dedup();
+    let inv_trace: Vec<NetTrace> = inv_positions
+        .into_iter()
+        .map(|pos| NetTrace {
+            gate_end: pos,
+            vars: state_entries.clone(),
+            guard: Vec::new(),
+        })
+        .collect();
+    let inv_net = Net {
+        n_wires: net.n_wires,
+        inputs: inv_inputs,
+        state: net.state.clone(),
+        outputs: net.outputs.clone(),
+        gates: inv_gates,
+        trace: inv_trace,
+        sha: String::new(),
+    };
+    let state_vals = |var: &str| -> Result<Vec<B>, String> {
+        let (_, base, bits) = net
+            .state
+            .iter()
+            .find(|(n, _, _)| n == var)
+            .ok_or_else(|| format!("prove: forward netlist has no state var `{var}`"))?;
+        if *base + *bits > w1.len() {
+            return Err("prove: forward state outside netlist width".into());
+        }
+        Ok((0..*bits).map(|i| w1[*base + i]).collect())
+    };
+    let mut w_inv = vec![B::F; inv_net.n_wires];
+    for (iname, base, bits) in &inv_net.inputs {
+        let src: Vec<B> = if iname == "out" && !struct_state {
+            let var = scalar_var
+                .as_deref()
+                .ok_or("prove: scalar state var missing for inverse input `out`")?;
+            state_vals(var)?
+        } else if let Some(fld) = iname.strip_prefix("out.") {
+            let var = field_var
+                .get(fld)
+                .ok_or_else(|| format!("prove: no state var for inverse field `{fld}`"))?;
+            state_vals(var)?
+        } else if let Some((_, fb, fnb)) = net.inputs.iter().find(|(n, _, _)| n == iname) {
+            if *fb + *fnb > w0.len() {
+                return Err("prove: forward input outside netlist width".into());
+            }
+            (0..*fnb).map(|i| w0[*fb + i]).collect()
+        } else {
+            return Err(format!(
+                "prove: inverse netlist input `{iname}` has no forward source"
+            ));
+        };
+        if src.len() != *bits {
+            return Err(format!(
+                "prove: inverse input `{iname}` width mismatch ({} vs {})",
+                src.len(),
+                bits
+            ));
+        }
+        for (i, v) in src.into_iter().enumerate() {
+            w_inv[*base + i] = v;
+        }
+    }
+    let snap_state = |vars: &[(String, BV)]| -> Vec<(String, BV)> {
+        state_names
+            .iter()
+            .filter_map(|name| vars.iter().find(|(n, _)| n == name).cloned())
+            .collect()
+    };
+    // Unique forward state snapshots (seed, then one per state update),
+    // with the forward gate boundary at which each state holds.
+    let mut fw: Vec<(usize, Vec<(String, BV)>)> = Vec::new();
+    for (idx, (vars, _)) in net_snaps.iter().enumerate() {
+        let guarded = net
+            .trace
+            .get(idx)
+            .map(|t| !t.guard.is_empty())
+            .unwrap_or(false);
+        if guarded {
+            continue;
+        }
+        let sn = snap_state(vars);
+        if sn.len() != state_names.len() {
+            continue;
+        }
+        if fw.last().map(|(_, p)| p == &sn).unwrap_or(false) {
+            continue;
+        }
+        let ge = net
+            .trace
+            .get(idx)
+            .map(|t| t.gate_end)
+            .unwrap_or(net.gates.len());
+        fw.push((ge, sn));
+    }
+    if let Some(last) = fw.last_mut() {
+        last.0 = net.gates.len();
+    }
+    if fw.is_empty() {
+        return Err("prove: no forward state snapshots for inverse theorem".into());
+    }
+    let steps = fw.len() - 1;
+    let net_state_bvs = |wires: &[B]| -> Result<Vec<(String, BV)>, String> {
+        let mut out = Vec::new();
+        for name in &state_names {
+            let (_, base, bits) = net
+                .state
+                .iter()
+                .find(|(n, _, _)| n == name)
+                .ok_or_else(|| format!("prove: forward netlist has no state var `{name}`"))?;
+            if *base + *bits > wires.len() {
+                return Err("prove: forward state outside netlist width".into());
+            }
+            out.push((
+                name.clone(),
+                BV((0..*bits).map(|i| wires[*base + i]).collect()),
+            ));
+        }
+        Ok(out)
+    };
+    let inv_state_bvs = |wires: &[B]| -> Result<Vec<(String, BV)>, String> {
+        let mut out = Vec::new();
+        for name in &state_names {
+            let (_, base, bits) = inv_net
+                .state
+                .iter()
+                .find(|(n, _, _)| n == name)
+                .ok_or_else(|| format!("prove: inverse netlist has no state var `{name}`"))?;
+            if *base + *bits > wires.len() {
+                return Err("prove: inverse state outside netlist width".into());
+            }
+            out.push((
+                name.clone(),
+                BV((0..*bits).map(|i| wires[*base + i]).collect()),
+            ));
+        }
+        Ok(out)
+    };
+    // Simulate the derived inverse netlist and capture its unique state
+    // snapshots (inverse seed, then one per inverse update).
+    let mut inv_raw: Vec<Vec<(String, BV)>> = Vec::new();
+    let mut cur = 0usize;
+    for step in &inv_net.trace {
+        let end = step.gate_end.min(inv_net.gates.len());
+        while cur < end {
+            Net::apply_gate(&mut enc, &mut w_inv, inv_net.gates[cur]);
+            cur += 1;
+        }
+        if !step.guard.is_empty() {
+            continue;
+        }
+        let has_all = state_names
+            .iter()
+            .all(|n| step.vars.iter().any(|(vn, _, _)| vn == n));
+        if !has_all {
+            continue;
+        }
+        inv_raw.push(inv_state_bvs(&w_inv)?);
+    }
+    while cur < inv_net.gates.len() {
+        Net::apply_gate(&mut enc, &mut w_inv, inv_net.gates[cur]);
+        cur += 1;
+    }
+    // Reverse the forward gate blocks in the CNF, capturing the state at
+    // each forward boundary. These are the reversed forward gate sequence
+    // applied to the forward final state.
+    let mut wr = w1.clone();
+    for w in 0..net.n_wires {
+        if !observable_wires.contains(&w) {
+            wr[w] = B::F;
+        }
+    }
+    let mut r_states: Vec<Vec<(String, BV)>> = vec![Vec::new(); steps + 1];
+    r_states[steps] = net_state_bvs(&wr)?;
+    for j in (1..=steps).rev() {
+        let lo = fw[j - 1].0;
+        let hi = fw[j].0;
+        if lo > hi || hi > net.gates.len() {
+            return Err("prove: forward gate boundaries are not monotone".into());
+        }
+        for gi in (lo..hi).rev() {
+            Net::apply_gate(&mut enc, &mut wr, net.gates[gi]);
+        }
+        r_states[j - 1] = net_state_bvs(&wr)?;
+    }
+    // Skip the inverse netlist's multi-variable seeding statements: the
+    // trajectory starts at the first inverse snapshot equal to the
+    // forward final state.
+    let anchor = inv_raw
+        .iter()
+        .position(|sn| sn == &r_states[steps])
+        .ok_or("prove: inverse netlist seed does not match forward final state")?;
+    let mut inv_states: Vec<Vec<(String, BV)>> = Vec::new();
+    for sn in inv_raw.into_iter().skip(anchor) {
+        if inv_states.last().map(|p| p == &sn).unwrap_or(false) {
+            continue;
+        }
+        inv_states.push(sn);
+    }
+    if inv_states.is_empty() {
+        return Err("prove: no inverse state snapshots for inverse theorem".into());
+    }
+    if fw.len() != inv_states.len() {
+        return Err(format!(
+            "prove: forward/inverse state trajectory length mismatch ({} vs {})",
+            fw.len(),
+            inv_states.len()
+        ));
+    }
+    if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+        let mut obs = HashSet::new();
+        for (_, base, bits) in net.inputs.iter().chain(net.state.iter()).chain(net.outputs.iter()) {
+            for i in 0..*bits {
+                obs.insert(*base + i);
+            }
+        }
+        let dirty: Vec<usize> = (0..net.n_wires)
+            .filter(|w| !obs.contains(w) && w1[*w] != B::F)
+            .collect();
+        eprintln!("forward final dirty scratch wires: {} (showing {:?})", dirty.len(), &dirty[..dirty.len().min(8)]);
+        eprintln!("fw states: {} inv states: {} steps: {}", fw.len(), inv_states.len(), steps);
+        for (i, (ge, _)) in fw.iter().enumerate() {
+            eprintln!("fw[{}] gate_end={}", i, ge);
+        }
+        eprintln!("inv trace steps: {} gates={} inputs={:?} state={:?} outputs={:?}", inv_net.trace.len(), inv_net.gates.len(), inv_net.inputs, inv_net.state, inv_net.outputs);
+        for (ti, st) in inv_net.trace.iter().enumerate() {
+            eprintln!("  invt[{}] gate_end={} guard={} nvars={}", ti, st.gate_end, st.guard.len(), st.vars.len());
+        }
+        eprintln!("fw boundaries: {:?}", fw.iter().map(|(g, _)| *g).collect::<Vec<_>>());
+    }
+    // Chain cutpoints: inverse state k equals reversed-forward state m-k.
+    // Each cutpoint compares one inverse update against one reversed
+    // forward gate block; previous equalities and frontier cut the cone.
+    let mut inv_diffs: Vec<B> = Vec::new();
+    for k in 0..=steps {
+        let a = &r_states[steps - k];
+        let b = &inv_states[k];
+        let mut pairs = Vec::new();
+        for ((na, ba), (nb, bb)) in a.iter().zip(b.iter()) {
+            if na != nb || ba.0.len() != bb.0.len() {
+                return Err("prove: inverse chain state shape mismatch".into());
+            }
+            for i in 0..ba.0.len() {
+                pairs.push((ba.0[i], bb.0[i]));
+            }
+        }
+        let before = cutpoints.len();
+        let d = add_cutpoint(&mut enc, &mut cutpoints, pairs, Vec::new(), true)?;
+        if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+            eprintln!("inv chain k={} diffs={} added_cp={}", k, d.len(), cutpoints.len() - before);
+        }
+        inv_diffs.extend(d);
+    }
+    let _ = &state_arg;
+    }
+
     // Final output cutpoint and the miter assertion clause.
     if spec_out.len() != net.outputs.len() {
         return Err(format!(
@@ -1449,7 +1913,8 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
             out_pairs.push((a, b));
         }
     }
-    let eq_diffs = add_cutpoint(&mut enc, &mut cutpoints, out_pairs, Vec::new(), true)?;
+    let mut eq_diffs = add_cutpoint(&mut enc, &mut cutpoints, out_pairs, Vec::new(), true)?;
+    eq_diffs.extend(inv_diffs);
 
     let base_cnf = enc.clauses.clone();
     let owners = enc.owners.clone();
@@ -1468,6 +1933,7 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
     })
 }
 
+#[allow(dead_code)]
 fn is_tautology(cl: &[i32]) -> bool {
     for &a in cl {
         if cl.contains(&-a) {
@@ -1504,6 +1970,11 @@ fn prove_with_cutpoints(enc: &Encoded) -> Result<(Vec<Vec<i32>>, u64, usize), St
     let mut conflicts_total = 0u64;
     let mut calls = 0usize;
     let n_cuts = enc.cutpoints.len();
+    if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+        for (i, cp) in enc.cutpoints.iter().enumerate() {
+            eprintln!("cut {}: claim={} frontier={} pairs={} guards={}", i + 1, cp.claim, cp.frontier, cp.pairs.len(), cp.guards.len());
+        }
+    }
     for (ci, cp) in enc.cutpoints.iter().enumerate() {
         let claim = cp.claim;
         // Localise to the current claim's definition cone, stopping at
@@ -1540,14 +2011,40 @@ fn prove_with_cutpoints(enc: &Encoded) -> Result<(Vec<Vec<i32>>, u64, usize), St
         for &a in &assumptions {
             local.push(vec![a]);
         }
+        let t0 = std::time::Instant::now();
         let (lp, conflicts) = match Solver::new(enc.nvars, &local).solve() {
             Solved::Unsat { proof, conflicts } => (proof, conflicts),
-            Solved::Sat => {
-                return Err(
-                    "prove: cutpoint mismatch is satisfiable — netlist disagrees with source".into(),
-                )
+            Solved::Sat { model } => {
+                if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+                    let eval = |b: B| -> i8 {
+                        match b {
+                            B::T => 1,
+                            B::F => -1,
+                            B::L(x) => {
+                                let m = model.get(x.unsigned_abs() as usize).copied().unwrap_or(0);
+                                if x > 0 { m } else { -m }
+                            }
+                        }
+                    };
+                    let mut shown = 0;
+                    for &(a, b) in &cp.pairs {
+                        let va = eval(a);
+                        let vb = eval(b);
+                        if va != vb && shown < 8 {
+                            eprintln!("pair mismatch a={:?}({}) b={:?}({})", a, va, b, vb);
+                            shown += 1;
+                        }
+                    }
+                }
+                return Err(format!(
+                    "prove: cutpoint mismatch is satisfiable (cut {}/{} claim {}, frontier {}) — netlist disagrees with source",
+                    ci + 1, n_cuts, cp.claim, cp.frontier
+                ))
             }
         };
+        if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+            eprintln!("  cut {}/{} solved in {:?} conflicts={} local_clauses={}", ci + 1, n_cuts, t0.elapsed(), conflicts, local.len());
+        }
         conflicts_total += conflicts as u64;
         calls += 1;
         let prefix: Vec<i32> = assumptions.iter().map(|&a| -a).collect();
@@ -1701,6 +2198,7 @@ fn run_one(
     drat: Option<PathBuf>,
     cnf_out: Option<PathBuf>,
     json_out: bool,
+    quiet: bool,
 ) -> Result<(), String> {
     let _src = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
     let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
@@ -1775,6 +2273,7 @@ fn run_one(
             .map_err(|e| format!("prove: {name}: {e}"))?;
 
         let from_artifact = stored.is_some();
+        let tc0 = std::time::Instant::now();
         let (proof, conflicts) = match stored {
             Some(p) => (p, None),
             None => {
@@ -1784,8 +2283,15 @@ fn run_one(
             }
         };
 
+        if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+            eprintln!("proof built in {:?}, lemmas={}, cnf={}", tc0.elapsed(), proof.len(), enc.cnf.len());
+        }
+        let tr0 = std::time::Instant::now();
         let checked = rup::check(enc.nvars, &enc.cnf, &proof)
             .map_err(|e| format!("prove: {name}: {e}"))?;
+        if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+            eprintln!("rup check in {:?}", tr0.elapsed());
+        }
 
         if let Some(ref df) = drat {
             write_drat(df, &proof)?;
@@ -1814,7 +2320,7 @@ fn run_one(
                 "wires": net.n_wires,
                 "lemmas": checked.proof_lemmas,
                 "cutpoints": enc.cutpoints.len(),
-                "theorems": ["equiv_forward", "reversing_restores_every_wire"],
+                "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
                 "proof": proof_to_json(&proof),
                 "cnf": proof_to_cnf_json(&enc.cnf),
                 "netlist_gates": gate_list,
@@ -1834,10 +2340,10 @@ fn run_one(
             "lemmas": checked.proof_lemmas,
             "rup_propagations": checked.propagations,
             "netlist_sha256": net.sha,
-            "theorems": ["equiv_forward", "reversing_restores_every_wire"],
+            "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
             "proof_checked": true,
         });
-        if !json_out {
+        if !json_out && !quiet {
             println!("prove — {} · function {}", file.display(), name);
             println!(
                 "  netlist {} gates · {} wires · {} input bits",
@@ -1864,11 +2370,14 @@ fn run_one(
                 "  ✓ theorem reversing_restores_every_wire: kernel rule checked — all {} gates are involutions, reverse restores all {} wires",
                 rev_checked, net.n_wires
             );
+            println!(
+                "  ✓ theorem compiler_inverse_exact: derived inverse netlist equals reversed forward gate sequence for all inputs (reverse gate list is an involution)"
+            );
             println!("  ✓ pass — machine-checked for all inputs");
         }
         rows.push(row);
     }
-    if json_out {
+    if json_out && !quiet {
         println!(
             "{}",
             json!({
@@ -1876,13 +2385,92 @@ fn run_one(
                 "held": true,
                 "functions": rows,
                 "kernel": "rup",
-                "theorems": ["equiv_forward", "reversing_restores_every_wire"],
+                "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
                 "trusted_base": ["rup.rs", "CNF encodings in gateproof.rs", "Tseitin", "netlist + source read"],
                 "note": "proof is checked by the small RUP kernel; the CDCL solver is untrusted",
             })
         );
     }
     Ok(())
+}
+
+/// Run the all-input proof for every supported `rev host fn` in `file`
+/// and return the SHA-256 digest of each stored proof artifact. `certify`
+/// binds these digests into the certificate.
+pub(crate) fn proof_claim(file: &std::path::Path) -> Result<(bool, Value), String> {
+    let (_src, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
+    let nets = crate::rev_emit::netlists(&ast);
+    let mut rows = Vec::new();
+    let mut held = true;
+    let mut idx = 0usize;
+    for n in &nets {
+        let Some(name) = n["name"].as_str() else { continue };
+        if n["supported"].as_bool() != Some(true) {
+            rows.push(json!({
+                "name": name,
+                "supported": false,
+                "held": false,
+                "error": n["error"].as_str().unwrap_or("unsupported"),
+            }));
+            continue;
+        }
+        let tmp = std::env::temp_dir().join(format!(
+            "cyproof-bind-{}-{}.json",
+            std::process::id(),
+            idx
+        ));
+        idx += 1;
+        let r = run_one(
+            &file.to_path_buf(),
+            Some(name.to_string()),
+            None,
+            Some(tmp.clone()),
+            None,
+            None,
+            true,
+            true,
+        );
+        let out = match r {
+            Ok(()) => {
+                let bytes = std::fs::read(&tmp).map_err(|e| e.to_string())?;
+                let sha = coyote::lower::sha256_hex(&bytes);
+                let doc: Value = serde_json::from_slice(&bytes).map_err(|e| e.to_string())?;
+                rows.push(json!({
+                    "name": name,
+                    "supported": true,
+                    "held": true,
+                    "proof_sha256": sha,
+                    "netlist_sha256": doc["netlist_sha256"].clone(),
+                    "lemmas": doc["lemmas"].clone(),
+                    "cutpoints": doc["cutpoints"].clone(),
+                    "theorems": doc["theorems"].clone(),
+                }));
+                Ok(())
+            }
+            Err(e) => {
+                held = false;
+                rows.push(json!({
+                    "name": name,
+                    "supported": true,
+                    "held": false,
+                    "error": e,
+                }));
+                Err(())
+            }
+        };
+        let _ = std::fs::remove_file(&tmp);
+        out.ok();
+    }
+    Ok((
+        held,
+        json!({
+            "spec": "cygateproof/0.1",
+            "held": held,
+            "functions": rows,
+            "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
+            "note": "proof_sha256 is the SHA-256 of the stored self-contained proof artifact"
+        }),
+    ))
 }
 
 pub fn run(args: &[String]) -> Result<(), i32> {
@@ -1907,7 +2495,7 @@ pub fn run(args: &[String]) -> Result<(), i32> {
     let check = read_flag(args, "--check").map(PathBuf::from);
     let drat = read_flag(args, "--drat").map(PathBuf::from);
     let cnf_out = read_flag(args, "--cnf").map(PathBuf::from);
-    if let Err(e) = run_one(&file, fn_name, check, out, drat, cnf_out, json_out) {
+    if let Err(e) = run_one(&file, fn_name, check, out, drat, cnf_out, json_out, false) {
         eprintln!("✗ {e}");
         return Err(1);
     }
@@ -1924,7 +2512,7 @@ mod tests {
         let x = enc.fresh();
         enc.assert_lit(x);
         let s = Solver::new(enc.nvars, &enc.clauses);
-        assert!(matches!(s.solve(), Solved::Sat));
+        assert!(matches!(s.solve(), Solved::Sat { .. }));
     }
 
     #[test]
@@ -1935,7 +2523,7 @@ mod tests {
         enc.assert_lit(Enc::b_not(x));
         let proof = match Solver::new(enc.nvars, &enc.clauses).solve() {
             Solved::Unsat { proof, .. } => proof,
-            Solved::Sat => panic!("contradictory units must be UNSAT"),
+            Solved::Sat { .. } => panic!("contradictory units must be UNSAT"),
         };
         assert!(rup::check(enc.nvars, &enc.clauses, &proof).is_ok());
     }

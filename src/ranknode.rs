@@ -209,6 +209,7 @@ fn scored_vocab(lane: &Lane, man: &Manifest) -> Vec<(i64, f32)> {
 }
 
 /// argmax over concatenated vocab-split head logits.
+#[allow(dead_code)]
 fn argmax(lane: &Lane, man: &Manifest) -> Option<i64> {
     scored_vocab(lane, man)
         .into_iter()
@@ -695,7 +696,7 @@ fn serve_conn(
                     // positions go as `step`; the LAST prompt position and
                     // each new token go as `vstep` (step+argmax in one
                     // frame) so no position is processed twice downstream.
-                    let mut step_only = |l: &mut Lane, h: Vec<u16>| -> Result<(), String> {
+                    let step_only = |l: &mut Lane, h: Vec<u16>| -> Result<(), String> {
                         let out = lane_forward(l, &rank.man, &h)?;
                         if !rank.shard.next_host.is_empty() {
                             let mut fwd = Frame::new("step");
@@ -704,7 +705,7 @@ fn serve_conn(
                         }
                         Ok(())
                     };
-                    let mut tok_of = |l: &mut Lane, h: Vec<u16>| -> Result<i64, String> {
+                    let tok_of = |l: &mut Lane, h: Vec<u16>| -> Result<i64, String> {
                         let out = lane_forward(l, &rank.man, &h)?;
                         if !rank.shard.next_host.is_empty() {
                             let mut fwd = Frame::new("vstep");

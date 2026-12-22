@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 5,
+  "proofs_attempted": 5,
+  "proofs_emitted": 3,
+  "proofs_over_budget": 2,
+  "proof_wall_seconds": 6.442,
+  "max_proof_wall_seconds": 2.545,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "spi_i2c_02_5504e50ffb", "function": "qcom_spi_program_execute", "wall_seconds": 14.008}, {"case_id": "spi_i2c_02_5504e50ffb", "function": "qcom_spi_read_page", "wall_seconds": 14.018}],
+  "proofs": [{"case_id": "spi_i2c_02_5504e50ffb", "function": "qcom_spi_config_cw_write", "proof": "proofs/spi_i2c_02_5504e50ffb__qcom_spi_config_cw_write.proof.json", "wall_seconds": 2.545, "verify_proof_pass": true}, {"case_id": "spi_i2c_02_5504e50ffb", "function": "qcom_spi_config_page_write", "proof": "proofs/spi_i2c_02_5504e50ffb__qcom_spi_config_page_write.proof.json", "wall_seconds": 2.025, "verify_proof_pass": true}, {"case_id": "spi_i2c_02_5504e50ffb", "function": "qcom_spi_remove", "proof": "proofs/spi_i2c_02_5504e50ffb__qcom_spi_remove.proof.json", "wall_seconds": 1.872, "verify_proof_pass": true}]
+}

@@ -1,0 +1,148 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_read_last_cw",
+  "bucket_key": "spi_i2c_02_5504e50ffb|qcom_spi_read_last_cw|None|asan_memory_error|da598f236a4d0c06",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "da598f236a4d0c06",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_02_5504e50ffb",
+    "function": "qcom_spi_read_last_cw",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "qcom_nand_controller.qspi",
+      "qcom_nand_controller.regs",
+      "cyfw_any.self",
+      "spi_mem_op.qspi",
+      "spi_mem_op.regs"
+    ],
+    "valid_struct_shapes": {
+      "qcom_nand_controller": [
+        "addr0",
+        "addr1",
+        "addr2",
+        "buf",
+        "cfg0",
+        "cfg0_raw",
+        "cfg1",
+        "cfg1_raw",
+        "cmd",
+        "cw_size",
+        "data",
+        "data_buffer",
+        "dev",
+        "ecc",
+        "ecc_bch_cfg",
+        "exec",
+        "in",
+        "mtd",
+        "nbytes",
+        "num_cw",
+        "qspi",
+        "regs",
+        "writesize"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "buf",
+        "nbytes"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2",
+        "in"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "ecc",
+        "mtd",
+        "num_cw",
+        "addr0",
+        "addr1",
+        "addr2",
+        "cmd",
+        "cfg0",
+        "cfg1",
+        "ecc_bch_cfg",
+        "exec"
+      ],
+      "spi_mem_op": [
+        "addr0",
+        "addr1",
+        "addr2",
+        "buf",
+        "cfg0",
+        "cfg0_raw",
+        "cfg1",
+        "cfg1_raw",
+        "cmd",
+        "cw_size",
+        "data",
+        "data_buffer",
+        "dev",
+        "ecc",
+        "ecc_bch_cfg",
+        "exec",
+        "in",
+        "mtd",
+        "nbytes",
+        "num_cw",
+        "qspi",
+        "regs",
+        "writesize"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "qcom_nand_controller.regs",
+      "spi_mem_op.regs"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "addr0",
+      "addr1",
+      "addr2",
+      "cfg0",
+      "cfg0_raw",
+      "cfg1",
+      "cfg1_raw",
+      "cmd",
+      "cw_size",
+      "data",
+      "data_buffer",
+      "dev",
+      "ecc",
+      "ecc_bch_cfg",
+      "exec",
+      "mtd",
+      "num_cw",
+      "qspi",
+      "regs",
+      "writesize"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

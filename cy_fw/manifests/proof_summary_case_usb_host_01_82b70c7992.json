@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 8,
+  "proofs_attempted": 8,
+  "proofs_emitted": 7,
+  "proofs_over_budget": 1,
+  "proof_wall_seconds": 18.732,
+  "max_proof_wall_seconds": 10.098,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "usb_host_01_82b70c7992", "function": "xhci_handle_halted_endpoint", "wall_seconds": 14.033}],
+  "proofs": [{"case_id": "usb_host_01_82b70c7992", "function": "count_trbs_needed", "proof": "proofs/usb_host_01_82b70c7992__count_trbs_needed.proof.json", "wall_seconds": 0.374, "verify_proof_pass": true}, {"case_id": "usb_host_01_82b70c7992", "function": "trb_in_td", "proof": "proofs/usb_host_01_82b70c7992__trb_in_td.proof.json", "wall_seconds": 0.386, "verify_proof_pass": true}, {"case_id": "usb_host_01_82b70c7992", "function": "xhci_complete_del_and_free_cmd", "proof": "proofs/usb_host_01_82b70c7992__xhci_complete_del_and_free_cmd.proof.json", "wall_seconds": 10.098, "verify_proof_pass": true}, {"case_id": "usb_host_01_82b70c7992", "function": "xhci_dequeue_td", "proof": "proofs/usb_host_01_82b70c7992__xhci_dequeue_td.proof.json", "wall_seconds": 1.391, "verify_proof_pass": true}, {"case_id": "usb_host_01_82b70c7992", "function": "xhci_handle_cmd_nec_get_fw", "proof": "proofs/usb_host_01_82b70c7992__xhci_handle_cmd_nec_get_fw.proof.json", "wall_seconds": 0.593, "verify_proof_pass": true}, {"case_id": "usb_host_01_82b70c7992", "function": "xhci_mod_cmd_timer", "proof": "proofs/usb_host_01_82b70c7992__xhci_mod_cmd_timer.proof.json", "wall_seconds": 0.427, "verify_proof_pass": true}, {"case_id": "usb_host_01_82b70c7992", "function": "xhci_update_erst_dequeue", "proof": "proofs/usb_host_01_82b70c7992__xhci_update_erst_dequeue.proof.json", "wall_seconds": 5.464, "verify_proof_pass": true}]
+}

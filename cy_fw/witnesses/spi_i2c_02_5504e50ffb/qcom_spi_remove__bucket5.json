@@ -1,0 +1,61 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_remove",
+  "bucket_key": "spi_i2c_02_5504e50ffb|qcom_spi_remove|None|invariant_violation|37b8ee98e899d8e2",
+  "source_line": null,
+  "sanitizer_kind": "invariant_violation",
+  "branch_path_hash": "37b8ee98e899d8e2",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_02_5504e50ffb",
+    "function": "qcom_spi_remove",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "platform_device.name",
+      "device.parent",
+      "device.init_name",
+      "device.driver_data",
+      "device.dma_mask",
+      "device.of_node"
+    ],
+    "valid_struct_shapes": {
+      "platform_device": [
+        "name",
+        "id",
+        "dev"
+      ],
+      "device": [
+        "parent",
+        "init_name",
+        "driver_data",
+        "dma_mask",
+        "coherent_dma_mask",
+        "id",
+        "of_node"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "base_dma",
+      "dev",
+      "ecc_eng",
+      "qspi"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "invariant_violation",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

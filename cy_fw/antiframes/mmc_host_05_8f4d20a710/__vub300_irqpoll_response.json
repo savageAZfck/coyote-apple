@@ -1,0 +1,74 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "__vub300_irqpoll_response",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "vub300_mmc_host.command_res_urb",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "actual_length",
+      "card_present",
+      "command_res_urb",
+      "common",
+      "error",
+      "error_code",
+      "header_size",
+      "header_type",
+      "irq",
+      "irq_disabled",
+      "irq_enabled",
+      "irq_mutex",
+      "irqs_queued",
+      "mmc",
+      "reg",
+      "resp",
+      "status",
+      "system_port_status"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "actual_length"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "common",
+      "error",
+      "status"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "header_type",
+      "error_code",
+      "header_size"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "actual_length",
+    "card_present",
+    "command_res_urb",
+    "irq_disabled",
+    "irq_enabled",
+    "irq_mutex",
+    "irqs_queued",
+    "mmc",
+    "resp",
+    "system_port_status"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

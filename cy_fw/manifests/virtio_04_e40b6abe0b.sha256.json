@@ -1,0 +1,31 @@
+{
+  "case_id": "virtio_04_e40b6abe0b",
+  "commit": "e40b6abe0b1247d43bc61942aa7534fca7209e44",
+  "commit_date": "2025-11-27T02:03:05-05:00",
+  "commit_subject": "virtio_vdpa: fix misleading return in void function",
+  "frozen_files": {
+    "virtio_pci_common.h": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+    "virtio_rtc_internal.h": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386",
+    "virtio_vdpa.c": "8bb250e6c1a4d887e2f45e1fe9805b596a8eaa2760e295c7a5fe17d37fe650b2"
+  },
+  "frozen_tree_sha256": "6a17b3336df617349e00157f35a045703e0e2c40a46495506797047e14b8c00f",
+  "local_headers": [
+    {
+      "bytes": 6411,
+      "frozen_file": "virtio_pci_common.h",
+      "sha256": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+      "upstream_path": "drivers/virtio/virtio_pci_common.h"
+    },
+    {
+      "bytes": 3265,
+      "frozen_file": "virtio_rtc_internal.h",
+      "sha256": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386",
+      "upstream_path": "drivers/virtio/virtio_rtc_internal.h"
+    }
+  ],
+  "parent": "ac3fd01e4c1efce8f2c054cdeb2ddd2fc0fb150d",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892184,
+  "subsystem": "virtio",
+  "target_upstream_path": "drivers/virtio/virtio_vdpa.c"
+}

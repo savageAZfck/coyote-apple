@@ -1,0 +1,65 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_sriov_config",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "octeon_device.pci_dev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "octeon_device": [
+      "chip",
+      "conf",
+      "dev",
+      "max_vfs",
+      "num_pf_rings",
+      "pci_dev",
+      "pf_srn",
+      "rev_id",
+      "rings_per_vf",
+      "sriov_enabled",
+      "sriov_info",
+      "trs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "num_pf_rings",
+      "trs",
+      "max_vfs",
+      "rings_per_vf",
+      "pf_srn",
+      "sriov_enabled"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "octeon_device.pci_dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "chip",
+    "conf",
+    "dev",
+    "pci_dev",
+    "rev_id",
+    "sriov_info"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

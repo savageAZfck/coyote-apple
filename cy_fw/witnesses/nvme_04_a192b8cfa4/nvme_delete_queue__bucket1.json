@@ -1,0 +1,83 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_delete_queue",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_delete_queue|19|bad_pointer_or_null|b3eff2f078d60574",
+  "source_line": 19,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "b3eff2f078d60574",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_04_a192b8cfa4",
+    "function": "nvme_delete_queue",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "nvme_queue.dev",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "nvme_queue": [
+        "admin_q",
+        "ctrl",
+        "delete_done",
+        "delete_queue",
+        "dev",
+        "end_io",
+        "end_io_data",
+        "opcode",
+        "qid"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "opcode",
+        "qid",
+        "admin_q"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "ctrl"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "nvme_queue.dev"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "ctrl",
+      "delete_done",
+      "dev",
+      "end_io",
+      "end_io_data",
+      "qid"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 19,
+    "source_excerpt": "req->end_io = nvme_del_queue_end;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_abort_cmd_ring",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "xhci_hcd.cmd_ring",
+    "xhci_hcd.op_regs",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "xhci_hcd": [
+      "cmd_ring",
+      "cmd_ring_stop_completion",
+      "deq_seg",
+      "dequeue",
+      "lock",
+      "op_regs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "deq_seg",
+      "dequeue"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "xhci_hcd.op_regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmd_ring",
+    "cmd_ring_stop_completion",
+    "deq_seg",
+    "dequeue",
+    "lock",
+    "op_regs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,4 @@
+# Generated build outputs; keep only the sealed preport artifacts.
+build/*
+!build/preport/
+!build/preport/**

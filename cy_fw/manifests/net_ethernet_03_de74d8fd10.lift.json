@@ -1,0 +1,706 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/net_ethernet_03_de74d8fd10.slice.json",
+  "slices_selected": 47,
+  "slices_compiled": 41,
+  "lifted_functions": [
+    "macsec_set_replay_protection",
+    "mlx5e_macsec_cleanup",
+    "macsec_rx_sa_active_update",
+    "mlx5e_macsec_aso_cleanup",
+    "mlx5e_macsec_tx_build_eseg",
+    "mlx5e_macsec_cleanup_sa"
+  ],
+  "lifted_details": [
+    {
+      "function": "macsec_set_replay_protection",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_03_de74d8fd10/macsec_set_replay_protection.cy",
+      "slice_sha256": "59c9575542d25d16b31c9d1756f954b10deae4d3d79773cd6d66f99eb5ad0609",
+      "preport_sha256": "214aedce23c1de4b8ac41ba39cd558aed35a8aa95c49a3fb1b105372ca95d7b3",
+      "cy_sha256": "2e295b36722f8ae297b5d5c589cb0bb09ddb7eaeb6a8878898cd062d2160661b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "attrs__replay_protect",
+        "attrs__replay_window",
+        "aso_ctx"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "MLX5_SET stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "macsec_set_replay_protection \u2194 macsec_set_replay_protection_inv"
+    },
+    {
+      "function": "mlx5e_macsec_cleanup",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_03_de74d8fd10/mlx5e_macsec_cleanup.cy",
+      "slice_sha256": "97b3039aa635c4c0858ddb069f039a471be66535ac6d4e41c272c749a807c5b2",
+      "preport_sha256": "10108ebd66d6b69f4df45d2b61d5e98f45e4f607fca41885de7c3db1ec03e6c7",
+      "cy_sha256": "a369b08c5a9aa2f7d9606ef6c6ac0a355a2256ef10ae336cd4e144bba99004ab",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv",
+        "priv__nb",
+        "priv__macsec_fs",
+        "priv__wq",
+        "priv__aso",
+        "priv__lock"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mlx5_notifier_unregister stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mlx5e_macsec_cleanup \u2194 mlx5e_macsec_cleanup_inv"
+    },
+    {
+      "function": "macsec_rx_sa_active_update",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_03_de74d8fd10/macsec_rx_sa_active_update.cy",
+      "slice_sha256": "341871099c33a4bc0666ef6c96e4647007ff9d77ec31f1432a4742c81e347300",
+      "preport_sha256": "ead5e443f17dab0e8ccc814ecc186f08097fa06abdd14c2eee8ca6b51ecc6e20",
+      "cy_sha256": "f68de26e73949c113c3480b44ee6e832861dfe135d9b707997d1146342a273d8",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "rx_sa__active",
+        "ctx",
+        "rx_sa",
+        "ctx__secy__netdev",
+        "fs_id",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "rx_sa__active",
+          "detail": "s.rx_sa__active ="
+        },
+        {
+          "kind": "field_store",
+          "field": "rx_sa__active",
+          "detail": "s.rx_sa__active ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mlx5e_macsec_cleanup_sa stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "mlx5e_macsec_init_sa return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "macsec_rx_sa_active_update \u2194 macsec_rx_sa_active_update_inv"
+    },
+    {
+      "function": "mlx5e_macsec_aso_cleanup",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_03_de74d8fd10/mlx5e_macsec_aso_cleanup.cy",
+      "slice_sha256": "82445f851644da22e539d23a9d7257448c806a9d2df0e29bb2da896220a7ea21",
+      "preport_sha256": "b523fb6a7a437ae5049a0c24519498b605044fb6e71e0a60194294fd88c3ccc5",
+      "cy_sha256": "d3fe8aa511007ef281024129fd1fe1c2a8d193faad951f1877185d6f2fe06fcc",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "aso",
+        "mdev",
+        "aso__maso",
+        "aso__pdn"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mlx5e_macsec_aso_dereg_mr stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mlx5e_macsec_aso_cleanup \u2194 mlx5e_macsec_aso_cleanup_inv"
+    },
+    {
+      "function": "mlx5e_macsec_tx_build_eseg",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_03_de74d8fd10/mlx5e_macsec_tx_build_eseg.cy",
+      "slice_sha256": "e23398a4add01c78bb05d9a4b1f32309428a8d9680731e8a18a45648a7c4256b",
+      "preport_sha256": "85cb790533228c3cd6bb978c9f37669d0cd2b794e654d0c1d37d366ea6fe3c60",
+      "cy_sha256": "0ddc1fe8a34b3daae79c53670ce613ebd4a351caf9725b1e4b01c10b6e96e7ed",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "macsec__mdev__macsec_fs",
+        "skb__u",
+        "eseg__flow_table_metadata",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "eseg__flow_table_metadata",
+          "detail": "s.eseg__flow_table_metadata ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "mlx5_macsec_fs_get_fs_id_from_hashtable return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "MLX5_MACSEC_TX_METADATA return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mlx5e_macsec_tx_build_eseg \u2194 mlx5e_macsec_tx_build_eseg_inv"
+    },
+    {
+      "function": "mlx5e_macsec_cleanup_sa",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_03_de74d8fd10/mlx5e_macsec_cleanup_sa.cy",
+      "slice_sha256": "a840759f5e2ac988cba7c86f5191b5e9258542c81367a8f0ac1fd99316eac0a7",
+      "preport_sha256": "0c41b96d1ec2d3d9a250fc7b12a1cf1aecdd3cefac967f6c6764121d775166f3",
+      "cy_sha256": "b7ec6ede36db5adf3e389bd7e2d79f55eb0dc32cfcfcac9e42e11e94e02a3ac7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "macsec",
+        "sa",
+        "netdev",
+        "macsec__mdev",
+        "sa__macsec_obj_id"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mlx5e_macsec_cleanup_sa_fs stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mlx5e_macsec_cleanup_sa \u2194 mlx5e_macsec_cleanup_sa_inv"
+    }
+  ],
+  "lift_attempted": 41,
+  "revcheck_attempted": 6,
+  "revcheck_passed": 6,
+  "passing": 6,
+  "partial": 2,
+  "blocked": 39,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "mlx5e_macsec_add_rxsc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_add_rxsc.c",
+      "error_line": 675,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_add_rxsa",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_add_rxsa.c:10:7: error: expected ';' after expression",
+      "error_file": "./slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_add_rxsa.c",
+      "error_line": 10,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "mlx5e_macsec_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_init.c",
+      "error_line": 1721,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "macsec_aso_build_wqe_ctrl_seg",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 15: field `St_macsec_aso_build_wqe_ctrl_seg.param` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/macsec_aso_build_wqe_ctrl_seg.c",
+      "error_line": 1283,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_add_txsa",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_add_txsa.c",
+      "error_line": 504,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_upd_txsa",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_upd_txsa.c",
+      "error_line": 577,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_add_secy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_add_secy.c",
+      "error_line": 1070,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_upd_rxsa",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_upd_rxsa.c:9:7: error: expected ';' after expression",
+      "error_file": "./slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_upd_rxsa.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "mlx5e_macsec_aso_reg_mr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_aso_reg_mr.c",
+      "error_line": 161,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_del_rxsa",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_del_rxsa.c:6:7: error: expected ';' after expression",
+      "error_file": "./slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_del_rxsa.c",
+      "error_line": 6,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "mlx5e_macsec_upd_secy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_upd_secy.c",
+      "error_line": 1171,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_upd_rxsc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_upd_rxsc.c",
+      "error_line": 756,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_del_secy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_del_secy.c",
+      "error_line": 1227,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_aso_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_aso_init.c",
+      "error_line": 1583,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_del_rxsc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_del_rxsc.c",
+      "error_line": 837,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "macsec_upd_secy_hw_address",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/macsec_upd_secy_hw_address.c",
+      "error_line": 1121,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_del_txsa",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_del_txsa.c",
+      "error_line": 639,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_init_sa",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_init_sa.c",
+      "error_line": 365,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "macsec_aso_query",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/macsec_aso_query.c",
+      "error_line": 1396,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "macsec_async_event",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_03_de74d8fd10/macsec_async_event.c:12:15: error: no member named 'work' in 'mlx5e_macsec_async_work'",
+      "error_file": "./slices/net_ethernet_03_de74d8fd10/macsec_async_event.c",
+      "error_line": 12,
+      "error_token": "work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "macsec_del_rxsc_ctx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_03_de74d8fd10/macsec_del_rxsc_ctx/macsec_del_rxsc_ctx.c:25:3: error: use of undeclared identifier 'rx_sa'",
+      "error_file": "./build/preport/net_ethernet_03_de74d8fd10/macsec_del_rxsc_ctx/macsec_del_rxsc_ctx.c",
+      "error_line": 25,
+      "error_token": "use of undeclared identifier 'rx_sa'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_handle_tx_skb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_handle_tx_skb.c",
+      "error_line": 1647,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mlx5e_macsec_init_sa_fs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.macsec_obj_id",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_init_sa_fs.c",
+      "error_line": 337,
+      "error_token": "non_reversible_state_read_remaining:s.macsec_obj_id",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "macsec_obj_change_event",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_03_de74d8fd10/macsec_obj_change_event.c:4:32: error: no member named 'nb' in 'mlx5e_macsec'",
+      "error_file": "./slices/net_ethernet_03_de74d8fd10/macsec_obj_change_event.c",
+      "error_line": 4,
+      "error_token": "nb",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "mlx5e_macsec_modify_obj",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_modify_obj.c",
+      "error_line": 1312,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_create_object",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_create_object.c",
+      "error_line": 239,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "get_macsec_rx_sa_from_obj_id",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/get_macsec_rx_sa_from_obj_id.c",
+      "error_line": 1454,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_aso_dereg_mr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_unmap_single",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_aso_dereg_mr.c",
+      "error_line": 201,
+      "error_token": "dma_unmap_without_map:dma_unmap_single",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "get_macsec_tx_sa_from_obj_id",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/get_macsec_tx_sa_from_obj_id.c",
+      "error_line": 1431,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_secy_features_validate",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_secy_features_validate.c",
+      "error_line": 445,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_get_macsec_device_context",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_get_macsec_device_context.c",
+      "error_line": 476,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "macsec_aso_build_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/macsec_aso_build_ctrl.c",
+      "error_line": 1355,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_offload_handle_rx_skb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "rcu_critical_section",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_offload_handle_rx_skb.c",
+      "error_line": 1679,
+      "error_token": "rcu_critical_section",
+      "ast_node_kind": "FunctionDecl/CallExpr"
+    },
+    {
+      "function": "update_macsec_epn",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_03_de74d8fd10/update_macsec_epn.c:10:37: error: member reference base type 'const pn_t' (aka 'const unsigned long') is not a structure or union",
+      "error_file": "./slices/net_ethernet_03_de74d8fd10/update_macsec_epn.c",
+      "error_line": 10,
+      "error_token": "const pn_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "macsec_epn_update",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/macsec_epn_update.c",
+      "error_line": 1481,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_get_rx_sc_from_sc_list",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_get_rx_sc_from_sc_list.c",
+      "error_line": 408,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_build_netdev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_03_de74d8fd10/mlx5e_macsec_build_netdev/mlx5e_macsec_build_netdev.c:18:134: error: use of undeclared identifier 'macsec_offload_ops'",
+      "error_file": "./build/preport/net_ethernet_03_de74d8fd10/mlx5e_macsec_build_netdev/mlx5e_macsec_build_netdev.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'macsec_offload_ops'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_cleanup_sa_fs",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: mlx5e_macsec_cleanup_sa_fs \u2014 line 17: unsupported expression in reversible RHS",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_cleanup_sa_fs.c",
+      "error_line": 314,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "macsec_aso_set_arm_event",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/macsec_aso_set_arm_event.c",
+      "error_line": 1372,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "macsec_build_accel_attrs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/macsec_build_accel_attrs.c",
+      "error_line": 1276,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mlx5e_macsec_destroy_object",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_03_de74d8fd10/mlx5e_macsec_destroy_object.c",
+      "error_line": 302,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 42.436
+}

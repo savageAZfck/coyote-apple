@@ -1,0 +1,49 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "msm_init_cm_dll",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "clk_rate",
+      "clock",
+      "core_dll_config",
+      "core_dll_config_2",
+      "core_dll_config_3",
+      "core_dll_status",
+      "core_dll_usr_ctl",
+      "core_vendor_spec",
+      "dll_config",
+      "ioaddr",
+      "lock",
+      "mmc",
+      "offset",
+      "use_14lpp_dll_reset",
+      "uses_tassadar_dll",
+      "xo_clk"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "clk_rate",
+    "clock",
+    "core_dll_config",
+    "core_dll_config_2",
+    "core_dll_config_3",
+    "core_dll_status",
+    "core_dll_usr_ctl",
+    "core_vendor_spec",
+    "dll_config",
+    "ioaddr",
+    "lock",
+    "mmc",
+    "offset",
+    "use_14lpp_dll_reset",
+    "uses_tassadar_dll",
+    "xo_clk"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

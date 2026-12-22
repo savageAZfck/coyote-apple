@@ -1,0 +1,4 @@
+a7c6debfec17381329b094bd75560a1e57a5533a
+d288efa2b94abc2e45a061fceb156b4f4e5b37be
+2026-06-30T11:10:10+02:00
+net: airoha: fix max receive size configuration

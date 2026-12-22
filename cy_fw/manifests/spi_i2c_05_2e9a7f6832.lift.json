@@ -1,0 +1,513 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "spi_i2c_05_2e9a7f6832",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/spi_i2c_05_2e9a7f6832.slice.json",
+  "slices_selected": 24,
+  "slices_compiled": 21,
+  "lifted_functions": [
+    "mpc_i2c_isr",
+    "mpc_i2c_resume",
+    "mpc_i2c_suspend",
+    "writeccr",
+    "mpc_i2c_wait_for_completion",
+    "mpc_i2c_finish",
+    "fsl_i2c_remove"
+  ],
+  "lifted_details": [
+    {
+      "function": "mpc_i2c_isr",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_05_2e9a7f6832/mpc_i2c_isr.cy",
+      "slice_sha256": "2307218028f9bb725d7a59cbb1abc75e15174b08fa6546cba4166143decffd78",
+      "preport_sha256": "116f74fc3a9d782e5e91c37904a60d45f511837b65a6510201b40ce5c9c073ed",
+      "cy_sha256": "7daa5ee344edcb0e42ad09ca908b6714b77a4d383b834d6c420a125e8b002349",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev_id__base",
+        "dev_id",
+        "mmio_in_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readb#0"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writeb#0 addr_arg=s.dev_id__base + MPC_I2C_SR"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "readb_poll_timeout_atomic stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mpc_i2c_isr \u2194 mpc_i2c_isr_inv"
+    },
+    {
+      "function": "mpc_i2c_resume",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_05_2e9a7f6832/mpc_i2c_resume.cy",
+      "slice_sha256": "fe8afd14d6dfe3e6c579c20c1314c6313a0b22e3f3b2ddbc448b4d006f104a95",
+      "preport_sha256": "0b0a11b5fb19b3376da632447388ba5cefdbac33c25eeec0e41598d0af14a625",
+      "cy_sha256": "7e570f2d07f3d80b6ca1c9df66472a405d8de7f9b0d1de9a386417bf516c52af",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__fdr",
+        "dev__base",
+        "dev__dfsrr",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "mmio_out_1",
+        "mmio_addr_1"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writeb#0 addr_arg=s.dev__base + MPC_I2C_FDR"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_1",
+          "detail": "writeb#1 addr_arg=s.dev__base + MPC_I2C_DFSRR"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mpc_i2c_resume \u2194 mpc_i2c_resume_inv"
+    },
+    {
+      "function": "mpc_i2c_suspend",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_05_2e9a7f6832/mpc_i2c_suspend.cy",
+      "slice_sha256": "4994d76538a8933b27fd1ede2e4993a6e78b170cde2eab2e3eba3bdf927c4595",
+      "preport_sha256": "50c1a943150edb30f0ba8c3b95e129a446ee8216316ddb5e05ba2413015bffbd",
+      "cy_sha256": "a769534c01b4a3c96c77fc83be25f2bfbf27bd57080a85635b4818f73bb3c435",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__fdr",
+        "dev__base",
+        "dev__dfsrr",
+        "mmio_in_0",
+        "mmio_in_1"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readb#0"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_1",
+          "detail": "readb#1"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mpc_i2c_suspend \u2194 mpc_i2c_suspend_inv"
+    },
+    {
+      "function": "writeccr",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_05_2e9a7f6832/writeccr.cy",
+      "slice_sha256": "989bf56d075238acc6e5944964b4d9252649e8ae0816d36c6dc53cad96ea8653",
+      "preport_sha256": "4787fdd324aa94ab03171b49820fbe665a2912de66d6ca4ae76127e8a5784deb",
+      "cy_sha256": "9263df71ac75a7e705b92a236f861e633131b10720045e63910f29676ca22e59",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "i2c__base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writeb#0 addr_arg=s.i2c__base + MPC_I2C_CR"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "writeccr \u2194 writeccr_inv"
+    },
+    {
+      "function": "mpc_i2c_wait_for_completion",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_05_2e9a7f6832/mpc_i2c_wait_for_completion.cy",
+      "slice_sha256": "e652deabb142b70453a3fcf9851b019101b757d30ef8b8d0aba8382161d66873",
+      "preport_sha256": "d963646f2b13527f1f37d2097191255c6446784c4fe9ea7c6b3fd02d04a5190e",
+      "cy_sha256": "1113c737963d2f54af32567e8223efe8cb4f837e8f2e60e5330fc652e1a88998",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "i2c__waitq",
+        "i2c__block",
+        "i2c__adap",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "wait_event_timeout return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mpc_i2c_wait_for_completion \u2194 mpc_i2c_wait_for_completion_inv"
+    },
+    {
+      "function": "mpc_i2c_finish",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_05_2e9a7f6832/mpc_i2c_finish.cy",
+      "slice_sha256": "bda11d17290a7d5a7bbd81c09a021561ce1b5217458e27c308c28692101739be",
+      "preport_sha256": "6133f4d95f6171549635409806da5ecc945b2413e371e61a5c63f7f8c8f4c318",
+      "cy_sha256": "30348fa3ec5c57f36041064761575d896b2a9da395b0b1778a56a2d533bfab32",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "i2c__rc",
+        "i2c__block",
+        "i2c__cntl_bits",
+        "i2c",
+        "i2c__waitq"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "i2c__rc",
+          "detail": "s.i2c__rc ="
+        },
+        {
+          "kind": "field_store",
+          "field": "i2c__block",
+          "detail": "s.i2c__block ="
+        },
+        {
+          "kind": "field_store",
+          "field": "i2c__cntl_bits",
+          "detail": "s.i2c__cntl_bits ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "writeccr stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mpc_i2c_finish \u2194 mpc_i2c_finish_inv"
+    },
+    {
+      "function": "fsl_i2c_remove",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_05_2e9a7f6832/fsl_i2c_remove.cy",
+      "slice_sha256": "61c64f0e97a1bf93351c402ebd20d52f287d1aad27e2d7965040931471468c0c",
+      "preport_sha256": "c65e298501bb9c186d115ada55827de7065e3e53990bb54e7792a0aba004eb46",
+      "cy_sha256": "fa2ef6a7de62534a9c4cf2d5229d3a5b3da51eb67b0a79a7fef6bd512df3c672",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "op__adap"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "i2c_del_adapter stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "fsl_i2c_remove \u2194 fsl_i2c_remove_inv"
+    }
+  ],
+  "lift_attempted": 21,
+  "revcheck_attempted": 7,
+  "revcheck_passed": 7,
+  "passing": 7,
+  "partial": 6,
+  "blocked": 11,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "mpc_i2c_do_action",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_do_action.c",
+      "error_line": 496,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "fsl_i2c_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_05_2e9a7f6832/fsl_i2c_probe.c:14:11: error: assigning to 'struct cyfw_v3' from incompatible type 'struct device *'",
+      "error_file": "./slices/spi_i2c_05_2e9a7f6832/fsl_i2c_probe.c",
+      "error_line": 14,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mpc_i2c_execute_msg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_execute_msg.c",
+      "error_line": 666,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "mpc_i2c_setup_8xxx",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 22: expected `;`, found Punct(\",\")",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_setup_8xxx.c",
+      "error_line": 455,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mpc_i2c_fixup",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 19: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_fixup.c",
+      "error_line": 122,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "mpc_i2c_fixup_A004447",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: mpc_i2c_fixup_A004447 \u2014 line 23: every reversible local needs an initializer",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_fixup_A004447.c",
+      "error_line": 174,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "mpc_i2c_do_intr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_do_intr.c",
+      "error_line": 608,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mpc_i2c_setup_52xx",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 20: expected `;`, found Punct(\",\")",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_setup_52xx.c",
+      "error_line": 272,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mpc_i2c_get_fdr_52xx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_get_fdr_52xx.c",
+      "error_line": 237,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mpc_xfer",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 18: expected `;`, found Punct(\",\")",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_xfer.c",
+      "error_line": 715,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mpc_i2c_setup_512x",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_05_2e9a7f6832/mpc_i2c_setup_512x.c:10:31: error: expected ';' at end of declaration",
+      "error_file": "./slices/spi_i2c_05_2e9a7f6832/mpc_i2c_setup_512x.c",
+      "error_line": 10,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "mpc_i2c_get_fdr_8xxx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_get_fdr_8xxx.c",
+      "error_line": 422,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i2c_mpc_wait_sr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/i2c_mpc_wait_sr.c",
+      "error_line": 146,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mpc_i2c_get_sec_cfg_8xxx",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_05_2e9a7f6832/mpc_i2c_get_sec_cfg_8xxx.c:7:26: error: expected ';' at end of declaration",
+      "error_file": "./slices/spi_i2c_05_2e9a7f6832/mpc_i2c_get_sec_cfg_8xxx.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "mpc_i2c_get_prescaler_8xxx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_i2c_get_prescaler_8xxx.c",
+      "error_line": 387,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "fsl_i2c_bus_recovery",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: fsl_i2c_bus_recovery \u2014 line 15: expression statements are not reversible",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/fsl_i2c_bus_recovery.c",
+      "error_line": 748,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "mpc_functionality",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_05_2e9a7f6832/mpc_functionality.c",
+      "error_line": 742,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 3.798
+}

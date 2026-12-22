@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_PXA2XX_SSP_H
+#define CYFW_STUB_LINUX_PXA2XX_SSP_H
+#endif

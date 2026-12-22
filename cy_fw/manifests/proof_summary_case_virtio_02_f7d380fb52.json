@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 4,
+  "proofs_attempted": 4,
+  "proofs_emitted": 4,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 9.504,
+  "max_proof_wall_seconds": 6.782,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "virtio_02_f7d380fb52", "function": "vp_config_changed", "proof": "proofs/virtio_02_f7d380fb52__vp_config_changed.proof.json", "wall_seconds": 0.661, "verify_proof_pass": true}, {"case_id": "virtio_02_f7d380fb52", "function": "vp_interrupt", "proof": "proofs/virtio_02_f7d380fb52__vp_interrupt.proof.json", "wall_seconds": 1.378, "verify_proof_pass": true}, {"case_id": "virtio_02_f7d380fb52", "function": "vp_notify", "proof": "proofs/virtio_02_f7d380fb52__vp_notify.proof.json", "wall_seconds": 0.683, "verify_proof_pass": true}, {"case_id": "virtio_02_f7d380fb52", "function": "vp_supports_pm_no_reset", "proof": "proofs/virtio_02_f7d380fb52__vp_supports_pm_no_reset.proof.json", "wall_seconds": 6.782, "verify_proof_pass": true}]
+}

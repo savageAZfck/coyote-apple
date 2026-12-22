@@ -1,0 +1,1607 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "mmc_host_04_52957cdad3",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/mmc_host_04_52957cdad3.slice.json",
+  "slices_selected": 73,
+  "slices_compiled": 68,
+  "lifted_functions": [
+    "sdhci_msm_dump_vendor_regs",
+    "msm_hc_select_default",
+    "sdhci_msm_cqe_disable",
+    "sdhci_msm_v5_variant_readl_relaxed",
+    "sdhci_msm_v5_variant_writel_relaxed",
+    "sdhci_msm_mci_variant_readl_relaxed",
+    "sdhci_msm_mci_variant_writel_relaxed",
+    "sdhci_msm_pwr_irq",
+    "sdhci_msm_init_pwr_irq_wait",
+    "msm_config_vmmc_regulator",
+    "sdhci_msm_runtime_suspend",
+    "sdhci_msm_complete_pwr_irq_wait",
+    "sdhci_msm_ice_enable",
+    "sdhci_msm_ice_resume",
+    "sdhci_msm_ice_suspend",
+    "msm_config_vqmmc_regulator",
+    "sdhci_msm_get_of_property",
+    "sdhci_msm_request",
+    "sdhci_msm_ice_import_key",
+    "sdhci_msm_ice_prepare_key",
+    "sdhci_msm_ice_derive_sw_secret",
+    "sdhci_msm_ice_generate_key",
+    "sdhci_msm_ice_keyslot_program",
+    "sdhci_msm_ice_keyslot_evict"
+  ],
+  "lifted_details": [
+    {
+      "function": "sdhci_msm_dump_vendor_regs",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_dump_vendor_regs.cy",
+      "slice_sha256": "cc936900ad8b050bf2d5daeb64acdc492cf7b4d80687d2e69d2c23375d49f430",
+      "preport_sha256": "33d249ed5478aeddfd85bd174f8cbf7df3b9e0e5a764cd79652479aedfc81631",
+      "cy_sha256": "669a1af7eada2fa0033ec491b804ca5a0bdfbe781d3a2e5840ab798ef966a100",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 10,
+      "op_evidence": 10,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__ioaddr",
+        "host__core_dll_status",
+        "host__core_dll_config",
+        "host__core_dll_config_2",
+        "host__core_dll_config_3",
+        "host__core_dll_usr_ctl",
+        "host__core_ddr_config",
+        "host__core_vendor_spec",
+        "host__core_vendor_spec_func2",
+        "host__core_vendor_spec3",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3",
+        "ext_ret_4",
+        "ext_ret_5",
+        "ext_ret_6",
+        "ext_ret_7",
+        "ext_ret_8"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "SDHCI_MSM_DUMP stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_4",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_5",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_6",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_7",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_8",
+          "detail": "readl_relaxed return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_dump_vendor_regs \u2194 sdhci_msm_dump_vendor_regs_inv"
+    },
+    {
+      "function": "msm_hc_select_default",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/msm_hc_select_default.cy",
+      "slice_sha256": "c7bd7d3802631bedb784a25d3eedd3864d77f3f95ba346da7c1c710eea644860",
+      "preport_sha256": "4b4590e915aaba4108c02bd074c755827bf7bbbe05106f1a0e6a4fe3690f27e9",
+      "cy_sha256": "cb2e4a61be114e27f3beb436d8fca0064714999acb207410b6a3345cc3cc70f4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__use_cdclp533",
+        "host__ioaddr",
+        "host__core_vendor_spec3",
+        "host__core_vendor_spec",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2"
+      ],
+      "ops": [
+        {
+          "kind": "barrier",
+          "field": "barrier_seq",
+          "detail": "wmb"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "writel_relaxed stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "readl_relaxed return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "readl_relaxed return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "msm_hc_select_default \u2194 msm_hc_select_default_inv"
+    },
+    {
+      "function": "sdhci_msm_cqe_disable",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_cqe_disable.cy",
+      "slice_sha256": "512fb4e80866975f55c6b63f17275c8affbf160324666706c78cacbe3cb08ed7",
+      "preport_sha256": "2e150279fbd9b5a760b0d1ab9940944b2b2b9100579f12da00977e555d7b6976",
+      "cy_sha256": "872fe7a39d001585da2f1b485a41e35d9000b0262e2de597b2de0f7a93df7b6c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc__flags",
+        "mmc__desc_sz",
+        "mmc__lock",
+        "mmc",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "mmc__desc_sz",
+          "detail": "s.mmc__desc_sz ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sdhci_readl return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_cqe_disable \u2194 sdhci_msm_cqe_disable_inv"
+    },
+    {
+      "function": "sdhci_msm_v5_variant_readl_relaxed",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_v5_variant_readl_relaxed.cy",
+      "slice_sha256": "beb02f6bb9cf84a7f9a5a3de9b3a587031bc54e7bc642f6147dcf6ec4a6aa1ae",
+      "preport_sha256": "c349e226c892407c833b041f60bb10cd249afa5af12f06fd6cc43a3f9317f700",
+      "cy_sha256": "15bee1b901c11aa0a79c0be907caa6a09c4ec286c427a90b070dded7efff498f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__ioaddr",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "readl_relaxed return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_v5_variant_readl_relaxed \u2194 sdhci_msm_v5_variant_readl_relaxed_inv"
+    },
+    {
+      "function": "sdhci_msm_v5_variant_writel_relaxed",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_v5_variant_writel_relaxed.cy",
+      "slice_sha256": "6d676a77bd0c39c0948c148d63add80f439fcb2c8edc3a73fd250c0ff6e034c5",
+      "preport_sha256": "fa6e1b414bb5a17c8ed264c866e102bbd87db8c9a69ea88e7e03dec3cb4f98bd",
+      "cy_sha256": "ab4f33a687f9e5c3a5cf32bc970c2c6c3598f12deee6e80cae7e9a17ab55a127",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__ioaddr"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "writel_relaxed stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_v5_variant_writel_relaxed \u2194 sdhci_msm_v5_variant_writel_relaxed_inv"
+    },
+    {
+      "function": "sdhci_msm_mci_variant_readl_relaxed",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_mci_variant_readl_relaxed.cy",
+      "slice_sha256": "16f876690aeb96a8433befff1e1c7fce0bc85313a101752a3179298faf98f081",
+      "preport_sha256": "bbfa085796592c1028a595f37e74fe36f41bbf07a5e736c50644a682dd630715",
+      "cy_sha256": "2b9a98606f1d1c0cf2c31ba28a761050f8a21a1291584e9607bff1a8a79e5ea4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__core_mem",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "readl_relaxed return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_mci_variant_readl_relaxed \u2194 sdhci_msm_mci_variant_readl_relaxed_inv"
+    },
+    {
+      "function": "sdhci_msm_mci_variant_writel_relaxed",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_mci_variant_writel_relaxed.cy",
+      "slice_sha256": "df3cd7a27e3e90beaeae58e183a939b0ad95d4738cc69052dc43738fb76ac972",
+      "preport_sha256": "59b8bd7567aea60854434501a831ea17f369ffb40f5a72be7e37bf958c2dbf0c",
+      "cy_sha256": "3525c673cb46cdb0e900a06d00f2c9ee2a35cc77427e1f89c09b2b1f838e441a",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__core_mem"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "writel_relaxed stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_mci_variant_writel_relaxed \u2194 sdhci_msm_mci_variant_writel_relaxed_inv"
+    },
+    {
+      "function": "sdhci_msm_pwr_irq",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_pwr_irq.cy",
+      "slice_sha256": "0268e0976a089c8fed0e91881f42634f9c59bfed0555a18a8a4d36ccc209f085",
+      "preport_sha256": "f05d0865d6f616a8cc4b94b002913c880fcb294d6727fddabfac50e1e5ef4cd0",
+      "cy_sha256": "e2e1da7f7f89324d301cb4bf384689e1c70fcad02ca5a63cd2eaade1844e445e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "data",
+        "data__pwr_irq_flag"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "data__pwr_irq_flag",
+          "detail": "s.data__pwr_irq_flag ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "sdhci_msm_handle_pwr_irq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_pwr_irq \u2194 sdhci_msm_pwr_irq_inv"
+    },
+    {
+      "function": "sdhci_msm_init_pwr_irq_wait",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_init_pwr_irq_wait.cy",
+      "slice_sha256": "df7c3a47892f4d439071fb320477cfb38105ffbdfb59778d4652dcf442457630",
+      "preport_sha256": "138f023cd4f1dd3a70968c3feb07394edfa190edaea96cdfa58cfca1624e8027",
+      "cy_sha256": "9649af6b88c805b7328cf6c812e9a6623bb50c8542bcd216b6f2f1e67db53690",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "msm_host__pwr_irq_wait"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "init_waitqueue_head stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_init_pwr_irq_wait \u2194 sdhci_msm_init_pwr_irq_wait_inv"
+    },
+    {
+      "function": "msm_config_vmmc_regulator",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/msm_config_vmmc_regulator.cy",
+      "slice_sha256": "9b8b01c6bf76bce4fcd03b8f4ff507f6dc87f39d31ec9cc93b3d88aba89a6aac",
+      "preport_sha256": "b48044305a26e50bcddc13ac4dcacb785de265958ccbaec34042a11bc11a34ec",
+      "cy_sha256": "5c2848d90602b1574e0583a6b46c65f2eb0c196e8a4adb40a82aa737c6ba4219",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc__card",
+        "mmc__supply",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "max return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "mmc_card_mmc return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "mmc_card_sd return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "regulator_set_load stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "msm_config_vmmc_regulator \u2194 msm_config_vmmc_regulator_inv"
+    },
+    {
+      "function": "sdhci_msm_runtime_suspend",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_runtime_suspend.cy",
+      "slice_sha256": "3498c621e55b83a731fcbcf65adbf976e61dda95a7bf71d266e86c58359f95bc",
+      "preport_sha256": "2b7a673bd4539e34d46c3270691e5aa055fc54c4cf83200a05b2efd05f356386",
+      "cy_sha256": "56c62c20df87d94e9a92b496df3ec08c9dec0152c007dccfb7c65397385e945f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__lock",
+        "dev__runtime_suspended",
+        "dev",
+        "dev__bulk_clks",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "dev__runtime_suspended",
+          "detail": "s.dev__runtime_suspended ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "ARRAY_SIZE return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "sdhci_msm_ice_suspend return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_runtime_suspend \u2194 sdhci_msm_runtime_suspend_inv"
+    },
+    {
+      "function": "sdhci_msm_complete_pwr_irq_wait",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_complete_pwr_irq_wait.cy",
+      "slice_sha256": "35ea6361789cf2e9c0ec068f0746654082ca35edab15afa85059810a5f42c215",
+      "preport_sha256": "6db3a534bc283650cf87825b27b9a80348234d4599833ac8a803979a1b2df37b",
+      "cy_sha256": "f2fedbc3c8751e1c223159e7fb7716dfcb2a09ee4214d97cecc447b659cedd4c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "msm_host__pwr_irq_wait"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "wake_up stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_complete_pwr_irq_wait \u2194 sdhci_msm_complete_pwr_irq_wait_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_enable",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_enable.cy",
+      "slice_sha256": "ce06e742da1198b77a56de1d5101a100bc5d76b201ad00e921b5f8d2645143f2",
+      "preport_sha256": "981e9342ca621f7de88781f2d3e257953a41b2dd7c0cb1330134055d7b48ac60",
+      "cy_sha256": "c353c7582fb5db647e3ba00ca6e90eb36ba15b2613bec4028598b972290092b6",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "msm_host__mmc__caps2",
+        "msm_host__ice"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "qcom_ice_enable stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_enable \u2194 sdhci_msm_ice_enable_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_resume",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_resume.cy",
+      "slice_sha256": "ce6de5c55297d6213fc0da531c10278836cf9fce6eda7b593cac5cdfbabf6525",
+      "preport_sha256": "462ff86391d72ff728b673924a5ebceb32b6a7c750a11d8ef4dc343c6aa351cf",
+      "cy_sha256": "9fef3269ed29259d3052d3a021e3c015f80d3bec84ecc6aef12596eca782c3f7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "msm_host__mmc__caps2",
+        "msm_host__ice",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_resume return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_resume \u2194 sdhci_msm_ice_resume_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_suspend",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_suspend.cy",
+      "slice_sha256": "98bec925dfcc492e111d1d3cfd4824495154535d2aadad493720bd21ee931f9e",
+      "preport_sha256": "e8b674d856c9a9b89039d43582e7442732773b02566d76cb652ec5ce075d8bc3",
+      "cy_sha256": "1aa2ca06c60574a57263fceb6448e0b6c402df3b6b3bfa7e76a3e2f4f9449a5b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "msm_host__mmc__caps2",
+        "msm_host__ice",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_suspend return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_suspend \u2194 sdhci_msm_ice_suspend_inv"
+    },
+    {
+      "function": "msm_config_vqmmc_regulator",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/msm_config_vqmmc_regulator.cy",
+      "slice_sha256": "ea47000c646aa76ecaa7866096e37673d4cce7fea2c43cb3037a668c7af4801c",
+      "preport_sha256": "640f1dd24cd2d7c5bee898e40ed18eaa1c77d2525069b96ac380b362de22819e",
+      "cy_sha256": "5369311e800729396752bea2c03c3da079bdaf321aa887069fdc9a617d558a7f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc__card",
+        "mmc__supply",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "max return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "mmc_card_sd return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "regulator_set_load stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "msm_config_vqmmc_regulator \u2194 msm_config_vqmmc_regulator_inv"
+    },
+    {
+      "function": "sdhci_msm_get_of_property",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_get_of_property.cy",
+      "slice_sha256": "73d439f9c47efb937a82d0491abbaf7dfd1301eb70591b505b6d0242211e22f5",
+      "preport_sha256": "b86276a08e2d93e558bc06c187c00ce20a2e480abbeeb29065d1043df63eccd4",
+      "cy_sha256": "8a8ae962eb9cdbf604d16b99eb8c645b32dd72b425e128609c9c5caa77843edd",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev",
+        "host__ddr_config",
+        "host__dll_config",
+        "host__quirks2",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "host__ddr_config",
+          "detail": "s.host__ddr_config ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "of_property_read_u32 return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "of_property_read_u32 stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "of_device_is_compatible return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_get_of_property \u2194 sdhci_msm_get_of_property_inv"
+    },
+    {
+      "function": "sdhci_msm_request",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_request.cy",
+      "slice_sha256": "ef92eab4f8601b1d7129aa3d5f84e4bd7e943c77f8e482907517b724d5516913",
+      "preport_sha256": "b882e3cc85b46234843ce5c85702bce0c49644bbb926a36aff29bcea37a36bf2",
+      "cy_sha256": "87275f02804a20d48e15cc99d59b13743cdcc0199d06a193417ba9bab0961ca3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc__caps2",
+        "mmc",
+        "mrq"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "sdhci_msm_ice_cfg stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_request \u2194 sdhci_msm_request_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_import_key",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_import_key.cy",
+      "slice_sha256": "a043d69d21915e7c43359e0c3ef1abc62c337ddd1e4161d519fb8fc2ce2f7716",
+      "preport_sha256": "67ecc9dcb34b9beb3aee122d5e3eaebdc6b7e6515e3ed0d61eea5623800b7023",
+      "cy_sha256": "a166cfb1353454ae16f4365ed95f2feb0fbd966c41cada18c6895a3f690d804d",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "profile__ice",
+        "raw_key",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_import_key return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_import_key \u2194 sdhci_msm_ice_import_key_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_prepare_key",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_prepare_key.cy",
+      "slice_sha256": "9121fb5f24638ddd41affb0271a53f521cceacf10b6a422a2996c350ef415847",
+      "preport_sha256": "812a4aba541208aff3b73efe22388393005d80b60d8c009168c5ebabf4936ca0",
+      "cy_sha256": "024048e5af512f5172afb1ad0fa834c3fc1ca1e6af3057598e0843b72f089515",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "profile__ice",
+        "lt_key",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_prepare_key return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_prepare_key \u2194 sdhci_msm_ice_prepare_key_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_derive_sw_secret",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_derive_sw_secret.cy",
+      "slice_sha256": "fa48637e3cfcd4a55d92e905aa4f465f635591cc737c289d0161574a000a5658",
+      "preport_sha256": "7b6c6614a873765d50b880bf79d803448340a1a7111b465ac3afd784effa21a0",
+      "cy_sha256": "02f576edf9e8d6daf3da1bc66c1065ec0284eb29f2a450372b096ade8ba43c8e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "profile__ice",
+        "eph_key",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_derive_sw_secret return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_derive_sw_secret \u2194 sdhci_msm_ice_derive_sw_secret_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_generate_key",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_generate_key.cy",
+      "slice_sha256": "4439d329084912433d5db533e5a076b7f4a198fcc837e005385c100660a0bc0a",
+      "preport_sha256": "d3d42fe60f4004fa9a46df013c2a0ef27db575135fb42e902a72490b601eae97",
+      "cy_sha256": "70dbc062aadd9daf0fcdc2791caa2570ec492a7a5ad0e83cb83d3ecd25bac6aa",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "profile__ice",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_generate_key return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_generate_key \u2194 sdhci_msm_ice_generate_key_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_keyslot_program",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_keyslot_program.cy",
+      "slice_sha256": "5beb12b9fdfd2c834d0597f3894747b278dab2c3de9c5d6dff28fdf8e08f3cc5",
+      "preport_sha256": "5bd98fdc35a48c40e6867c8045df786faa7ec27ade4dd4109facd7881d4cd0d8",
+      "cy_sha256": "fb0c73ecf3f8345d8f54a8c5597ee722f3177226cc3d4b75a08c0d5cb1ad45f5",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "profile__ice",
+        "key",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_program_key return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_keyslot_program \u2194 sdhci_msm_ice_keyslot_program_inv"
+    },
+    {
+      "function": "sdhci_msm_ice_keyslot_evict",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_04_52957cdad3/sdhci_msm_ice_keyslot_evict.cy",
+      "slice_sha256": "0698de7efa4ac59b578ee4240104c9a743e51a1884018d1097eeea10537cc357",
+      "preport_sha256": "0e11755da3914848b81666a50852a0bebc72166ad1c22d99c4f415af8a69ac4e",
+      "cy_sha256": "a6c3315bfd03cd0dd44d46669ef3285de71acf0c20143b05f31bbdb1ae72841e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "profile__ice",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_ice_evict_key return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "sdhci_msm_ice_keyslot_evict \u2194 sdhci_msm_ice_keyslot_evict_inv"
+    }
+  ],
+  "lift_attempted": 68,
+  "revcheck_attempted": 24,
+  "revcheck_passed": 24,
+  "passing": 24,
+  "partial": 10,
+  "blocked": 39,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "sdhci_msm_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_probe.c",
+      "error_line": 2649,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "sdhci_msm_handle_pwr_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_handle_pwr_irq.c",
+      "error_line": 1678,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "msm_init_cm_dll",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_init_cm_dll.c",
+      "error_line": 648,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "sdhci_msm_cdclp533_calibration",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_cdclp533_calibration.c",
+      "error_line": 925,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "msm_find_most_appropriate_phase",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_find_most_appropriate_phase.c",
+      "error_line": 515,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_execute_tuning",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_04_52957cdad3/sdhci_msm_execute_tuning.c:8:17: error: initializing 'struct mmc_ios' with an expression of incompatible type 'unsigned long'",
+      "error_file": "./slices/mmc_host_04_52957cdad3/sdhci_msm_execute_tuning.c",
+      "error_line": 8,
+      "error_token": "struct mmc_ios",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "msm_config_cm_dll_phase",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_config_cm_dll_phase.c",
+      "error_line": 445,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "sdhci_msm_cm_dll_sdc4_calibration",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_cm_dll_sdc4_calibration.c",
+      "error_line": 1028,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "sdhci_msm_cqe_add_host",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_cqe_add_host.c",
+      "error_line": 2243,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "msm_hc_select_hs400",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_04_52957cdad3/msm_hc_select_hs400.c:6:17: error: initializing 'struct mmc_ios' with an expression of incompatible type 'unsigned long'",
+      "error_file": "./slices/mmc_host_04_52957cdad3/msm_hc_select_hs400.c",
+      "error_line": 6,
+      "error_token": "struct mmc_ios",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_check_power_status",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_check_power_status.c",
+      "error_line": 1592,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_start_signal_voltage_switch",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_04_52957cdad3/sdhci_msm_start_signal_voltage_switch/sdhci_msm_start_signal_voltage_switch.c:26:949: error: use of undeclared identifier 'lv_ctrl_v3_5'",
+      "error_file": "./build/preport/mmc_host_04_52957cdad3/sdhci_msm_start_signal_voltage_switch/sdhci_msm_start_signal_voltage_switch.c",
+      "error_line": 26,
+      "error_token": "use of undeclared identifier 'lv_ctrl_v3_5'",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "sdhci_msm_hs400_dll_calibration",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_hs400_dll_calibration.c",
+      "error_line": 1104,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "sdhci_msm_set_uhs_signaling",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.timing",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_set_uhs_signaling.c",
+      "error_line": 1354,
+      "error_token": "non_reversible_state_read_remaining:s.timing",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_ice_cfg",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 12: field `St_sdhci_msm_ice_cfg.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_ice_cfg.c",
+      "error_line": 2079,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_ice_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_04_52957cdad3/sdhci_msm_ice_init.c:9:2: error: use of 'cqhci_crypto_capabilities' with tag type that does not match previous declaration",
+      "error_file": "./slices/mmc_host_04_52957cdad3/sdhci_msm_ice_init.c",
+      "error_line": 9,
+      "error_token": "cqhci_crypto_capabilities",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_non_cqe_ice_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_non_cqe_ice_init.c",
+      "error_line": 2063,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_dump_pwr_ctrl_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_dump_pwr_ctrl_regs.c",
+      "error_line": 1664,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_set_regulator_caps",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_04_52957cdad3/sdhci_msm_set_regulator_caps/sdhci_msm_set_regulator_caps.c:27:89: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/mmc_host_04_52957cdad3/sdhci_msm_set_regulator_caps/sdhci_msm_set_regulator_caps.c",
+      "error_line": 27,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "msm_cm_dll_set_freq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_04_52957cdad3/msm_cm_dll_set_freq/msm_cm_dll_set_freq.c:18:898: error: use of undeclared identifier 'lv_mclk_freq_v8_9'; did you mean 'lv_mclk_freq_v0_0'?",
+      "error_file": "./build/preport/mmc_host_04_52957cdad3/msm_cm_dll_set_freq/msm_cm_dll_set_freq.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'lv_mclk_freq_v8_9'; did you mean 'lv_mclk_freq_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "msm_toggle_vqmmc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_toggle_vqmmc.c",
+      "error_line": 1489,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "msm_dll_poll_ck_out_en",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_dll_poll_ck_out_en.c",
+      "error_line": 418,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "sdhci_msm_set_timeout",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_set_timeout.c",
+      "error_line": 2218,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_set_cdr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_04_52957cdad3/sdhci_msm_set_cdr/sdhci_msm_set_cdr.c:17:296: error: use of undeclared identifier 'lv_config_v3_4'",
+      "error_file": "./build/preport/mmc_host_04_52957cdad3/sdhci_msm_set_cdr/sdhci_msm_set_cdr.c",
+      "error_line": 17,
+      "error_token": "use of undeclared identifier 'lv_config_v3_4'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__sdhci_msm_check_write",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_04_52957cdad3/__sdhci_msm_check_write/__sdhci_msm_check_write.c:34:197: error: use of undeclared identifier 'lv_req_type_v3_3'; did you mean 'lv_req_type_v0_0'?",
+      "error_file": "./build/preport/mmc_host_04_52957cdad3/__sdhci_msm_check_write/__sdhci_msm_check_write.c",
+      "error_line": 34,
+      "error_token": "use of undeclared identifier 'lv_req_type_v3_3'; did you mean 'lv_req_type_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_runtime_resume",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: sdhci_msm_runtime_resume \u2014 line 22: every reversible local needs an initializer",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_runtime_resume.c",
+      "error_line": 2958,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "sdhci_msm_gcc_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_gcc_reset.c",
+      "error_line": 2611,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__sdhci_msm_set_clock",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/__sdhci_msm_set_clock.c",
+      "error_line": 1858,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_cqe_irq",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 8: field `St_sdhci_msm_cqe_irq.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_cqe_irq.c",
+      "error_line": 2165,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_writew",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 8: field `St_sdhci_msm_writew.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_writew.c",
+      "error_line": 2365,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_writeb",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 8: field `St_sdhci_msm_writeb.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_writeb.c",
+      "error_line": 2377,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_remove",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: sdhci_msm_remove \u2014 line 19: reversible RHS does not support `==` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_remove.c",
+      "error_line": 2919,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "sdhci_msm_restore_sdr_dll_config",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 8: field `St_sdhci_msm_restore_sdr_dll_config.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_restore_sdr_dll_config.c",
+      "error_line": 1169,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_set_vqmmc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.power_mode",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_set_vqmmc.c",
+      "error_line": 1542,
+      "error_token": "non_reversible_state_read_remaining:s.power_mode",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_set_clock",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_04_52957cdad3/sdhci_msm_set_clock.c:6:17: error: initializing 'struct mmc_ios' with an expression of incompatible type 'unsigned long'",
+      "error_file": "./slices/mmc_host_04_52957cdad3/sdhci_msm_set_clock.c",
+      "error_line": 6,
+      "error_token": "struct mmc_ios",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_hs400",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_04_52957cdad3/sdhci_msm_hs400/sdhci_msm_hs400.c:22:228: error: expected expression",
+      "error_file": "./build/preport/mmc_host_04_52957cdad3/sdhci_msm_hs400/sdhci_msm_hs400.c",
+      "error_line": 22,
+      "error_token": "expected expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_is_tuning_needed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_is_tuning_needed.c",
+      "error_line": 1147,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "msm_set_clock_rate_for_bus_mode",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_set_clock_rate_for_bus_mode.c",
+      "error_line": 378,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_set_pincfg",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: sdhci_msm_set_pincfg \u2014 line 15: every reversible local needs an initializer",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_set_pincfg.c",
+      "error_line": 1431,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "sdhci_msm_hc_select_mode",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_04_52957cdad3/sdhci_msm_hc_select_mode.c:4:17: error: initializing 'struct mmc_ios' with an expression of incompatible type 'unsigned long'",
+      "error_file": "./slices/mmc_host_04_52957cdad3/sdhci_msm_hc_select_mode.c",
+      "error_line": 4,
+      "error_token": "struct mmc_ios",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_register_vreg",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: sdhci_msm_register_vreg \u2014 line 15: every reversible local needs an initializer",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_register_vreg.c",
+      "error_line": 2431,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "sdhci_priv_msm_offset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_priv_msm_offset.c",
+      "error_line": 317,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "msm_config_vqmmc_mode",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 16: expected `;`, found Punct(\",\")",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_config_vqmmc_mode.c",
+      "error_line": 1529,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "msm_get_clock_mult_for_bus_mode",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/msm_get_clock_mult_for_bus_mode.c",
+      "error_line": 359,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_set_vmmc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_04_52957cdad3/sdhci_msm_set_vmmc/sdhci_msm_set_vmmc.c:16:21: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/mmc_host_04_52957cdad3/sdhci_msm_set_vmmc/sdhci_msm_set_vmmc.c",
+      "error_line": 16,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_get_min_clock",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_get_min_clock.c",
+      "error_line": 1845,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_cqe_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_cqe_enable.c",
+      "error_line": 2177,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_get_max_clock",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_get_max_clock.c",
+      "error_line": 1836,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_msm_host_from_crypto_profile",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_04_52957cdad3/sdhci_msm_host_from_crypto_profile.c",
+      "error_line": 1992,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 14.268
+}

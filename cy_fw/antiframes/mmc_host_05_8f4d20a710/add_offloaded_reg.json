@@ -1,0 +1,64 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "add_offloaded_reg",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "Respond_Byte",
+      "activate",
+      "command_byte",
+      "dynamic_register_count",
+      "func_num",
+      "prepared",
+      "regvalue",
+      "response",
+      "sdio_reg",
+      "sdio_register"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "activate",
+      "func_num",
+      "sdio_reg",
+      "prepared",
+      "response",
+      "regvalue"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "offload_registers_access": [
+      "Respond_Byte",
+      "activate",
+      "command_byte",
+      "dynamic_register_count",
+      "func_num",
+      "prepared",
+      "regvalue",
+      "response",
+      "sdio_reg",
+      "sdio_register"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "Respond_Byte",
+    "command_byte",
+    "dynamic_register_count",
+    "sdio_register"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

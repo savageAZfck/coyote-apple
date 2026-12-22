@@ -1,0 +1,43 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "function": "tegra_xusb_config",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "tegra_xusb.bar2",
+    "tegra_xusb.hcd",
+    "tegra_xusb.soc",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "tegra_xusb": [
+      "bar2",
+      "has_ipfs",
+      "hcd",
+      "rsrc_start",
+      "soc",
+      "start"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "rsrc_start",
+      "has_ipfs",
+      "start"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "tegra_xusb.hcd"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bar2",
+    "has_ipfs",
+    "hcd",
+    "rsrc_start",
+    "soc",
+    "start"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

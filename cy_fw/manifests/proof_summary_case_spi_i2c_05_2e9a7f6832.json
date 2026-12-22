@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 7,
+  "proofs_attempted": 7,
+  "proofs_emitted": 7,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 11.805,
+  "max_proof_wall_seconds": 3.520,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "spi_i2c_05_2e9a7f6832", "function": "fsl_i2c_remove", "proof": "proofs/spi_i2c_05_2e9a7f6832__fsl_i2c_remove.proof.json", "wall_seconds": 0.397, "verify_proof_pass": true}, {"case_id": "spi_i2c_05_2e9a7f6832", "function": "mpc_i2c_finish", "proof": "proofs/spi_i2c_05_2e9a7f6832__mpc_i2c_finish.proof.json", "wall_seconds": 3.520, "verify_proof_pass": true}, {"case_id": "spi_i2c_05_2e9a7f6832", "function": "mpc_i2c_isr", "proof": "proofs/spi_i2c_05_2e9a7f6832__mpc_i2c_isr.proof.json", "wall_seconds": 1.014, "verify_proof_pass": true}, {"case_id": "spi_i2c_05_2e9a7f6832", "function": "mpc_i2c_resume", "proof": "proofs/spi_i2c_05_2e9a7f6832__mpc_i2c_resume.proof.json", "wall_seconds": 1.450, "verify_proof_pass": true}, {"case_id": "spi_i2c_05_2e9a7f6832", "function": "mpc_i2c_suspend", "proof": "proofs/spi_i2c_05_2e9a7f6832__mpc_i2c_suspend.proof.json", "wall_seconds": 1.781, "verify_proof_pass": true}, {"case_id": "spi_i2c_05_2e9a7f6832", "function": "mpc_i2c_wait_for_completion", "proof": "proofs/spi_i2c_05_2e9a7f6832__mpc_i2c_wait_for_completion.proof.json", "wall_seconds": 3.065, "verify_proof_pass": true}, {"case_id": "spi_i2c_05_2e9a7f6832", "function": "writeccr", "proof": "proofs/spi_i2c_05_2e9a7f6832__writeccr.proof.json", "wall_seconds": 0.577, "verify_proof_pass": true}]
+}

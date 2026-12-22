@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "firmware_04_c889b14647",
+  "target": "frozen/firmware_04_c889b14647/exynos-acpm.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 3,
+  "synthesized_functions": 32,
+  "unresolved_member_diagnostics": 4,
+  "remaining_error_count": 45,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.h:11:16: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.h:12:10: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:155:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:155:32: error: expected identifier", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:209:35: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:228:8: error: use of undeclared identifier 'mutex'", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:263:30: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:275:29: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:311:38: error: use of undeclared identifier 'USEC_PER_MSEC'", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:317:36: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:377:46: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'", "/Users/adamclark/cy-fw/frozen/firmware_04_c889b14647/exynos-acpm.c:388:36: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'"],
+  "wall_seconds": 0.130
+}

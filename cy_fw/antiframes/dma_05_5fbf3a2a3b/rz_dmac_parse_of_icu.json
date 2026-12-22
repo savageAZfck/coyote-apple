@@ -1,0 +1,75 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "function": "rz_dmac_parse_of_icu",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node",
+    "rz_dmac.info",
+    "rz_dmac.pdev",
+    "cyfw_v3.pdev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ],
+    "rz_dmac": [
+      "args",
+      "dev",
+      "dmac_index",
+      "icu",
+      "icu_register_dma_req",
+      "info",
+      "np",
+      "of_node",
+      "pdev"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "pdev",
+      "dmac_index"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "icu_register_dma_req"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "rz_dmac.pdev",
+    "cyfw_v3.pdev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dev",
+    "icu",
+    "icu_register_dma_req",
+    "info",
+    "of_node"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

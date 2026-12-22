@@ -1,0 +1,72 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "sdhci_msm_handle_pwr_irq",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "sdhci_host.ops",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "caps_0",
+      "card",
+      "core_pwrctl_clear",
+      "core_pwrctl_ctl",
+      "core_pwrctl_status",
+      "core_vendor_spec",
+      "curr_io_level",
+      "curr_pwr_state",
+      "ioaddr",
+      "ios",
+      "mmc",
+      "offset",
+      "ops",
+      "signal_voltage",
+      "supply",
+      "vdd",
+      "vqmmc"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "vqmmc"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "caps_0",
+    "card",
+    "core_pwrctl_clear",
+    "core_pwrctl_ctl",
+    "core_pwrctl_status",
+    "core_vendor_spec",
+    "curr_io_level",
+    "curr_pwr_state",
+    "get_cd",
+    "ioaddr",
+    "ios",
+    "mmc",
+    "offset",
+    "ops",
+    "supply"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

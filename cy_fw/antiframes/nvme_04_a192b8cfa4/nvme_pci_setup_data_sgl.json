@@ -1,0 +1,78 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_pci_setup_data_sgl",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "request.end_io",
+    "request.mq_hctx",
+    "cyfw_any.self",
+    "blk_dma_iter.dev",
+    "blk_dma_iter.mq_hctx"
+  ],
+  "valid_struct_shapes": {
+    "request": [
+      "tag",
+      "end_io",
+      "bio",
+      "mq_hctx"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "driver_data"
+    ],
+    "blk_dma_iter": [
+      "cmd",
+      "common",
+      "descriptors",
+      "dev",
+      "dma_state",
+      "dptr",
+      "driver_data",
+      "flags",
+      "len",
+      "mq_hctx",
+      "nr_descriptors",
+      "sgl",
+      "status",
+      "total_len"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "common"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "flags"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "blk_dma_iter.dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmd",
+    "descriptors",
+    "dev",
+    "dma_state",
+    "driver_data",
+    "flags",
+    "len",
+    "mq_hctx",
+    "nr_descriptors",
+    "status",
+    "total_len"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "target": "frozen/net_ethernet_03_de74d8fd10/macsec.c",
+  "iterations": 5,
+  "syntax_only_ok": false,
+  "stub_headers_created": 2,
+  "synthesized_types": 34,
+  "synthesized_functions": 29,
+  "unresolved_member_diagnostics": 6,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:102:22: error: no member named 'sz_m1' in 'struct mlx5_frag_buf_ctrl'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:144:23: error: no member named 'sz_m1' in 'struct mlx5_frag_buf_ctrl'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:159:9: error: incompatible integer to pointer conversion returning 'unsigned long' from a function with result type 'void *' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:182:17: error: no member named 'sz_m1' in 'struct mlx5_frag_buf_ctrl'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:187:17: error: no member named 'log_stride' in 'struct mlx5_frag_buf_ctrl'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:192:23: error: no member named 'sz_m1' in 'struct mlx5_frag_buf_ctrl'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:202:21: error: incompatible integer to pointer conversion initializing 'struct mlx5_cqe64 *' with an expression of type 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:205:17: error: no member named 'log_stride' in 'struct mlx5_frag_buf_ctrl'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:212:24: error: no member named 'log_sz' in 'struct mlx5_frag_buf_ctrl'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:234:30: error: no member named 'op_own' in 'struct mlx5_cqe64'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:234:39: error: use of undeclared identifier 'MLX5_CQE_OWNER_MASK'", "/Users/adamclark/cy-fw/frozen/net_ethernet_03_de74d8fd10/wq.h:254:11: error: no member named 'validity_iteration_count' in 'struct mlx5_cqe64'"],
+  "wall_seconds": 0.454
+}

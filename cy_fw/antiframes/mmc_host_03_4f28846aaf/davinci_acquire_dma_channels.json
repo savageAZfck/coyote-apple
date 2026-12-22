@@ -1,0 +1,23 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_03_4f28846aaf",
+  "function": "davinci_acquire_dma_channels",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "mmc_davinci_host": [
+      "dma_rx",
+      "dma_tx",
+      "mmc"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dma_rx",
+    "dma_tx",
+    "mmc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_04_10dd1a736d",
+  "function": "i801_probe_optional_targets",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "i801_priv": [
+      "adapter",
+      "addr",
+      "features",
+      "mux_pdev",
+      "type"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "adapter",
+    "features",
+    "mux_pdev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

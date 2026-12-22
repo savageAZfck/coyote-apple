@@ -1,0 +1,4 @@
+8d4ae34e997062076a9098602eaca43353665bd9
+5a52c5701a67d5176eb1afbf1bdaf7d6dfeec597
+2026-05-29T14:13:58+02:00
+mmc: sdhci-of-dwcmshc: Fix reset, clk, and SDIO support for Eswin EIC7700

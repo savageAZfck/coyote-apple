@@ -1,0 +1,45 @@
+{
+  "case_id": "nvme_03_0967074f68",
+  "commit": "0967074f6830718fd2597404ef119bddd0dbfd00",
+  "commit_date": "2026-06-02T05:20:57-07:00",
+  "commit_subject": "nvme: fix FDP fdpcidx bounds check",
+  "frozen_files": {
+    "core.c": "37e5e4e5f0dbc12dd6003f1a4b81aae2396bd9d502fb405e38059729c2daa16e",
+    "fabrics.h": "004faadb57e8ad9f639da8d163c00c060ed253e5292d2822b1b8dbf97ec06b0f",
+    "fc.h": "a4f1aff6059259e2d56aa48eb79caef8ba476073f3a181828370e0197e4e0195",
+    "nvme.h": "00efe50f873453640feaa77335f5b7fbf897ca506db7e60e1407d3743f19dda6",
+    "trace.h": "54468fe437c50c40c9a7009cfeaf64ae5848dcd66e1d8a82b7e4b193801607fa"
+  },
+  "frozen_tree_sha256": "d802eeb05f19db83441266ba19cd4b385f5b9436bd60e520d50aeb2deb9e57ef",
+  "local_headers": [
+    {
+      "bytes": 8736,
+      "frozen_file": "fabrics.h",
+      "sha256": "004faadb57e8ad9f639da8d163c00c060ed253e5292d2822b1b8dbf97ec06b0f",
+      "upstream_path": "drivers/nvme/host/fabrics.h"
+    },
+    {
+      "bytes": 6129,
+      "frozen_file": "fc.h",
+      "sha256": "a4f1aff6059259e2d56aa48eb79caef8ba476073f3a181828370e0197e4e0195",
+      "upstream_path": "drivers/nvme/host/fc.h"
+    },
+    {
+      "bytes": 35958,
+      "frozen_file": "nvme.h",
+      "sha256": "00efe50f873453640feaa77335f5b7fbf897ca506db7e60e1407d3743f19dda6",
+      "upstream_path": "drivers/nvme/host/nvme.h"
+    },
+    {
+      "bytes": 5003,
+      "frozen_file": "trace.h",
+      "sha256": "54468fe437c50c40c9a7009cfeaf64ae5848dcd66e1d8a82b7e4b193801607fa",
+      "upstream_path": "drivers/nvme/host/trace.h"
+    }
+  ],
+  "parent": "8757fd9500cf2fd9b27451cb6eb7e28003c3d202",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892189,
+  "subsystem": "nvme",
+  "target_upstream_path": "drivers/nvme/host/core.c"
+}

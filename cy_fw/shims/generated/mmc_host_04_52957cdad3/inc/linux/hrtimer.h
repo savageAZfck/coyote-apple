@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_HRTIMER_H
+#define CYFW_STUB_LINUX_HRTIMER_H
+#endif

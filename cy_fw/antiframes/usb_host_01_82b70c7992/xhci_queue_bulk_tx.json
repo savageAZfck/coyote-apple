@@ -1,0 +1,108 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_queue_bulk_tx",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "xhci_hcd.enq_seg",
+    "xhci_hcd.enqueue",
+    "cyfw_any.self",
+    "urb.enq_seg",
+    "urb.enqueue"
+  ],
+  "valid_struct_shapes": {
+    "xhci_hcd": [
+      "bounce_dma",
+      "bounce_seg",
+      "cycle_state",
+      "devs",
+      "end_seg",
+      "end_trb",
+      "enq_seg",
+      "enqueue",
+      "generic",
+      "hcpriv",
+      "num_mapped_sgs",
+      "num_sgs",
+      "num_tds",
+      "sg",
+      "stream_id",
+      "td",
+      "transfer_buffer",
+      "transfer_buffer_length",
+      "transfer_dma",
+      "transfer_flags"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "generic",
+      "bounce_dma"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "end_trb",
+      "end_seg"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "urb": [
+      "bounce_dma",
+      "bounce_seg",
+      "cycle_state",
+      "devs",
+      "end_seg",
+      "end_trb",
+      "enq_seg",
+      "enqueue",
+      "generic",
+      "hcpriv",
+      "num_mapped_sgs",
+      "num_sgs",
+      "num_tds",
+      "sg",
+      "stream_id",
+      "td",
+      "transfer_buffer",
+      "transfer_buffer_length",
+      "transfer_dma",
+      "transfer_flags"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bounce_dma",
+    "bounce_seg",
+    "cycle_state",
+    "devs",
+    "end_seg",
+    "end_trb",
+    "enq_seg",
+    "enqueue",
+    "generic",
+    "hcpriv",
+    "num_mapped_sgs",
+    "num_sgs",
+    "num_tds",
+    "sg",
+    "stream_id",
+    "td",
+    "transfer_buffer",
+    "transfer_buffer_length",
+    "transfer_dma",
+    "transfer_flags"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

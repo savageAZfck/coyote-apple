@@ -1,0 +1,45 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_04_452af0f9ff",
+  "function": "xhci_debugfs_create_ports",
+  "bucket_key": "usb_host_04_452af0f9ff|xhci_debugfs_create_ports|14|out_of_bounds|b37ae1e5ca998ffa",
+  "source_line": 14,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "b37ae1e5ca998ffa",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_04_452af0f9ff",
+    "function": "xhci_debugfs_create_ports",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "xhci_hcd": [
+        "hw_ports",
+        "max_ports"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "hw_ports",
+      "max_ports"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 14,
+    "source_excerpt": "port = &xhci->hw_ports[i];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

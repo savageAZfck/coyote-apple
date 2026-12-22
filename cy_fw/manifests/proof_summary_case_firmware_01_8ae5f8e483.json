@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 7,
+  "proofs_attempted": 7,
+  "proofs_emitted": 6,
+  "proofs_over_budget": 1,
+  "proof_wall_seconds": 23.433,
+  "max_proof_wall_seconds": 13.025,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "firmware_01_8ae5f8e483", "function": "ffa_bus_notifier", "wall_seconds": 14.016}],
+  "proofs": [{"case_id": "firmware_01_8ae5f8e483", "function": "ffa_emad_impdef_value_init", "proof": "proofs/firmware_01_8ae5f8e483__ffa_emad_impdef_value_init.proof.json", "wall_seconds": 4.268, "verify_proof_pass": true}, {"case_id": "firmware_01_8ae5f8e483", "function": "ffa_indirect_msg_send", "proof": "proofs/firmware_01_8ae5f8e483__ffa_indirect_msg_send.proof.json", "wall_seconds": 1.087, "verify_proof_pass": true}, {"case_id": "firmware_01_8ae5f8e483", "function": "ffa_notify_send", "proof": "proofs/firmware_01_8ae5f8e483__ffa_notify_send.proof.json", "wall_seconds": 13.025, "verify_proof_pass": true}, {"case_id": "firmware_01_8ae5f8e483", "function": "ffa_sched_recv_irq_handler", "proof": "proofs/firmware_01_8ae5f8e483__ffa_sched_recv_irq_handler.proof.json", "wall_seconds": 2.052, "verify_proof_pass": true}, {"case_id": "firmware_01_8ae5f8e483", "function": "ffa_sync_send_receive", "proof": "proofs/firmware_01_8ae5f8e483__ffa_sync_send_receive.proof.json", "wall_seconds": 1.808, "verify_proof_pass": true}, {"case_id": "firmware_01_8ae5f8e483", "function": "notif_pend_irq_handler", "proof": "proofs/firmware_01_8ae5f8e483__notif_pend_irq_handler.proof.json", "wall_seconds": 1.193, "verify_proof_pass": true}]
+}

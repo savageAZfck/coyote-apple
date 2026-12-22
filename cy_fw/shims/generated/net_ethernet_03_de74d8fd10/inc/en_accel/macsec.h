@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_EN_ACCEL_MACSEC_H
+#define CYFW_STUB_EN_ACCEL_MACSEC_H
+#endif

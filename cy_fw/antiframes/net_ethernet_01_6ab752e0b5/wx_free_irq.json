@@ -1,0 +1,64 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_free_irq",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "wx.msix_entry",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "wx": [
+      "irq",
+      "misc_irq_domain",
+      "msix_enabled",
+      "msix_entry",
+      "msix_q_entries",
+      "num_q_vectors",
+      "pdev",
+      "q_vector",
+      "ring",
+      "rx",
+      "tx",
+      "vector"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "vector"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "ring"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "irq",
+    "misc_irq_domain",
+    "msix_enabled",
+    "msix_entry",
+    "msix_q_entries",
+    "num_q_vectors",
+    "pdev",
+    "q_vector",
+    "rx",
+    "tx",
+    "vector"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

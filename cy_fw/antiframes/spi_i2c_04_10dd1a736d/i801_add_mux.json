@@ -1,0 +1,64 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_04_10dd1a736d",
+  "function": "i801_add_mux",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "i801_priv": [
+      "adapter",
+      "dev",
+      "dev_id",
+      "driver_data",
+      "gpio_chip",
+      "gpios",
+      "idle",
+      "lookup",
+      "mux_notifier_block",
+      "mux_pdev",
+      "n_gpios",
+      "n_values",
+      "notifier_call",
+      "nr",
+      "parent",
+      "table",
+      "values"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "dev",
+      "nr",
+      "notifier_call"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "adapter",
+    "dev_id",
+    "driver_data",
+    "gpio_chip",
+    "gpios",
+    "lookup",
+    "mux_notifier_block",
+    "mux_pdev",
+    "n_gpios",
+    "n_values",
+    "table",
+    "values"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_MLX5_CQ_H
+#define CYFW_STUB_LINUX_MLX5_CQ_H
+#endif

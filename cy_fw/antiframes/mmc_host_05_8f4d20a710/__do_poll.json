@@ -1,0 +1,29 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "__do_poll",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "command_out_urb",
+      "command_res_urb",
+      "inactivity_timer",
+      "irqpoll_complete",
+      "usb_timed_out",
+      "usb_transport_fail"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "command_out_urb",
+    "command_res_urb",
+    "inactivity_timer",
+    "irqpoll_complete",
+    "usb_timed_out",
+    "usb_transport_fail"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

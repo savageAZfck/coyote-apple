@@ -1,0 +1,136 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_01_26acdaa357",
+  "function": "nvme_init_ns_head",
+  "bucket_key": "nvme_01_26acdaa357|nvme_init_ns_head|46|bad_pointer_or_null|f3465a743d2341d9",
+  "source_line": 46,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "f3465a743d2341d9",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_01_26acdaa357",
+    "function": "nvme_init_ns_head",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "nvme_ns.ctrl",
+      "nvme_ns.ops",
+      "nvme_ns.subsys",
+      "cyfw_any.self",
+      "cyfw_any.ops",
+      "cyfw_any.subsys",
+      "nvme_ns_info.ctrl",
+      "nvme_ns_info.ops",
+      "nvme_ns_info.subsys"
+    ],
+    "valid_struct_shapes": {
+      "nvme_ns": [
+        "cmic",
+        "ctrl",
+        "device",
+        "eui64",
+        "flags",
+        "head",
+        "ids",
+        "is_shared",
+        "list",
+        "lock",
+        "nguid",
+        "nsid",
+        "ops",
+        "quirks",
+        "remove_work",
+        "shared",
+        "siblings",
+        "subsys",
+        "uuid"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "ops",
+        "subsys",
+        "lock",
+        "flags",
+        "cmic"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "nguid",
+        "uuid",
+        "eui64"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "nvme_ns_info": [
+        "cmic",
+        "ctrl",
+        "device",
+        "eui64",
+        "flags",
+        "head",
+        "ids",
+        "is_shared",
+        "list",
+        "lock",
+        "nguid",
+        "nsid",
+        "ops",
+        "quirks",
+        "remove_work",
+        "shared",
+        "siblings",
+        "subsys",
+        "uuid"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "nvme_ns.ctrl",
+      "nvme_ns_info.ctrl"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cmic",
+      "ctrl",
+      "device",
+      "flags",
+      "head",
+      "ids",
+      "is_shared",
+      "list",
+      "lock",
+      "nsid",
+      "ops",
+      "quirks",
+      "remove_work",
+      "shared",
+      "siblings",
+      "subsys"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 46,
+    "source_excerpt": "mutex_lock(&ctrl->subsys->lock);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -1,0 +1,4 @@
+d322d820e0b0f16260e929de3f4e6b33b242c91c
+c1bab046d4786c5b17aab7c5225bf0d4a2a2d19b
+2026-06-29T18:27:48+01:00
+spi: dw: fix first spi transfer with dma always fallback to PIO

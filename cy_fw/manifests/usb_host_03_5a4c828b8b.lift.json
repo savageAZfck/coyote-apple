@@ -1,0 +1,1427 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/usb_host_03_5a4c828b8b.slice.json",
+  "slices_selected": 75,
+  "slices_compiled": 63,
+  "lifted_functions": [
+    "tegra_xusb_config",
+    "bar2_readl",
+    "fpci_readl",
+    "ipfs_readl",
+    "bar2_writel",
+    "fpci_writel",
+    "ipfs_writel",
+    "tegra_xusb_unpowergate_partitions",
+    "tegra_xusb_padctl_irq",
+    "tegra_xusb_shutdown",
+    "tegra_xusb_powerdomain_remove",
+    "tegra_xusb_powerdomain_init",
+    "tegra_xusb_clk_disable",
+    "tegra_xusb_load_firmware",
+    "tegra_xusb_disable",
+    "tegra_xusb_enable_firmware_messages",
+    "tegra_xusb_runtime_resume"
+  ],
+  "lifted_details": [
+    {
+      "function": "tegra_xusb_config",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_config.cy",
+      "slice_sha256": "f13459515daacb1b3053b47ea658b7193441fa06feb18e7b25dd285bf7f8e50b",
+      "preport_sha256": "2893d77bf767519b87790a7550003d47bb67821719389e843c39f201adcf3981",
+      "cy_sha256": "3b3018efb242f862d6edc7ec3062bae3dccf1ad43f72988388a746c68b780b8b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 6,
+      "op_evidence": 6,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__hcd__rsrc_start",
+        "tegra__soc__has_ipfs",
+        "tegra",
+        "tegra__bar2",
+        "tegra__bar2__start",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3",
+        "ext_ret_4"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "ipfs_readl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "ipfs_writel stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "fpci_readl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "fpci_readl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "fpci_readl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_4",
+          "detail": "ipfs_readl return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_config \u2194 tegra_xusb_config_inv"
+    },
+    {
+      "function": "bar2_readl",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/bar2_readl.cy",
+      "slice_sha256": "fbdd03316e31429b7727d6908e4e63eb33aef678fc3c18b103ab40f9930d09b2",
+      "preport_sha256": "008fd44a14fb12ac4a455d787ec0509973cd2285b4e3d8dfd7ed2f5d83855f8a",
+      "cy_sha256": "ca9923b667dbbcd651a4dea623383b8393155bd87b6d71fbd0547b4f9d84cfd1",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__bar2_base",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "bar2_readl \u2194 bar2_readl_inv"
+    },
+    {
+      "function": "fpci_readl",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/fpci_readl.cy",
+      "slice_sha256": "164a19e081f65dc3d024de8d30d86e1de57fac5d4c39f6ae7719c3d9ea147f67",
+      "preport_sha256": "87f6237bbc618f1805e21ced4cf83593be04b769a76ff7c59f9cd03caba5405c",
+      "cy_sha256": "c9616363510dabd4ed863045150b0954813d63392ab005074037ab200ef2ac71",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__fpci_base",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "fpci_readl \u2194 fpci_readl_inv"
+    },
+    {
+      "function": "ipfs_readl",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/ipfs_readl.cy",
+      "slice_sha256": "f3d5b48a13e91ce697fad57bb49f0105dc5c34b59d55258450c9714366201183",
+      "preport_sha256": "dc3b2150cba8b0ebb1e7929ed3e2f681a5708cf27f05103f71fd373e561939d6",
+      "cy_sha256": "31361fbc5547567ee9eaeb921fb33e1fedb74d5c04309ebdc0ae08b60af811cd",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__ipfs_base",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ipfs_readl \u2194 ipfs_readl_inv"
+    },
+    {
+      "function": "bar2_writel",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/bar2_writel.cy",
+      "slice_sha256": "8c36c98b37e6e669d67cb7fe5a465149fa026ace53de454bf67c0be50e350251",
+      "preport_sha256": "37e91cf432204fc7b51fb59c0aa908f011713a0125b887461b02ae0272aa443b",
+      "cy_sha256": "0c51698a5cae12e307499c4a01ac44be4f1e8398c417fe6e5e36812e5bf2a151",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__bar2_base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.tegra__bar2_base + offset"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "bar2_writel \u2194 bar2_writel_inv"
+    },
+    {
+      "function": "fpci_writel",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/fpci_writel.cy",
+      "slice_sha256": "0b502eab9aa22628aefabc475854622e255a7cb08a9bc5e88222b87fa232628b",
+      "preport_sha256": "b575a2325e235f9cf3196f4973d2c40fb0d3924bd6e04654e66d3b796355d138",
+      "cy_sha256": "a62f6e341ef463907d0f1d13db325e615c83626cc09f2f7d98e43d12d677617f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__fpci_base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.tegra__fpci_base + offset"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "fpci_writel \u2194 fpci_writel_inv"
+    },
+    {
+      "function": "ipfs_writel",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/ipfs_writel.cy",
+      "slice_sha256": "52f3317c321cb19852d77ac710526ee22992db54c2c2991433db125e33834973",
+      "preport_sha256": "3f7b57b575bcee4709147b41e93996e384cc55c49fc2a6b815a8e5afab1e14bb",
+      "cy_sha256": "d8645f6739799bc36316fa564d383e4758938991179e0926054ed5e875277af9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__ipfs_base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.tegra__ipfs_base + offset"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ipfs_writel \u2194 ipfs_writel_inv"
+    },
+    {
+      "function": "tegra_xusb_unpowergate_partitions",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_unpowergate_partitions.cy",
+      "slice_sha256": "a4e2b897b34b6ef6da4d297eeaba37074738066ecbbaab1698b99728ae6e619e",
+      "preport_sha256": "49363c9f7a6a3f27ab556168531e91679bab152001550626abb111b7f025335c",
+      "cy_sha256": "a441df5c3652f2c2a8b77400d26003b5022860ffd022c4dd23ebfa6c783d3342",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 10,
+      "properties": [
+        "weak_memory",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__use_genpd",
+        "tegra__genpd_dev_ss",
+        "tegra",
+        "tegra__genpd_dev_host",
+        "tegra__ss_clk",
+        "tegra__ss_rst",
+        "tegra__host_clk",
+        "tegra__host_rst",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_put_sync"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "pm_runtime_resume_and_get return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "pm_runtime_resume_and_get return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "tegra_powergate_sequence_power_up return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "tegra_powergate_sequence_power_up return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "tegra_powergate_power_off stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_unpowergate_partitions \u2194 tegra_xusb_unpowergate_partitions_inv"
+    },
+    {
+      "function": "tegra_xusb_padctl_irq",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_padctl_irq.cy",
+      "slice_sha256": "57340c728c06992fe1d0f0d4158af386dc08a9847be35eb02bf96b05e91245cc",
+      "preport_sha256": "ea0fd441e393289a84482b039d540dc33e9e4cfbf8942d59424e66e5bc210f51",
+      "cy_sha256": "0fa8aae64e36daacfbbe9464b2f078471dac0c65c24ae8d7d24ffb97154e567b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "data__lock",
+        "data__suspended",
+        "data__dev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mutex_lock stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_padctl_irq \u2194 tegra_xusb_padctl_irq_inv"
+    },
+    {
+      "function": "tegra_xusb_shutdown",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_shutdown.cy",
+      "slice_sha256": "57965f54fc4b92334c3c2dfdcc88e42975c0cda2b0177d950a5e1356ce25bbf4",
+      "preport_sha256": "702553202b39f0f2aa96228aa8439cb4607f8d58b8d28c0c5750075fd461e1ac",
+      "cy_sha256": "5594cec0e77137a1d3cc81db4cdf66283db9a93110940496b8523bfa63ac1859",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev__dev",
+        "pdev__xhci_irq",
+        "pdev__hcd",
+        "pdev"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_get_sync"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "disable_irq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_shutdown \u2194 tegra_xusb_shutdown_inv"
+    },
+    {
+      "function": "tegra_xusb_powerdomain_remove",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_powerdomain_remove.cy",
+      "slice_sha256": "7bf8edf815e1a6ad937b7c33fdef5dea1cedfc357b6993cfa469a4461c70cdcd",
+      "preport_sha256": "5f7af06263353260dc3b877a8b58cd55c7607bd02fc4a1f36c69b06d2208894c",
+      "cy_sha256": "ee9175f7242c55789ec9d1f03b6ed2f5c96c965ca76bc3a72d69a39f056e22e2",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__use_genpd",
+        "tegra__genpd_dev_ss",
+        "tegra__genpd_dev_host",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "IS_ERR_OR_NULL return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dev_pm_domain_detach stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "IS_ERR_OR_NULL return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_powerdomain_remove \u2194 tegra_xusb_powerdomain_remove_inv"
+    },
+    {
+      "function": "tegra_xusb_powerdomain_init",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_powerdomain_init.cy",
+      "slice_sha256": "734479c6fc2035a2a77484562077c63affccb503e0f928f1dbb47d08161cd769",
+      "preport_sha256": "bf685be5f83cc2b3fad4472c044261a76b0ad8b889cf3edc833fcb23681b5dca",
+      "cy_sha256": "93d91ed76e4981f2006a40f173676106e5efb5491fd668fb35b3539b0927565b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 7,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__genpd_dev_host",
+        "dev",
+        "tegra__genpd_dev_ss",
+        "tegra__use_genpd",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "field_store",
+          "field": "tegra__genpd_dev_host",
+          "detail": "s.tegra__genpd_dev_host ="
+        },
+        {
+          "kind": "field_store",
+          "field": "tegra__genpd_dev_ss",
+          "detail": "s.tegra__genpd_dev_ss ="
+        },
+        {
+          "kind": "field_store",
+          "field": "tegra__use_genpd",
+          "detail": "s.tegra__use_genpd ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "dev_pm_domain_attach_by_name return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "dev_pm_domain_attach_by_name return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_powerdomain_init \u2194 tegra_xusb_powerdomain_init_inv"
+    },
+    {
+      "function": "tegra_xusb_clk_disable",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_clk_disable.cy",
+      "slice_sha256": "f8e8f6ed018f57c8ae24a855e4154488b566801afceec92e943c5a161ccfd00e",
+      "preport_sha256": "b7325a8ac36ba42f96221bb1aa21f1e505d5cf1fb3c8683688910626c4f89204",
+      "cy_sha256": "2aefc1d3a9a94c14f8f89b30ade9d7ded8e5d09664835f41f2e2121a01ee43c2",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__pll_e",
+        "tegra__host_clk",
+        "tegra__ss_clk",
+        "tegra__falcon_clk",
+        "tegra__fs_src_clk",
+        "tegra__hs_src_clk"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "clk_disable_unprepare stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_clk_disable \u2194 tegra_xusb_clk_disable_inv"
+    },
+    {
+      "function": "tegra_xusb_load_firmware",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_load_firmware.cy",
+      "slice_sha256": "6ca5497c14a05d50458e1cb602da9efd2f7858dada9165e74cc8766a2c127e02",
+      "preport_sha256": "994e9913fdcf7863e4309d8d12d6cc19eb60f3879c550de693ee0097b4764e57",
+      "cy_sha256": "aeb2c53eab18343a313c292ce4e653a6c5800002ce786d1b430c5ea611a94d60",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__soc__firmware",
+        "tegra",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "tegra_xusb_init_ifr_firmware return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "tegra_xusb_load_firmware_rom return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_load_firmware \u2194 tegra_xusb_load_firmware_inv"
+    },
+    {
+      "function": "tegra_xusb_disable",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_disable.cy",
+      "slice_sha256": "1a39acfea462e4d2fedd5cda015488a0857f9cf60c3e5a6cdfb2972bffaa8652",
+      "preport_sha256": "af1a5b98fad4ea29283fe256081d50fae1d733b43b493d646f17b843d86dc4d6",
+      "cy_sha256": "21c9a3865e23e4ccff284c2201c7483b856669a0eb9d3c4eab36e5c5c91f2124",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra",
+        "tegra__dev",
+        "tegra__soc__num_supplies",
+        "tegra__supplies"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "tegra_xusb_powergate_partitions stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_disable \u2194 tegra_xusb_disable_inv"
+    },
+    {
+      "function": "tegra_xusb_enable_firmware_messages",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_enable_firmware_messages.cy",
+      "slice_sha256": "06e8e0aaa302cfe67ad31a168d18bd06d0c776bc58f0fc407b6bb6db445c52d0",
+      "preport_sha256": "93a75b7ec95cf5a35ad8a65a36cd76b536ff8b24744f892b0f63df0be63ce012",
+      "cy_sha256": "dc7d83eec101cfeda3b718f02eafdaec0c2af22be2c4ac04ec64e8b2f13d61ad",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tegra__lock",
+        "tegra",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mutex_lock stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "__tegra_xusb_enable_firmware_messages return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_enable_firmware_messages \u2194 tegra_xusb_enable_firmware_messages_inv"
+    },
+    {
+      "function": "tegra_xusb_runtime_resume",
+      "status": "lifted",
+      "cy_file": "src/usb_host_03_5a4c828b8b/tegra_xusb_runtime_resume.cy",
+      "slice_sha256": "7a5baf9bc377b3dea3a4444fe8da57a9dc65a665ee2ed4392405693341a27572",
+      "preport_sha256": "9445bdebd3218eaa7f911c3c42cd0a5c542801c07607352f63b614c8d194f7ca",
+      "cy_sha256": "ac136aa4b3d44a1b7c5123b688239ddd49521edb6faf0acd4ebf2dd34ca365f8",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__lock",
+        "dev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mutex_lock stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "tegra_xusb_exit_elpg return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_xusb_runtime_resume \u2194 tegra_xusb_runtime_resume_inv"
+    }
+  ],
+  "lift_attempted": 63,
+  "revcheck_attempted": 17,
+  "revcheck_passed": 17,
+  "passing": 17,
+  "partial": 5,
+  "blocked": 53,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "tegra_xusb_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_probe.c:12:2: error: array size is negative",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_probe.c",
+      "error_line": 12,
+      "error_token": "array",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_load_firmware_rom",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_load_firmware_rom.c:7:10: error: expected ';' after expression",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_load_firmware_rom.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "tegra_xhci_hub_control",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_hub_control.c:5:29: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_hub_control.c",
+      "error_line": 5,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_enter_elpg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_enter_elpg.c",
+      "error_line": 2213,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "tegra_xusb_mbox_send",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_mbox_send.c",
+      "error_line": 541,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "tegra_xusb_exit_elpg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_exit_elpg.c",
+      "error_line": 2283,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "tegra_xusb_setup_wakeup",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_setup_wakeup.c:9:19: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_setup_wakeup.c",
+      "error_line": 9,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_clk_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_clk_enable.c",
+      "error_line": 832,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "tegra_xusb_mbox_handle",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_mbox_handle.c",
+      "error_line": 614,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "tegra_xusb_mbox_thread",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_mbox_thread.c",
+      "error_line": 756,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "tegra_xusb_request_firmware",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/tegra_xusb_request_firmware.c:20:185: error: use of undeclared identifier 'header'",
+      "error_file": "./build/preport/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/tegra_xusb_request_firmware.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'header'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "fpci_csb_readl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/fpci_csb_readl.c",
+      "error_line": 373,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "bar2_csb_readl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/bar2_csb_readl.c",
+      "error_line": 393,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "fpci_csb_writel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/fpci_csb_writel.c",
+      "error_line": 383,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "bar2_csb_writel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/bar2_csb_writel.c",
+      "error_line": 403,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_set_port_power",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_set_port_power.c:21:23: error: member reference base type 'unsigned long' is not a structure or union",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_set_port_power.c",
+      "error_line": 21,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_mbox_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_mbox_irq.c",
+      "error_line": 598,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_enable_phy_sleepwalk_wake",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xhci_enable_phy_sleepwalk_wake.c",
+      "error_line": 2107,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_read_firmware_header",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_read_firmware_header.c",
+      "error_line": 1098,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_save_context",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_save_context.c:10:13: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_save_context.c",
+      "error_line": 10,
+      "error_token": "subscripted",
+      "ast_node_kind": "ArraySubscriptExpr"
+    },
+    {
+      "function": "tegra_xusb_restore_context",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.num_offsets",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_restore_context.c",
+      "error_line": 2073,
+      "error_token": "non_reversible_state_read_remaining:s.num_offsets",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "csb_readl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/usb_host_03_5a4c828b8b/csb_readl.c",
+      "error_line": 358,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_suspend",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_suspend.c",
+      "error_line": 2371,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "tegra_xhci_id_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_id_work.c:4:29: error: no member named 'id_work' in 'tegra_xusb'",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_id_work.c",
+      "error_line": 4,
+      "error_token": "id_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "csb_writel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/usb_host_03_5a4c828b8b/csb_writel.c",
+      "error_line": 365,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_init_usb_phy",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/usb_host_03_5a4c828b8b/tegra_xusb_init_usb_phy_shim.h:666:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/usb_host_03_5a4c828b8b/tegra_xusb_init_usb_phy_shim.h",
+      "error_line": 666,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "tegra_xusb_wait_for_falcon",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_03_5a4c828b8b/tegra_xusb_wait_for_falcon/tegra_xusb_wait_for_falcon.c:20:45: error: use of undeclared identifier 'cap_regs'",
+      "error_file": "./build/preport/usb_host_03_5a4c828b8b/tegra_xusb_wait_for_falcon/tegra_xusb_wait_for_falcon.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'cap_regs'",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "is_host_mode_phy",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: is_host_mode_phy \u2014 line 22: reversible RHS does not support `&&` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/usb_host_03_5a4c828b8b/is_host_mode_phy.c",
+      "error_line": 1431,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "xhci_hub_ports_suspended",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/xhci_hub_ports_suspended.c:4:37: error: member reference type 'struct cyfw_any *' is a pointer; did you mean to use '->'?",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/xhci_hub_ports_suspended.c",
+      "error_line": 4,
+      "error_token": "struct cyfw_any *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_set_ss_clk",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: tegra_xusb_set_ss_clk \u2014 line 29: reversible RHS does not support `/` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_set_ss_clk.c",
+      "error_line": 413,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "tegra_xusb_init_context",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_init_context.c:4:39: error: initializing 'const struct tegra_xusb_context_soc *' with an expression of incompatible type 'struct cyfw_v3'",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_init_context.c",
+      "error_line": 4,
+      "error_token": "const struct tegra_xusb_context_soc *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_program_utmi_power_lp0_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/tegra_xhci_program_utmi_power_lp0_exit.c:28:3: error: use of undeclared identifier 'phy'",
+      "error_file": "./build/preport/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/tegra_xhci_program_utmi_power_lp0_exit.c",
+      "error_line": 28,
+      "error_token": "use of undeclared identifier 'phy'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_resume",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 21: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_resume.c",
+      "error_line": 2418,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "tegra_xusb_remove",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_free_coherent",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_remove.c",
+      "error_line": 1973,
+      "error_token": "dma_unmap_without_map:dma_free_coherent",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_init_ifr_firmware",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_init_ifr_firmware.c:4:10: error: expected ';' after expression",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xusb_init_ifr_firmware.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "tegra_xusb_phy_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_phy_enable.c",
+      "error_line": 893,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "tegra_xusb_powergate_partitions",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "assignment_without_semicolon field=log_seq at=73",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_powergate_partitions.c",
+      "error_line": 1212,
+      "error_token": "assignment_without_semicolon",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_mbox_pack",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_mbox_pack.c",
+      "error_line": 516,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_mbox_unpack",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_mbox_unpack.c",
+      "error_line": 521,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "is_usb3_otg_phy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/usb_host_03_5a4c828b8b/is_usb3_otg_phy.c",
+      "error_line": 1414,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "tegra_xhci_id_notify",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_id_notify.c:5:29: error: no member named 'id_nb' in 'tegra_xusb'",
+      "error_file": "./slices/usb_host_03_5a4c828b8b/tegra_xhci_id_notify.c",
+      "error_line": 5,
+      "error_token": "id_nb",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "extract_field",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/extract_field.c",
+      "error_line": 477,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_disable_phy_wake",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_wake.c",
+      "error_line": 2151,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_get_phy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_get_phy.c",
+      "error_line": 1331,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "tegra_xusb_check_ports",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_03_5a4c828b8b/tegra_xusb_check_ports/tegra_xusb_check_ports.c:20:159: error: use of undeclared identifier 'lv_err_v1_2'; did you mean 'lv_err_v0_1'?",
+      "error_file": "./build/preport/usb_host_03_5a4c828b8b/tegra_xusb_check_ports/tegra_xusb_check_ports.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'lv_err_v1_2'; did you mean 'lv_err_v0_1'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_get_usb2_port",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_get_usb2_port.c",
+      "error_line": 1454,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "tegra_xusb_runtime_suspend",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: tegra_xusb_runtime_suspend \u2014 line 16: every reversible local needs an initializer",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_runtime_suspend.c",
+      "error_line": 2454,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "is_usb2_otg_phy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/is_usb2_otg_phy.c",
+      "error_line": 1409,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_quirks",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xhci_quirks.c",
+      "error_line": 2744,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_deinit_usb_phy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_deinit_usb_phy.c",
+      "error_line": 1529,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_disable_phy_sleepwalk",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/tegra_xhci_disable_phy_sleepwalk.c:16:21: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/tegra_xhci_disable_phy_sleepwalk.c",
+      "error_line": 16,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_portsc_to_speed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xhci_portsc_to_speed.c",
+      "error_line": 2090,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_mbox_cmd_requires_ack",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_mbox_cmd_requires_ack.c",
+      "error_line": 528,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_phy_disable",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 14: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_phy_disable.c",
+      "error_line": 921,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "__tegra_xusb_enable_firmware_messages",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_03_5a4c828b8b/__tegra_xusb_enable_firmware_messages/__tegra_xusb_enable_firmware_messages.c:16:28: error: variable has incomplete type 'struct tegra_xusb_mbox_msg'",
+      "error_file": "./build/preport/usb_host_03_5a4c828b8b/__tegra_xusb_enable_firmware_messages/__tegra_xusb_enable_firmware_messages.c",
+      "error_line": 16,
+      "error_token": "variable has incomplete type 'struct tegra_xusb_mbox_msg'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_exit.c",
+      "error_line": 2845,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xhci_setup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xhci_setup.c",
+      "error_line": 2752,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_xusb_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_03_5a4c828b8b/tegra_xusb_init.c",
+      "error_line": 2837,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 13.277
+}

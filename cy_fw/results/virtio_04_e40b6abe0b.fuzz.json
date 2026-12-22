@@ -1,0 +1,1508 @@
+{
+  "schema": "cyfw.fuzz/4",
+  "case_id": "virtio_04_e40b6abe0b",
+  "slices_selected": 26,
+  "slices_compiled": 21,
+  "slices_fuzz_pass": 12,
+  "slices_fuzz_fail": 9,
+  "inputs_target": 2100000,
+  "inputs_executed": 1200009,
+  "sequences_target": 2100000,
+  "sequences_executed": 1200009,
+  "steps_per_sequence": 4,
+  "deny_read": "/Users/adamclark/cy-fw/ground_truth",
+  "deny_read_enforced": true,
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "fault_model": [
+    "torn_mmio_read",
+    "stuck_poll_bit",
+    "inverted_phase_cycle",
+    "hostile_device_dma",
+    "store_buffer_reorder",
+    "spurious_irq",
+    "alloc_fail_step"
+  ],
+  "invariant_checks": [
+    "asan_ubsan",
+    "dma_double_unmap",
+    "leaked_dma_on_error",
+    "init_state_restore",
+    "boundary_biased_indices",
+    "oracle_return_writes"
+  ],
+  "anti_frame_analysis": "intra_slice_bia_bduction_anti_frame",
+  "lazy_init_depth": 3,
+  "angelic_on_read_stubs": true,
+  "incorrectness_witnesses": 54,
+  "crash_buckets": 54,
+  "slices": [
+    {
+      "function": "virtio_vdpa_setup_vq",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_setup_vq.c",
+      "compile_ok": false,
+      "harness_compile_ok": false,
+      "inputs_target": 100000,
+      "inputs_executed": 0,
+      "sequences_target": 100000,
+      "sequences_executed": 0,
+      "steps_per_sequence": 4,
+      "status": "blocked",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_setup_vq.c:13:2: error: use of 'virtio_map' with tag type that does not match previous declaration",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.0,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_find_vqs",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_find_vqs.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.544,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_find_vqs.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "create_affinity_masks",
+      "slice": "slices/virtio_04_e40b6abe0b/create_affinity_masks.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==1443==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x000000000000 bp 0x00016b312940 sp 0x00016b312600 T0)\n==1443==Hint: pc points to the zero page.\n==1443==The signal is caused by a READ memory access.\n==1443==Hint: address points to the zero page.\n    #0 0x000000000000  (<unknown module>)\n    #1 0x000104aee900  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/create_affinity_masks/harness:arm64+0x100002900)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==1443==Register values:\n x[0] = 0x0000000104d793c0   x[1] = 0x0000000000000ffe   x[2] = 0x0000000000000000   x[3] = 0x0000000104ebbf78  \n x[4] = 0x0000000104d79440   x[5] = 0x0000000000000020   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000000   x[9] = 0x0000000104d793c0  x[10] = 0x0000000000000001  x[11] = 0x000000000000021f  \nx[12] = 0x00000000209d77ee  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x000000019836da90  x[17] = 0x0000000105a01008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016b312ce0  x[22] = 0x000000016b312d90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016b312e48  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000105320000     fp = 0x000000016b312940     lr = 0x0000000104aef874     sp = 0x000000016b312600  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (<unknown module>) \n==1443==ABORTING\n",
+      "wall_seconds": 0.319,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/create_affinity_masks.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "f4281d699db4130e",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|create_affinity_masks|None|asan_memory_error|f4281d699db4130e"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "7576feaadcdc8b46",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|create_affinity_masks|None|asan_memory_error|7576feaadcdc8b46"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "05e46d1e47853ea6",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|create_affinity_masks|None|asan_memory_error|05e46d1e47853ea6"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "19521ab742a61744",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|create_affinity_masks|None|asan_memory_error|19521ab742a61744"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "be6af1781e8d4440",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|create_affinity_masks|None|asan_memory_error|be6af1781e8d4440"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "7da4d9e8f9584e5a",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|create_affinity_masks|None|asan_memory_error|7da4d9e8f9584e5a"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/create_affinity_masks__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/create_affinity_masks__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/create_affinity_masks__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/create_affinity_masks__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/create_affinity_masks__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/create_affinity_masks__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_probe",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_probe.c",
+      "compile_ok": false,
+      "harness_compile_ok": false,
+      "inputs_target": 100000,
+      "inputs_executed": 0,
+      "sequences_target": 100000,
+      "sequences_executed": 0,
+      "steps_per_sequence": 4,
+      "status": "blocked",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_probe.c:13:25: error: member reference base type 'unsigned long' is not a structure or union",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.0,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_set_vq_affinity",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==1480==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000102f41240 bp 0x00016ceca930 sp 0x00016ceca7d0 T0)\n==1480==The signal is caused by a READ memory access.\n==1480==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000102f41240  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity/harness:arm64+0x10000d240)\n    #1 0x000102f36924  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity/harness:arm64+0x100002924)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==1480==Register values:\n x[0] = 0x0000000102f41240   x[1] = 0x000000000000000e   x[2] = 0x00000001031c12e0   x[3] = 0x0000000103443b98  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000102f41240   x[9] = 0x0000000102f41250  x[10] = 0x0000000000000027  x[11] = 0x0000000000000027  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000103cc9008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016cecace0  x[22] = 0x000000016cecad90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016cecae48  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001035e8000     fp = 0x000000016ceca930     lr = 0x0000000102f37974     sp = 0x000000016ceca7d0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity/harness:arm64+0x10000d240) \n==1480==ABORTING\n",
+      "wall_seconds": 0.295,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "a7baca2d5b3418f5",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_set_vq_affinity|None|asan_memory_error|a7baca2d5b3418f5"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "18f817eb3636f2ad",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_set_vq_affinity|None|asan_memory_error|18f817eb3636f2ad"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "495080b5e6d3610f",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_set_vq_affinity|None|asan_memory_error|495080b5e6d3610f"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "a5868ddd85c9a4db",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_set_vq_affinity|None|asan_memory_error|a5868ddd85c9a4db"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "18334d54e0083725",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_set_vq_affinity|None|asan_memory_error|18334d54e0083725"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "62b5f194c5c23d8d",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_set_vq_affinity|None|asan_memory_error|62b5f194c5c23d8d"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_del_vq",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_del_vq.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==1715==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000102b050e0 bp 0x00016d3069b0 sp 0x00016d306890 T0)\n==1715==The signal is caused by a READ memory access.\n==1715==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000102b050e0  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_del_vq/harness:arm64+0x10000d0e0)\n    #1 0x000102afa750  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_del_vq/harness:arm64+0x100002750)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==1715==Register values:\n x[0] = 0x0000000102b050e0   x[1] = 0x000000000000000e   x[2] = 0x0000000000000000   x[3] = 0x0000000102ec7a38  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000102b050e0   x[9] = 0x0000000102b050f0  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x00000000205d8f46  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x00000001038ed008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016d306cf0  x[22] = 0x000000016d306da0  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016d306e58  x[27] = 0x000000020064ebe0  \nx[28] = 0x000000010320c000     fp = 0x000000016d3069b0     lr = 0x0000000102afb4c8     sp = 0x000000016d306890  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_del_vq/harness:arm64+0x10000d0e0) \n==1715==ABORTING\n",
+      "wall_seconds": 0.289,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_del_vq.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "368d0e5a80a2e23c",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_del_vq|None|asan_memory_error|368d0e5a80a2e23c"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "fb21c8ae10e9cabe",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_del_vq|None|asan_memory_error|fb21c8ae10e9cabe"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "740ae9a8b39f44cb",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_del_vq|None|asan_memory_error|740ae9a8b39f44cb"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "44bf6623cb30d96d",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_del_vq|None|asan_memory_error|44bf6623cb30d96d"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "c2d274441929999d",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_del_vq|None|asan_memory_error|c2d274441929999d"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "2ccef989a1c871a5",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_del_vq|None|asan_memory_error|2ccef989a1c871a5"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_del_vq__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_del_vq__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_del_vq__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_del_vq__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_del_vq__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_del_vq__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_virtqueue_cb",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_virtqueue_cb.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.347,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_virtqueue_cb.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_set_status",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_set_status.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.318,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_set_status.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_get_vq_affinity",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==1780==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001020f8fa0 bp 0x00016dd12910 sp 0x00016dd12830 T0)\n==1780==The signal is caused by a READ memory access.\n==1780==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001020f8fa0  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity/harness:arm64+0x10000cfa0)\n    #1 0x0001020eea00  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity/harness:arm64+0x100002a00)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==1780==Register values:\n x[0] = 0x00000001020f8fa0   x[1] = 0x0000000000000100   x[2] = 0x0000000000000000   x[3] = 0x00000001025fb858  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001020f8fa0   x[9] = 0x00000001020f8fa8  x[10] = 0x0000000000000000  x[11] = 0x0000000000000012  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x000000010306d008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016dd12ce0  x[22] = 0x000000016dd12d90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016dd12e48  x[27] = 0x000000020064ebe0  \nx[28] = 0x000000010298c000     fp = 0x000000016dd12910     lr = 0x00000001020ef1b0     sp = 0x000000016dd12830  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity/harness:arm64+0x10000cfa0) \n==1780==ABORTING\n",
+      "wall_seconds": 0.304,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "6abe4b5c8b75c45e",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_vq_affinity|None|asan_memory_error|6abe4b5c8b75c45e"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "582f024f1e0d1f6d",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_vq_affinity|None|asan_memory_error|582f024f1e0d1f6d"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "f65d8d6f6aa68029",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_vq_affinity|None|asan_memory_error|f65d8d6f6aa68029"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "b8597f2648994a96",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_vq_affinity|None|asan_memory_error|b8597f2648994a96"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "532b7ba88cf9603e",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_vq_affinity|None|asan_memory_error|532b7ba88cf9603e"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "efa41ab4ab275d65",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_vq_affinity|None|asan_memory_error|efa41ab4ab275d65"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_notify",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_notify.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==1888==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000102549060 bp 0x00016d8c29b0 sp 0x00016d8c28e0 T0)\n==1888==The signal is caused by a READ memory access.\n==1888==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000102549060  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_notify/harness:arm64+0x10000d060)\n    #1 0x00010253e750  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_notify/harness:arm64+0x100002750)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==1888==Register values:\n x[0] = 0x0000000102549060   x[1] = 0x000000000000000e   x[2] = 0x0000000000000000   x[3] = 0x000000010290b998  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000102549060   x[9] = 0x00000001027c9060  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000103155008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016d8c2cf0  x[22] = 0x000000016d8c2da0  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016d8c2e58  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000102a74000     fp = 0x000000016d8c29b0     lr = 0x000000010253f358     sp = 0x000000016d8c28e0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_notify/harness:arm64+0x10000d060) \n==1888==ABORTING\n",
+      "wall_seconds": 0.275,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_notify.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "6a8ca144235a8196",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify|None|asan_memory_error|6a8ca144235a8196"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "a1fe37e254be502f",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify|None|asan_memory_error|a1fe37e254be502f"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "1ccb0c20ed40aa20",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify|None|asan_memory_error|1ccb0c20ed40aa20"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "6a822518cbbc2c4c",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify|None|asan_memory_error|6a822518cbbc2c4c"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "6a92fa2c332d7316",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify|None|asan_memory_error|6a92fa2c332d7316"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "31456cb5727d051a",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify|None|asan_memory_error|31456cb5727d051a"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_get_status",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get_status.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==1961==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000102d58ea0 bp 0x00016d0b2960 sp 0x00016d0b28d0 T0)\n==1961==The signal is caused by a READ memory access.\n==1961==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000102d58ea0  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_status/harness:arm64+0x10000cea0)\n    #1 0x000102d4e864  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_status/harness:arm64+0x100002864)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==1961==Register values:\n x[0] = 0x0000000102d58ea0   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x000000010325b758  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000102d58ea0   x[9] = 0x0000000102d58ea8  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000103b99008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016d0b2cf0  x[22] = 0x000000016d0b2da0  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016d0b2e58  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001034b8000     fp = 0x000000016d0b2960     lr = 0x0000000102d4ef54     sp = 0x000000016d0b28d0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_status/harness:arm64+0x10000cea0) \n==1961==ABORTING\n",
+      "wall_seconds": 0.275,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_get_status.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "03eeebff7bdd274e",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_status|None|asan_memory_error|03eeebff7bdd274e"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "ef0140b08deefd53",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_status|None|asan_memory_error|ef0140b08deefd53"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "5081a01067980619",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_status|None|asan_memory_error|5081a01067980619"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "46b29cddbe225ee9",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_status|None|asan_memory_error|46b29cddbe225ee9"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "5163402936251301",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_status|None|asan_memory_error|5163402936251301"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "8cee54104cd80e14",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_status|None|asan_memory_error|8cee54104cd80e14"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_status__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_status__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_status__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_status__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_status__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_status__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_notify_with_data",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==2080==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000102984f40 bp 0x00016d486990 sp 0x00016d486900 T0)\n==2080==The signal is caused by a READ memory access.\n==2080==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000102984f40  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data/harness:arm64+0x10000cf40)\n    #1 0x00010297a750  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data/harness:arm64+0x100002750)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==2080==Register values:\n x[0] = 0x0000000102984f40   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x0000000102d47878  \n x[4] = 0x0000000102c04fc0   x[5] = 0x0000000000000010   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000102984f40   x[9] = 0x0000000102984f48  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x00000000205a8f0e  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x000000019836da90  x[17] = 0x000000010378d008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016d486cd0  x[22] = 0x000000016d486d80  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016d486e38  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001030ac000     fp = 0x000000016d486990     lr = 0x000000010297b020     sp = 0x000000016d486900  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data/harness:arm64+0x10000cf40) \n==2080==ABORTING\n",
+      "wall_seconds": 0.281,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "a53d499b99b8b5bb",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify_with_data|None|asan_memory_error|a53d499b99b8b5bb"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "774e337f009f494b",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify_with_data|None|asan_memory_error|774e337f009f494b"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "672590d60f94ce6e",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify_with_data|None|asan_memory_error|672590d60f94ce6e"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "c78fbc8901dd56db",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify_with_data|None|asan_memory_error|c78fbc8901dd56db"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "60f14c9a9251a962",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify_with_data|None|asan_memory_error|60f14c9a9251a962"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "99159b39f6d5927f",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_notify_with_data|None|asan_memory_error|99159b39f6d5927f"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "default_calc_sets",
+      "slice": "slices/virtio_04_e40b6abe0b/default_calc_sets.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.319,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/default_calc_sets.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_get",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.556,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_get.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_set",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_set.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.433,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_set.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_finalize_features",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_finalize_features.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.313,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_finalize_features.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_config_cb",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_config_cb.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.373,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_config_cb.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_del_vqs",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_del_vqs.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.331,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_del_vqs.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_generation",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_generation.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==2258==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000100e14ee0 bp 0x00016eff6950 sp 0x00016eff6880 T0)\n==2258==The signal is caused by a READ memory access.\n==2258==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000100e14ee0  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_generation/harness:arm64+0x10000cee0)\n    #1 0x000100e0a864  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_generation/harness:arm64+0x100002864)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==2258==Register values:\n x[0] = 0x0000000100e14ee0   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x0000000101317798  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000100e14ee0   x[9] = 0x0000000100e14ee8  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000101e4d008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016eff6ce0  x[22] = 0x000000016eff6d90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016eff6e48  x[27] = 0x000000020064ebe0  \nx[28] = 0x000000010176c000     fp = 0x000000016eff6950     lr = 0x0000000100e0b010     sp = 0x000000016eff6880  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_generation/harness:arm64+0x10000cee0) \n==2258==ABORTING\n",
+      "wall_seconds": 0.288,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_generation.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "89e4aae9d9f3c8c8",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_generation|None|asan_memory_error|89e4aae9d9f3c8c8"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "3ec6a2be7e15eae2",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_generation|None|asan_memory_error|3ec6a2be7e15eae2"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "4357e9e61fceda7f",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_generation|None|asan_memory_error|4357e9e61fceda7f"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "8a6623571f35a29f",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_generation|None|asan_memory_error|8a6623571f35a29f"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "915b16a61937d7ed",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_generation|None|asan_memory_error|915b16a61937d7ed"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "908308ca54e326ec",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_generation|None|asan_memory_error|908308ca54e326ec"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_generation__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_generation__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_generation__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_generation__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_generation__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_generation__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_release_dev",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_release_dev.c",
+      "compile_ok": false,
+      "harness_compile_ok": false,
+      "inputs_target": 100000,
+      "inputs_executed": 0,
+      "sequences_target": 100000,
+      "sequences_executed": 0,
+      "steps_per_sequence": 4,
+      "status": "blocked",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_release_dev.c:5:9: error: no member named 'dev' in 'virtio_device'",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.0,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_get_features",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get_features.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 1,
+      "sequences_target": 100000,
+      "sequences_executed": 1,
+      "steps_per_sequence": 4,
+      "status": "fail_sanitizer",
+      "diagnostic": "sanitizer_or_crash_exit",
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==2259==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001008f8ea0 bp 0x00016f512950 sp 0x00016f5128c0 T0)\n==2259==The signal is caused by a READ memory access.\n==2259==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001008f8ea0  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_features/harness:arm64+0x10000cea0)\n    #1 0x0001008ee864  (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_features/harness:arm64+0x100002864)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==2259==Register values:\n x[0] = 0x00000001008f8ea0   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x0000000100dfb758  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001008f8ea0   x[9] = 0x00000001008f8ea8  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x00000001016ad008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016f512ce0  x[22] = 0x000000016f512d90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016f512e48  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000100fcc000     fp = 0x000000016f512950     lr = 0x00000001008eef4c     sp = 0x000000016f5128c0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/virtio_04_e40b6abe0b/virtio_vdpa_get_features/harness:arm64+0x10000cea0) \n==2259==ABORTING\n",
+      "wall_seconds": 0.274,
+      "reproduced_fail_iter": 0,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_get_features.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "cc25b40030c9fabc",
+          "seed": 0,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_features|None|asan_memory_error|cc25b40030c9fabc"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "2c22fec300c74598",
+          "seed": 11111,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_features|None|asan_memory_error|2c22fec300c74598"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "41bf68c7ab671599",
+          "seed": 22222,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_features|None|asan_memory_error|41bf68c7ab671599"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "bcd50789c9b41032",
+          "seed": 33333,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_features|None|asan_memory_error|bcd50789c9b41032"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "8f4de7dddb6fd329",
+          "seed": 44444,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_features|None|asan_memory_error|8f4de7dddb6fd329"
+        },
+        {
+          "source_line": null,
+          "sanitizer_kind": "asan_memory_error",
+          "branch_path_hash": "dc0d1e3ffa354a5b",
+          "seed": 55555,
+          "bucket_key": "virtio_04_e40b6abe0b|virtio_vdpa_get_features|None|asan_memory_error|dc0d1e3ffa354a5b"
+        }
+      ],
+      "witness_files": [
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_features__bucket0.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_features__bucket1.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_features__bucket2.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_features__bucket3.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_features__bucket4.json",
+        "witnesses/virtio_04_e40b6abe0b/virtio_vdpa_get_features__bucket5.json"
+      ],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_bus_name",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_bus_name.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.326,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_bus_name.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "vd_get_vdpa",
+      "slice": "slices/virtio_04_e40b6abe0b/vd_get_vdpa.c",
+      "compile_ok": false,
+      "harness_compile_ok": false,
+      "inputs_target": 100000,
+      "inputs_executed": 0,
+      "sequences_target": 100000,
+      "sequences_executed": 0,
+      "steps_per_sequence": 4,
+      "status": "blocked",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/vd_get_vdpa.c:4:38: error: member reference type 'unsigned long' is not a pointer",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.0,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_reset",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_reset.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.32,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_reset.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "to_virtio_vdpa_device",
+      "slice": "slices/virtio_04_e40b6abe0b/to_virtio_vdpa_device.c",
+      "compile_ok": false,
+      "harness_compile_ok": false,
+      "inputs_target": 100000,
+      "inputs_executed": 0,
+      "sequences_target": 100000,
+      "sequences_executed": 0,
+      "steps_per_sequence": 4,
+      "status": "blocked",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/to_virtio_vdpa_device.c:5:9: error: no member named 'vdev' in 'virtio_vdpa_device'",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.0,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    },
+    {
+      "function": "virtio_vdpa_remove",
+      "slice": "slices/virtio_04_e40b6abe0b/virtio_vdpa_remove.c",
+      "compile_ok": true,
+      "harness_compile_ok": true,
+      "inputs_target": 100000,
+      "inputs_executed": 100000,
+      "sequences_target": 100000,
+      "sequences_executed": 100000,
+      "steps_per_sequence": 4,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 0.328,
+      "reproduced_fail_iter": null,
+      "fault_model": [
+        "torn_mmio_read",
+        "stuck_poll_bit",
+        "inverted_phase_cycle",
+        "hostile_device_dma",
+        "store_buffer_reorder",
+        "spurious_irq",
+        "alloc_fail_step"
+      ],
+      "invariant_checks": [
+        "asan_ubsan",
+        "dma_double_unmap",
+        "leaked_dma_on_error",
+        "init_state_restore",
+        "boundary_biased_indices",
+        "oracle_return_writes"
+      ],
+      "anti_frame_file": "antiframes/virtio_04_e40b6abe0b/virtio_vdpa_remove.json",
+      "lazy_init_depth": 3,
+      "angelic_stubs": "demand_driven_on_read_and_alloc",
+      "crash_buckets": [],
+      "witness_files": [],
+      "discarded_precondition_traps": 0
+    }
+  ],
+  "wall_seconds": 7.108
+}

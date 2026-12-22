@@ -1,0 +1,78 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_dev_get_hw_stats",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "airoha_gdm_dev": [
+      "eth",
+      "id",
+      "nbq",
+      "port",
+      "rx_broadcast",
+      "rx_crc_error",
+      "rx_drops",
+      "rx_errors",
+      "rx_fragment",
+      "rx_jabber",
+      "rx_len",
+      "rx_multicast",
+      "rx_ok_bytes",
+      "rx_ok_pkts",
+      "rx_over_errors",
+      "stats",
+      "syncp",
+      "tx_broadcast",
+      "tx_drops",
+      "tx_len",
+      "tx_multicast",
+      "tx_ok_bytes",
+      "tx_ok_pkts"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "tx_ok_pkts",
+      "tx_ok_bytes",
+      "tx_drops",
+      "tx_broadcast",
+      "tx_multicast",
+      "tx_len",
+      "rx_ok_pkts",
+      "rx_ok_bytes",
+      "rx_drops",
+      "rx_broadcast",
+      "rx_multicast",
+      "rx_errors",
+      "rx_crc_error",
+      "rx_over_errors",
+      "rx_fragment",
+      "rx_jabber",
+      "rx_len",
+      "syncp"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "eth",
+    "id",
+    "nbq",
+    "port",
+    "stats"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

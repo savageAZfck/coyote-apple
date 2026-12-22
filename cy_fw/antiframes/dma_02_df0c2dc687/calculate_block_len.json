@@ -1,0 +1,63 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "calculate_block_len",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "axi_dma_chan.chip",
+    "axi_dma_chan.dw",
+    "axi_dma_chan.hdata",
+    "cyfw_any.self",
+    "cyfw_any.dw",
+    "cyfw_any.hdata"
+  ],
+  "valid_struct_shapes": {
+    "axi_dma_chan": [
+      "block_size",
+      "chip",
+      "config",
+      "dw",
+      "hdata",
+      "id",
+      "m_data_width",
+      "src_addr_width"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "dw",
+      "hdata",
+      "block_size",
+      "m_data_width"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "src_addr_width"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "block_size",
+    "chip",
+    "config",
+    "dw",
+    "hdata",
+    "id",
+    "m_data_width"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

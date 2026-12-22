@@ -1,0 +1,90 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "mmc_host_03_4f28846aaf",
+  "function": "mmc_davinci_prepare_data",
+  "bucket_key": "mmc_host_03_4f28846aaf|mmc_davinci_prepare_data|27|undefined_behavior|a0ed7ec468863148",
+  "source_line": 27,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "a0ed7ec468863148",
+  "reproduced_seed": 44481,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "mmc_host_03_4f28846aaf",
+    "function": "mmc_davinci_prepare_data",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "mmc_davinci_host": [
+        "base",
+        "blksz",
+        "blocks",
+        "bytes_left",
+        "data",
+        "data_dir",
+        "flags",
+        "mmc",
+        "ns_in_one_cycle",
+        "sg",
+        "sg_len",
+        "sg_miter",
+        "timeout_clks",
+        "timeout_ns",
+        "use_dma",
+        "version"
+      ],
+      "mmc_request": [
+        "base",
+        "blksz",
+        "blocks",
+        "bytes_left",
+        "data",
+        "data_dir",
+        "flags",
+        "mmc",
+        "ns_in_one_cycle",
+        "sg",
+        "sg_len",
+        "sg_miter",
+        "timeout_clks",
+        "timeout_ns",
+        "use_dma",
+        "version"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "base",
+      "blksz",
+      "blocks",
+      "bytes_left",
+      "data",
+      "data_dir",
+      "flags",
+      "mmc",
+      "ns_in_one_cycle",
+      "sg",
+      "sg_len",
+      "sg_miter",
+      "timeout_clks",
+      "timeout_ns",
+      "use_dma",
+      "version"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 27,
+    "source_excerpt": "(data->timeout_ns / host->ns_in_one_cycle);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

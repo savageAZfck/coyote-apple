@@ -1,0 +1,58 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_cache_ring_rss",
+  "bucket_key": "net_ethernet_01_6ab752e0b5|wx_cache_ring_rss|10|bad_pointer_or_null|81a014b2c00506ab",
+  "source_line": 10,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "81a014b2c00506ab",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_01_6ab752e0b5",
+    "function": "wx_cache_ring_rss",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "wx": [
+        "num_rx_queues",
+        "num_tx_queues",
+        "reg_idx",
+        "rx_ring",
+        "tx_ring"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "reg_idx"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "num_rx_queues",
+      "num_tx_queues",
+      "reg_idx",
+      "rx_ring",
+      "tx_ring"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 10,
+    "source_excerpt": "wx->rx_ring[i]->reg_idx = i;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

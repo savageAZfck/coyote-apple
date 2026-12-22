@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_MMC_MMC_H
+#define CYFW_STUB_LINUX_MMC_MMC_H
+#endif

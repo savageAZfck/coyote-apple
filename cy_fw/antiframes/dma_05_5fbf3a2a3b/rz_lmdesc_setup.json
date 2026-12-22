@@ -1,0 +1,55 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "function": "rz_lmdesc_setup",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "rz_dmac_chan": [
+      "base",
+      "base_dma",
+      "head",
+      "header",
+      "lmdesc",
+      "nxla",
+      "tail"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "base",
+      "head",
+      "tail",
+      "base_dma"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "rz_lmdesc": [
+      "base",
+      "base_dma",
+      "head",
+      "header",
+      "lmdesc",
+      "nxla",
+      "tail"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "header",
+    "lmdesc",
+    "nxla"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

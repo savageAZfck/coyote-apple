@@ -1,0 +1,21 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_03_4f28846aaf",
+  "function": "calculate_freq_for_card",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "mmc_davinci_host": [
+      "mmc_input_clk",
+      "ns_in_one_cycle"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "mmc_input_clk",
+    "ns_in_one_cycle"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

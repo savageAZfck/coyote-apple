@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LIB_CLOCK_H
+#define CYFW_STUB_LIB_CLOCK_H
+#endif

@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 6,
+  "proofs_attempted": 6,
+  "proofs_emitted": 3,
+  "proofs_over_budget": 3,
+  "proof_wall_seconds": 16.914,
+  "max_proof_wall_seconds": 8.592,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "net_ethernet_03_de74d8fd10", "function": "macsec_rx_sa_active_update", "wall_seconds": 14.027}, {"case_id": "net_ethernet_03_de74d8fd10", "function": "macsec_set_replay_protection", "wall_seconds": 14.025}, {"case_id": "net_ethernet_03_de74d8fd10", "function": "mlx5e_macsec_cleanup", "wall_seconds": 14.030}],
+  "proofs": [{"case_id": "net_ethernet_03_de74d8fd10", "function": "mlx5e_macsec_aso_cleanup", "proof": "proofs/net_ethernet_03_de74d8fd10__mlx5e_macsec_aso_cleanup.proof.json", "wall_seconds": 8.592, "verify_proof_pass": true}, {"case_id": "net_ethernet_03_de74d8fd10", "function": "mlx5e_macsec_cleanup_sa", "proof": "proofs/net_ethernet_03_de74d8fd10__mlx5e_macsec_cleanup_sa.proof.json", "wall_seconds": 1.690, "verify_proof_pass": true}, {"case_id": "net_ethernet_03_de74d8fd10", "function": "mlx5e_macsec_tx_build_eseg", "proof": "proofs/net_ethernet_03_de74d8fd10__mlx5e_macsec_tx_build_eseg.proof.json", "wall_seconds": 6.632, "verify_proof_pass": true}]
+}

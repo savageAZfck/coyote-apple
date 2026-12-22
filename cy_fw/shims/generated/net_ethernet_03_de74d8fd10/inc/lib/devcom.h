@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LIB_DEVCOM_H
+#define CYFW_STUB_LIB_DEVCOM_H
+#endif

@@ -319,6 +319,8 @@ fn val_kind(v: &Val) -> &'static str {
         Val::Ane(_) => "ane program",
         Val::Tok { .. } => "token",
         Val::Peer(_) => "peer",
+        Val::Qubit(_) => "Qubit",
+        Val::QReg(_, _) => "QReg",
     }
 }
 

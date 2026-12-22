@@ -1,0 +1,87 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_free_irq",
+  "bucket_key": "net_ethernet_01_6ab752e0b5|wx_free_irq|18|bad_pointer_or_null|70b005722db42353",
+  "source_line": 18,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "70b005722db42353",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_01_6ab752e0b5",
+    "function": "wx_free_irq",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "wx.msix_entry",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "wx": [
+        "irq",
+        "misc_irq_domain",
+        "msix_enabled",
+        "msix_entry",
+        "msix_q_entries",
+        "num_q_vectors",
+        "pdev",
+        "q_vector",
+        "ring",
+        "rx",
+        "tx",
+        "vector"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "vector"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "ring"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "irq",
+      "misc_irq_domain",
+      "msix_enabled",
+      "msix_entry",
+      "msix_q_entries",
+      "num_q_vectors",
+      "pdev",
+      "q_vector",
+      "rx",
+      "tx",
+      "vector"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 18,
+    "source_excerpt": "if (!q_vector->rx.ring && !q_vector->tx.ring)"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

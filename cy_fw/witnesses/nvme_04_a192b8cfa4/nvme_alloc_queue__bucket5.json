@@ -1,0 +1,97 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_alloc_queue",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_alloc_queue|4|out_of_bounds|fff0529baa0e5f2e",
+  "source_line": 4,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "fff0529baa0e5f2e",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_04_a192b8cfa4",
+    "function": "nvme_alloc_queue",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "nvme_dev": [
+        "cq_dma_addr",
+        "cq_head",
+        "cq_phase",
+        "cq_poll_lock",
+        "cqes",
+        "ctrl",
+        "db_stride",
+        "dbs",
+        "dev",
+        "io_sqes",
+        "q_db",
+        "q_depth",
+        "qid",
+        "queue_count",
+        "queues",
+        "sq_lock",
+        "sqes"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "queue_count"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [
+      {
+        "owner": "nvme_dev",
+        "field": "q_depth",
+        "value": 16,
+        "power_of_two": true
+      }
+    ],
+    "dereferenced_member_tokens": [
+      "cq_dma_addr",
+      "cq_head",
+      "cq_phase",
+      "cq_poll_lock",
+      "cqes",
+      "ctrl",
+      "db_stride",
+      "dbs",
+      "dev",
+      "io_sqes",
+      "q_db",
+      "q_depth",
+      "qid",
+      "queues",
+      "sq_lock",
+      "sqes"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 4,
+    "source_excerpt": "struct nvme_queue *nvmeq = &dev->queues[qid];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

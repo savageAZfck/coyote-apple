@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "spi_i2c_05_2e9a7f6832",
+  "target": "frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 1,
+  "synthesized_functions": 21,
+  "unresolved_member_diagnostics": 5,
+  "remaining_error_count": 60,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:79:15: error: expected ')'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:79:15: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:79:38: error: expected ')'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:79:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:508:19: error: subscript of pointer to incomplete type 'struct i2c_msg'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:509:10: error: incomplete definition of type 'struct i2c_msg'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:509:20: error: use of undeclared identifier 'I2C_M_RD'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:511:10: error: incomplete definition of type 'struct i2c_msg'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:511:20: error: use of undeclared identifier 'I2C_M_RECV_LEN'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:523:14: error: incomplete definition of type 'struct i2c_msg'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:529:10: error: incomplete definition of type 'struct i2c_msg'", "/Users/adamclark/cy-fw/frozen/spi_i2c_05_2e9a7f6832/i2c-mpc.c:530:11: error: incomplete definition of type 'struct i2c_msg'"],
+  "wall_seconds": 0.137
+}

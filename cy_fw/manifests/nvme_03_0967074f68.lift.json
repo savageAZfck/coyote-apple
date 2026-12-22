@@ -1,0 +1,3343 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "nvme_03_0967074f68",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/nvme_03_0967074f68.slice.json",
+  "slices_selected": 195,
+  "slices_compiled": 147,
+  "lifted_functions": [
+    "nvme_log_error",
+    "nvme_check_ctrl_fabric_info",
+    "nvme_log_err_passthru",
+    "nvme_enable_aen",
+    "nvme_start_ctrl",
+    "nvme_queue_scan",
+    "nvme_put_ns_head",
+    "nvme_remove_admin_tag_set",
+    "nvme_remove_io_tag_set",
+    "nvme_configure_opal",
+    "nvme_passthru_start",
+    "nvme_tryget_ns_head",
+    "nvme_sync_queues",
+    "nvme_try_sched_reset",
+    "nvme_reset_ctrl",
+    "nvme_delete_ctrl",
+    "nvme_unquiesce_admin_queue",
+    "nvme_unquiesce_io_queues",
+    "nvme_start_failfast_work",
+    "nvme_start_keep_alive",
+    "nvme_stop_keep_alive",
+    "nvme_cancel_tagset",
+    "nvme_stop_failfast_work",
+    "nvme_cancel_admin_tagset",
+    "nvme_uninit_ctrl",
+    "nvme_update_keep_alive",
+    "nvme_put_ns",
+    "nvme_cdev_rel",
+    "nvme_ns_release",
+    "nvme_mps_to_sectors",
+    "nvme_get_ns",
+    "nvme_release",
+    "nvme_open",
+    "nvme_put_subsystem",
+    "nvme_ns_chr_open",
+    "nvme_get_unique_id",
+    "nvme_ns_chr_release",
+    "nvme_handle_aer_persistent_error",
+    "nvme_report_zones"
+  ],
+  "lifted_details": [
+    {
+      "function": "nvme_log_error",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_log_error.cy",
+      "slice_sha256": "b43cf8127a9d6b9704a84515c11d8a10de32a0b524359ebb93cb08903193840b",
+      "preport_sha256": "ac9f67a44b94aac37d3e576363d3fde4003ddff19143003c3324c1b45b410520",
+      "cy_sha256": "1a89df612e7880e94380a16eded428c39b212766655eb8953cc1dffc9f4d97be",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 11,
+      "op_evidence": 11,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "req",
+        "req__disk",
+        "req__disk__disk_name",
+        "req__cmd__common",
+        "req__head",
+        "req__head__lba_shift",
+        "req__status",
+        "req__ctrl__device",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3",
+        "ext_ret_4",
+        "ext_ret_5",
+        "ext_ret_6",
+        "ext_ret_7",
+        "ext_ret_8",
+        "ext_ret_9"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_get_opcode_str return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "blk_rq_pos return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "nvme_sect_to_lba return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "blk_rq_bytes return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_4",
+          "detail": "nvme_get_error_status_str return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_5",
+          "detail": "NVME_SCT return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pr_err_ratelimited stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_6",
+          "detail": "dev_name return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_7",
+          "detail": "nvme_get_admin_opcode_str return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_8",
+          "detail": "nvme_get_error_status_str return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_9",
+          "detail": "NVME_SCT return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_log_error \u2194 nvme_log_error_inv"
+    },
+    {
+      "function": "nvme_check_ctrl_fabric_info",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_check_ctrl_fabric_info.cy",
+      "slice_sha256": "cf7717f04ed9c9cb440bf8b06a79c55767479f50a1f3edf3090bb94b9f626b4e",
+      "preport_sha256": "150abe79902a97e532aa54e34875fcff67e7c218d5334f861078d3804016e743",
+      "cy_sha256": "9dcf52e000ca569e50e933fdfafce38d90c087d080350a558210f2f6e5997e99",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 9,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__cntlid",
+        "id__cntlid",
+        "ctrl__device",
+        "ctrl",
+        "ctrl__kas",
+        "ctrl__ioccsz",
+        "ctrl__iorcsz",
+        "ctrl__maxcmd",
+        "ctrl__sqsize",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_warn"
+        },
+        {
+          "kind": "field_store",
+          "field": "ctrl__maxcmd",
+          "detail": "s.ctrl__maxcmd ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_discovery_ctrl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "nvme_is_io_ctrl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "nvme_is_io_ctrl return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_check_ctrl_fabric_info \u2194 nvme_check_ctrl_fabric_info_inv"
+    },
+    {
+      "function": "nvme_log_err_passthru",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_log_err_passthru.cy",
+      "slice_sha256": "b8d2a5fc109f2264b8f916261157c02eeec533a94d4183be205b604966b2bda7",
+      "preport_sha256": "6186b13ebbb0f6793cd39cc4c3798096ad6866a474f77814420279cfa419f60c",
+      "cy_sha256": "f7900c9a264452e719e3027d0c309ac40cab2baadb50ab58d4786cb146284aad",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 6,
+      "op_evidence": 6,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "req",
+        "req__disk__disk_name",
+        "req__ctrl__device",
+        "req__cmd__common",
+        "req__status",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3",
+        "ext_ret_4"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "dev_name return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "nvme_get_opcode_str return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "nvme_get_admin_opcode_str return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "nvme_get_error_status_str return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_4",
+          "detail": "NVME_SCT return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pr_err_ratelimited stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_log_err_passthru \u2194 nvme_log_err_passthru_inv"
+    },
+    {
+      "function": "nvme_enable_aen",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_enable_aen.cy",
+      "slice_sha256": "90c9136b565c1651653258754af174b19f0194e7c34cf881f6241751ed96c67d",
+      "preport_sha256": "434e3adb4b88e140cffceb25347efeda886ea6dc697c70ef751f6261040ae434",
+      "cy_sha256": "cb18e480aafece57cd71afc378ea1e19ed79d51ee3568af0c65bc177b427d47d",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__oaes",
+        "ctrl",
+        "ctrl__device",
+        "ctrl__async_event_work",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_warn"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_set_features return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "queue_work stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_enable_aen \u2194 nvme_enable_aen_inv"
+    },
+    {
+      "function": "nvme_start_ctrl",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_start_ctrl.cy",
+      "slice_sha256": "515add55126440917e639d4dcaa3f8f600d606bb2da1d9fb15d50489a5a20d63",
+      "preport_sha256": "263949f146df1575799f7a58fba9e8b52c3c445eb94da6c6acf2b480d5bd224b",
+      "cy_sha256": "b3a5046f169415b44becd68f9593d41433e9a3859bf2fd41b6c43a6838564c5f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__flags",
+        "ctrl__kato",
+        "ctrl__queue_count",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "ctrl__kato",
+          "detail": "s.ctrl__kato ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_enable_aen stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_bit return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "nvme_discovery_ctrl return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_start_ctrl \u2194 nvme_start_ctrl_inv"
+    },
+    {
+      "function": "nvme_queue_scan",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_queue_scan.cy",
+      "slice_sha256": "3c766843d1e77fc44178c72f67cb0c41860dba4014c6b6c0904582bc87d1e762",
+      "preport_sha256": "7544d50cf8bf7695913b95d29d14a7e85c106150fc2dac602911863e0b58ebae",
+      "cy_sha256": "af033bbfb2b079a4bfd541f8b61ec47d43687c57d5c4e3cb91b568250d3ce206",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__tagset",
+        "ctrl__scan_work",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_ctrl_state return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "queue_work stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_queue_scan \u2194 nvme_queue_scan_inv"
+    },
+    {
+      "function": "nvme_put_ns_head",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_put_ns_head.cy",
+      "slice_sha256": "9bcc6ecd8f8cfba66562f603500bf8b62b2cb299a4e8c25d83825b3c2fa7dd1d",
+      "preport_sha256": "0288f4b79556ea8728ea82132438be63432b4eb26dcd4e40000b6e1f35ec6eea",
+      "cy_sha256": "1c6ca31cdb6d0ba7d50f38e883c15a082765141989824e1a02f76409e25f7a41",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "head__ref"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kref_put stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_put_ns_head \u2194 nvme_put_ns_head_inv"
+    },
+    {
+      "function": "nvme_remove_admin_tag_set",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_remove_admin_tag_set.cy",
+      "slice_sha256": "db374c3bd567f841e0bf644498d8550f2de865b3fbbc8f3f3921a97e7a7b0c04",
+      "preport_sha256": "13f039b11e9095ade5b011fb87bf84870b997f068a0d0c7ef0c817b483921e80",
+      "cy_sha256": "7f7bf3f6195c08f13b213cbebd6a7d0f01c2c0dbe334dc3069222c58da80d493",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__admin_q",
+        "ctrl__fabrics_q",
+        "ctrl__admin_tagset"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_stop_keep_alive stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_remove_admin_tag_set \u2194 nvme_remove_admin_tag_set_inv"
+    },
+    {
+      "function": "nvme_remove_io_tag_set",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_remove_io_tag_set.cy",
+      "slice_sha256": "f4bdd80beb26764a66617d82a2e7fd68c8d46bf74cb8cbed6e2b741a3b3ee079",
+      "preport_sha256": "46099088bd9416995915dcc373049846ae2ceba8561da9475790ce580aa15a8a",
+      "cy_sha256": "3cc06df92ddc9cc0b25c979469af530b49049d92b93a5684f95862cad22b631a",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__ops__flags",
+        "ctrl__connect_q",
+        "ctrl__tagset"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "blk_mq_destroy_queue stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_remove_io_tag_set \u2194 nvme_remove_io_tag_set_inv"
+    },
+    {
+      "function": "nvme_configure_opal",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_configure_opal.cy",
+      "slice_sha256": "76e58b1fd0b1ebed59caf2025000cc39becc6b77bdca8d30b99efce4b05ced7d",
+      "preport_sha256": "19af82998b5f44ba553b1ee287e2b23562ae1fc0e8a422eb651abacd57933650",
+      "cy_sha256": "d1db065dd293bf92630c74d6a2ed1223e8d3e8ad5d87578c4819491dbc33ad03",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__oacs",
+        "ctrl__opal_dev",
+        "ctrl",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "ctrl__opal_dev",
+          "detail": "s.ctrl__opal_dev ="
+        },
+        {
+          "kind": "field_store",
+          "field": "ctrl__opal_dev",
+          "detail": "s.ctrl__opal_dev ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "init_opal_dev return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "opal_unlock_from_suspend stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_configure_opal \u2194 nvme_configure_opal_inv"
+    },
+    {
+      "function": "nvme_passthru_start",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_passthru_start.cy",
+      "slice_sha256": "b7a2a8bcc3adb88022f82fe7a62ca11866f1c89688b047e93b23f1e9883c03fe",
+      "preport_sha256": "96fc4dc22a72784d5231932aa978d0a2fe5532ee813e409fb5489028a73e9e10",
+      "cy_sha256": "1461b3475a38b9ae6166db45837cbb553f4dafcc8d85b438241becaa3eff3c6a",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ns",
+        "ctrl__scan_lock",
+        "ctrl__subsys__lock",
+        "ctrl__subsys",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_command_effects return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mutex_lock stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_passthru_start \u2194 nvme_passthru_start_inv"
+    },
+    {
+      "function": "nvme_tryget_ns_head",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_tryget_ns_head.cy",
+      "slice_sha256": "113d2ad516b89a7b97990cea4c9c332fcbaa224451d4bb9d2cdd797f33adce81",
+      "preport_sha256": "be3da7ea58038a89e04290376e778a72aaf581be64b1fb449839d25a7a7c77b8",
+      "cy_sha256": "4e8670bfaecffc4aa9b1a8ddd084bb13dbd74f337cccaa243e8ca48283b35e25",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "head__ref",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "kref_get_unless_zero return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_tryget_ns_head \u2194 nvme_tryget_ns_head_inv"
+    },
+    {
+      "function": "nvme_sync_queues",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_sync_queues.cy",
+      "slice_sha256": "8eaa77a7bedc80b4db1cbd2736b60628d5302a210691223a38ab048271a75b06",
+      "preport_sha256": "cd2463edce80cbea42dd350aea0b57bc60b7a8e1ebf04d7d0e1dcdaf87a53f41",
+      "cy_sha256": "396eb55eb80e2cc8edee7665e3cbd2288dfc5a42bcaac6ff55fbae9a6bcfdba9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__admin_q"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_sync_io_queues stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_sync_queues \u2194 nvme_sync_queues_inv"
+    },
+    {
+      "function": "nvme_try_sched_reset",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_try_sched_reset.cy",
+      "slice_sha256": "46b55305162d4461b04be7c6b38b9176fe39db9f717fed548cba5c70559d8a1f",
+      "preport_sha256": "7b191d6b7a9eed0e0786f5afd7dec13467a17466c1b40e1616d236fd02768a56",
+      "cy_sha256": "4304108106c620bba140726fffaf7193ed7399da0d8a58079547c99fbef42033",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__reset_work",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_ctrl_state return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "queue_work return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_try_sched_reset \u2194 nvme_try_sched_reset_inv"
+    },
+    {
+      "function": "nvme_reset_ctrl",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_reset_ctrl.cy",
+      "slice_sha256": "006683f77f323e6a57590d387a6649d9d11a954d33d67b5c7b594c11245f47b2",
+      "preport_sha256": "0facfab06d736256cd6e6c70fc463a67ca80af59e1b779b30120b1893ec12444",
+      "cy_sha256": "61e5fff7be223a31cc547867665e671bc6f80a72e9bcd44022e4b2887612340a",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__reset_work",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_change_ctrl_state return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "queue_work return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_reset_ctrl \u2194 nvme_reset_ctrl_inv"
+    },
+    {
+      "function": "nvme_delete_ctrl",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_delete_ctrl.cy",
+      "slice_sha256": "01a227dd2f782959e7edbfb2bbc6aef5c102541851a01b60a7b61c0f811d377e",
+      "preport_sha256": "ceea8197bbeb6014dfe29376a67d52db0047f20ab84313d84656b170b7296d7f",
+      "cy_sha256": "579426729d7be6711ffedd1c81df85fe0470e3bbde45dd84882c604a185aa38f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__delete_work",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_change_ctrl_state return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "queue_work return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_delete_ctrl \u2194 nvme_delete_ctrl_inv"
+    },
+    {
+      "function": "nvme_unquiesce_admin_queue",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_unquiesce_admin_queue.cy",
+      "slice_sha256": "436ab1408982dfd954e53f3f48ccc215d06ae41aff7b04d830ea1c5d6bbf8380",
+      "preport_sha256": "4f6120a0c7d3cfb2ff86e3a31cf6aa561f389dcdb7e7300e5afee56e2bac74e6",
+      "cy_sha256": "fb57330667ace53535387c98483a6f99d1e29f8449623b98c60450f4fec09f73",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__flags",
+        "ctrl__admin_q",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_and_clear_bit return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "blk_mq_unquiesce_queue stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_unquiesce_admin_queue \u2194 nvme_unquiesce_admin_queue_inv"
+    },
+    {
+      "function": "nvme_unquiesce_io_queues",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_unquiesce_io_queues.cy",
+      "slice_sha256": "6e61fba8b013f4214dae9982781d079dcc9412a86a735651cfaec25484d6d76e",
+      "preport_sha256": "e745cd50c59ec3667afee1d60da3d5efb3125180878f4bc5e00008af0e15028d",
+      "cy_sha256": "0f79c27f40cbb5122f3996438f6fbbfa7f54843150531b3085c65d8abb8e9332",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__tagset",
+        "ctrl__flags",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_and_clear_bit return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "blk_mq_unquiesce_tagset stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_unquiesce_io_queues \u2194 nvme_unquiesce_io_queues_inv"
+    },
+    {
+      "function": "nvme_start_failfast_work",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_start_failfast_work.cy",
+      "slice_sha256": "de32c2a15b96bb788db8ff2e09c7b7ad4354773fc1fe2c005eaf8376b2afb25f",
+      "preport_sha256": "30d0c80403762046f3d21c3f5ecd056634c45885d428150641585bc08f025229",
+      "cy_sha256": "54f705e62c51991b187410159048ef1f3ae91119dc4406b5a09a12ba19b47718",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__opts",
+        "ctrl__opts__fast_io_fail_tmo",
+        "ctrl__failfast_work"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "schedule_delayed_work stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_start_failfast_work \u2194 nvme_start_failfast_work_inv"
+    },
+    {
+      "function": "nvme_start_keep_alive",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_start_keep_alive.cy",
+      "slice_sha256": "4098069b9ba80a8ba5d59469d627b5829b1c9bbe5b303a0b390fe1fb41993349",
+      "preport_sha256": "ecde933f3225994a6b453545ed0a5a73ccf0a2124f42ed59c47cbc4c8824b2e1",
+      "cy_sha256": "9628f140659bda99d0dc991b846b0536ec931878524d17e8f3b5fae9fe78a897",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__kato",
+        "ctrl"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_queue_keep_alive_work stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_start_keep_alive \u2194 nvme_start_keep_alive_inv"
+    },
+    {
+      "function": "nvme_stop_keep_alive",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_stop_keep_alive.cy",
+      "slice_sha256": "f1655a3c2df35b1222349e6ef28365cd8431b219ad622a9a78c5b181c1642b2f",
+      "preport_sha256": "50af8abfec7eee23deca4f428e3d483ffd9adc976f6245282da5ec9091c6ea07",
+      "cy_sha256": "0cd9b687921cd7c980a94a05a7058964baa41bb3abea9fabda3f003a775a739b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__kato",
+        "ctrl__ka_work"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "cancel_delayed_work_sync stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_stop_keep_alive \u2194 nvme_stop_keep_alive_inv"
+    },
+    {
+      "function": "nvme_cancel_tagset",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_cancel_tagset.cy",
+      "slice_sha256": "1b9495f8305ee4c9768b30b229e299864e282f34629939c22a69c501e326e93a",
+      "preport_sha256": "a545c83e3e50ad192fca3031d65823930e2ddb448d004ea7127069c2943f304b",
+      "cy_sha256": "45a8b1a4d84b07732000e39b5e4e28ffffeca6c31dac75eed82fe7bb43dfad10",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__tagset",
+        "ctrl"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "blk_mq_tagset_busy_iter stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_cancel_tagset \u2194 nvme_cancel_tagset_inv"
+    },
+    {
+      "function": "nvme_stop_failfast_work",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_stop_failfast_work.cy",
+      "slice_sha256": "e6b7961837dd10b8eaea2fc6dcd4c2e4e1645ab4e4e984deebae04b4370cb374",
+      "preport_sha256": "463898f85a77c5003bc7e09ca4e4aaecbe4ebd3b2f98a23eeab469fe6674dfbd",
+      "cy_sha256": "ba8d4ca541b7d24113d84f3b5e4dbbd975ece8f195c00988ff43fbe6c4f934d4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__opts",
+        "ctrl__failfast_work",
+        "ctrl__flags"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "cancel_delayed_work_sync stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_stop_failfast_work \u2194 nvme_stop_failfast_work_inv"
+    },
+    {
+      "function": "nvme_cancel_admin_tagset",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_cancel_admin_tagset.cy",
+      "slice_sha256": "e01261b4f5a25f9fb4f6e6df4f66e816e682f6e1094b176b91572c5692e5cde6",
+      "preport_sha256": "e1d94537dbb42253dcda7a8a5da3a0c5fe52b45e6f9e9ce989203f1e1bebd52d",
+      "cy_sha256": "560969095b56ac6b247c15eac0feafce268d5b1d6a8aef9d8b48d2eb5916f97e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__admin_tagset",
+        "ctrl"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "blk_mq_tagset_busy_iter stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_cancel_admin_tagset \u2194 nvme_cancel_admin_tagset_inv"
+    },
+    {
+      "function": "nvme_uninit_ctrl",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_uninit_ctrl.cy",
+      "slice_sha256": "f7c3be25e4da03e3f8b86ba01e7dfee83a1321f15acd71f029a949a872e125ec",
+      "preport_sha256": "8953bacc69129d6157e8bfb88a395e0706d0727de1ef7799b4ef825543dc87e9",
+      "cy_sha256": "8c8647a572284b557c9831974f5e06edeee75881058374fb1e8289cb349e80ec",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl",
+        "ctrl__fault_inject",
+        "ctrl__device",
+        "ctrl__cdev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_stop_keep_alive stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_uninit_ctrl \u2194 nvme_uninit_ctrl_inv"
+    },
+    {
+      "function": "nvme_update_keep_alive",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_update_keep_alive.cy",
+      "slice_sha256": "cdeb2ebb39b0e6e0fd0c5c80da18edebeccd8038aa68524cc76a13246e8ee423",
+      "preport_sha256": "24eb8b89af61d87e0c2c410058e557b380007245af739f3bbae808ee674a97f3",
+      "cy_sha256": "251f9167f86bc0158e4aab6253ce1a612a0ba5b4cb8084ca3061b3f5bcc2c3f7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "cmd__common",
+        "ctrl__device",
+        "ctrl__kato",
+        "ctrl"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_info"
+        },
+        {
+          "kind": "field_store",
+          "field": "ctrl__kato",
+          "detail": "s.ctrl__kato ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_stop_keep_alive stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_update_keep_alive \u2194 nvme_update_keep_alive_inv"
+    },
+    {
+      "function": "nvme_put_ns",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_put_ns.cy",
+      "slice_sha256": "55e7e562e74d9e8dcecd5aea96abaf12e26265ee87f5642211601d7386ee708e",
+      "preport_sha256": "097c66f39cf8fd7db9bc5879592803aad7d8c12bfa293f76f6361704d5f6272e",
+      "cy_sha256": "3567bd2d61f33b210128d68c3c261a6df8ac8577176f9120511be73990176f9f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ns__kref"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kref_put stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_put_ns \u2194 nvme_put_ns_inv"
+    },
+    {
+      "function": "nvme_cdev_rel",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_cdev_rel.cy",
+      "slice_sha256": "b49a4b3267e9768e257cf4fb9131571808ac557a8d695b5054b28caee847763e",
+      "preport_sha256": "3b4440fc31143637f4c80124c374baf214f7e89d8e9b39543b8b41b78ff9e636",
+      "cy_sha256": "ef68f2effe71391d60f6a0ab433f4cc4dd18ddb4c4a7d027fb059d7bd350d249",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__devt",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "MINOR return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "ida_free stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_cdev_rel \u2194 nvme_cdev_rel_inv"
+    },
+    {
+      "function": "nvme_ns_release",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_ns_release.cy",
+      "slice_sha256": "50806becfca90b5748f1afd118a9cfbb1c8562002647cc96041b9cc6916aafd9",
+      "preport_sha256": "5f44718a6ccd285db389855558c133ab26cde2fe023b6458157015e3064bfca3",
+      "cy_sha256": "b510998dcec9d7b60f27611edc669fe1bd120d4a599224b481602457ca4cf06e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ns__ctrl__ops__module",
+        "ns"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "module_put stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_ns_release \u2194 nvme_ns_release_inv"
+    },
+    {
+      "function": "nvme_mps_to_sectors",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_mps_to_sectors.cy",
+      "slice_sha256": "bc66b8c7c84884ac0bfe7918a3ba30b8e9adfd4d807b99c50c6cf2f32ed61388",
+      "preport_sha256": "8de220b4b97df2cfe46c719b3866c5a73df7348234272a101fd136bf8b12fb3d",
+      "cy_sha256": "4d5c581498b6f49ccaf1b313aa6c49574bf88b17ca8758ba285e48f723706760",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__cap",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "NVME_CAP_MPSMIN return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "check_shl_overflow return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_mps_to_sectors \u2194 nvme_mps_to_sectors_inv"
+    },
+    {
+      "function": "nvme_get_ns",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_get_ns.cy",
+      "slice_sha256": "feb1d048b329844f880254c73f9f2c1e99e4cafa56101eb65a64de164be408d7",
+      "preport_sha256": "c971b72295aa917983a9400e8e5dac4f5f4f53c08529679456e5b301433b20bd",
+      "cy_sha256": "3c526ede730ed6b23b36462ab330b0db81e870fe5a564dbffb4ba91e13cea4cc",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ns__kref",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "kref_get_unless_zero return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_get_ns \u2194 nvme_get_ns_inv"
+    },
+    {
+      "function": "nvme_release",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_release.cy",
+      "slice_sha256": "a9e5bacc8d842d4e6f91d3bb003b82717dae1e6bfcb10e0a060dbb785b1099f6",
+      "preport_sha256": "273f41addb23df6a443eb899f5a4034dc7a573b96ccef397c0b826c0807ff3be",
+      "cy_sha256": "54e6b3e901a2cd9c446a240613daf9dc58a24a9562ff9e95a7c56a663857d4b4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "disk__private_data"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_ns_release stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_release \u2194 nvme_release_inv"
+    },
+    {
+      "function": "nvme_open",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_open.cy",
+      "slice_sha256": "2e0bbc16a9e7ba708ef4d69f279036eb123147390e4e384454cb79b20284157b",
+      "preport_sha256": "5133281e3bc7b0a3f06be4ba9e0064e2b9d7f0ce38008510c8358f55e4573456",
+      "cy_sha256": "91e62a6f879a2212ea4c3b1735c6121b13eaa33d288293e749f927f43a580a47",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "disk__private_data",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_ns_open return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_open \u2194 nvme_open_inv"
+    },
+    {
+      "function": "nvme_put_subsystem",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_put_subsystem.cy",
+      "slice_sha256": "7dbbec8cb51e1385330959c10c567deed49d9402be12c7161fe4192aa6731d6f",
+      "preport_sha256": "5ce6f981a70a7f9dd52ac5607c79d5c346247d4b2e749e33bea7043d30bea7da",
+      "cy_sha256": "38f08988944df8d0fbf241725d3ff43ad0c8dd82de1e3c701d4b901ecd016254",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "subsys__ref"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kref_put stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_put_subsystem \u2194 nvme_put_subsystem_inv"
+    },
+    {
+      "function": "nvme_ns_chr_open",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_ns_chr_open.cy",
+      "slice_sha256": "77ce852fab93355332984efadb276f3ace4a7988d7601a32f64b2a5870e96087",
+      "preport_sha256": "ca134276d45970803e0ca95167367727c00dd089ebb00a82a94a7bf68be16a8a",
+      "cy_sha256": "2a9856ff24f80b8d9e9ff56974be4bf61db3a94b5b84326b2fad76a01253aa03",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "inode__i_cdev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_ns_open return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_ns_chr_open \u2194 nvme_ns_chr_open_inv"
+    },
+    {
+      "function": "nvme_get_unique_id",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_get_unique_id.cy",
+      "slice_sha256": "e8e7cebc2f7d2fc6c8734fb9f0bda702f468ff209a03e7d4564607a277efc566",
+      "preport_sha256": "511c5449cf6e5a19f519ffc5126aec32678dc56a2519cda13f463230de4a466d",
+      "cy_sha256": "10abbc2696570e972ccfe4a700489897b7b4e07f6f624bde2571de0c968754f3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "disk__private_data",
+        "id",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_ns_get_unique_id return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_get_unique_id \u2194 nvme_get_unique_id_inv"
+    },
+    {
+      "function": "nvme_ns_chr_release",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_ns_chr_release.cy",
+      "slice_sha256": "e39c1a93584416914407271526e5d72e4f43bfe39a9682c52615f960b6590ee5",
+      "preport_sha256": "c687a047c560e1d0662b5ebc83422bd028b3a35f5c324d946a0433712e5b24aa",
+      "cy_sha256": "80b8c54084e2cb5002e3f405db65bea1d94d825c3d6d36a09490ee3db71c0ad2",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "inode__i_cdev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_ns_release stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_ns_chr_release \u2194 nvme_ns_chr_release_inv"
+    },
+    {
+      "function": "nvme_handle_aer_persistent_error",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_handle_aer_persistent_error.cy",
+      "slice_sha256": "56f3023ddfdda1569fca75c5ba6366f833c3bab0e663377d8c3a885e901129ac",
+      "preport_sha256": "4c3883c523ffff7644def22771045cdfb9b0367535ad3460fc0bb3fad8b6176d",
+      "cy_sha256": "c4ccfabdb121db2474da5eb9ae3416167af4df290c2316977c74251e545263a4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__device",
+        "ctrl"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_warn"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_reset_ctrl stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_handle_aer_persistent_error \u2194 nvme_handle_aer_persistent_error_inv"
+    },
+    {
+      "function": "nvme_report_zones",
+      "status": "lifted",
+      "cy_file": "src/nvme_03_0967074f68/nvme_report_zones.cy",
+      "slice_sha256": "c2ff857683c3324320b2560494386b2bbfbd051a2e018e5567f0153b4d8f2209",
+      "preport_sha256": "6ce52805cbf93f3acf42ae54091e0b6019e512d01272ccdd504b82e283d0726c",
+      "cy_sha256": "944ff0ba38b431833cd8f1ee625b32e82e41b9fa4365e675267c7084d6d2743b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "disk__private_data",
+        "args",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_ns_report_zones return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "nvme_report_zones \u2194 nvme_report_zones_inv"
+    }
+  ],
+  "lift_attempted": 147,
+  "revcheck_attempted": 39,
+  "revcheck_passed": 39,
+  "passing": 39,
+  "partial": 13,
+  "blocked": 143,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "nvme_update_ns_info_block",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_update_ns_info_block.c:10:10: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_update_ns_info_block.c",
+      "error_line": 10,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_alloc_ns_head",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_alloc_ns_head.c",
+      "error_line": 3925,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_alloc_ns",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_alloc_ns.c",
+      "error_line": 4149,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_init_identify",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_init_identify.c:32:35: error: member reference base type 'unsigned long' is not a structure or union",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_init_identify.c",
+      "error_line": 32,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_init_ns_head",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_ns_head.c",
+      "error_line": 4010,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_query_fdp_info",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_query_fdp_info.c:53:14: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_query_fdp_info.c",
+      "error_line": 53,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_update_ns_info",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_update_ns_info.c:45:7: error: assigning to 'struct queue_limits' from incompatible type 'unsigned long'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_update_ns_info.c",
+      "error_line": 45,
+      "error_token": "struct queue_limits",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_configure_metadata",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "assignment_without_semicolon field=log_seq at=1049",
+      "error_file": "slices/nvme_03_0967074f68/nvme_configure_metadata.c",
+      "error_line": 1950,
+      "error_token": "assignment_without_semicolon",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_query_fdp_granularity",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_query_fdp_granularity.c",
+      "error_line": 2225,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_update_disk_info",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_update_disk_info/nvme_update_disk_info.c:57:399: error: use of undeclared identifier 'lv_bs_v1_8'; did you mean 'lv_bs_v0_0'?",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_update_disk_info/nvme_update_disk_info.c",
+      "error_line": 57,
+      "error_token": "use of undeclared identifier 'lv_bs_v1_8'; did you mean 'lv_bs_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_core_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_core_init.c",
+      "error_line": 5406,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_setup_rw",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_setup_rw.c:18:32: error: member reference type 'u64' (aka 'unsigned long long') is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_setup_rw.c",
+      "error_line": 18,
+      "error_token": "u64",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_init_subsystem",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_subsystem.c",
+      "error_line": 3246,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_init_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_ctrl.c",
+      "error_line": 5116,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_alloc_admin_tag_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_alloc_admin_tag_set.c",
+      "error_line": 4880,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_identify_ns_descs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_identify_ns_descs.c",
+      "error_line": 1540,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_alloc_io_tag_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_alloc_io_tag_set.c",
+      "error_line": 4946,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_init_integrity",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_integrity.c",
+      "error_line": 1823,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "nvme_configure_apst",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_configure_apst.c",
+      "error_line": 2893,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_setup_discard",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/nvme_03_0967074f68/nvme_setup_discard_shim.h:280:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/nvme_03_0967074f68/nvme_setup_discard_shim.h",
+      "error_line": 280,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "nvme_set_queue_count",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_set_queue_count/nvme_set_queue_count.c:19:20: error: indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_set_queue_count/nvme_set_queue_count.c",
+      "error_line": 19,
+      "error_token": "indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_init_ctrl_finish",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_ctrl_finish.c",
+      "error_line": 3708,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_enable_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/nvme_03_0967074f68/nvme_enable_ctrl.c",
+      "error_line": 2716,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "_nvme_check_size",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/_nvme_check_size.c:4:2: error: array size is negative",
+      "error_file": "./slices/nvme_03_0967074f68/_nvme_check_size.c",
+      "error_line": 4,
+      "error_token": "array",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ns_remove",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_remove.c",
+      "error_line": 4265,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ns_info_from_identify",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_info_from_identify.c",
+      "error_line": 1618,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_process_ns_desc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_process_ns_desc.c",
+      "error_line": 1488,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "nvme_init_non_mdts_limits",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_non_mdts_limits.c",
+      "error_line": 3398,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "__nvme_submit_sync_cmd",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/__nvme_submit_sync_cmd.c:8:20: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/__nvme_submit_sync_cmd.c",
+      "error_line": 8,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_valid_atomic_write",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_valid_atomic_write.c",
+      "error_line": 969,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_subsys_check_duplicate_ids",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "bad_pointer_local_name",
+      "error_file": "slices/nvme_03_0967074f68/nvme_subsys_check_duplicate_ids.c",
+      "error_line": 3834,
+      "error_token": "bad_pointer_local_name",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_setup_write_zeroes",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.opcode",
+      "error_file": "slices/nvme_03_0967074f68/nvme_setup_write_zeroes.c",
+      "error_line": 936,
+      "error_token": "non_reversible_state_read_remaining:s.opcode",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_scan_ns_list",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_scan_ns_list.c:19:14: error: field designator 'opcode' does not refer to any field in type 'struct cyfw_v3'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_scan_ns_list.c",
+      "error_line": 19,
+      "error_token": "opcode",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_change_ctrl_state",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_change_ctrl_state.c",
+      "error_line": 562,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "nvme_get_fw_slot_info",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_get_fw_slot_info.c",
+      "error_line": 4721,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_passthru_end",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_passthru_end.c",
+      "error_line": 1258,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "nvme_setup_cmd",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/nvme_03_0967074f68/nvme_setup_cmd_shim.h:795:22: error: redefinition of 'blk_status_t' as different kind of symbol",
+      "error_file": "./shims/slices/nvme_03_0967074f68/nvme_setup_cmd_shim.h",
+      "error_line": 795,
+      "error_token": "blk_status_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_free_ns_head",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_free_ns_head.c:5:3: error: no member named 'ref' in 'nvme_ns_head'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_free_ns_head.c",
+      "error_line": 5,
+      "error_token": "ref",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_ns_info_from_id_cs_indep",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_ns_info_from_id_cs_indep.c:7:13: error: field designator 'opcode' does not refer to any field in type 'struct cyfw_v3'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_ns_info_from_id_cs_indep.c",
+      "error_line": 7,
+      "error_token": "opcode",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_update_ns_info_generic",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_update_ns_info_generic.c:9:6: error: assigning to 'struct queue_limits' from incompatible type 'unsigned long'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_update_ns_info_generic.c",
+      "error_line": 9,
+      "error_token": "struct queue_limits",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_scan_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_scan_work.c:5:3: error: no member named 'scan_work' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_scan_work.c",
+      "error_line": 5,
+      "error_token": "scan_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_decide_disposition",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_decide_disposition.c:4:28: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_decide_disposition.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_init_subnqn",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 26: `sizeof` is not in the deterministic subset",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_subnqn.c",
+      "error_line": 3111,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_configure_pi_elbas",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_configure_pi_elbas/nvme_configure_pi_elbas.c:25:31: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_configure_pi_elbas/nvme_configure_pi_elbas.c",
+      "error_line": 25,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__nvme_check_ready",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.fctype",
+      "error_file": "slices/nvme_03_0967074f68/__nvme_check_ready.c",
+      "error_line": 778,
+      "error_token": "non_reversible_state_read_remaining:s.fctype",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ns_get_unique_id",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 19: `sizeof` is not in the deterministic subset",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_get_unique_id.c",
+      "error_line": 2578,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_set_chunk_sectors",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_set_chunk_sectors/nvme_set_chunk_sectors.c:28:125: error: use of undeclared identifier 'lv_iob_v2_2'; did you mean 'lv_iob_v0_0'?",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_set_chunk_sectors/nvme_set_chunk_sectors.c",
+      "error_line": 28,
+      "error_token": "use of undeclared identifier 'lv_iob_v2_2'; did you mean 'lv_iob_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_execute_rq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_execute_rq.c:4:14: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_execute_rq.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_scan_ns",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_scan_ns.c",
+      "error_line": 4347,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ns_open",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_open.c",
+      "error_line": 1778,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_init_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_init_request/nvme_init_request.c:27:240: error: use of undeclared identifier 'lv_logging_enabled_v2_2'; did you mean 'lv_logging_enabled_v0_0'?",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_init_request/nvme_init_request.c",
+      "error_line": 27,
+      "error_token": "use of undeclared identifier 'lv_logging_enabled_v2_2'; did you mean 'lv_logging_enabled_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_free_ctrl",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_free_ctrl.c:5:3: error: no member named 'ctrl_device' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_free_ctrl.c",
+      "error_line": 5,
+      "error_token": "ctrl_device",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_get_effects_log",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_get_effects_log.c",
+      "error_line": 3359,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_validate_ns",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_validate_ns.c",
+      "error_line": 4325,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "nvme_find_get_ns",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_find_get_ns.c:9:39: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_find_get_ns.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_complete_async_event",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_complete_async_event.c:5:30: error: incomplete definition of type 'volatile union nvme_result'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_complete_async_event.c",
+      "error_line": 5,
+      "error_token": "volatile union nvme_result",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "nvme_handle_aen_notice",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_handle_aen_notice/nvme_handle_aen_notice.c:26:467: error: expected expression",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_handle_aen_notice/nvme_handle_aen_notice.c",
+      "error_line": 26,
+      "error_token": "expected expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "string_matches",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/nvme_03_0967074f68/string_matches.c",
+      "error_line": 3083,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "nvme_wait_ready",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/nvme_03_0967074f68/nvme_wait_ready.c",
+      "error_line": 2663,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "nvme_get_log_lsi",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_get_log_lsi.c",
+      "error_line": 3332,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_class_uevent",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_class_uevent.c:5:3: error: no member named 'ctrl_device' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_class_uevent.c",
+      "error_line": 5,
+      "error_token": "ctrl_device",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_configure_atomic_write",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_configure_atomic_write/nvme_configure_atomic_write.c:26:559: error: use of undeclared identifier 'lv_atomic_bs_v2_4'; did you mean 'lv_atomic_bs_v0_0'?",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_configure_atomic_write/nvme_configure_atomic_write.c",
+      "error_line": 26,
+      "error_token": "use of undeclared identifier 'lv_atomic_bs_v2_4'; did you mean 'lv_atomic_bs_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_keep_alive_end_io",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_keep_alive_end_io/nvme_keep_alive_end_io.c:24:24: error: use of undeclared identifier 'jiffies'",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_keep_alive_end_io/nvme_keep_alive_end_io.c",
+      "error_line": 24,
+      "error_token": "use of undeclared identifier 'jiffies'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_init_effects",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_init_effects \u2014 line 18: reversible updates may only target the state argument \u2014 `Set` on a local is not invertible",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_effects.c",
+      "error_line": 3496,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_start_freeze",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_start_freeze.c:10:39: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_start_freeze.c",
+      "error_line": 10,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_configure_host_options",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_configure_host_options/nvme_configure_host_options.c:22:87: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_configure_host_options/nvme_configure_host_options.c",
+      "error_line": 22,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_retry_req",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_retry_req.c:8:24: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_retry_req.c",
+      "error_line": 8,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_wait_freeze_timeout",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_wait_freeze_timeout.c:10:39: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_wait_freeze_timeout.c",
+      "error_line": 10,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_find_ns_head",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "bad_pointer_local_name",
+      "error_file": "slices/nvme_03_0967074f68/nvme_find_ns_head.c",
+      "error_line": 3812,
+      "error_token": "bad_pointer_local_name",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_keep_alive_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_keep_alive_work.c:4:27: error: no member named 'ka_work' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_keep_alive_work.c",
+      "error_line": 4,
+      "error_token": "ka_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_unfreeze",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_unfreeze.c:9:39: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_unfreeze.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_command_effects",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_command_effects/nvme_command_effects.c:20:97: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_command_effects/nvme_command_effects.c",
+      "error_line": 20,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_sync_io_queues",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_sync_io_queues.c:9:39: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_sync_io_queues.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_wait_freeze",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_wait_freeze.c:9:39: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_wait_freeze.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "__nvme_end_req",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/__nvme_end_req.c:4:30: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/__nvme_end_req.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_apst_get_transition_time",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_apst_get_transition_time.c",
+      "error_line": 2847,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_init_known_nvm_effects",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_known_nvm_effects.c",
+      "error_line": 3464,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_dev_open",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_dev_open.c:5:3: error: no member named 'cdev' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_dev_open.c",
+      "error_line": 5,
+      "error_token": "cdev",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_identify_ns_nvm",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_identify_ns_nvm.c:6:13: error: field designator 'opcode' does not refer to any field in type 'struct cyfw_v3'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_identify_ns_nvm.c",
+      "error_line": 6,
+      "error_token": "opcode",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_set_ref_tag",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_set_ref_tag/nvme_set_ref_tag.c:22:247: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_set_ref_tag/nvme_set_ref_tag.c",
+      "error_line": 22,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_fw_act_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_fw_act_work.c:4:27: error: no member named 'fw_act_work' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_fw_act_work.c",
+      "error_line": 4,
+      "error_token": "fw_act_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_error_status",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_error_status.c",
+      "error_line": 281,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_remove_namespaces",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_remove_namespaces.c",
+      "error_line": 4593,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_getgeo",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_getgeo \u2014 line 17: reversible RHS does not support `>>` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/nvme_03_0967074f68/nvme_getgeo.c",
+      "error_line": 1814,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_identify_ns",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_identify_ns.c",
+      "error_line": 1594,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_disable_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/nvme_03_0967074f68/nvme_disable_ctrl.c",
+      "error_line": 2690,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_add_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_add_ctrl/nvme_add_ctrl.c:23:144: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_add_ctrl/nvme_add_ctrl.c",
+      "error_line": 23,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ctrl_pp_status",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ctrl_pp_status.c",
+      "error_line": 4707,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ns_add_to_ctrl_list",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_add_to_ctrl_list.c",
+      "error_line": 4136,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_add_ns_cdev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_add_ns_cdev/nvme_add_ns_cdev.c:20:32: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_add_ns_cdev/nvme_add_ns_cdev.c",
+      "error_line": 20,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_identify_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_identify_ctrl.c",
+      "error_line": 1466,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_fail_nonready_command",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_fail_nonready_command/nvme_fail_nonready_command.c:27:22: error: variable has incomplete type 'enum nvme_ctrl_state'",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_fail_nonready_command/nvme_fail_nonready_command.c",
+      "error_line": 27,
+      "error_token": "variable has incomplete type 'enum nvme_ctrl_state'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_sec_submit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_sec_submit.c",
+      "error_line": 2605,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_clear_changed_ns_log",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_clear_changed_ns_log/nvme_clear_changed_ns_log.c:17:96: error: call to undeclared library function 'log' with type 'double (double)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_clear_changed_ns_log/nvme_clear_changed_ns_log.c",
+      "error_line": 17,
+      "error_token": "call to undeclared library function 'log' with type 'double (double)'; ISO C99 and later do not support implicit functio",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_end_req",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_end_req.c:4:14: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_end_req.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "quirk_matches",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: quirk_matches \u2014 line 20: reversible RHS does not support `&&` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/nvme_03_0967074f68/quirk_matches.c",
+      "error_line": 3103,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_init_effects_log",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_init_effects_log.c",
+      "error_line": 3445,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_set_ctrl_limits",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_3",
+      "error_file": "slices/nvme_03_0967074f68/nvme_set_ctrl_limits.c",
+      "error_line": 2052,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_remove_invalid_namespaces",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/nvme_03_0967074f68/nvme_remove_invalid_namespaces.c",
+      "error_line": 4422,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_cleanup_cmd",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/nvme_03_0967074f68/nvme_cleanup_cmd_shim.h:274:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/nvme_03_0967074f68/nvme_cleanup_cmd_shim.h",
+      "error_line": 274,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "nvme_features",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_features.c:5:2: error: use of 'nvme_result' with tag type that does not match previous declaration",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_features.c",
+      "error_line": 5,
+      "error_token": "nvme_result",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_global_check_duplicate_ids",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "bad_pointer_local_name",
+      "error_file": "slices/nvme_03_0967074f68/nvme_global_check_duplicate_ids.c",
+      "error_line": 3984,
+      "error_token": "bad_pointer_local_name",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_validate_cntlid",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_validate_cntlid.c",
+      "error_line": 3215,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_free_ns",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_free_ns.c:4:23: error: no member named 'kref' in 'nvme_ns'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_free_ns.c",
+      "error_line": 4,
+      "error_token": "kref",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_mark_namespaces_dead",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_mark_namespaces_dead.c:9:39: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_mark_namespaces_dead.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_configure_timestamp",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_configure_timestamp \u2014 line 19: every reversible local needs an initializer",
+      "error_file": "slices/nvme_03_0967074f68/nvme_configure_timestamp.c",
+      "error_line": 2795,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_cdev_add",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_cdev_add/nvme_cdev_add.c:24:287: error: use of undeclared identifier 'nvme_ns_chr_class'",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_cdev_add/nvme_cdev_add.c",
+      "error_line": 24,
+      "error_token": "use of undeclared identifier 'nvme_ns_chr_class'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__nvme_complete_rq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/__nvme_complete_rq.c:4:42: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/__nvme_complete_rq.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_quiesce_admin_queue",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_quiesce_admin_queue \u2014 line 17: expression statements are not reversible",
+      "error_file": "slices/nvme_03_0967074f68/nvme_quiesce_admin_queue.c",
+      "error_line": 5327,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_ns_ids_equal",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_ns_ids_equal \u2014 line 23: reversible RHS does not support `&&` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_ids_equal.c",
+      "error_line": 1890,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_scan_ns_async",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "assignment_without_semicolon field=log_seq at=84",
+      "error_file": "slices/nvme_03_0967074f68/nvme_scan_ns_async.c",
+      "error_line": 4410,
+      "error_token": "assignment_without_semicolon",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_end_req_zoned",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/nvme_03_0967074f68/nvme_end_req_zoned.c",
+      "error_line": 424,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_id_cns_ok",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_id_cns_ok \u2014 line 18: reversible RHS does not support `<=` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/nvme_03_0967074f68/nvme_id_cns_ok.c",
+      "error_line": 1440,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_reset_ctrl_sync",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_reset_ctrl_sync \u2014 line 18: every reversible local needs an initializer",
+      "error_file": "slices/nvme_03_0967074f68/nvme_reset_ctrl_sync.c",
+      "error_line": 225,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_quiesce_io_queues",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_quiesce_io_queues \u2014 line 16: expression statements are not reversible",
+      "error_file": "slices/nvme_03_0967074f68/nvme_quiesce_io_queues.c",
+      "error_line": 5307,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_release_subsystem",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_release_subsystem.c:5:3: error: no member named 'dev' in 'nvme_subsystem'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_release_subsystem.c",
+      "error_line": 5,
+      "error_token": "dev",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_aen_uevent",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_aen_uevent.c",
+      "error_line": 4675,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_queue_keep_alive_work",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_queue_keep_alive_work/nvme_queue_keep_alive_work.c:17:23: error: use of undeclared identifier 'jiffies'",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_queue_keep_alive_work/nvme_queue_keep_alive_work.c",
+      "error_line": 17,
+      "error_token": "use of undeclared identifier 'jiffies'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_set_latency_tolerance",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_set_latency_tolerance/nvme_set_latency_tolerance.c:19:295: error: use of undeclared identifier 'lv_latency_v3_3'; did you mean 'lv_latency_v0_0'?",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_set_latency_tolerance/nvme_set_latency_tolerance.c",
+      "error_line": 19,
+      "error_token": "use of undeclared identifier 'lv_latency_v3_3'; did you mean 'lv_latency_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_core_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_core_exit.c",
+      "error_line": 5472,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_aer_subtype",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_aer_subtype.c",
+      "error_line": 4791,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_get_log",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_get_log.c",
+      "error_line": 3352,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_setup_flush",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_setup_flush/nvme_setup_flush.c:15:64: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_setup_flush/nvme_setup_flush.c",
+      "error_line": 15,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_cancel_request",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_cancel_request.c:11:17: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_cancel_request.c",
+      "error_line": 11,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_async_event_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_async_event_work.c:5:3: error: no member named 'async_event_work' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_async_event_work.c",
+      "error_line": 5,
+      "error_token": "async_event_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_clear_nvme_request",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_clear_nvme_request.c:4:17: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_clear_nvme_request.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_host_path_error",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_host_path_error.c:4:17: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_host_path_error.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_submit_sync_cmd",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_submit_sync_cmd.c",
+      "error_line": 1201,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_free_cels",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_free_cels.c:7:34: error: expected ';' after expression",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_free_cels.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "nvme_stop_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/nvme_03_0967074f68/nvme_stop_ctrl.c",
+      "error_line": 5008,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_failfast_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_failfast_work.c:4:27: error: no member named 'failfast_work' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_failfast_work.c",
+      "error_line": 4,
+      "error_token": "failfast_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_keep_alive_work_period",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_keep_alive_work_period.c",
+      "error_line": 1309,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__nvme_find_get_subsystem",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/__nvme_find_get_subsystem.c",
+      "error_line": 3172,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_discovery_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_discovery_ctrl.c",
+      "error_line": 3200,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_max_drv_segments",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_max_drv_segments.c",
+      "error_line": 2047,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_get_features",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_get_features.c",
+      "error_line": 1714,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_set_features",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_set_features.c",
+      "error_line": 1705,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_scan_ns_sequential",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_03_0967074f68/nvme_scan_ns_sequential/nvme_scan_ns_sequential.c:16:23: error: redefinition of 'in_i'",
+      "error_file": "./build/preport/nvme_03_0967074f68/nvme_scan_ns_sequential/nvme_scan_ns_sequential.c",
+      "error_line": 16,
+      "error_token": "redefinition of 'in_i'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_aer_type",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_aer_type.c",
+      "error_line": 4786,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_is_io_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_is_io_ctrl.c",
+      "error_line": 3210,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ctrl_from_file",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ctrl_from_file.c",
+      "error_line": 5364,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_set_app_tag",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_set_app_tag.c:4:55: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_set_app_tag.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_do_delete_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/nvme_03_0967074f68/nvme_do_delete_ctrl.c",
+      "error_line": 239,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_delete_ctrl_sync",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/nvme_03_0967074f68/nvme_delete_ctrl_sync.c",
+      "error_line": 269,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_destroy_subsystem",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_destroy_subsystem.c:5:4: error: no member named 'ref' in 'nvme_subsystem'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_destroy_subsystem.c",
+      "error_line": 5,
+      "error_token": "ref",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_first_scan",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_first_scan.c",
+      "error_line": 2166,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ns_is_readonly",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_ns_is_readonly \u2014 line 15: reversible RHS does not support `||` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_is_readonly.c",
+      "error_line": 2161,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "nvme_change_uevent",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_03_0967074f68/nvme_change_uevent.c",
+      "error_line": 4668,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_ns_remove_by_nsid",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_ns_remove_by_nsid.c",
+      "error_line": 4315,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_dev_release",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_dev_release.c:5:3: error: no member named 'cdev' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_dev_release.c",
+      "error_line": 5,
+      "error_token": "cdev",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_complete_rq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_complete_rq.c",
+      "error_line": 496,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_admin_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_admin_ctrl.c",
+      "error_line": 3205,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_complete_batch_req",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_complete_batch_req.c",
+      "error_line": 503,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_cdev_del",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_03_0967074f68/nvme_cdev_del.c",
+      "error_line": 3863,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nvme_delete_ctrl_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_03_0967074f68/nvme_delete_ctrl_work.c:5:3: error: no member named 'delete_work' in 'nvme_ctrl'",
+      "error_file": "./slices/nvme_03_0967074f68/nvme_delete_ctrl_work.c",
+      "error_line": 5,
+      "error_token": "delete_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "nvme_wait_reset",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: nvme_wait_reset \u2014 line 18: reversible RHS does not support `==` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/nvme_03_0967074f68/nvme_wait_reset.c",
+      "error_line": 661,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    }
+  ],
+  "wall_seconds": 57.565
+}

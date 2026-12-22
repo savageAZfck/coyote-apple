@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 5,
+  "proofs_attempted": 5,
+  "proofs_emitted": 5,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 31.731,
+  "max_proof_wall_seconds": 12.007,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "spi_i2c_03_d322d820e0", "function": "dw_spi_dma_exit", "proof": "proofs/spi_i2c_03_d322d820e0__dw_spi_dma_exit.proof.json", "wall_seconds": 11.625, "verify_proof_pass": true}, {"case_id": "spi_i2c_03_d322d820e0", "function": "dw_spi_dma_rx_done", "proof": "proofs/spi_i2c_03_d322d820e0__dw_spi_dma_rx_done.proof.json", "wall_seconds": 4.528, "verify_proof_pass": true}, {"case_id": "spi_i2c_03_d322d820e0", "function": "dw_spi_dma_stop", "proof": "proofs/spi_i2c_03_d322d820e0__dw_spi_dma_stop.proof.json", "wall_seconds": 12.007, "verify_proof_pass": true}, {"case_id": "spi_i2c_03_d322d820e0", "function": "dw_spi_dma_transfer_handler", "proof": "proofs/spi_i2c_03_d322d820e0__dw_spi_dma_transfer_handler.proof.json", "wall_seconds": 0.711, "verify_proof_pass": true}, {"case_id": "spi_i2c_03_d322d820e0", "function": "dw_spi_dma_tx_done", "proof": "proofs/spi_i2c_03_d322d820e0__dw_spi_dma_tx_done.proof.json", "wall_seconds": 2.861, "verify_proof_pass": true}]
+}

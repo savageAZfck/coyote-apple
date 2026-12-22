@@ -1,0 +1,73 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_dev_get_stats64",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "rtnl_link_stats64": [
+      "multicast",
+      "rx_bytes",
+      "rx_crc_error",
+      "rx_crc_errors",
+      "rx_dropped",
+      "rx_drops",
+      "rx_errors",
+      "rx_multicast",
+      "rx_ok_bytes",
+      "rx_ok_pkts",
+      "rx_over_errors",
+      "rx_packets",
+      "stats",
+      "syncp",
+      "tx_bytes",
+      "tx_dropped",
+      "tx_drops",
+      "tx_ok_bytes",
+      "tx_ok_pkts",
+      "tx_packets"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "rx_ok_pkts",
+      "tx_ok_pkts",
+      "rx_ok_bytes",
+      "tx_ok_bytes",
+      "rx_multicast",
+      "rx_errors",
+      "rx_drops",
+      "tx_drops",
+      "rx_crc_error",
+      "rx_over_errors"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "multicast",
+    "rx_bytes",
+    "rx_crc_errors",
+    "rx_dropped",
+    "rx_errors",
+    "rx_over_errors",
+    "rx_packets",
+    "stats",
+    "tx_bytes",
+    "tx_dropped",
+    "tx_packets"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

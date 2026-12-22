@@ -1,0 +1,81 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_setup_oq_regs",
+  "bucket_key": "net_ethernet_05_c63ee62a3c|cn23xx_setup_oq_regs|20|bad_pointer_or_null|943300e78ef5d4ec",
+  "source_line": 20,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "943300e78ef5d4ec",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_05_c63ee62a3c",
+    "function": "cn23xx_setup_oq_regs",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "octeon_device": [
+        "buffer_size",
+        "chip",
+        "conf",
+        "desc_ring_dma",
+        "droq",
+        "hw_addr",
+        "max_count",
+        "mmio",
+        "msix_on",
+        "pf_srn",
+        "pkts_credit_reg",
+        "pkts_sent_reg",
+        "sriov_info"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "pf_srn",
+        "hw_addr"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "buffer_size",
+      "chip",
+      "conf",
+      "desc_ring_dma",
+      "droq",
+      "max_count",
+      "mmio",
+      "msix_on",
+      "pkts_credit_reg",
+      "pkts_sent_reg",
+      "sriov_info"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 20,
+    "source_excerpt": "droq->pkts_sent_reg ="
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

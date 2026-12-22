@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_USB_EHCI_DEF_H
+#define CYFW_STUB_LINUX_USB_EHCI_DEF_H
+#endif

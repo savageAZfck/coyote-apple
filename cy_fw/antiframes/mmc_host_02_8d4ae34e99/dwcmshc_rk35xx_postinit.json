@@ -1,0 +1,35 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_02_8d4ae34e99",
+  "function": "dwcmshc_rk35xx_postinit",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "sdhci_host.mmc",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "caps",
+      "caps2",
+      "f_max",
+      "mmc"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "f_max",
+      "caps2",
+      "caps"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "caps",
+    "caps2",
+    "f_max",
+    "mmc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_05_2e9a7f6832",
+  "function": "mpc_i2c_setup_52xx",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "device_node": [
+      "v"
+    ],
+    "mpc_i2c": [
+      "base",
+      "dev",
+      "real_clk"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "base",
+    "dev",
+    "real_clk"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

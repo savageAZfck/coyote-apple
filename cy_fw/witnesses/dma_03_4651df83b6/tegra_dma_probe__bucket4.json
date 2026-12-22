@@ -1,0 +1,83 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_03_4651df83b6",
+  "function": "tegra_dma_probe",
+  "bucket_key": "dma_03_4651df83b6|tegra_dma_probe|16|bad_pointer_or_null|1ca37eb4a73f8a4a",
+  "source_line": 16,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "1ca37eb4a73f8a4a",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_03_4651df83b6",
+    "function": "tegra_dma_probe",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "platform_device.name",
+      "device.parent",
+      "device.init_name",
+      "device.driver_data",
+      "device.dma_mask",
+      "device.of_node"
+    ],
+    "valid_struct_shapes": {
+      "platform_device": [
+        "name",
+        "id",
+        "dev"
+      ],
+      "device": [
+        "parent",
+        "init_name",
+        "driver_data",
+        "dma_mask",
+        "coherent_dma_mask",
+        "id",
+        "of_node",
+        "bus"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "addr_bits",
+      "base_addr",
+      "bus",
+      "chan_base_offset",
+      "chan_dma_dev",
+      "chan_mask",
+      "channel_reg_size",
+      "channel_regs",
+      "channels",
+      "chip_data",
+      "dev",
+      "device",
+      "dma_dev",
+      "id",
+      "irq",
+      "name",
+      "nr_channels",
+      "regs",
+      "rst",
+      "slave_id",
+      "stream_id",
+      "tdma",
+      "vc"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 16,
+    "source_excerpt": "tdma = devm_kzalloc(&pdev->dev,"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

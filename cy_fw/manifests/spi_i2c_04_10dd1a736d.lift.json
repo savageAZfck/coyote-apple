@@ -1,0 +1,994 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "spi_i2c_04_10dd1a736d",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/spi_i2c_04_10dd1a736d.slice.json",
+  "slices_selected": 43,
+  "slices_compiled": 32,
+  "lifted_functions": [
+    "i801_isr",
+    "i801_check_pre",
+    "i801_check_and_clear_pec_error",
+    "i801_set_hstadd",
+    "i801_enable_host_notify",
+    "i801_get_block_len",
+    "i801_disable_host_notify",
+    "i801_restore_regs",
+    "i801_remove",
+    "i801_del_mux",
+    "i801_resume",
+    "i801_setup_hstcfg",
+    "i801_suspend"
+  ],
+  "lifted_details": [
+    {
+      "function": "i801_isr",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_isr.cy",
+      "slice_sha256": "a0a553c517c33ffac87c7799ec2549a9948ceb9b4456ab503f8471f7442717c0",
+      "preport_sha256": "643c1eb925c525842a2233eb15226078160f6179966e116e56f406c8fa63f75b",
+      "cy_sha256": "23520fc020018c04cc28ef695b36f712c792ca32922d00507150a7cc8fd41c8c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 9,
+      "op_evidence": 9,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev_id__pci_dev",
+        "dev_id__features",
+        "dev_id",
+        "dev_id__status",
+        "dev_id__done",
+        "ext_ret_0",
+        "mmio_in_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "mmio_in_1",
+        "ext_ret_3",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread8#0"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_1",
+          "detail": "ioread8#1"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite8#0 addr_arg=SMBHSTSTS(s.dev_id)"
+        },
+        {
+          "kind": "field_store",
+          "field": "dev_id__status",
+          "detail": "s.dev_id__status ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pci_read_config_word stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "SMBSLVSTS return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "i801_host_notify_isr return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "SMBHSTSTS return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "SMBHSTSTS return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_isr \u2194 i801_isr_inv"
+    },
+    {
+      "function": "i801_check_pre",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_check_pre.cy",
+      "slice_sha256": "0edc5c3a7e920b5df0ce0d7e3d104db9f5d2a5fdfad908edd150d97cf6c37caf",
+      "preport_sha256": "206454c1627ab0d581c7ddcb3d559991d6042671033de0c087fa3b907550179f",
+      "cy_sha256": "68a1d135039c8313f81ce1bff15ea3308910f7f27fd1b41baa136c87a55bbe96",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 6,
+      "op_evidence": 6,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv",
+        "priv__pci_dev",
+        "ext_ret_0",
+        "mmio_in_0",
+        "ext_ret_1",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "ext_ret_2"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread8#0"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite8#0 addr_arg=SMBHSTSTS(s.priv)"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "SMBHSTSTS return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pci_err stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "SMBHSTSTS return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "i801_check_and_clear_pec_error return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_check_pre \u2194 i801_check_pre_inv"
+    },
+    {
+      "function": "i801_check_and_clear_pec_error",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_check_and_clear_pec_error.cy",
+      "slice_sha256": "a9fe48baaadaf0e22cced0e8026abe3052e9b9e88305407d57889460f9010f30",
+      "preport_sha256": "971847fcf6a901a3ec3bd8a62aa72628933460950a1eae39b1074d6eaf47b22a",
+      "cy_sha256": "0ba242d3786743ee860493feedaf3b2984f553fd9e5111bcba49b0b0845d5cd1",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv__features",
+        "priv",
+        "ext_ret_0",
+        "mmio_in_0",
+        "ext_ret_1",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread8#0"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite8#0 addr_arg=SMBAUXSTS(s.priv)"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "SMBAUXSTS return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "SMBAUXSTS return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_check_and_clear_pec_error \u2194 i801_check_and_clear_pec_error_inv"
+    },
+    {
+      "function": "i801_set_hstadd",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_set_hstadd.cy",
+      "slice_sha256": "8e9278a65e44f8dcff722ff96715ff4f8bdb1c72444a17b238d3bf4a5f7ef104",
+      "preport_sha256": "e6d7714ee6da9383289f5a718c5172c5f759d6c3ff17b2ef337a9c0b5bcccf5e",
+      "cy_sha256": "54a7327b00783ed66c9682a416f700563e7c30ce9244999855de8df1c8de3257",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv",
+        "ext_ret_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite8#0 addr_arg=SMBHSTADD(s.priv)"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_set_hstadd \u2194 i801_set_hstadd_inv"
+    },
+    {
+      "function": "i801_enable_host_notify",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_enable_host_notify.cy",
+      "slice_sha256": "257412d1afa32dbbf3c047dc64bedc530f0101388f77c92bb1c9f9475a119711",
+      "preport_sha256": "23a8531c675e5dab962d62efbb4aca71b021bf58dc3fd074e4e05e281b169857",
+      "cy_sha256": "8cc81482f40219e9b09ed7a229b7a6495401d03987bb1cb20605d23eb55fbcee",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "adapter__features",
+        "adapter__original_slvcmd",
+        "adapter",
+        "ext_ret_0",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "ext_ret_1",
+        "mmio_out_1",
+        "mmio_addr_1"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite8#0 addr_arg=SMBSLVCMD(s.adapter)"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_1",
+          "detail": "iowrite8#1 addr_arg=SMBSLVSTS(s.adapter)"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "SMBSLVCMD return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "SMBSLVSTS return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_enable_host_notify \u2194 i801_enable_host_notify_inv"
+    },
+    {
+      "function": "i801_get_block_len",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_get_block_len.cy",
+      "slice_sha256": "0b1029053ffbe22e957a1c427d703995333f52dcc5b04f45ec1d877fb8ea797e",
+      "preport_sha256": "23b78907102f96e6054653a58fce69f8bd8b1fd5f9369ad2f8ba477d7c61c70e",
+      "cy_sha256": "a57dc3a974c69b1c8d42c24faf979a5e10d9c5a3baf240efd8a9aaf67fc53cdc",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv",
+        "priv__pci_dev",
+        "ext_ret_0",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread8#0"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "SMBHSTDAT0 return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pci_err stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_get_block_len \u2194 i801_get_block_len_inv"
+    },
+    {
+      "function": "i801_disable_host_notify",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_disable_host_notify.cy",
+      "slice_sha256": "b84ef8ce2b2e0bf42366db54376c19a99f901f0f5a23769c3dab58d91a2c377b",
+      "preport_sha256": "39a7af57cc599504df17b40ccc6dc20da07dd2e920fe6002ed893d9d668f3e9d",
+      "cy_sha256": "07ed165de6b05986b9fdf0d90c22d9ebb735f909a99c9a8324b078cb1398ed06",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv__features",
+        "priv__original_slvcmd",
+        "priv",
+        "ext_ret_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite8#0 addr_arg=SMBSLVCMD(s.priv)"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "SMBSLVCMD return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_disable_host_notify \u2194 i801_disable_host_notify_inv"
+    },
+    {
+      "function": "i801_restore_regs",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_restore_regs.cy",
+      "slice_sha256": "e67d76de1b4fd2bc1a03601c2d9bfdcc6044d1e9502e00d5c93dbac104d89012",
+      "preport_sha256": "32cfdf391294585c80e58e80f03276a5f7acc725da3f445890e045313216c77e",
+      "cy_sha256": "6c57e1e968f0093a07ddf3798e7bf3b401ea41ef5531420a8ecee5777c8446e8",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv__original_hstcnt",
+        "priv",
+        "priv__pci_dev",
+        "priv__original_hstcfg",
+        "ext_ret_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite8#0 addr_arg=SMBHSTCNT(s.priv)"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "SMBHSTCNT return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pci_write_config_byte stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_restore_regs \u2194 i801_restore_regs_inv"
+    },
+    {
+      "function": "i801_remove",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_remove.cy",
+      "slice_sha256": "ec24ea308e8e4682ad7b21c82d7ce4e85678126f4eb47860513ac2065c38747e",
+      "preport_sha256": "1d76f431e2bc3234ced5b134ae4b68efde4bd34a396c3fd0d673880e4a6cb93d",
+      "cy_sha256": "329f489338cf989198c3d1b2e1390c3ba10eb40705416fd53f10a748007a5535",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "dev__adapter",
+        "dev__tco_pdev",
+        "dev__acpi_reserved",
+        "dev__dev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "i801_disable_host_notify stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_remove \u2194 i801_remove_inv"
+    },
+    {
+      "function": "i801_del_mux",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_del_mux.cy",
+      "slice_sha256": "2cba6c02897bab305af653cca02c532fa7ffd6ff76b17d9efd64b773839c08a1",
+      "preport_sha256": "a4c703ee3802d92b0ab477d2f34578d63286314f4eb92ba90c3294b83ae7ce3d",
+      "cy_sha256": "184ff59846f7f9c8abd0cad46fe5140052173e13dbe710b70c139b075c486b16",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv__mux_notifier_block",
+        "priv__mux_pdev",
+        "priv__lookup"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "bus_unregister_notifier stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_del_mux \u2194 i801_del_mux_inv"
+    },
+    {
+      "function": "i801_resume",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_resume.cy",
+      "slice_sha256": "54bbd51448b17216bddcec90a524aeab69b5c7a2b4ae4131c440243461e25faf",
+      "preport_sha256": "46ef533e261715ef2c4924005deb55f6ddad6adf0bf155e1fb317a882e65361e",
+      "cy_sha256": "07addf437d675553d79a998093643ce390c193a80fdeceac34215b706a153cdc",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "dev__adapter"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "i801_setup_hstcfg stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_resume \u2194 i801_resume_inv"
+    },
+    {
+      "function": "i801_setup_hstcfg",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_setup_hstcfg.cy",
+      "slice_sha256": "da08c9cf433fe95b0ef8b198ce98d4416523c1dc2a463dd456673a0ee5a44a7a",
+      "preport_sha256": "ba7927bc632f64c6b7310385ad00fb14ac523577e8cdc68dcc0f78964314c7eb",
+      "cy_sha256": "b8709e745f876199b6edb51860a8fb0a472a62d5b9e3a8557e6892046d2bce01",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "priv__original_hstcfg",
+        "priv__pci_dev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pci_write_config_byte stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_setup_hstcfg \u2194 i801_setup_hstcfg_inv"
+    },
+    {
+      "function": "i801_suspend",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_04_10dd1a736d/i801_suspend.cy",
+      "slice_sha256": "5d503086805b516fe87de8a771e3308ece217c0fa743fe76a513e2f43db0ebdf",
+      "preport_sha256": "0e92050da97a56bedf6977d5a4b98ccfc52c092678d06a51b86e8d8b09911788",
+      "cy_sha256": "ba3060f496bc809d3f56f90912f7021cb5b08c10e596ebda8f0f3a19333734c3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__adapter",
+        "dev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "i2c_mark_adapter_suspended stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "i801_suspend \u2194 i801_suspend_inv"
+    }
+  ],
+  "lift_attempted": 32,
+  "revcheck_attempted": 13,
+  "revcheck_passed": 13,
+  "passing": 13,
+  "partial": 2,
+  "blocked": 28,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "i801_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_probe.c:24:18: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_probe.c",
+      "error_line": 24,
+      "error_token": "subscripted",
+      "ast_node_kind": "ArraySubscriptExpr"
+    },
+    {
+      "function": "i801_block_transaction_byte_by_byte",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_block_transaction_byte_by_byte.c:3:13: error: use of 'i2c_smbus_data' with tag type that does not match previous declaration",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_block_transaction_byte_by_byte.c",
+      "error_line": 3,
+      "error_token": "i2c_smbus_data",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_block_transaction_by_block",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_block_transaction_by_block.c:3:9: error: use of 'i2c_smbus_data' with tag type that does not match previous declaration",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_block_transaction_by_block.c",
+      "error_line": 3,
+      "error_token": "i2c_smbus_data",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_simple_transaction",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_simple_transaction.c:2:60: error: use of 'i2c_smbus_data' with tag type that does not match previous declaration",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_simple_transaction.c",
+      "error_line": 2,
+      "error_token": "i2c_smbus_data",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_access",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_access.c",
+      "error_line": 891,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "i801_isr_byte_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_04_10dd1a736d/i801_isr_byte_done/i801_isr_byte_done.c:32:255: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/spi_i2c_04_10dd1a736d/i801_isr_byte_done/i801_isr_byte_done.c",
+      "error_line": 32,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_check_post",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_04_10dd1a736d/i801_check_post/i801_check_post.c:30:1097: error: use of undeclared identifier 'lv_result_v4_4'; did you mean 'lv_result_v0_0'?",
+      "error_file": "./build/preport/spi_i2c_04_10dd1a736d/i801_check_post/i801_check_post.c",
+      "error_line": 30,
+      "error_token": "use of undeclared identifier 'lv_result_v4_4'; did you mean 'lv_result_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_i2c_block_transaction",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_i2c_block_transaction.c:2:63: error: use of 'i2c_smbus_data' with tag type that does not match previous declaration",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_i2c_block_transaction.c",
+      "error_line": 2,
+      "error_token": "i2c_smbus_data",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_wait_intr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_wait_intr.c",
+      "error_line": 349,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "i801_acpi_io_handler",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/spi_i2c_04_10dd1a736d/i801_acpi_io_handler_shim.h:785:22: error: redefinition of 'acpi_status' as different kind of symbol",
+      "error_file": "./shims/slices/spi_i2c_04_10dd1a736d/i801_acpi_io_handler_shim.h",
+      "error_line": 785,
+      "error_token": "acpi_status",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_add_mux",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_04_10dd1a736d/i801_add_mux/i801_add_mux.c:33:39: error: variable has incomplete type 'struct i2c_mux_gpio_platform_data'",
+      "error_file": "./build/preport/spi_i2c_04_10dd1a736d/i801_add_mux/i801_add_mux.c",
+      "error_line": 33,
+      "error_token": "variable has incomplete type 'struct i2c_mux_gpio_platform_data'",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "i801_wait_byte_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_wait_byte_done.c",
+      "error_line": 367,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "i801_transaction",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: i801_transaction \u2014 line 29: unsupported expression in reversible RHS",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_transaction.c",
+      "error_line": 497,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "i801_smbus_block_transaction",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_smbus_block_transaction.c:2:65: error: use of 'i2c_smbus_data' with tag type that does not match previous declaration",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_smbus_block_transaction.c",
+      "error_line": 2,
+      "error_token": "i2c_smbus_data",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_host_notify_isr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_host_notify_isr.c",
+      "error_line": 596,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmi_check_onboard_devices",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/dmi_check_onboard_devices.c",
+      "error_line": 1145,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "i801_add_tco",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_add_tco.c",
+      "error_line": 1415,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_acpi_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_acpi_probe.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_acpi_probe.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "input_apanel_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "bad_pointer_local_name",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/input_apanel_init.c",
+      "error_line": 1094,
+      "error_token": "bad_pointer_local_name",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "bios_signature",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/bios_signature.c",
+      "error_line": 1081,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "i801_func",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_func.c",
+      "error_line": 947,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmi_check_onboard_device",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/dmi_check_onboard_device.c:10:39: error: member reference base type 'unsigned long' is not a structure or union",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/dmi_check_onboard_device.c",
+      "error_line": 10,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_probe_optional_targets",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_probe_optional_targets.c",
+      "error_line": 1174,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_add_tco_spt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_add_tco_spt.c",
+      "error_line": 1372,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_acpi_remove",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_acpi_remove.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_acpi_remove.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "i801_acpi_is_smbus_ioport",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: i801_acpi_is_smbus_ioport \u2014 line 15: reversible RHS does not support `&&` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_acpi_is_smbus_ioport.c",
+      "error_line": 1453,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "i801_notifier_call",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_04_10dd1a736d/i801_notifier_call.c:5:27: error: no member named 'mux_notifier_block' in 'i801_priv'",
+      "error_file": "./slices/spi_i2c_04_10dd1a736d/i801_notifier_call.c",
+      "error_line": 5,
+      "error_token": "mux_notifier_block",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "i2c_i801_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i2c_i801_init.c",
+      "error_line": 1757,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_add_tco_cnl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_add_tco_cnl.c",
+      "error_line": 1403,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "i801_shutdown",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_04_10dd1a736d/i801_shutdown.c",
+      "error_line": 1713,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 27.155
+}

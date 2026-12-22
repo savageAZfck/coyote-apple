@@ -1,0 +1,67 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_tc_matchall_act_validate",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "tc_cls_matchall_offload.rule",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "tc_cls_matchall_offload": [
+      "act_id",
+      "action",
+      "avrate",
+      "common",
+      "entries",
+      "exceed",
+      "extack",
+      "id",
+      "mtu",
+      "notexceed",
+      "overhead",
+      "peakrate_bytes_ps",
+      "police",
+      "rule"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "exceed",
+      "notexceed",
+      "peakrate_bytes_ps",
+      "avrate",
+      "overhead",
+      "mtu"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "act_id"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "action"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "action",
+    "common",
+    "entries",
+    "id",
+    "police",
+    "rule"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

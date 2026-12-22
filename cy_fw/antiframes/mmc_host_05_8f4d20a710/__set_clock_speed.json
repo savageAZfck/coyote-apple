@@ -1,0 +1,40 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "__set_clock_speed",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "vub300_mmc_host.udev",
+    "cyfw_any.self",
+    "mmc_ios.udev"
+  ],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "clock",
+      "dev",
+      "udev"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "dev"
+    ],
+    "mmc_ios": [
+      "clock",
+      "dev",
+      "udev"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "vub300_mmc_host.udev",
+    "mmc_ios.udev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "clock",
+    "dev",
+    "udev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

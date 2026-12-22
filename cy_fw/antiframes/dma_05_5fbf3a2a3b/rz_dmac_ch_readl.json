@@ -1,0 +1,21 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "function": "rz_dmac_ch_readl",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "rz_dmac_chan": [
+      "ch_base",
+      "ch_cmn_base"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "ch_base",
+    "ch_cmn_base"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

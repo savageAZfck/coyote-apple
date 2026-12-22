@@ -1,0 +1,31 @@
+{
+  "case_id": "virtio_02_f7d380fb52",
+  "commit": "f7d380fb525c13bdd114369a1979c80c346e6abc",
+  "commit_date": "2026-06-04T01:18:12-04:00",
+  "commit_subject": "virtio_pci: fix vq info pointer lookup via wrong index",
+  "frozen_files": {
+    "virtio_pci_common.c": "02e42d301ad27ee2834785b4145821ffdd5aee0f76a7b6f21a5bccbd7f3f718a",
+    "virtio_pci_common.h": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+    "virtio_rtc_internal.h": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386"
+  },
+  "frozen_tree_sha256": "43c02cf5253cd71e2f8b064b343e1125099be94cfe5785b8cb5f583e1a7ac2c3",
+  "local_headers": [
+    {
+      "bytes": 6411,
+      "frozen_file": "virtio_pci_common.h",
+      "sha256": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+      "upstream_path": "drivers/virtio/virtio_pci_common.h"
+    },
+    {
+      "bytes": 3265,
+      "frozen_file": "virtio_rtc_internal.h",
+      "sha256": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386",
+      "upstream_path": "drivers/virtio/virtio_rtc_internal.h"
+    }
+  ],
+  "parent": "09861858a68342f851f71c669ac0f69865c32151",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892183,
+  "subsystem": "virtio",
+  "target_upstream_path": "drivers/virtio/virtio_pci_common.c"
+}

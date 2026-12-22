@@ -1,0 +1,49 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "dw_axi_dma_chan_prep_cyclic",
+  "bucket_key": "dma_02_df0c2dc687|dw_axi_dma_chan_prep_cyclic|21|undefined_behavior|004cae03bb7c4509",
+  "source_line": 21,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "004cae03bb7c4509",
+  "reproduced_seed": 11113,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_02_df0c2dc687",
+    "function": "dw_axi_dma_chan_prep_cyclic",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "dma_chan": [
+        "dummy"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "chan",
+      "cyclic",
+      "direction",
+      "hw_desc",
+      "len",
+      "length",
+      "llp",
+      "period_len",
+      "vc",
+      "vd"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 21,
+    "source_excerpt": "num_periods = buf_len / period_len;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

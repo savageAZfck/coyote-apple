@@ -1,0 +1,44 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_sq_copy_cmd",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "nvme_queue": [
+      "q_depth",
+      "sq_cmds",
+      "sq_tail",
+      "sqes"
+    ],
+    "nvme_command": [
+      "q_depth",
+      "sq_cmds",
+      "sq_tail",
+      "sqes"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [
+    {
+      "owner": "nvme_queue",
+      "field": "q_depth",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "nvme_command",
+      "field": "q_depth",
+      "value": 16,
+      "power_of_two": true
+    }
+  ],
+  "dereferenced_member_tokens": [
+    "q_depth",
+    "sq_cmds",
+    "sq_tail",
+    "sqes"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

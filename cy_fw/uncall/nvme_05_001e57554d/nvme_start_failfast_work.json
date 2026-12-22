@@ -1,0 +1,39 @@
+{
+  "schema": "cyfw.uncall/1",
+  "case_id": "nvme_05_001e57554d",
+  "function": "nvme_start_failfast_work",
+  "method": "reversible_xor_uncall_with_exact_zero_input_transition",
+  "solved_targets": 1,
+  "targets": [
+    {
+      "target_class": "wedged_irq_mask",
+      "target_field": "barrier_seq",
+      "target_value": 1,
+      "target_state": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solved_entry_state": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "forward_inverse_verified": true,
+      "revcheck_tol0_pass": true,
+      "max_diff": "0.000000"
+    }
+  ],
+  "revcheck_tol0_pass": true,
+  "max_diff": "0.000000"
+}

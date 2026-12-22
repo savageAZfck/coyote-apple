@@ -1,0 +1,64 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_02_30b1f763bf",
+  "function": "rsu_dcmf_status_callback",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "stratix10_svc_client": [
+      "completion",
+      "dcmf0",
+      "dcmf1",
+      "dcmf2",
+      "dcmf3",
+      "dcmf_status",
+      "dev",
+      "kaddr1",
+      "priv",
+      "status"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "dcmf0",
+      "dcmf1",
+      "dcmf2",
+      "dcmf3"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "stratix10_svc_cb_data": [
+      "completion",
+      "dcmf0",
+      "dcmf1",
+      "dcmf2",
+      "dcmf3",
+      "dcmf_status",
+      "dev",
+      "kaddr1",
+      "priv",
+      "status"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "completion",
+    "dcmf_status",
+    "dev",
+    "kaddr1",
+    "priv",
+    "status"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

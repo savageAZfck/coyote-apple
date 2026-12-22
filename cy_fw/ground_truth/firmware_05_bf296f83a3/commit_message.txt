@@ -1,0 +1,39 @@
+firmware: samsung: acpm: Fix missing LKMM barriers in sequence allocator
+
+Sashiko identified memory ordering races in [1].
+
+The ACPM driver uses a globally shared 'bitmap_seqnum' to track
+available sequence numbers. Even though threads now strictly free their
+own sequence numbers, the allocation and freeing of these bits across
+concurrent threads are effectively lockless operations and require
+explicit LKMM memory barriers.
+
+Previously, the driver used plain bitwise operators (test_bit, set_bit,
+clear_bit), which lack ordering guarantees. This creates two race
+conditions on weakly ordered architectures like ARM64:
+
+1. Polling Release Violation: The polling thread copies its payload and
+   calls clear_bit(). Without a release barrier, the CPU can reorder
+   the memory operations, making the cleared bit globally visible
+   before the payload reads have fully completed.
+2. TX Acquire Violation: The TX thread loops on test_bit(), calls
+   set_bit(), and then wipes the payload buffer via memset(). Without
+   an acquire barrier, the CPU can speculatively execute the memset()
+   before the bit is safely and formally claimed.
+
+If these reorderings overlap, a new TX thread can claim the sequence
+number and overwrite the buffer while the original polling thread is
+still actively reading from it.
+
+Fix this by upgrading the bitwise operators. Wrap the TX allocation in
+test_and_set_bit_lock() to establish formal LKMM Acquire semantics, and
+pair it with clear_bit_unlock() in the polling path to enforce Release
+semantics.
+
+Cc: stable@vger.kernel.org
+Fixes: a88927b534ba ("firmware: add Exynos ACPM protocol driver")
+Closes: https://sashiko.dev/#/patchset/20260423-acpm-fixes-sashiko-reports-v1-0-2217b790925e%40linaro.org [1]
+Signed-off-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+Link: https://patch.msgid.link/20260505-acpm-fixes-sashiko-reports-v5-6-43b5ee7f1674@linaro.org
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+

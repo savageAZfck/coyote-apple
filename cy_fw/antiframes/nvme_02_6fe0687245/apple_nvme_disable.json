@@ -1,0 +1,46 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_02_6fe0687245",
+  "function": "apple_nvme_disable",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "apple_nvme": [
+      "adminq",
+      "ctrl",
+      "enabled",
+      "ioq",
+      "lock",
+      "mmio_nvme",
+      "rtk"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "enabled"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "adminq",
+    "ctrl",
+    "ioq",
+    "lock",
+    "mmio_nvme",
+    "rtk"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

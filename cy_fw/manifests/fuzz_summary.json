@@ -1,0 +1,18 @@
+{
+  "schema": "cyfw.fuzz_summary/4",
+  "cases": 40,
+  "compilable_slices": 1911,
+  "slices_fuzz_pass": 1654,
+  "inputs_target_per_slice": 100000,
+  "inputs_executed": 165400335,
+  "sequences_target_per_slice": 100000,
+  "sequences_executed": 165400335,
+  "steps_per_sequence": 4,
+  "anti_frame_specs": 1911,
+  "lazy_init_depth": 3,
+  "angelic_on_read_stubs": true,
+  "crash_buckets": 1449,
+  "incorrectness_witnesses": 1449,
+  "discarded_precondition_traps": 0,
+  "deny_read_enforced": true
+}

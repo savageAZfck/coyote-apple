@@ -1,0 +1,1142 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/net_ethernet_01_6ab752e0b5.slice.json",
+  "slices_selected": 88,
+  "slices_compiled": 55,
+  "lifted_functions": [
+    "wx_cleanup_headers",
+    "wx_reset_interrupt_capability",
+    "wx_set_num_queues",
+    "wx_alloc_mapped_page",
+    "wx_service_event_schedule"
+  ],
+  "lifted_details": [
+    {
+      "function": "wx_cleanup_headers",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_01_6ab752e0b5/wx_cleanup_headers.cy",
+      "slice_sha256": "61c5550d02cccaa29606acfb7bc62e9d852b44ab65f24701f4e94a8bb9e1b73f",
+      "preport_sha256": "7d9bd32a81e1482298fa6563449f69b0511f385819bfc4db82a189e3be0f591b",
+      "cy_sha256": "d0475dfa2354a6c02282c7e32112b9cb0fe69a9fac09fe6259311b1cb4f08334",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "rx_ring",
+        "rx_desc",
+        "rx_ring__features",
+        "skb",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "wx_test_staterr return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dev_kfree_skb_any stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "skb_headlen return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "eth_skb_pad return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "wx_cleanup_headers \u2194 wx_cleanup_headers_inv"
+    },
+    {
+      "function": "wx_reset_interrupt_capability",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_01_6ab752e0b5/wx_reset_interrupt_capability.cy",
+      "slice_sha256": "e590db8e53d7a19c094685ec3c8ba3b0da302c2b5c9033d18c290ce157b30a8f",
+      "preport_sha256": "8847da8d42c3e692ad7cc5d635828b4e59e239abb533b3023c6d310f1579aaf2",
+      "cy_sha256": "6c5b5cd1f788832a5945ccff0da4525c956c609659ad470ab72157cc9d77da39",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "wx__msi_enabled",
+        "wx__msix_enabled",
+        "wx__msix_q_entries",
+        "wx__msix_entry",
+        "wx__pdev"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "wx__msix_q_entries",
+          "detail": "s.wx__msix_q_entries ="
+        },
+        {
+          "kind": "field_store",
+          "field": "wx__msix_entry",
+          "detail": "s.wx__msix_entry ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kfree stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "wx_reset_interrupt_capability \u2194 wx_reset_interrupt_capability_inv"
+    },
+    {
+      "function": "wx_set_num_queues",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_01_6ab752e0b5/wx_set_num_queues.cy",
+      "slice_sha256": "0df8041eb4033487b3cec864a9d1bc1950771ab953f3bb2646ae30c1d39cdc11",
+      "preport_sha256": "bc019e58d9f8debdecc34714ece1f4dd4381ca55b1e6923101a1c25d0a08c350",
+      "cy_sha256": "2df23b09e5e9578bed43c85591fadf1c994b95d7571b742068958837b8404cf2",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "wx__num_rx_queues",
+        "wx__num_tx_queues",
+        "wx__queues_per_pool",
+        "wx",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "wx__num_rx_queues",
+          "detail": "s.wx__num_rx_queues ="
+        },
+        {
+          "kind": "field_store",
+          "field": "wx__num_tx_queues",
+          "detail": "s.wx__num_tx_queues ="
+        },
+        {
+          "kind": "field_store",
+          "field": "wx__queues_per_pool",
+          "detail": "s.wx__queues_per_pool ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "wx_set_vmdq_queues return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "wx_set_rss_queues stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "wx_set_num_queues \u2194 wx_set_num_queues_inv"
+    },
+    {
+      "function": "wx_alloc_mapped_page",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_01_6ab752e0b5/wx_alloc_mapped_page.cy",
+      "slice_sha256": "773b95ce94943fdbc3aeb05cf2937b5b3c2b1125e14ead1da1f5d6030b1cb8c1",
+      "preport_sha256": "21059a8cb4b55ba51246707205f85dd035fa1edf3425194c322e22c456979a46",
+      "cy_sha256": "cdbf9ce48b25d000814043c0416ee82080213db93833fd4fda1378ce756d8252",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "bi",
+        "rx_ring__page_pool",
+        "bi__dma",
+        "bi__page",
+        "bi__page_offset",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "bi__dma",
+          "detail": "s.bi__dma ="
+        },
+        {
+          "kind": "field_store",
+          "field": "bi__page",
+          "detail": "s.bi__page ="
+        },
+        {
+          "kind": "field_store",
+          "field": "bi__page_offset",
+          "detail": "s.bi__page_offset ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "page_pool_dev_alloc_pages return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "page_pool_get_dma_addr return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "wx_alloc_mapped_page \u2194 wx_alloc_mapped_page_inv"
+    },
+    {
+      "function": "wx_service_event_schedule",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_01_6ab752e0b5/wx_service_event_schedule.cy",
+      "slice_sha256": "d7521ab5e557fa42f570297df671d47c65bdcc97c48be24035b39a7728b1c5ca",
+      "preport_sha256": "9465ed4d6b95651eeca8bbb4836eead8eed78301210e94a5fda2bec381633e33",
+      "cy_sha256": "0ad2c1bb9ac127564cc1066f914b485a229c14474952f092c8bafefc44d73e24",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "wx__state",
+        "wx__service_task",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_bit return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "test_and_set_bit return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "queue_work stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "wx_service_event_schedule \u2194 wx_service_event_schedule_inv"
+    }
+  ],
+  "lift_attempted": 55,
+  "revcheck_attempted": 5,
+  "revcheck_passed": 5,
+  "passing": 5,
+  "partial": 9,
+  "blocked": 74,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "wx_clean_tx_irq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_clean_tx_irq.c:10:2: error: use of 'wx_tx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_clean_tx_irq.c",
+      "error_line": 10,
+      "error_token": "wx_tx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_tx_map",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_map.c:11:2: error: use of 'wx_tx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_map.c",
+      "error_line": 11,
+      "error_token": "wx_tx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_alloc_q_vector",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_alloc_q_vector.c:59:18: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_alloc_q_vector.c",
+      "error_line": 59,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_tso",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_tso.c:58:37: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_tso.c",
+      "error_line": 58,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_setup_rx_resources",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_setup_rx_resources.c:21:42: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_setup_rx_resources.c",
+      "error_line": 21,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_tx_csum",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_csum.c:38:14: error: called object type 'unsigned long' is not a function or function pointer",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_csum.c",
+      "error_line": 38,
+      "error_token": "unsigned long",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "wx_setup_tx_resources",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_setup_tx_resources.c:21:42: error: use of 'wx_tx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_setup_tx_resources.c",
+      "error_line": 21,
+      "error_token": "wx_tx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_cache_ring_vmdq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_cache_ring_vmdq.c",
+      "error_line": 2003,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_alloc_rx_buffers",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_alloc_rx_buffers.c:5:2: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_alloc_rx_buffers.c",
+      "error_line": 5,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_clean_tx_ring",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_clean_tx_ring.c:10:3: error: use of 'wx_tx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_clean_tx_ring.c",
+      "error_line": 10,
+      "error_token": "wx_tx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_xmit_frame_ring",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_xmit_frame_ring.c:19:35: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_xmit_frame_ring.c",
+      "error_line": 19,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_set_ring.c",
+      "error_line": 3251,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_clean_rx_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_clean_rx_irq.c",
+      "error_line": 669,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_build_skb",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_build_skb.c:4:9: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_build_skb.c",
+      "error_line": 4,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_configure_vectors",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_configure_vectors.c:36:39: error: expected ';' after expression",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_configure_vectors.c",
+      "error_line": 36,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "wx_acquire_msix_vectors",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_acquire_msix_vectors.c:12:21: error: array type 'struct cyfw_v3[64]' is not assignable",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_acquire_msix_vectors.c",
+      "error_line": 12,
+      "error_token": "struct cyfw_v3[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_clean_rx_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_clean_rx_ring.c",
+      "error_line": 2570,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_get_stats64",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "rcu_critical_section",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_get_stats64.c",
+      "error_line": 3049,
+      "error_token": "rcu_critical_section",
+      "ast_node_kind": "FunctionDecl/CallExpr"
+    },
+    {
+      "function": "wx_alloc_q_vectors",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_alloc_q_vectors.c",
+      "error_line": 2225,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "wx_maybe_stop_tx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.restart_queue",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_maybe_stop_tx.c",
+      "error_line": 974,
+      "error_token": "non_reversible_state_read_remaining:s.restart_queue",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_vmdq_queues",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_set_vmdq_queues/wx_set_vmdq_queues.c:31:37: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_set_vmdq_queues/wx_set_vmdq_queues.c",
+      "error_line": 31,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_encode_tx_desc_ptype",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_encode_tx_desc_ptype.c:10:3: error: use of 'network_header' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_encode_tx_desc_ptype.c",
+      "error_line": 10,
+      "error_token": "network_header",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_free_rx_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_free_coherent",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_rx_resources.c",
+      "error_line": 2632,
+      "error_token": "dma_unmap_without_map:dma_free_coherent",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_features",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/net_ethernet_01_6ab752e0b5/wx_set_features_shim.h:780:22: error: redefinition of 'netdev_features_t' as different kind of symbol",
+      "error_file": "./shims/slices/net_ethernet_01_6ab752e0b5/wx_set_features_shim.h",
+      "error_line": 780,
+      "error_token": "netdev_features_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_poll",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_poll.c:4:33: error: no member named 'napi' in 'wx_q_vector'",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_poll.c",
+      "error_line": 4,
+      "error_token": "napi",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "wx_free_tx_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_free_coherent",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_tx_resources.c",
+      "error_line": 2758,
+      "error_token": "dma_unmap_without_map:dma_free_coherent",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_get_rx_buffer",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_get_rx_buffer.c:3:11: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_get_rx_buffer.c",
+      "error_line": 3,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_rx_checksum",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_checksum.c:6:22: error: initializing 'struct wx_dec_ptype' with an expression of incompatible type 'unsigned long'",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_checksum.c",
+      "error_line": 6,
+      "error_token": "struct wx_dec_ptype",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_tx_ctxtdesc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_tx_ctxtdesc/wx_tx_ctxtdesc.c:21:48: error: use of undeclared identifier 'context_desc'",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_tx_ctxtdesc/wx_tx_ctxtdesc.c",
+      "error_line": 21,
+      "error_token": "use of undeclared identifier 'context_desc'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_process_skb_fields",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_process_skb_fields/wx_process_skb_fields.c:26:107: error: use of undeclared identifier 'jiffies'",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_process_skb_fields/wx_process_skb_fields.c",
+      "error_line": 26,
+      "error_token": "use of undeclared identifier 'jiffies'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_is_non_eop",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_is_non_eop.c:3:6: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_is_non_eop.c",
+      "error_line": 3,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_ivar",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 20: shift amount must be a constant in 0..63",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_set_ivar.c",
+      "error_line": 2452,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_alloc_page_pool",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_alloc_page_pool.c",
+      "error_line": 2796,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_free_q_vector",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_free_q_vector.c:7:38: error: expected ';' after expression",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_free_q_vector.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "wx_setup_headwb_resources",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 19: assignment inside an expression is not in the deterministic subset \u2014 hoist it to a statement",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_setup_headwb_resources.c",
+      "error_line": 2912,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_xmit_frame",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_xmit_frame/wx_xmit_frame.c:21:397: error: use of undeclared identifier 'tx_ring'",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_xmit_frame/wx_xmit_frame.c",
+      "error_line": 21,
+      "error_token": "use of undeclared identifier 'tx_ring'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_rss_queues",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_set_rss_queues.c",
+      "error_line": 1841,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "wx_free_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_irq.c",
+      "error_line": 2364,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_fix_features",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/net_ethernet_01_6ab752e0b5/wx_fix_features_shim.h:777:22: error: redefinition of 'netdev_features_t' as different kind of symbol",
+      "error_file": "./shims/slices/net_ethernet_01_6ab752e0b5/wx_fix_features_shim.h",
+      "error_line": 777,
+      "error_token": "netdev_features_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_init_interrupt_scheme",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_init_interrupt_scheme.c",
+      "error_line": 2315,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_interrupt_capability",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_set_interrupt_capability/wx_set_interrupt_capability.c:26:308: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_set_interrupt_capability/wx_set_interrupt_capability.c",
+      "error_line": 26,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_free_headwb_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_free_coherent",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_headwb_resources.c",
+      "error_line": 2742,
+      "error_token": "dma_unmap_without_map:dma_free_coherent",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_setup_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_setup_resources.c",
+      "error_line": 3015,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "wx_rx_vlan",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_vlan.c:2:46: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_vlan.c",
+      "error_line": 2,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_tx_olinfo_status",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_olinfo_status.c:2:33: error: use of 'wx_tx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_olinfo_status.c",
+      "error_line": 2,
+      "error_token": "wx_tx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_add_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_add_ring.c",
+      "error_line": 2067,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_pull_tail",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_pull_tail.c:4:39: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_pull_tail.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_rx_hash",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_hash.c:3:10: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_hash.c",
+      "error_line": 3,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_setup_all_rx_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_setup_all_rx_resources.c",
+      "error_line": 2891,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "wx_setup_all_tx_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_setup_all_tx_resources.c",
+      "error_line": 2994,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "wx_cache_ring_rss",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_cache_ring_rss.c",
+      "error_line": 2053,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_write_eitr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_write_eitr/wx_write_eitr.c:21:98: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_write_eitr/wx_write_eitr.c",
+      "error_line": 21,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_txring_txq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_txring_txq/wx_txring_txq.c:11:2: error: expected ';' after struct",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_txring_txq/wx_txring_txq.c",
+      "error_line": 11,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_msix_clean_rings",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_msix_clean_rings.c:2:53: error: expected ')'",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_msix_clean_rings.c",
+      "error_line": 2,
+      "error_token": ")",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "wx_dma_sync_frag",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_dma_sync_frag.c:6:39: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_dma_sync_frag.c",
+      "error_line": 6,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_features_check",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_features_check/wx_features_check.c:26:94: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_features_check/wx_features_check.c",
+      "error_line": 26,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_update_rsc_stats",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_update_rsc_stats.c:6:19: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_update_rsc_stats.c",
+      "error_line": 6,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_desc_unused",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_desc_unused.c",
+      "error_line": 376,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_rsc_gso_size",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_set_rsc_gso_size.c:8:19: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_set_rsc_gso_size.c",
+      "error_line": 8,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_setup_isb_resources",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 18: assignment inside an expression is not in the deterministic subset \u2014 hoist it to a statement",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_setup_isb_resources.c",
+      "error_line": 2397,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_test_staterr",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_test_staterr.c:2:31: error: use of 'wx_rx_desc' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_test_staterr.c",
+      "error_line": 2,
+      "error_token": "wx_rx_desc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_free_q_vectors",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_q_vectors.c",
+      "error_line": 2272,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_napi_enable_all",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_napi_enable_all/wx_napi_enable_all.c:19:3: error: use of undeclared identifier 'q_vector'",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_napi_enable_all/wx_napi_enable_all.c",
+      "error_line": 19,
+      "error_token": "use of undeclared identifier 'q_vector'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_napi_disable_all",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_01_6ab752e0b5/wx_napi_disable_all/wx_napi_disable_all.c:18:3: error: use of undeclared identifier 'q_vector'",
+      "error_file": "./build/preport/net_ethernet_01_6ab752e0b5/wx_napi_disable_all/wx_napi_disable_all.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'q_vector'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_clean_all_rx_rings",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 14: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_clean_all_rx_rings.c",
+      "error_line": 2617,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_clean_all_tx_rings",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 14: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_clean_all_tx_rings.c",
+      "error_line": 2733,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_free_isb_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_free_coherent",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_isb_resources.c",
+      "error_line": 2423,
+      "error_token": "dma_unmap_without_map:dma_free_coherent",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_misc_isb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_misc_isb.c",
+      "error_line": 2433,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_free_all_rx_resources",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 14: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_all_rx_resources.c",
+      "error_line": 2659,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_free_all_tx_resources",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 14: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_all_tx_resources.c",
+      "error_line": 2781,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "wx_rx_dim_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_dim_work.c:4:20: error: no member named 'work' in 'dim'",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_rx_dim_work.c",
+      "error_line": 4,
+      "error_token": "work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "wx_tx_dim_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_dim_work.c:4:20: error: no member named 'work' in 'dim'",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_tx_dim_work.c",
+      "error_line": 4,
+      "error_token": "work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "wx_service_event_complete",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "assignment_without_semicolon field=log_seq at=4",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_service_event_complete.c",
+      "error_line": 3325,
+      "error_token": "assignment_without_semicolon",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_set_itr",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: wx_set_itr \u2014 line 20: expression statements are not reversible",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_set_itr.c",
+      "error_line": 1684,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "wx_clear_interrupt_scheme",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_clear_interrupt_scheme.c",
+      "error_line": 2308,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_put_rx_buffer",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_put_rx_buffer.c",
+      "error_line": 215,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_free_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_free_resources.c",
+      "error_line": 2789,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_update_rx_dim_sample",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_update_rx_dim_sample.c",
+      "error_line": 889,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_update_tx_dim_sample",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_update_tx_dim_sample.c",
+      "error_line": 901,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_service_timer",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: wx_service_timer \u2014 line 15: reversible RHS does not support `*` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_service_timer.c",
+      "error_line": 3336,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "wx_tx_cmd_type",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_tx_cmd_type.c",
+      "error_line": 997,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_decode_ptype",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_01_6ab752e0b5/wx_decode_ptype.c:4:9: error: returning 'unsigned long' from a function with incompatible result type 'struct wx_dec_ptype'",
+      "error_file": "./slices/net_ethernet_01_6ab752e0b5/wx_decode_ptype.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "wx_update_dim_sample",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_01_6ab752e0b5/wx_update_dim_sample.c",
+      "error_line": 913,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 4.566
+}

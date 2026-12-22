@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 3,
+  "proofs_attempted": 3,
+  "proofs_emitted": 3,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 1.282,
+  "max_proof_wall_seconds": 0.473,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "virtio_04_e40b6abe0b", "function": "virtio_vdpa_config_cb", "proof": "proofs/virtio_04_e40b6abe0b__virtio_vdpa_config_cb.proof.json", "wall_seconds": 0.450, "verify_proof_pass": true}, {"case_id": "virtio_04_e40b6abe0b", "function": "virtio_vdpa_finalize_features", "proof": "proofs/virtio_04_e40b6abe0b__virtio_vdpa_finalize_features.proof.json", "wall_seconds": 0.473, "verify_proof_pass": true}, {"case_id": "virtio_04_e40b6abe0b", "function": "virtio_vdpa_remove", "proof": "proofs/virtio_04_e40b6abe0b__virtio_vdpa_remove.proof.json", "wall_seconds": 0.358, "verify_proof_pass": true}]
+}

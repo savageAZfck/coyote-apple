@@ -1,0 +1,63 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_01_7fc2c3dcae",
+  "function": "rzv2h_rspi_setup_clock",
+  "bucket_key": "spi_i2c_01_7fc2c3dcae|rzv2h_rspi_setup_clock|None|asan_memory_error|bbb764e94a78c53b",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "bbb764e94a78c53b",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_01_7fc2c3dcae",
+    "function": "rzv2h_rspi_setup_clock",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "rzv2h_rspi_priv.info",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "rzv2h_rspi_priv": [
+        "actual_hz",
+        "brdv",
+        "clk",
+        "clk_rate",
+        "error",
+        "info",
+        "pclk",
+        "spr",
+        "tclk",
+        "use_pclk"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "brdv",
+      "find_pclk_rate",
+      "find_tclk_rate",
+      "info",
+      "pclk",
+      "spr",
+      "tclk",
+      "use_pclk"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

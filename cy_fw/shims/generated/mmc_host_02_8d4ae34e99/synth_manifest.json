@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "mmc_host_02_8d4ae34e99",
+  "target": "frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 3,
+  "synthesized_functions": 48,
+  "unresolved_member_diagnostics": 3,
+  "remaining_error_count": 138,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci.h:678:25: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-pltfm.h:28:25: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-cqhci.h:17:16: error: incomplete definition of type 'struct mmc_host'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-cqhci.h:17:26: error: use of undeclared identifier 'MMC_CAP2_CQE'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-cqhci.h:18:15: error: incomplete definition of type 'struct mmc_host'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c:304:33: error: array has incomplete element type 'struct clk_bulk_data'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c:385:21: error: use of undeclared identifier 'SZ_128M'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c:385:21: error: use of undeclared identifier 'SZ_128M'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c:390:19: error: use of undeclared identifier 'SZ_128M'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c:391:11: error: use of undeclared identifier 'SZ_128M'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c:426:41: error: use of undeclared identifier 'ULONG_MAX'", "/Users/adamclark/cy-fw/frozen/mmc_host_02_8d4ae34e99/sdhci-of-dwcmshc.c:432:21: error: incompatible integer to pointer conversion initializing 'struct sdhci_host *' with an expression of type 'unsigned long' [-Wint-conversion]"],
+  "wall_seconds": 0.302
+}

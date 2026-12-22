@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_NUMA_H
+#define CYFW_STUB_LINUX_NUMA_H
+#endif

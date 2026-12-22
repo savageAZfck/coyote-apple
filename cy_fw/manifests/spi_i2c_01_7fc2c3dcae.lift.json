@@ -1,0 +1,494 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "spi_i2c_01_7fc2c3dcae",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/spi_i2c_01_7fc2c3dcae.slice.json",
+  "slices_selected": 25,
+  "slices_compiled": 23,
+  "lifted_functions": [
+    "rzv2h_rx_irq_handler",
+    "rzv2h_rspi_clear_all_irqs",
+    "rzv2h_rspi_clear_fifos",
+    "rzv2h_rspi_send",
+    "rzv2h_rspi_dma_complete",
+    "rzv2h_rspi_resume",
+    "rzv2h_rspi_suspend"
+  ],
+  "lifted_details": [
+    {
+      "function": "rzv2h_rx_irq_handler",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_01_7fc2c3dcae/rzv2h_rx_irq_handler.cy",
+      "slice_sha256": "36c0c4f0c5156ec0b55df4fd206639679b3103bf093f0ae66db40130874f757a",
+      "preport_sha256": "c0ef9cb8b98e845d51d13fde31318d1dccc3fb6386a803bd489a173589199607",
+      "cy_sha256": "502ef7dc2d6507bec23af7bae8cb7fa1894e2ac0c2631001972370d8ceea5c36",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "data__status",
+        "data__base",
+        "data__wait",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readw#0"
+        },
+        {
+          "kind": "field_store",
+          "field": "data__status",
+          "detail": "s.data__status ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "wake_up stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rzv2h_rx_irq_handler \u2194 rzv2h_rx_irq_handler_inv"
+    },
+    {
+      "function": "rzv2h_rspi_clear_all_irqs",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_clear_all_irqs.cy",
+      "slice_sha256": "cadaec9ff63f1cf0cc2c0351d912ada6687f3c673391a5e3cfaabe491893f7c0",
+      "preport_sha256": "b4a8c0f948e6d11ab75df120f68fe8d7a06002c5115dc2398d0922551039f176",
+      "cy_sha256": "a5324a20739cabebe07f3a93da49c14619530a54ec399aea60721f4a08f16710",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "rspi__base",
+        "rspi__status",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writew#0 addr_arg=s.rspi__base + RSPI_SPSRC"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rzv2h_rspi_clear_all_irqs \u2194 rzv2h_rspi_clear_all_irqs_inv"
+    },
+    {
+      "function": "rzv2h_rspi_clear_fifos",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_clear_fifos.cy",
+      "slice_sha256": "8230578f42b9298ee1d74de116741f35a97aada20c1ebae39c7e1435627147aa",
+      "preport_sha256": "c450bad4ef7d812f983481ebf148b47474f349c24c4728338749ff8ec26c185b",
+      "cy_sha256": "bde7ed43211f1e9f61b2dbfbe5a54e32276928e8f054b226cad6ed8a5836dc42",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "rspi__base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writeb#0 addr_arg=s.rspi__base + RSPI_SPFCR"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rzv2h_rspi_clear_fifos \u2194 rzv2h_rspi_clear_fifos_inv"
+    },
+    {
+      "function": "rzv2h_rspi_send",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_send.cy",
+      "slice_sha256": "83fdf505dc7569ab4b088fa50a5e750e3f40ae1d807f44fab63c7a043b3413af",
+      "preport_sha256": "ff01c4940631dd4eaa1810e752685093e5c57c0805a2709ce0aa4a8e8156e3dc",
+      "cy_sha256": "7c56f1db0c316acd95fc48ed63e24c89b7fea7d48c3cc77ec5113b459254e6d8",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "rspi__bytes_per_word",
+        "rspi",
+        "txbuf"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "rzv2h_rspi_tx_u32 stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rzv2h_rspi_send \u2194 rzv2h_rspi_send_inv"
+    },
+    {
+      "function": "rzv2h_rspi_dma_complete",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_dma_complete.cy",
+      "slice_sha256": "7bb4819444043fd3511f2a8df5fec68abe5d36bfd6e48534af54886245cec3d9",
+      "preport_sha256": "bede7352a4aa1e16547911b204dc7ef703ba5c4e117a5fd25519634ed7b74844",
+      "cy_sha256": "c358e3a0100a2da39bfbd18333668224869220aae225620778a916da5ded5121",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "arg__dma_callbacked",
+        "arg__wait"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "arg__dma_callbacked",
+          "detail": "s.arg__dma_callbacked ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "wake_up_interruptible stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rzv2h_rspi_dma_complete \u2194 rzv2h_rspi_dma_complete_inv"
+    },
+    {
+      "function": "rzv2h_rspi_resume",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_resume.cy",
+      "slice_sha256": "fc0db570c0daef4c9f44444d4d49e6c3d09642638f820bbf69a6462e8b033d78",
+      "preport_sha256": "993697e76077c68c4b3b442bcf7653916d0ab5607c441e0d1dc92930cc0b4ad0",
+      "cy_sha256": "50942f4f254bafce0ec07b75ef6340f089b12d2799206d5b9e03ace3c0cba04b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__controller",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "spi_controller_resume return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rzv2h_rspi_resume \u2194 rzv2h_rspi_resume_inv"
+    },
+    {
+      "function": "rzv2h_rspi_suspend",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_suspend.cy",
+      "slice_sha256": "1436266cdf7fa8c63d9cddad8e552e207c818bdf6fffb50b34350bd7ce9f117c",
+      "preport_sha256": "c84994613a1ab3c4fda4ba1a02767d6f0f42613cf617553e3e893772f661665b",
+      "cy_sha256": "f73baa8e1c7936cdfc6702bd229b145582cb1b30efe96e57cea51df010d16823",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__controller",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "spi_controller_suspend return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rzv2h_rspi_suspend \u2194 rzv2h_rspi_suspend_inv"
+    }
+  ],
+  "lift_attempted": 23,
+  "revcheck_attempted": 7,
+  "revcheck_passed": 7,
+  "passing": 7,
+  "partial": 4,
+  "blocked": 14,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "rzv2h_rspi_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_probe/rzv2h_rspi_probe.c:68:58: error: use of undeclared identifier 'controller'",
+      "error_file": "./build/preport/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_probe/rzv2h_rspi_probe.c",
+      "error_line": 68,
+      "error_token": "use of undeclared identifier 'controller'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_prepare_message",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_prepare_message.c",
+      "error_line": 595,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_transfer_dma",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_transfer_dma.c:9:14: error: expected ';' after expression",
+      "error_file": "./slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_transfer_dma.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "RZV2H_RSPI_TX",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_01_7fc2c3dcae/RZV2H_RSPI_TX.c:2:23: error: unexpected type name 'u32': expected identifier",
+      "error_file": "./slices/spi_i2c_01_7fc2c3dcae/RZV2H_RSPI_TX.c",
+      "error_line": 2,
+      "error_token": "u32",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "rzv2h_rspi_find_rate_variable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_find_rate_variable.c",
+      "error_line": 415,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_setup_dma_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_setup_dma_channel.c",
+      "error_line": 271,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_transfer_one",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: rzv2h_rspi_transfer_one \u2014 line 25: every reversible local needs an initializer",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_transfer_one.c",
+      "error_line": 383,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rzv2h_rspi_receive",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: rzv2h_rspi_receive \u2014 line 16: every reversible local needs an initializer",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_receive.c",
+      "error_line": 205,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rzv2h_rspi_find_rate_fixed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_find_rate_fixed.c",
+      "error_line": 513,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "rzv2h_rspi_setup_clock",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_setup_clock.c",
+      "error_line": 569,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_wait_for_interrupt",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: rzv2h_rspi_wait_for_interrupt \u2014 line 16: unsupported expression in reversible RHS",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_wait_for_interrupt.c",
+      "error_line": 183,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "rzv2h_rspi_transfer_pio",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 16: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_transfer_pio.c",
+      "error_line": 242,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "rzv2h_rspi_can_dma",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_can_dma.c",
+      "error_line": 228,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_dma_width",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_dma_width.c",
+      "error_line": 304,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_calc_bitrate",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_calc_bitrate.c",
+      "error_line": 409,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_spe_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_spe_enable.c",
+      "error_line": 157,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_spe_disable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_spe_disable.c",
+      "error_line": 152,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rzv2h_rspi_unprepare_message",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_01_7fc2c3dcae/rzv2h_rspi_unprepare_message.c",
+      "error_line": 683,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 2.964
+}

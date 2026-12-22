@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_DMAENGINE_H
+#define CYFW_STUB_DMAENGINE_H
+#endif

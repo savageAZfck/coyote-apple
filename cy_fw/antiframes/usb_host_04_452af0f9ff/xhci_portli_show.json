@@ -1,0 +1,42 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_04_452af0f9ff",
+  "function": "xhci_portli_show",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "seq_file.port_reg",
+    "seq_file.rhub",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "seq_file": [
+      "hcc_params2",
+      "hcd",
+      "port_reg",
+      "portli",
+      "private",
+      "rhub",
+      "usb3_rhub"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "portli"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "seq_file.port_reg"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "hcc_params2",
+    "hcd",
+    "port_reg",
+    "portli",
+    "private",
+    "rhub",
+    "usb3_rhub"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

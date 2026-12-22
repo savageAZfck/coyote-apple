@@ -1,0 +1,49 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "virtio_02_f7d380fb52",
+  "function": "vp_setup_vq",
+  "bucket_key": "virtio_02_f7d380fb52|vp_setup_vq|None|asan_memory_error|8c79b628ad53d348",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "8c79b628ad53d348",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "virtio_02_f7d380fb52",
+    "function": "vp_setup_vq",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "virtio_pci_vq_info": [
+        "lock",
+        "node",
+        "slow_virtqueues",
+        "virtqueues",
+        "vq"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "lock",
+      "node",
+      "setup_vq",
+      "slow_virtqueues",
+      "virtqueues",
+      "vq"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

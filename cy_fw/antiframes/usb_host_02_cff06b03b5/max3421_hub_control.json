@@ -1,0 +1,50 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_02_cff06b03b5",
+  "function": "max3421_hub_control",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "usb_hcd": [
+      "active",
+      "controller",
+      "dev",
+      "lock",
+      "platform_data",
+      "port_status",
+      "self",
+      "vbus_active_level",
+      "vbus_gpout"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "platform_data",
+      "controller"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "active",
+    "dev",
+    "lock",
+    "port_status",
+    "self",
+    "vbus_active_level",
+    "vbus_gpout"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

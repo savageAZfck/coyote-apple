@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_VIRTIO_PCI_H
+#define CYFW_STUB_LINUX_VIRTIO_PCI_H
+#endif

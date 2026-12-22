@@ -1,0 +1,71 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_03_4651df83b6",
+  "function": "tegra_dma_dump_chan_regs",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "tegra_dma_channel.chip_data",
+    "tegra_dma_channel.regs",
+    "tegra_dma_channel.tdma",
+    "cyfw_any.self",
+    "cyfw_any.chip_data"
+  ],
+  "valid_struct_shapes": {
+    "tegra_dma_channel": [
+      "addr_bits",
+      "chip_data",
+      "csr",
+      "csre",
+      "dst",
+      "dst_high",
+      "err_status",
+      "high_addr",
+      "id",
+      "mc_seq",
+      "mmio_seq",
+      "name",
+      "regs",
+      "src",
+      "src_high",
+      "status",
+      "tdma",
+      "wcount",
+      "wstatus",
+      "wxfer"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "chip_data",
+      "addr_bits"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "tegra_dma_channel.regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "addr_bits",
+    "chip_data",
+    "csr",
+    "csre",
+    "dst",
+    "dst_high",
+    "err_status",
+    "high_addr",
+    "id",
+    "mc_seq",
+    "mmio_seq",
+    "name",
+    "regs",
+    "src",
+    "src_high",
+    "status",
+    "tdma",
+    "wcount",
+    "wstatus",
+    "wxfer"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

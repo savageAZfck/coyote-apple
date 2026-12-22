@@ -1,0 +1,71 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_set_vip_for_gdm_port",
+  "bucket_key": "net_ethernet_02_a7c6debfec|airoha_set_vip_for_gdm_port|None|asan_memory_error|1a6f24f21a8d785e",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "1a6f24f21a8d785e",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_02_a7c6debfec",
+    "function": "airoha_set_vip_for_gdm_port",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "airoha_gdm_dev.soc",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "airoha_gdm_dev": [
+        "eth",
+        "nbq",
+        "ops",
+        "port",
+        "soc"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "ops"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "eth",
+      "nbq",
+      "ops",
+      "port",
+      "soc"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

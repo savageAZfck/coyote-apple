@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 10,
+  "proofs_attempted": 10,
+  "proofs_emitted": 8,
+  "proofs_over_budget": 2,
+  "proof_wall_seconds": 32.663,
+  "max_proof_wall_seconds": 12.283,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_handle_cq", "wall_seconds": 14.022}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_remove", "wall_seconds": 14.011}],
+  "proofs": [{"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_async_probe", "proof": "proofs/nvme_02_6fe0687245__apple_nvme_async_probe.proof.json", "wall_seconds": 1.443, "verify_proof_pass": true}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_free_ctrl", "proof": "proofs/nvme_02_6fe0687245__apple_nvme_free_ctrl.proof.json", "wall_seconds": 0.850, "verify_proof_pass": true}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_poll", "proof": "proofs/nvme_02_6fe0687245__apple_nvme_poll.proof.json", "wall_seconds": 1.122, "verify_proof_pass": true}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_resume", "proof": "proofs/nvme_02_6fe0687245__apple_nvme_resume.proof.json", "wall_seconds": 1.044, "verify_proof_pass": true}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_rtkit_crashed", "proof": "proofs/nvme_02_6fe0687245__apple_nvme_rtkit_crashed.proof.json", "wall_seconds": 1.256, "verify_proof_pass": true}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_shutdown", "proof": "proofs/nvme_02_6fe0687245__apple_nvme_shutdown.proof.json", "wall_seconds": 10.717, "verify_proof_pass": true}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvme_update_cq_head", "proof": "proofs/nvme_02_6fe0687245__apple_nvme_update_cq_head.proof.json", "wall_seconds": 12.283, "verify_proof_pass": true}, {"case_id": "nvme_02_6fe0687245", "function": "apple_nvmmu_inval", "proof": "proofs/nvme_02_6fe0687245__apple_nvmmu_inval.proof.json", "wall_seconds": 3.947, "verify_proof_pass": true}]
+}

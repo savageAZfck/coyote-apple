@@ -1,0 +1,145 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "dw_axi_dma_set_hw_desc",
+  "bucket_key": "dma_02_df0c2dc687|dw_axi_dma_set_hw_desc|6|shift_out_of_bounds|77b12463e21447a1",
+  "source_line": 6,
+  "sanitizer_kind": "shift_out_of_bounds",
+  "branch_path_hash": "77b12463e21447a1",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_02_df0c2dc687",
+    "function": "dw_axi_dma_set_hw_desc",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "axi_dma_chan.chip",
+      "axi_dma_chan.dw",
+      "axi_dma_chan.hdata",
+      "axi_dma_chan.lli",
+      "cyfw_any.self",
+      "cyfw_any.dw",
+      "cyfw_any.hdata",
+      "axi_dma_hw_desc.chip",
+      "axi_dma_hw_desc.dw",
+      "axi_dma_hw_desc.hdata",
+      "axi_dma_hw_desc.lli"
+    ],
+    "valid_struct_shapes": {
+      "axi_dma_chan": [
+        "axi_rw_burst_len",
+        "block_size",
+        "block_ts_lo",
+        "chip",
+        "config",
+        "ctl_hi",
+        "ctl_lo",
+        "dev",
+        "direction",
+        "dst_addr",
+        "dst_addr_width",
+        "dw",
+        "hdata",
+        "id",
+        "len",
+        "lli",
+        "llp",
+        "m_data_width",
+        "restrict_axi_burst_len",
+        "src_addr",
+        "src_addr_width"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "dw",
+        "ctl_hi",
+        "block_ts_lo",
+        "ctl_lo",
+        "hdata",
+        "m_data_width",
+        "block_size",
+        "restrict_axi_burst_len",
+        "axi_rw_burst_len"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "dst_addr_width",
+        "dst_addr",
+        "src_addr_width",
+        "src_addr"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "axi_dma_hw_desc": [
+        "axi_rw_burst_len",
+        "block_size",
+        "block_ts_lo",
+        "chip",
+        "config",
+        "ctl_hi",
+        "ctl_lo",
+        "dev",
+        "direction",
+        "dst_addr",
+        "dst_addr_width",
+        "dw",
+        "hdata",
+        "id",
+        "len",
+        "lli",
+        "llp",
+        "m_data_width",
+        "restrict_axi_burst_len",
+        "src_addr",
+        "src_addr_width"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "axi_rw_burst_len",
+      "block_size",
+      "block_ts_lo",
+      "chip",
+      "config",
+      "ctl_hi",
+      "ctl_lo",
+      "dev",
+      "direction",
+      "dw",
+      "hdata",
+      "id",
+      "len",
+      "lli",
+      "llp",
+      "m_data_width",
+      "restrict_axi_burst_len"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "shift_out_of_bounds",
+    "source_line": 6,
+    "source_excerpt": "unsigned int data_width = BIT(chan->chip->dw->hdata->m_data_width);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

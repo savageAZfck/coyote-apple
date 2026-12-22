@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "target": "frozen/mmc_host_04_52957cdad3/sdhci-msm.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 3,
+  "synthesized_functions": 63,
+  "unresolved_member_diagnostics": 2,
+  "remaining_error_count": 122,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci.h:678:25: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-cqhci.h:17:16: error: incomplete definition of type 'struct mmc_host'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-cqhci.h:17:26: error: use of undeclared identifier 'MMC_CAP2_CQE'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-cqhci.h:18:15: error: incomplete definition of type 'struct mmc_host'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-pltfm.h:28:25: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-msm.c:287:32: error: array has incomplete element type 'struct clk_bulk_data'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-msm.c:369:16: error: use of undeclared identifier 'MMC_TIMING_UHS_DDR50'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-msm.c:370:16: error: use of undeclared identifier 'MMC_TIMING_MMC_DDR52'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-msm.c:371:17: error: use of undeclared identifier 'MMC_TIMING_MMC_HS400'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-msm.c:372:15: error: use of undeclared identifier 'MMC_HS200_MAX_DTR'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-msm.c:408:11: error: incomplete definition of type 'struct mmc_host'", "/Users/adamclark/cy-fw/frozen/mmc_host_04_52957cdad3/sdhci-msm.c:847:32: error: incomplete definition of type 'struct mmc_host'"],
+  "wall_seconds": 0.411
+}

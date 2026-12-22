@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_IF_VLAN_H
+#define CYFW_STUB_LINUX_IF_VLAN_H
+#endif

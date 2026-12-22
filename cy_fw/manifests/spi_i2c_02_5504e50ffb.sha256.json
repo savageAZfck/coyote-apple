@@ -1,0 +1,115 @@
+{
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "commit": "5504e50ffbcf97b3b6ed3740532497922c96a1f1",
+  "commit_date": "2026-06-29T18:34:18+01:00",
+  "commit_subject": "spi: qpic-snand: free OOB buffer with ECC context",
+  "frozen_files": {
+    "internals.h": "0acee405455198562e676a0f151694e300343ba098988cc19a2fffca3cbadd4a",
+    "spi-amd.h": "db09e01464df37a1bb1998645bce6c7b94b9973f11ffca1d5f76dd0e3ea5c39e",
+    "spi-axiado.h": "1fc4577b8289aa7fc4f1562e75da00ece500fa992651a6ec244f638ea2a4b316",
+    "spi-bcm-qspi.h": "49d52c90143f13d0837d64fda0802bfe256d8d6ca608a454bfa193a6473b55ed",
+    "spi-bitbang-txrx.h": "d633f129a77024dfb21b7b96cb52fd31b3d0abdc615475be6a473575f7b274af",
+    "spi-cavium.h": "b71296c813ebd4e7e767779e599c4ca6c18f6c0db00e00f94834902baaee49e8",
+    "spi-dw.h": "e525f6559ee8425a3591303e87bd34526687c7405b0b393a8fd6d16542dde2cd",
+    "spi-fsl-cpm.h": "9506425c613e8492a742cd640be6c94aa57bd7e7b98ea768fe44ef58bf4fc39f",
+    "spi-fsl-lib.h": "9578a81be03a4228f68fe474617c1330c38670a8e4f02adb0f3d3f05f600bab8",
+    "spi-fsl-spi.h": "16416f7265dcf2c12d32db983b4b227d9fa7176dbe5986c01189ca5878892d4c",
+    "spi-intel.h": "397e9231eced72e1d3182716f7eceaa67fb77a62e74f1fac4d12fc707bb2fa78",
+    "spi-loongson.h": "89293c581ad9a830265152cfff5adeb59bfae79df8294c0b64959594ea9c74ae",
+    "spi-pxa2xx.h": "011221bcaae0b8ca2634c3b2624b83b8a7bd94b37427fcd95548b3db705d5ec3",
+    "spi-qpic-snand.c": "025921358c65e903d7b1a8898440ceb420f25a52c9fe3ba689408b79148e34f4",
+    "spi-test.h": "c0a24a045b585f2bc83bd6db58f5ecd62f12ce1ec707ea155c6983f3cd55a9ba"
+  },
+  "frozen_tree_sha256": "1de825c966b54ee8e0546d0483535c250b0af798ae355d2d8278e399cc8f6539",
+  "local_headers": [
+    {
+      "bytes": 1500,
+      "frozen_file": "internals.h",
+      "sha256": "0acee405455198562e676a0f151694e300343ba098988cc19a2fffca3cbadd4a",
+      "upstream_path": "drivers/spi/internals.h"
+    },
+    {
+      "bytes": 1131,
+      "frozen_file": "spi-amd.h",
+      "sha256": "db09e01464df37a1bb1998645bce6c7b94b9973f11ffca1d5f76dd0e3ea5c39e",
+      "upstream_path": "drivers/spi/spi-amd.h"
+    },
+    {
+      "bytes": 4630,
+      "frozen_file": "spi-axiado.h",
+      "sha256": "1fc4577b8289aa7fc4f1562e75da00ece500fa992651a6ec244f638ea2a4b316",
+      "upstream_path": "drivers/spi/spi-axiado.h"
+    },
+    {
+      "bytes": 2571,
+      "frozen_file": "spi-bcm-qspi.h",
+      "sha256": "49d52c90143f13d0837d64fda0802bfe256d8d6ca608a454bfa193a6473b55ed",
+      "upstream_path": "drivers/spi/spi-bcm-qspi.h"
+    },
+    {
+      "bytes": 5029,
+      "frozen_file": "spi-bitbang-txrx.h",
+      "sha256": "d633f129a77024dfb21b7b96cb52fd31b3d0abdc615475be6a473575f7b274af",
+      "upstream_path": "drivers/spi/spi-bitbang-txrx.h"
+    },
+    {
+      "bytes": 7336,
+      "frozen_file": "spi-cavium.h",
+      "sha256": "b71296c813ebd4e7e767779e599c4ca6c18f6c0db00e00f94834902baaee49e8",
+      "upstream_path": "drivers/spi/spi-cavium.h"
+    },
+    {
+      "bytes": 8761,
+      "frozen_file": "spi-dw.h",
+      "sha256": "e525f6559ee8425a3591303e87bd34526687c7405b0b393a8fd6d16542dde2cd",
+      "upstream_path": "drivers/spi/spi-dw.h"
+    },
+    {
+      "bytes": 1389,
+      "frozen_file": "spi-fsl-cpm.h",
+      "sha256": "9506425c613e8492a742cd640be6c94aa57bd7e7b98ea768fe44ef58bf4fc39f",
+      "upstream_path": "drivers/spi/spi-fsl-cpm.h"
+    },
+    {
+      "bytes": 3042,
+      "frozen_file": "spi-fsl-lib.h",
+      "sha256": "9578a81be03a4228f68fe474617c1330c38670a8e4f02adb0f3d3f05f600bab8",
+      "upstream_path": "drivers/spi/spi-fsl-lib.h"
+    },
+    {
+      "bytes": 1886,
+      "frozen_file": "spi-fsl-spi.h",
+      "sha256": "16416f7265dcf2c12d32db983b4b227d9fa7176dbe5986c01189ca5878892d4c",
+      "upstream_path": "drivers/spi/spi-fsl-spi.h"
+    },
+    {
+      "bytes": 479,
+      "frozen_file": "spi-intel.h",
+      "sha256": "397e9231eced72e1d3182716f7eceaa67fb77a62e74f1fac4d12fc707bb2fa78",
+      "upstream_path": "drivers/spi/spi-intel.h"
+    },
+    {
+      "bytes": 1344,
+      "frozen_file": "spi-loongson.h",
+      "sha256": "89293c581ad9a830265152cfff5adeb59bfae79df8294c0b64959594ea9c74ae",
+      "upstream_path": "drivers/spi/spi-loongson.h"
+    },
+    {
+      "bytes": 3374,
+      "frozen_file": "spi-pxa2xx.h",
+      "sha256": "011221bcaae0b8ca2634c3b2624b83b8a7bd94b37427fcd95548b3db705d5ec3",
+      "upstream_path": "drivers/spi/spi-pxa2xx.h"
+    },
+    {
+      "bytes": 4999,
+      "frozen_file": "spi-test.h",
+      "sha256": "c0a24a045b585f2bc83bd6db58f5ecd62f12ce1ec707ea155c6983f3cd55a9ba",
+      "upstream_path": "drivers/spi/spi-test.h"
+    }
+  ],
+  "parent": "cb8c374a632b8bfeb8aa2a4977eeeb293f3566a5",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892246,
+  "subsystem": "spi_i2c",
+  "target_upstream_path": "drivers/spi/spi-qpic-snand.c"
+}

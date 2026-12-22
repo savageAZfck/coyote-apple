@@ -1,0 +1,30 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_03_4651df83b6",
+  "function": "tegra_dma_program_sid",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "tegra_dma_channel.regs",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "tegra_dma_channel": [
+      "mc_seq",
+      "regs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "tegra_dma_channel.regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "mc_seq",
+    "regs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

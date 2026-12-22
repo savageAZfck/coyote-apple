@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_DMAPOOL_H
+#define CYFW_STUB_LINUX_DMAPOOL_H
+#endif

@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "target": "frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 1,
+  "synthesized_functions": 8,
+  "unresolved_member_diagnostics": 0,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:124:23: error: use of undeclared identifier 'READ_LOCATION_OFFSET_MASK'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:124:23: error: use of undeclared identifier 'READ_LOCATION_OFFSET_MASK'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:125:16: error: use of undeclared identifier 'READ_LOCATION_SIZE_MASK'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:125:16: error: use of undeclared identifier 'READ_LOCATION_SIZE_MASK'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:126:16: error: use of undeclared identifier 'READ_LOCATION_LAST_MASK'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:126:16: error: use of undeclared identifier 'READ_LOCATION_LAST_MASK'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:130:13: error: use of undeclared identifier 'NAND_READ_LOCATION_0'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:131:9: error: incomplete definition of type 'struct qcom_nand_controller'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:132:18: error: use of undeclared identifier 'NAND_READ_LOCATION_1'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:133:9: error: incomplete definition of type 'struct qcom_nand_controller'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:134:18: error: use of undeclared identifier 'NAND_READ_LOCATION_2'", "/Users/adamclark/cy-fw/frozen/spi_i2c_02_5504e50ffb/spi-qpic-snand.c:135:9: error: incomplete definition of type 'struct qcom_nand_controller'"],
+  "wall_seconds": 0.376
+}

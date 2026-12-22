@@ -1,0 +1,47 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_pf_mbox_thread",
+  "bucket_key": "net_ethernet_05_c63ee62a3c|cn23xx_pf_mbox_thread|6|bad_pointer_or_null|7fce221b65d24a06",
+  "source_line": 6,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "7fce221b65d24a06",
+  "reproduced_seed": 22222,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_05_c63ee62a3c",
+    "function": "cn23xx_pf_mbox_thread",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "work_struct": []
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "ctxptr",
+      "mbox",
+      "mbox_int_reg",
+      "mbox_write_reg",
+      "oct_dev",
+      "rev_id",
+      "sriov_info",
+      "work"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 6,
+    "source_excerpt": "struct octeon_device *oct = mbox->oct_dev;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

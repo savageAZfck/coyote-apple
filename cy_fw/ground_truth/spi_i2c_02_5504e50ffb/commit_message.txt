@@ -1,0 +1,15 @@
+spi: qpic-snand: free OOB buffer with ECC context
+
+qcom_spi_ecc_init_ctx_pipelined() allocates qspi->oob_buf as part of the
+pipelined ECC context setup. The buffer is then used by the raw and ECC
+page I/O paths through the NAND ECC context.
+
+The matching cleanup callback only frees the qpic_ecc structure, and the
+init error path also skips the OOB buffer after it has been allocated.
+Free qspi->oob_buf on both paths and clear the pointer so the ECC context
+teardown owns all resources allocated during init.
+
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Link: https://patch.msgid.link/20260616151129.76060-1-pengpeng@iscas.ac.cn
+Signed-off-by: Mark Brown <broonie@kernel.org>
+

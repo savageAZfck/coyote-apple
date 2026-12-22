@@ -1,0 +1,57 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "virtio_02_f7d380fb52",
+  "function": "vp_set_vq_affinity",
+  "bucket_key": "virtio_02_f7d380fb52|vp_set_vq_affinity|14|out_of_bounds|18fa8e7ec168778e",
+  "source_line": 14,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "18fa8e7ec168778e",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "virtio_02_f7d380fb52",
+    "function": "vp_set_vq_affinity",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "virtqueue": [
+        "callback",
+        "index",
+        "msix_affinity_masks",
+        "msix_enabled",
+        "msix_vector",
+        "pci_dev",
+        "vdev",
+        "vqs"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "callback",
+      "index",
+      "msix_affinity_masks",
+      "msix_enabled",
+      "msix_vector",
+      "pci_dev",
+      "vdev",
+      "vqs"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 14,
+    "source_excerpt": "mask = vp_dev->msix_affinity_masks[info->msix_vector];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

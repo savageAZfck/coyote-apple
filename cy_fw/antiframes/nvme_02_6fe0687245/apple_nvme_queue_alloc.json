@@ -1,0 +1,81 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_02_6fe0687245",
+  "function": "apple_nvme_queue_alloc",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "apple_nvme.hw",
+    "cyfw_any.self",
+    "apple_nvme_queue.hw"
+  ],
+  "valid_struct_shapes": {
+    "apple_nvme": [
+      "cq_dma_addr",
+      "cq_phase",
+      "cqes",
+      "dev",
+      "has_lsq_nvmmu",
+      "hw",
+      "max_queue_depth",
+      "sq_dma_addr",
+      "sqes",
+      "tcb_dma_addr",
+      "tcbs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "has_lsq_nvmmu",
+      "max_queue_depth"
+    ],
+    "apple_nvme_queue": [
+      "cq_dma_addr",
+      "cq_phase",
+      "cqes",
+      "dev",
+      "has_lsq_nvmmu",
+      "hw",
+      "max_queue_depth",
+      "sq_dma_addr",
+      "sqes",
+      "tcb_dma_addr",
+      "tcbs"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [
+    {
+      "owner": "apple_nvme",
+      "field": "max_queue_depth",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "cyfw_any",
+      "field": "max_queue_depth",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "apple_nvme_queue",
+      "field": "max_queue_depth",
+      "value": 16,
+      "power_of_two": true
+    }
+  ],
+  "dereferenced_member_tokens": [
+    "cq_dma_addr",
+    "cq_phase",
+    "cqes",
+    "dev",
+    "has_lsq_nvmmu",
+    "hw",
+    "max_queue_depth",
+    "sq_dma_addr",
+    "sqes",
+    "tcb_dma_addr",
+    "tcbs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

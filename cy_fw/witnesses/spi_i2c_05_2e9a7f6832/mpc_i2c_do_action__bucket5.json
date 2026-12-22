@@ -1,0 +1,64 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_05_2e9a7f6832",
+  "function": "mpc_i2c_do_action",
+  "bucket_key": "spi_i2c_05_2e9a7f6832|mpc_i2c_do_action|None|asan_memory_error|225348f55df7d4ad",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "225348f55df7d4ad",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_05_2e9a7f6832",
+    "function": "mpc_i2c_do_action",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "mpc_i2c": [
+        "action",
+        "addr",
+        "base",
+        "buf",
+        "byte_posn",
+        "cntl_bits",
+        "curr_msg",
+        "dev",
+        "expect_rxack",
+        "flags",
+        "len",
+        "msgs",
+        "num_msgs"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "action",
+      "addr",
+      "base",
+      "buf",
+      "byte_posn",
+      "cntl_bits",
+      "curr_msg",
+      "dev",
+      "expect_rxack",
+      "flags",
+      "len",
+      "msgs",
+      "num_msgs"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

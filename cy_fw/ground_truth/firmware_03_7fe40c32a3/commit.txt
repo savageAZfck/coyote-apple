@@ -1,0 +1,4 @@
+7fe40c32a33905302341797b5d12c541729dd08d
+bf296f83a3ddab1ab875edc4e8862cb10553064f
+2026-05-29T14:11:23+02:00
+firmware: samsung: acpm: Fix infinite loop on sequence number exhaustion

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_MLX5_VPORT_H
+#define CYFW_STUB_LINUX_MLX5_VPORT_H
+#endif

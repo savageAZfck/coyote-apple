@@ -1,0 +1,33 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "dw_axi_dma_chan_prep_slave_sg",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "dma_chan": [
+      "dummy"
+    ],
+    "scatterlist": [
+      "dma_address",
+      "length",
+      "offset",
+      "page_link",
+      "dma_length"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "chan",
+    "direction",
+    "hw_desc",
+    "len",
+    "length",
+    "llp",
+    "vc",
+    "vd"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

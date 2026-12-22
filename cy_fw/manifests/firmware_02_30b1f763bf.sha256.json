@@ -1,0 +1,24 @@
+{
+  "case_id": "firmware_02_30b1f763bf",
+  "commit": "30b1f763bfc1b0db42f58904ec378066cc886c44",
+  "commit_date": "2026-06-08T22:37:35+09:00",
+  "commit_subject": "firmware: stratix10-rsu: avoid blocking reboot_image sysfs when busy",
+  "frozen_files": {
+    "stratix10-rsu.c": "0d2394c3db3dd24b75d95132dc86bbc4b5c2e5eb3bc6f4b44839309bf04767f5",
+    "ti_sci.h": "646778ea49c212a969f4682baf40b6e9794b7f2a6e8b9fbbb4c0c3bfd4d0ecf9"
+  },
+  "frozen_tree_sha256": "27e2527bcd021135ddc8adbf1d84cc22f57dec6a72de43d23a24e4baf2b5b0af",
+  "local_headers": [
+    {
+      "bytes": 60370,
+      "frozen_file": "ti_sci.h",
+      "sha256": "646778ea49c212a969f4682baf40b6e9794b7f2a6e8b9fbbb4c0c3bfd4d0ecf9",
+      "upstream_path": "drivers/firmware/ti_sci.h"
+    }
+  ],
+  "parent": "4b0a32016347bfd6ae9849f21b1b767905f68d14",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892280,
+  "subsystem": "firmware",
+  "target_upstream_path": "drivers/firmware/stratix10-rsu.c"
+}

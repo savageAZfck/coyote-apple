@@ -1,0 +1,79 @@
+{
+  "schema": "cyfw.uncall/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "dma_chan_free_chan_resources",
+  "method": "reversible_xor_uncall_with_exact_zero_input_transition",
+  "solved_targets": 2,
+  "targets": [
+    {
+      "target_class": "leaked_descriptor_slot",
+      "target_field": "dchan__desc_pool",
+      "target_value": 1,
+      "target_state": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "solved_entry_state": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "forward_inverse_verified": true,
+      "revcheck_tol0_pass": true,
+      "max_diff": "0.000000"
+    },
+    {
+      "target_class": "wedged_irq_mask",
+      "target_field": "barrier_seq",
+      "target_value": 1,
+      "target_state": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "solved_entry_state": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "forward_inverse_verified": true,
+      "revcheck_tol0_pass": true,
+      "max_diff": "0.000000"
+    }
+  ],
+  "revcheck_tol0_pass": true,
+  "max_diff": "0.000000"
+}

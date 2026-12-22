@@ -1,0 +1,37 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_ethtool_get_drvinfo",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "ethtool_drvinfo.dev",
+    "ethtool_drvinfo.driver",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "ethtool_drvinfo": [
+      "bus_info",
+      "dev",
+      "driver",
+      "eth",
+      "name"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "ethtool_drvinfo.dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bus_info",
+    "dev",
+    "driver",
+    "eth",
+    "name"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_NET_TSTAMP_H
+#define CYFW_STUB_LINUX_NET_TSTAMP_H
+#endif

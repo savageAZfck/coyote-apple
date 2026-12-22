@@ -1,0 +1,53 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_02_6fe0687245",
+  "function": "apple_nvme_alloc",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "platform_device.name",
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node"
+  ],
+  "valid_struct_shapes": {
+    "platform_device": [
+      "name",
+      "id",
+      "dev"
+    ],
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "adminq",
+    "ctrl",
+    "dev",
+    "has_lsq_nvmmu",
+    "hw",
+    "iod_mempool",
+    "ioq",
+    "irq",
+    "lock",
+    "mmio_coproc",
+    "mmio_nvme",
+    "prp_page_pool",
+    "prp_small_pool",
+    "remove_work",
+    "reset",
+    "rtk",
+    "sart"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

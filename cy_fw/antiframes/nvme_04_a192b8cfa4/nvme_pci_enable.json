@@ -1,0 +1,76 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_pci_enable",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "nvme_dev": [
+      "bar",
+      "cap",
+      "ctrl",
+      "db_stride",
+      "dbs",
+      "dev",
+      "device",
+      "io_sqes",
+      "q_depth",
+      "quirks",
+      "sqsize",
+      "vendor"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "device",
+      "quirks",
+      "cap",
+      "sqsize"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [
+    {
+      "owner": "nvme_dev",
+      "field": "q_depth",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "nvme_dev",
+      "field": "sqsize",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "cyfw_v3",
+      "field": "sqsize",
+      "value": 16,
+      "power_of_two": true
+    }
+  ],
+  "dereferenced_member_tokens": [
+    "bar",
+    "ctrl",
+    "db_stride",
+    "dbs",
+    "dev",
+    "device",
+    "io_sqes",
+    "q_depth",
+    "vendor"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

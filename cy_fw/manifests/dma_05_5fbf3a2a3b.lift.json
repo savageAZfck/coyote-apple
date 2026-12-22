@@ -1,0 +1,800 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/dma_05_5fbf3a2a3b.slice.json",
+  "slices_selected": 41,
+  "slices_compiled": 33,
+  "lifted_functions": [
+    "rz_dmac_prepare_desc_for_memcpy",
+    "rz_dmac_ext_readl",
+    "rz_dmac_ch_readl",
+    "rz_dmac_writel",
+    "rz_dmac_ext_writel",
+    "rz_dmac_terminate_all",
+    "rz_dmac_config",
+    "rz_dmac_disable_hw",
+    "rz_dmac_remove"
+  ],
+  "lifted_details": [
+    {
+      "function": "rz_dmac_prepare_desc_for_memcpy",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_prepare_desc_for_memcpy.cy",
+      "slice_sha256": "f473e6adc24da2d66a939bd23c5e1ba27c8d673eb77b5e2d048c10ec37c66642",
+      "preport_sha256": "009c5652a2e2e1f75720aa6826d24fd7bb9b4ec278548065433d3b5a1d0bc6ea",
+      "cy_sha256": "bc528f038669286d71e1175a8ef57bf77ef1c70c732716b3cceba0052cb16272",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 10,
+      "op_evidence": 10,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "channel__sa",
+        "channel__src",
+        "channel__da",
+        "channel__dest",
+        "channel__tb",
+        "channel__len",
+        "channel__chcfg",
+        "channel__chitvl",
+        "channel__chext",
+        "channel__header",
+        "channel__vc__chan",
+        "channel__index",
+        "channel__vc__chan__info__default_dma_req_no",
+        "channel__chctrl"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "channel__sa",
+          "detail": "s.channel__sa ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__da",
+          "detail": "s.channel__da ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__tb",
+          "detail": "s.channel__tb ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__chcfg",
+          "detail": "s.channel__chcfg ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__chitvl",
+          "detail": "s.channel__chitvl ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__chext",
+          "detail": "s.channel__chext ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__header",
+          "detail": "s.channel__header ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__chcfg",
+          "detail": "s.channel__chcfg ="
+        },
+        {
+          "kind": "field_store",
+          "field": "channel__chctrl",
+          "detail": "s.channel__chctrl ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "rz_dmac_set_dma_req_no stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_prepare_desc_for_memcpy \u2194 rz_dmac_prepare_desc_for_memcpy_inv"
+    },
+    {
+      "function": "rz_dmac_ext_readl",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_ext_readl.cy",
+      "slice_sha256": "d32f9e48909653db73c1eee9b8e27ad74805411c106db2539b27f40a885a2e16",
+      "preport_sha256": "46043460ffd311b50eaf3024542945bb9884d4da5765f51ffa8c1d574800facd",
+      "cy_sha256": "4a4a65270d4381bcd0a91df5da4b535362f98d222a4721a181c483a523590101",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dmac__ext_base",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_ext_readl \u2194 rz_dmac_ext_readl_inv"
+    },
+    {
+      "function": "rz_dmac_ch_readl",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_ch_readl.cy",
+      "slice_sha256": "877182bd45511318dab4f5b8e5e3eb9157b21ac9233fd52191b63dcc0ee504a3",
+      "preport_sha256": "9866525750442536a86b7f2fa84c2899104be6ab063eb4927b95f6bf48ef072b",
+      "cy_sha256": "dba25112ed07e4d27a5d7b72f211a36853f68680a4bbaa7bceaa13050647d1d1",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "channel__ch_base",
+        "channel__ch_cmn_base",
+        "mmio_in_0",
+        "mmio_in_1"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_1",
+          "detail": "readl#1"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_ch_readl \u2194 rz_dmac_ch_readl_inv"
+    },
+    {
+      "function": "rz_dmac_writel",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_writel.cy",
+      "slice_sha256": "4a65548e9c42fb675b0b89024b2a68f54d636361e4d7451c01d6629685d41a5f",
+      "preport_sha256": "c317013272758f4e2dcd19b682f9dd2c2a42d2a51699b7f3fd5f50ed3124cae9",
+      "cy_sha256": "f532d414cc7ad5896482cad50303a1e34727818333d0bcae1c47d70d1c1e909f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dmac__base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.dmac__base + offset"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_writel \u2194 rz_dmac_writel_inv"
+    },
+    {
+      "function": "rz_dmac_ext_writel",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_ext_writel.cy",
+      "slice_sha256": "1974554667cddaf1aae6b526a6b6732b2e7189f85534b9cd160eab1ea944790a",
+      "preport_sha256": "991f9fc00d8cd19db22f9f06de12b76c16d2d64f735ec888812cdd85a3310aac",
+      "cy_sha256": "4960e4d8b6e1fc6e3dc0a94fd7f89043924ba96ff659b9bb06a114d191987971",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dmac__ext_base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.dmac__ext_base + offset"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_ext_writel \u2194 rz_dmac_ext_writel_inv"
+    },
+    {
+      "function": "rz_dmac_terminate_all",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_terminate_all.cy",
+      "slice_sha256": "771b0293585265015b958cbc04e7b557ec6a0504872fa3aaf331cf6a8750fe44",
+      "preport_sha256": "ec5a3b87e161bb1834ed1ef214e6610dd346a7ad8b4c48d43cecff34d1a188f2",
+      "cy_sha256": "87baa357441f6b67ad1af51a1d4e547fa02f1b8bb7616bdf8f24f5c105004de3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chan__vc",
+        "chan",
+        "chan__lmdesc",
+        "chan__ld_active",
+        "chan__ld_free",
+        "chan__ld_queue"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "LIST_HEAD stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_terminate_all \u2194 rz_dmac_terminate_all_inv"
+    },
+    {
+      "function": "rz_dmac_config",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_config.cy",
+      "slice_sha256": "a1ec1e178ad7d391879296ec7cc042937404454e8106c5d37f5823688e97632e",
+      "preport_sha256": "a866a13a9bc42cd1aaacf2445bea24068565a1c443fc9e4c88e08acd1c7dba29",
+      "cy_sha256": "9a2e64154d32165e9b5ea7826aba09edb4ad8842a270816219f8806b68a84b01",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chan__dst_per_address",
+        "config__dst_addr",
+        "chan__chcfg",
+        "config__dst_addr_width",
+        "chan__src_per_address",
+        "config__src_addr",
+        "config__src_addr_width",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "chan__dst_per_address",
+          "detail": "s.chan__dst_per_address ="
+        },
+        {
+          "kind": "field_store",
+          "field": "chan__src_per_address",
+          "detail": "s.chan__src_per_address ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "rz_dmac_ds_to_val_mapping return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "rz_dmac_ds_to_val_mapping return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_config \u2194 rz_dmac_config_inv"
+    },
+    {
+      "function": "rz_dmac_disable_hw",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_disable_hw.cy",
+      "slice_sha256": "3623586ffe8c406717fa3e3d9300e848a9675356f868370b8da90565e3580045",
+      "preport_sha256": "5856cb3959522bf92d92391e48ee0bde93434f1ea0e5d67666edf74af539f5dd",
+      "cy_sha256": "5220d601934de9b66633efc55756a776ec47cc3973069de0d2d0bd17b3f2f4db",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "channel__vc__chan__dev",
+        "channel__index",
+        "channel"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "rz_dmac_ch_writel stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_disable_hw \u2194 rz_dmac_disable_hw_inv"
+    },
+    {
+      "function": "rz_dmac_remove",
+      "status": "lifted",
+      "cy_file": "src/dma_05_5fbf3a2a3b/rz_dmac_remove.cy",
+      "slice_sha256": "0977bee671dda273d94ad71e13b93cf1c143e2d0ce6e1c21e660fcbabc31f64c",
+      "preport_sha256": "812f00f93e022a9e8a722c9936679a5cf859f57f4e6377121b2e51176f3da368",
+      "cy_sha256": "c71575294f80767509a5be07d3173dc7ce143b81af4fc88738c2e6481263ec30",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev__engine",
+        "pdev__dev",
+        "pdev__rstc"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_put"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_disable"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dma_async_device_unregister stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rz_dmac_remove \u2194 rz_dmac_remove_inv"
+    }
+  ],
+  "lift_attempted": 33,
+  "revcheck_attempted": 9,
+  "revcheck_passed": 9,
+  "passing": 9,
+  "partial": 2,
+  "blocked": 30,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "rz_dmac_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/dma_05_5fbf3a2a3b/rz_dmac_probe_shim.h:282:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/dma_05_5fbf3a2a3b/rz_dmac_probe_shim.h",
+      "error_line": 282,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "rz_dmac_chan_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_05_5fbf3a2a3b/rz_dmac_chan_probe/rz_dmac_chan_probe.c:40:269: error: use of undeclared identifier 'lmdesc'",
+      "error_file": "./build/preport/dma_05_5fbf3a2a3b/rz_dmac_chan_probe/rz_dmac_chan_probe.c",
+      "error_line": 40,
+      "error_token": "use of undeclared identifier 'lmdesc'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_chan_get_residue",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_chan_get_residue.c",
+      "error_line": 718,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "rz_dmac_prepare_descs_for_slave_sg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_prepare_descs_for_slave_sg.c",
+      "error_line": 357,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_irq_handler_thread",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_irq_handler_thread.c",
+      "error_line": 901,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "rz_dmac_enable_hw",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_05_5fbf3a2a3b/rz_dmac_enable_hw/rz_dmac_enable_hw.c:21:224: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/dma_05_5fbf3a2a3b/rz_dmac_enable_hw/rz_dmac_enable_hw.c",
+      "error_line": 21,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_prep_slave_sg",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_05_5fbf3a2a3b/rz_dmac_prep_slave_sg.c:14:51: error: expected ';' after expression",
+      "error_file": "./slices/dma_05_5fbf3a2a3b/rz_dmac_prep_slave_sg.c",
+      "error_line": 14,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "rz_lmdesc_setup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_lmdesc_setup.c",
+      "error_line": 237,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "rz_dmac_free_chan_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_free_chan_resources.c",
+      "error_line": 463,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_prep_dma_memcpy",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_05_5fbf3a2a3b/rz_dmac_prep_dma_memcpy.c:13:51: error: expected ';' after expression",
+      "error_file": "./slices/dma_05_5fbf3a2a3b/rz_dmac_prep_dma_memcpy.c",
+      "error_line": 13,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "rz_dmac_lmdesc_recycle",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_lmdesc_recycle.c",
+      "error_line": 262,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "rz_dmac_calculate_residue_bytes_in_vd",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_calculate_residue_bytes_in_vd.c",
+      "error_line": 694,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "rz_dmac_ch_writel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_05_5fbf3a2a3b/rz_dmac_ch_writel/rz_dmac_ch_writel.c:18:164: error: expected expression",
+      "error_file": "./build/preport/dma_05_5fbf3a2a3b/rz_dmac_ch_writel/rz_dmac_ch_writel.c",
+      "error_line": 18,
+      "error_token": "expected expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_alloc_chan_resources",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_alloc_chan_resources.c",
+      "error_line": 441,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "rz_dmac_irq_handle_channel",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_05_5fbf3a2a3b/rz_dmac_irq_handle_channel.c:13:52: error: expected ';' after expression",
+      "error_file": "./slices/dma_05_5fbf3a2a3b/rz_dmac_irq_handle_channel.c",
+      "error_line": 13,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "rz_dmac_issue_pending",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_05_5fbf3a2a3b/rz_dmac_issue_pending/rz_dmac_issue_pending.c:24:103: error: use of undeclared identifier 'desc'",
+      "error_file": "./build/preport/dma_05_5fbf3a2a3b/rz_dmac_issue_pending/rz_dmac_issue_pending.c",
+      "error_line": 24,
+      "error_token": "use of undeclared identifier 'desc'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_tx_status",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_05_5fbf3a2a3b/rz_dmac_tx_status.c:14:51: error: expected ';' after expression",
+      "error_file": "./slices/dma_05_5fbf3a2a3b/rz_dmac_tx_status.c",
+      "error_line": 14,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "rz_dmac_parse_of_icu",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.args",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_parse_of_icu.c",
+      "error_line": 1041,
+      "error_token": "non_reversible_state_read_remaining:s.args",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_set_dmars_register",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_set_dmars_register.c",
+      "error_line": 311,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_device_pause",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_05_5fbf3a2a3b/rz_dmac_device_pause.c:7:25: error: called object type 'unsigned long' is not a function or function pointer",
+      "error_file": "./slices/dma_05_5fbf3a2a3b/rz_dmac_device_pause.c",
+      "error_line": 7,
+      "error_token": "unsigned long",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rz_dmac_xfer_desc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_05_5fbf3a2a3b/rz_dmac_xfer_desc/rz_dmac_xfer_desc.c:20:5: error: use of undeclared identifier 'vd'",
+      "error_file": "./build/preport/dma_05_5fbf3a2a3b/rz_dmac_xfer_desc/rz_dmac_xfer_desc.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'vd'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_virt_desc_free",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_virt_desc_free.c",
+      "error_line": 657,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_get_next_lmdesc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_get_next_lmdesc.c",
+      "error_line": 683,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_device_resume",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_05_5fbf3a2a3b/rz_dmac_device_resume.c:7:25: error: called object type 'unsigned long' is not a function or function pointer",
+      "error_file": "./slices/dma_05_5fbf3a2a3b/rz_dmac_device_resume.c",
+      "error_line": 7,
+      "error_token": "unsigned long",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rz_dmac_of_xlate",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_05_5fbf3a2a3b/rz_dmac_of_xlate.c:5:16: error: expected ';' after expression",
+      "error_file": "./slices/dma_05_5fbf3a2a3b/rz_dmac_of_xlate.c",
+      "error_line": 5,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "rz_dmac_irq_handler",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_irq_handler.c",
+      "error_line": 889,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_parse_of",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: rz_dmac_parse_of \u2014 line 19: every reversible local needs an initializer",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_parse_of.c",
+      "error_line": 1076,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rz_dmac_set_dma_req_no",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_set_dma_req_no.c",
+      "error_line": 324,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_device_synchronize",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: rz_dmac_device_synchronize \u2014 line 17: every reversible local needs an initializer",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_device_synchronize.c",
+      "error_line": 668,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rz_dmac_chan_filter",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_05_5fbf3a2a3b/rz_dmac_chan_filter/rz_dmac_chan_filter.c:23:69: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/dma_05_5fbf3a2a3b/rz_dmac_chan_filter/rz_dmac_chan_filter.c",
+      "error_line": 23,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_ds_to_val_mapping",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_ds_to_val_mapping.c",
+      "error_line": 606,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rz_dmac_put_device",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_05_5fbf3a2a3b/rz_dmac_put_device.c",
+      "error_line": 1034,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 10.582
+}

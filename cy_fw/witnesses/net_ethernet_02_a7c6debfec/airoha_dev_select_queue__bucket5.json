@@ -1,0 +1,55 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_dev_select_queue",
+  "bucket_key": "net_ethernet_02_a7c6debfec|airoha_dev_select_queue|15|undefined_behavior|c7c6873ef48dc255",
+  "source_line": 15,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "c7c6873ef48dc255",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_02_a7c6debfec",
+    "function": "airoha_dev_select_queue",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "sk_buff.data",
+      "sk_buff.next"
+    ],
+    "valid_struct_shapes": {
+      "net_device": [
+        "id",
+        "num_tx_queues",
+        "port",
+        "priority"
+      ],
+      "sk_buff": [
+        "len",
+        "data",
+        "next",
+        "priority"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "id",
+      "num_tx_queues",
+      "port",
+      "priority"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 15,
+    "source_excerpt": "channel = channel % AIROHA_NUM_QOS_CHANNELS;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

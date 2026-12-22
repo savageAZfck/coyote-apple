@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_NET_INET_ECN_H
+#define CYFW_STUB_NET_INET_ECN_H
+#endif

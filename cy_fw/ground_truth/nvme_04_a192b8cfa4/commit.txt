@@ -1,0 +1,4 @@
+a192b8cfa447e1b3701a13434a31c392b2e7ed29
+badc53620fe813b3a9f727ef9526f98567c2c898
+2026-05-27T09:28:20-07:00
+nvme-pci: fix out-of-bounds access in nvme_setup_descriptor_pools

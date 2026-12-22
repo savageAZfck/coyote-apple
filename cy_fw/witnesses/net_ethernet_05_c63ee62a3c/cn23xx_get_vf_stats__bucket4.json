@@ -1,0 +1,119 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_get_vf_stats",
+  "bucket_key": "net_ethernet_05_c63ee62a3c|cn23xx_get_vf_stats|10|shift_out_of_bounds|20ae02065729ccd9",
+  "source_line": 10,
+  "sanitizer_kind": "shift_out_of_bounds",
+  "branch_path_hash": "20ae02065729ccd9",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_05_c63ee62a3c",
+    "function": "cn23xx_get_vf_stats",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "octeon_device.pci_dev",
+      "cyfw_any.self",
+      "oct_vf_stats.pci_dev"
+    ],
+    "valid_struct_shapes": {
+      "octeon_device": [
+        "cmd",
+        "data",
+        "dev",
+        "fn",
+        "fn_arg",
+        "len",
+        "msg",
+        "pci_dev",
+        "q_no",
+        "recv_len",
+        "recv_status",
+        "resp_needed",
+        "rings_per_vf",
+        "s",
+        "sriov_info",
+        "stats",
+        "status",
+        "type",
+        "u64",
+        "vf_drv_loaded_mask"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "vf_drv_loaded_mask",
+        "u64",
+        "s",
+        "rings_per_vf"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2",
+        "type",
+        "resp_needed",
+        "cmd",
+        "len"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ],
+      "oct_vf_stats": [
+        "cmd",
+        "data",
+        "dev",
+        "fn",
+        "fn_arg",
+        "len",
+        "msg",
+        "pci_dev",
+        "q_no",
+        "recv_len",
+        "recv_status",
+        "resp_needed",
+        "rings_per_vf",
+        "s",
+        "sriov_info",
+        "stats",
+        "status",
+        "type",
+        "u64",
+        "vf_drv_loaded_mask"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "octeon_device.pci_dev",
+      "oct_vf_stats.pci_dev"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "dev",
+      "pci_dev",
+      "sriov_info"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "shift_out_of_bounds",
+    "source_line": 10,
+    "source_excerpt": "if (!(oct->sriov_info.vf_drv_loaded_mask & (1ULL << vfidx)))"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -1,0 +1,81 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "setup_cn23xx_octeon_pf_device",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "octeon_device.pci_dev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "octeon_device": [
+      "bar1_idx_read",
+      "bar1_idx_setup",
+      "bar1_idx_write",
+      "coproc_clock_rate",
+      "dev",
+      "disable_interrupt",
+      "disable_io_queues",
+      "enable_interrupt",
+      "enable_io_queues",
+      "fn_list",
+      "free_mbox",
+      "msix_interrupt_handler",
+      "pci_dev",
+      "process_interrupt_regs",
+      "setup_device_regs",
+      "setup_iq_regs",
+      "setup_mbox",
+      "setup_oq_regs",
+      "soft_reset",
+      "update_iq_read_idx"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "setup_iq_regs",
+      "setup_oq_regs",
+      "setup_mbox",
+      "free_mbox",
+      "process_interrupt_regs",
+      "msix_interrupt_handler",
+      "soft_reset",
+      "setup_device_regs",
+      "update_iq_read_idx",
+      "bar1_idx_setup",
+      "bar1_idx_write",
+      "bar1_idx_read",
+      "enable_interrupt",
+      "disable_interrupt",
+      "enable_io_queues",
+      "disable_io_queues"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "octeon_device.pci_dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "coproc_clock_rate",
+    "dev",
+    "fn_list",
+    "pci_dev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,619 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "mmc_host_03_4f28846aaf",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/mmc_host_03_4f28846aaf.slice.json",
+  "slices_selected": 30,
+  "slices_compiled": 28,
+  "lifted_functions": [
+    "mmc_davinci_enable_sdio_irq",
+    "mmc_davinci_sdio_irq",
+    "davinci_mmcsd_suspend",
+    "davinci_acquire_dma_channels",
+    "davinci_release_dma_channels",
+    "davinci_mmcsd_remove"
+  ],
+  "lifted_details": [
+    {
+      "function": "mmc_davinci_enable_sdio_irq",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_03_4f28846aaf/mmc_davinci_enable_sdio_irq.cy",
+      "slice_sha256": "ad9b7feaba6558e9d9b3276268f3c74403b4498b8b1e3ec6f208e0b246bbc45e",
+      "preport_sha256": "596d5da48586bfa68b8e49706ba7e0ce08e2a66836f22cbcc9ea43bded813868",
+      "cy_sha256": "516a8d264ebc330f85f01c332e4e8dae9fe59f2d481560800f5b934fe4c1bc44",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 9,
+      "op_evidence": 9,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc__base",
+        "mmc__mmc",
+        "mmc__sdio_int",
+        "mmio_in_0",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "mmio_in_1",
+        "mmio_out_1",
+        "mmio_addr_1",
+        "mmio_in_2",
+        "mmio_out_2",
+        "mmio_addr_2"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.mmc__base + DAVINCI_SDIOIST"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_1",
+          "detail": "readl#1"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_1",
+          "detail": "writel#1 addr_arg=s.mmc__base + DAVINCI_SDIOIEN"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_2",
+          "detail": "readl#2"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_2",
+          "detail": "writel#2 addr_arg=s.mmc__base + DAVINCI_SDIOIEN"
+        },
+        {
+          "kind": "field_store",
+          "field": "mmc__sdio_int",
+          "detail": "s.mmc__sdio_int ="
+        },
+        {
+          "kind": "field_store",
+          "field": "mmc__sdio_int",
+          "detail": "s.mmc__sdio_int ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mmc_signal_sdio_irq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mmc_davinci_enable_sdio_irq \u2194 mmc_davinci_enable_sdio_irq_inv"
+    },
+    {
+      "function": "mmc_davinci_sdio_irq",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_03_4f28846aaf/mmc_davinci_sdio_irq.cy",
+      "slice_sha256": "15e7541a671bd6c4088cc8e9b580829b9e1200a0576b0d44105e891aedcfaf16",
+      "preport_sha256": "845943b44ece3fcfcc57131d0b531676ac04d95eaf0b270ac75c6bb85444728b",
+      "cy_sha256": "15044e0b1acac65ff18295d800871c290b889f12ad5812ca471b31cb364234f9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev_id__base",
+        "dev_id__mmc",
+        "mmio_in_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.dev_id__base + DAVINCI_SDIOIST"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mmc_signal_sdio_irq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "mmc_davinci_sdio_irq \u2194 mmc_davinci_sdio_irq_inv"
+    },
+    {
+      "function": "davinci_mmcsd_suspend",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_03_4f28846aaf/davinci_mmcsd_suspend.cy",
+      "slice_sha256": "e12cd9b7837d71c9ff07e2e8a8a6801ffe0ad12164bc13613d7c3d12edd1ac96",
+      "preport_sha256": "3d33c29fbffc706d1bd109bfb8d081426dea922445242b7ab219852be3d5c15a",
+      "cy_sha256": "749b0fe4a16d84b7c21670d418a0e10a2c72a19a522fc203aa6f056b7799fd19",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__base",
+        "dev",
+        "dev__clk",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.dev__base + DAVINCI_MMCIM"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mmc_davinci_reset_ctrl stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "davinci_mmcsd_suspend \u2194 davinci_mmcsd_suspend_inv"
+    },
+    {
+      "function": "davinci_acquire_dma_channels",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_03_4f28846aaf/davinci_acquire_dma_channels.cy",
+      "slice_sha256": "649d2cad3ab05cea2e18c0e9757d0dd9ecac454727ec99b79a42e41376130848",
+      "preport_sha256": "6210061fc88337bc0be98d0f30446ca89037457c6d51d90b44f28b38ba50ac0d",
+      "cy_sha256": "fae1c500730c57d168622220b110ad28bc6973745e1dda0614dac48488f44d29",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 7,
+      "op_evidence": 9,
+      "properties": [
+        "weak_memory",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__dma_tx",
+        "host__mmc",
+        "host__dma_rx",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "field_store",
+          "field": "host__dma_tx",
+          "detail": "s.host__dma_tx ="
+        },
+        {
+          "kind": "field_store",
+          "field": "host__dma_rx",
+          "detail": "s.host__dma_rx ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "mmc_dev return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "dma_request_chan return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "mmc_dev return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "dma_request_chan return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dma_release_channel stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "davinci_acquire_dma_channels \u2194 davinci_acquire_dma_channels_inv"
+    },
+    {
+      "function": "davinci_release_dma_channels",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_03_4f28846aaf/davinci_release_dma_channels.cy",
+      "slice_sha256": "dca72e4593bbdea2eb93b58c171d9f09ca5fb3b1847280d6d473ee359ffe5de3",
+      "preport_sha256": "363d4587628cfc18e2648e47aceaccdc161eb12e3f8d05a1004c203c2eb2774e",
+      "cy_sha256": "e10a320c536d7ba0d7ba558e8e9101bae6d85fbb3655bbea491e7298a2d49899",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__use_dma",
+        "host__dma_tx",
+        "host__dma_rx"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dma_release_channel stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "davinci_release_dma_channels \u2194 davinci_release_dma_channels_inv"
+    },
+    {
+      "function": "davinci_mmcsd_remove",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_03_4f28846aaf/davinci_mmcsd_remove.cy",
+      "slice_sha256": "a55c6f0442ff9cc79ef0406e1985b23bc858dfaaca4dbbd0eef9ae0883880905",
+      "preport_sha256": "76e209d6b8a32cf6eb1cb8a289f7f466ee5fdf8e4571f307a7281dce0c25305f",
+      "cy_sha256": "75422480df1fa7d312e7dfe458c6e467f1addf6387df9dc5abdbf983dffabf4e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev__mmc",
+        "pdev",
+        "pdev__clk"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mmc_remove_host stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "davinci_mmcsd_remove \u2194 davinci_mmcsd_remove_inv"
+    }
+  ],
+  "lift_attempted": 28,
+  "revcheck_attempted": 6,
+  "revcheck_passed": 6,
+  "passing": 6,
+  "partial": 3,
+  "blocked": 21,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "mmc_davinci_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_irq.c",
+      "error_line": 856,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "davinci_mmcsd_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_03_4f28846aaf/davinci_mmcsd_probe.c",
+      "error_line": 1184,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "mmc_davinci_set_ios",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_set_ios.c",
+      "error_line": 676,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "mmc_davinci_prepare_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_prepare_data/mmc_davinci_prepare_data.c:62:29: error: use of undeclared identifier 'rw_threshold'",
+      "error_file": "./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_prepare_data/mmc_davinci_prepare_data.c",
+      "error_line": 62,
+      "error_token": "use of undeclared identifier 'rw_threshold'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_start_command",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_start_command.c",
+      "error_line": 257,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "davinci_fifo_data_trans",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "bad_pointer_local_name",
+      "error_file": "slices/mmc_host_03_4f28846aaf/davinci_fifo_data_trans.c",
+      "error_line": 209,
+      "error_token": "bad_pointer_local_name",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "calculate_clk_divider",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_03_4f28846aaf/calculate_clk_divider/calculate_clk_divider.c:34:263: error: use of undeclared identifier 'lv_open_drain_freq_v2_5'",
+      "error_file": "./build/preport/mmc_host_03_4f28846aaf/calculate_clk_divider/calculate_clk_divider.c",
+      "error_line": 34,
+      "error_token": "use of undeclared identifier 'lv_open_drain_freq_v2_5'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_cmd_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_cmd_done/mmc_davinci_cmd_done.c:32:177: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_cmd_done/mmc_davinci_cmd_done.c",
+      "error_line": 32,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_xfer_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_unmap_sg",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_xfer_done.c",
+      "error_line": 755,
+      "error_token": "dma_unmap_without_map:dma_unmap_sg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_parse_pdata",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_parse_pdata/mmc_davinci_parse_pdata.c:28:77: error: use of undeclared identifier 'host'",
+      "error_file": "./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_parse_pdata/mmc_davinci_parse_pdata.c",
+      "error_line": 28,
+      "error_token": "use of undeclared identifier 'host'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_send_dma_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_send_dma_request.c",
+      "error_line": 389,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "init_mmcsd_host",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 9: field `St_init_mmcsd_host.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_03_4f28846aaf/init_mmcsd_host.c",
+      "error_line": 1101,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_start_dma_transfer",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_03_4f28846aaf/mmc_davinci_start_dma_transfer.c:14:7: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/mmc_host_03_4f28846aaf/mmc_davinci_start_dma_transfer.c",
+      "error_line": 14,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_reset_ctrl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_reset_ctrl/mmc_davinci_reset_ctrl.c:18:187: error: use of undeclared identifier 'lv_temp_v2_2'",
+      "error_file": "./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_reset_ctrl/mmc_davinci_reset_ctrl.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'lv_temp_v2_2'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_request.c",
+      "error_line": 575,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "calculate_freq_for_card",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_03_4f28846aaf/calculate_freq_for_card.c",
+      "error_line": 602,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_cpufreq_transition",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_03_4f28846aaf/mmc_davinci_cpufreq_transition.c:10:9: error: no member named 'freq_transition' in 'mmc_davinci_host'",
+      "error_file": "./slices/mmc_host_03_4f28846aaf/mmc_davinci_cpufreq_transition.c",
+      "error_line": 10,
+      "error_token": "freq_transition",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "mmc_davinci_get_cd",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_get_cd.c",
+      "error_line": 1003,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_get_ro",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_get_ro.c",
+      "error_line": 1014,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "davinci_mmcsd_resume",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: davinci_mmcsd_resume \u2014 line 15: every reversible local needs an initializer",
+      "error_file": "slices/mmc_host_03_4f28846aaf/davinci_mmcsd_resume.c",
+      "error_line": 1361,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "davinci_abort_data",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 8: field `St_davinci_abort_data.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_03_4f28846aaf/davinci_abort_data.c",
+      "error_line": 832,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "davinci_abort_dma",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_03_4f28846aaf/davinci_abort_dma/davinci_abort_dma.c:16:56: error: use of undeclared identifier 'sync_dev'",
+      "error_file": "./build/preport/mmc_host_03_4f28846aaf/davinci_abort_dma/davinci_abort_dma.c",
+      "error_line": 16,
+      "error_token": "use of undeclared identifier 'sync_dev'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_cpufreq_register",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_cpufreq_register/mmc_davinci_cpufreq_register.c:14:25: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/mmc_host_03_4f28846aaf/mmc_davinci_cpufreq_register/mmc_davinci_cpufreq_register.c",
+      "error_line": 14,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "mmc_davinci_cpufreq_deregister",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_03_4f28846aaf/mmc_davinci_cpufreq_deregister.c",
+      "error_line": 1097,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 3.86
+}

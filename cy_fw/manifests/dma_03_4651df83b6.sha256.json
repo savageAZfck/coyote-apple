@@ -1,0 +1,101 @@
+{
+  "case_id": "dma_03_4651df83b6",
+  "commit": "4651df83b6c796daead3447e8fd874322918ee4f",
+  "commit_date": "2026-06-08T17:43:48+05:30",
+  "commit_subject": "dmaengine: tegra: Fix burst size calculation",
+  "frozen_files": {
+    "dmaengine.h": "09d1c31b6a025adc25a6529854642689ab4302ae19007923f9cfa68f7733ec28",
+    "fsl-edma-common.h": "6e68fb0efe485371045a3bcb5e146a9bada971599a7e6ca3b959eefc7d3b2190",
+    "fsl-edma-trace.h": "d11e06459d980c6e3aef4d886d631ad3efd0639d67eb0072663c7ea9185fa456",
+    "fsl_raid.h": "2d3e9250d7f6c3ca6f110f7384f1036733256e5ff0e0bd9790ea4ee3b346a75e",
+    "fsldma.h": "ea11690d5de04b57de61056df9db057ee4f50dec2c6cb20c1214bea6b3f4ec72",
+    "idma64.h": "ad816c6a12774a43e75e9d9fe0583ae7168a1de5a1e2c5147fc5264900a50389",
+    "mv_xor.h": "f9c1aeb4185c92add3f87cd8452927eba7832db323ce112bcd040d3f80831848",
+    "st_fdma.h": "d16caff157b25a703af153bfde1ae4ef0fe06f67089527f3a3c9c4535ee4911c",
+    "ste_dma40.h": "277bf2739ba71ede8f3210005fcb62de43ba4c858d34c4bfdc99c806a876d5b4",
+    "ste_dma40_ll.h": "3885846b5dcc442e73fae4cd49a4c501c926b414e74848d8e024e8579f3e692c",
+    "tegra186-gpc-dma.c": "7c38945ca261a85e7987fb08388d6f0cfb6d7a246acf4c1fd0721ef16eeea9eb",
+    "txx9dmac.h": "f2afbdfb3bdf5650088347de30460f5f1fb8946c13e530eb86cd7c75091154e4",
+    "virt-dma.h": "695955f347bf51c852fd527c46943277694f812416d3e142991a6f120c3ddad3"
+  },
+  "frozen_tree_sha256": "b2d7fd79fbddd732884ce5eea6a487d6430bd6ba87ed98418cde3d5b1f43b25c",
+  "local_headers": [
+    {
+      "bytes": 5350,
+      "frozen_file": "dmaengine.h",
+      "sha256": "09d1c31b6a025adc25a6529854642689ab4302ae19007923f9cfa68f7733ec28",
+      "upstream_path": "drivers/dma/dmaengine.h"
+    },
+    {
+      "bytes": 15391,
+      "frozen_file": "fsl-edma-common.h",
+      "sha256": "6e68fb0efe485371045a3bcb5e146a9bada971599a7e6ca3b959eefc7d3b2190",
+      "upstream_path": "drivers/dma/fsl-edma-common.h"
+    },
+    {
+      "bytes": 3599,
+      "frozen_file": "fsl-edma-trace.h",
+      "sha256": "d11e06459d980c6e3aef4d886d631ad3efd0639d67eb0072663c7ea9185fa456",
+      "upstream_path": "drivers/dma/fsl-edma-trace.h"
+    },
+    {
+      "bytes": 10117,
+      "frozen_file": "fsl_raid.h",
+      "sha256": "2d3e9250d7f6c3ca6f110f7384f1036733256e5ff0e0bd9790ea4ee3b346a75e",
+      "upstream_path": "drivers/dma/fsl_raid.h"
+    },
+    {
+      "bytes": 8157,
+      "frozen_file": "fsldma.h",
+      "sha256": "ea11690d5de04b57de61056df9db057ee4f50dec2c6cb20c1214bea6b3f4ec72",
+      "upstream_path": "drivers/dma/fsldma.h"
+    },
+    {
+      "bytes": 6449,
+      "frozen_file": "idma64.h",
+      "sha256": "ad816c6a12774a43e75e9d9fe0583ae7168a1de5a1e2c5147fc5264900a50389",
+      "upstream_path": "drivers/dma/idma64.h"
+    },
+    {
+      "bytes": 6798,
+      "frozen_file": "mv_xor.h",
+      "sha256": "f9c1aeb4185c92add3f87cd8452927eba7832db323ce112bcd040d3f80831848",
+      "upstream_path": "drivers/dma/mv_xor.h"
+    },
+    {
+      "bytes": 6687,
+      "frozen_file": "st_fdma.h",
+      "sha256": "d16caff157b25a703af153bfde1ae4ef0fe06f67089527f3a3c9c4535ee4911c",
+      "upstream_path": "drivers/dma/st_fdma.h"
+    },
+    {
+      "bytes": 3187,
+      "frozen_file": "ste_dma40.h",
+      "sha256": "277bf2739ba71ede8f3210005fcb62de43ba4c858d34c4bfdc99c806a876d5b4",
+      "upstream_path": "drivers/dma/ste_dma40.h"
+    },
+    {
+      "bytes": 12963,
+      "frozen_file": "ste_dma40_ll.h",
+      "sha256": "3885846b5dcc442e73fae4cd49a4c501c926b414e74848d8e024e8579f3e692c",
+      "upstream_path": "drivers/dma/ste_dma40_ll.h"
+    },
+    {
+      "bytes": 7750,
+      "frozen_file": "txx9dmac.h",
+      "sha256": "f2afbdfb3bdf5650088347de30460f5f1fb8946c13e530eb86cd7c75091154e4",
+      "upstream_path": "drivers/dma/txx9dmac.h"
+    },
+    {
+      "bytes": 6214,
+      "frozen_file": "virt-dma.h",
+      "sha256": "695955f347bf51c852fd527c46943277694f812416d3e142991a6f120c3ddad3",
+      "upstream_path": "drivers/dma/virt-dma.h"
+    }
+  ],
+  "parent": "b2d44b3ea95e10315559d8deedd8af2977c7f534",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892275,
+  "subsystem": "dma",
+  "target_upstream_path": "drivers/dma/tegra186-gpc-dma.c"
+}

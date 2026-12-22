@@ -1,0 +1,4 @@
+f7d380fb525c13bdd114369a1979c80c346e6abc
+09861858a68342f851f71c669ac0f69865c32151
+2026-06-04T01:18:12-04:00
+virtio_pci: fix vq info pointer lookup via wrong index

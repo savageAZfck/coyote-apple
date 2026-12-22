@@ -1,0 +1,185 @@
+{
+  "case_id": "usb_host_05_679b771ea0",
+  "commit": "679b771ea05ad0f8eeae83e14a91b8f4f39510c4",
+  "commit_date": "2026-03-30T17:04:13+02:00",
+  "commit_subject": "usb: ehci-brcm: fix sleep during atomic",
+  "frozen_files": {
+    "ehci-brcm.c": "ce94ca30481152c8f526298e9284b87b017a9d304da040e8bbd7f9ec9fc31b47",
+    "ehci-fsl.h": "24bead554f45a8fc78fc3da9fd2788ff82a4a938b4bd7cee8c1a78b40b131afc",
+    "ehci.h": "72815a18d9e32c04a7fe73536006f6b0b755049f22dadc401c26245cc07fa010",
+    "fhci.h": "b6bb9665147d2ad1bdbd92a8db1e1821ee076bbe82780e9583a5209f0f9e7d9a",
+    "isp116x.h": "0bff99fe703a488c2c460834c1f2c8fce7e1ef8aae4a058dae325ef4856f003e",
+    "octeon-hcd.h": "cf3b8428913c7e8e0e5e85c0569d1dcad7026aa0b385962d22d38e51d0644bc4",
+    "ohci.h": "d77851bd9d32c2e29fbeb1ca5f527856be82c0cb7642673e8f7157c577cf7900",
+    "pci-quirks.h": "bca1a78d8260b5960f3afc0c6335f9914c1e69462dcc48e19943d2675ff61c99",
+    "r8a66597.h": "6ac96c378831aafa7f2e5cdd5692ba2bdafcae0c62946b9274c8609ebc28c7fe",
+    "sl811.h": "5d908a9d9ecefb2b6b47cd1aad4b6ffbbd466af44dbc3178508e2b62f67fc7d5",
+    "uhci-hcd.h": "adbf0e1970751a37c98d49af4d0360269cb9e7b427213bd68bd163a806102e4f",
+    "xhci-caps.h": "5fa113531c704e051dca60f4d900175693a17aa191e02afec1429c6acd576ebf",
+    "xhci-dbgcap.h": "31710c1fa82e8ef569b0a789f0dcb990d6fd9e588ebb803bfee022de395d3c23",
+    "xhci-debugfs.h": "dda0552457eec0f86db196997ed5146ab0d3e9f2cb43b782bb4edf65cccb8f6c",
+    "xhci-ext-caps.h": "fda6202346115b8af9559fd64b1e721f88503023b9667eaa0da68af33793581a",
+    "xhci-mtk.h": "667013a28c3e1c7680a871c675879c824b146121d3ae9dbc29b57898f3bedff2",
+    "xhci-mvebu.h": "b8f9c0c70eca5d3a5f2e0eb2ef3db13a709eebd5a51c472291927b057114ae23",
+    "xhci-pci.h": "f334c6dbb42f49886e185e1d25d84b28e5e11b3296cb3fb757e68a293b688de5",
+    "xhci-plat.h": "63faf17a96adb2a9a225e2d4c21b154a9129599e358fab76920ca4d714869e2b",
+    "xhci-port.h": "e0ded637fe50ce571ec05596e6df24e500c882bebcac5c3346795f31d0ae4770",
+    "xhci-rcar-regs.h": "421eee2da10544f77f5fef2be10a4a9bf3531b9a2d67143b1fbad9c89530cbdd",
+    "xhci-rzg3e-regs.h": "5fb29a4b24b59f67c46b6c3047ea91ade23823f81b40584958da17427fdade16",
+    "xhci-rzv2m.h": "ac96204f07d9ba6656d1fbd1b8a40472b297346ca27fe7170ef17ae649f0fb4f",
+    "xhci-trace.h": "25ef59cdba9844d70399b59c33a68b764dcfc533c1cb8354601ca8ee5e5558c9",
+    "xhci.h": "9362b0317380a65cf994f023d62a3cc64d21dc673344bc2c190d34a0e0e45f10"
+  },
+  "frozen_tree_sha256": "784c89d56963f4d5abbdddc045aee807b41e941006ccf791a74def687aea029d",
+  "local_headers": [
+    {
+      "bytes": 2069,
+      "frozen_file": "ehci-fsl.h",
+      "sha256": "24bead554f45a8fc78fc3da9fd2788ff82a4a938b4bd7cee8c1a78b40b131afc",
+      "upstream_path": "drivers/usb/host/ehci-fsl.h"
+    },
+    {
+      "bytes": 29825,
+      "frozen_file": "ehci.h",
+      "sha256": "72815a18d9e32c04a7fe73536006f6b0b755049f22dadc401c26245cc07fa010",
+      "upstream_path": "drivers/usb/host/ehci.h"
+    },
+    {
+      "bytes": 18687,
+      "frozen_file": "fhci.h",
+      "sha256": "b6bb9665147d2ad1bdbd92a8db1e1821ee076bbe82780e9583a5209f0f9e7d9a",
+      "upstream_path": "drivers/usb/host/fhci.h"
+    },
+    {
+      "bytes": 18011,
+      "frozen_file": "isp116x.h",
+      "sha256": "0bff99fe703a488c2c460834c1f2c8fce7e1ef8aae4a058dae325ef4856f003e",
+      "upstream_path": "drivers/usb/host/isp116x.h"
+    },
+    {
+      "bytes": 73475,
+      "frozen_file": "octeon-hcd.h",
+      "sha256": "cf3b8428913c7e8e0e5e85c0569d1dcad7026aa0b385962d22d38e51d0644bc4",
+      "upstream_path": "drivers/usb/host/octeon-hcd.h"
+    },
+    {
+      "bytes": 24033,
+      "frozen_file": "ohci.h",
+      "sha256": "d77851bd9d32c2e29fbeb1ca5f527856be82c0cb7642673e8f7157c577cf7900",
+      "upstream_path": "drivers/usb/host/ohci.h"
+    },
+    {
+      "bytes": 1638,
+      "frozen_file": "pci-quirks.h",
+      "sha256": "bca1a78d8260b5960f3afc0c6335f9914c1e69462dcc48e19943d2675ff61c99",
+      "upstream_path": "drivers/usb/host/pci-quirks.h"
+    },
+    {
+      "bytes": 8142,
+      "frozen_file": "r8a66597.h",
+      "sha256": "6ac96c378831aafa7f2e5cdd5692ba2bdafcae0c62946b9274c8609ebc28c7fe",
+      "upstream_path": "drivers/usb/host/r8a66597.h"
+    },
+    {
+      "bytes": 6455,
+      "frozen_file": "sl811.h",
+      "sha256": "5d908a9d9ecefb2b6b47cd1aad4b6ffbbd466af44dbc3178508e2b62f67fc7d5",
+      "upstream_path": "drivers/usb/host/sl811.h"
+    },
+    {
+      "bytes": 23066,
+      "frozen_file": "uhci-hcd.h",
+      "sha256": "adbf0e1970751a37c98d49af4d0360269cb9e7b427213bd68bd163a806102e4f",
+      "upstream_path": "drivers/usb/host/uhci-hcd.h"
+    },
+    {
+      "bytes": 4532,
+      "frozen_file": "xhci-caps.h",
+      "sha256": "5fa113531c704e051dca60f4d900175693a17aa191e02afec1429c6acd576ebf",
+      "upstream_path": "drivers/usb/host/xhci-caps.h"
+    },
+    {
+      "bytes": 7074,
+      "frozen_file": "xhci-dbgcap.h",
+      "sha256": "31710c1fa82e8ef569b0a789f0dcb990d6fd9e588ebb803bfee022de395d3c23",
+      "upstream_path": "drivers/usb/host/xhci-dbgcap.h"
+    },
+    {
+      "bytes": 4297,
+      "frozen_file": "xhci-debugfs.h",
+      "sha256": "dda0552457eec0f86db196997ed5146ab0d3e9f2cb43b782bb4edf65cccb8f6c",
+      "upstream_path": "drivers/usb/host/xhci-debugfs.h"
+    },
+    {
+      "bytes": 5239,
+      "frozen_file": "xhci-ext-caps.h",
+      "sha256": "fda6202346115b8af9559fd64b1e721f88503023b9667eaa0da68af33793581a",
+      "upstream_path": "drivers/usb/host/xhci-ext-caps.h"
+    },
+    {
+      "bytes": 6107,
+      "frozen_file": "xhci-mtk.h",
+      "sha256": "667013a28c3e1c7680a871c675879c824b146121d3ae9dbc29b57898f3bedff2",
+      "upstream_path": "drivers/usb/host/xhci-mtk.h"
+    },
+    {
+      "bytes": 431,
+      "frozen_file": "xhci-mvebu.h",
+      "sha256": "b8f9c0c70eca5d3a5f2e0eb2ef3db13a709eebd5a51c472291927b057114ae23",
+      "upstream_path": "drivers/usb/host/xhci-mvebu.h"
+    },
+    {
+      "bytes": 255,
+      "frozen_file": "xhci-pci.h",
+      "sha256": "f334c6dbb42f49886e185e1d25d84b28e5e11b3296cb3fb757e68a293b688de5",
+      "upstream_path": "drivers/usb/host/xhci-pci.h"
+    },
+    {
+      "bytes": 993,
+      "frozen_file": "xhci-plat.h",
+      "sha256": "63faf17a96adb2a9a225e2d4c21b154a9129599e358fab76920ca4d714869e2b",
+      "upstream_path": "drivers/usb/host/xhci-plat.h"
+    },
+    {
+      "bytes": 6894,
+      "frozen_file": "xhci-port.h",
+      "sha256": "e0ded637fe50ce571ec05596e6df24e500c882bebcac5c3346795f31d0ae4770",
+      "upstream_path": "drivers/usb/host/xhci-port.h"
+    },
+    {
+      "bytes": 1726,
+      "frozen_file": "xhci-rcar-regs.h",
+      "sha256": "421eee2da10544f77f5fef2be10a4a9bf3531b9a2d67143b1fbad9c89530cbdd",
+      "upstream_path": "drivers/usb/host/xhci-rcar-regs.h"
+    },
+    {
+      "bytes": 445,
+      "frozen_file": "xhci-rzg3e-regs.h",
+      "sha256": "5fb29a4b24b59f67c46b6c3047ea91ade23823f81b40584958da17427fdade16",
+      "upstream_path": "drivers/usb/host/xhci-rzg3e-regs.h"
+    },
+    {
+      "bytes": 400,
+      "frozen_file": "xhci-rzv2m.h",
+      "sha256": "ac96204f07d9ba6656d1fbd1b8a40472b297346ca27fe7170ef17ae649f0fb4f",
+      "upstream_path": "drivers/usb/host/xhci-rzv2m.h"
+    },
+    {
+      "bytes": 17055,
+      "frozen_file": "xhci-trace.h",
+      "sha256": "25ef59cdba9844d70399b59c33a68b764dcfc533c1cb8354601ca8ee5e5558c9",
+      "upstream_path": "drivers/usb/host/xhci-trace.h"
+    },
+    {
+      "bytes": 83173,
+      "frozen_file": "xhci.h",
+      "sha256": "9362b0317380a65cf994f023d62a3cc64d21dc673344bc2c190d34a0e0e45f10",
+      "upstream_path": "drivers/usb/host/xhci.h"
+    }
+  ],
+  "parent": "f50200dd44125e445a6164e88c217472fa79cdbc",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892237,
+  "subsystem": "usb_host",
+  "target_upstream_path": "drivers/usb/host/ehci-brcm.c"
+}

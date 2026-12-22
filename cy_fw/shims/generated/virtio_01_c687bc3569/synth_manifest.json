@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "virtio_01_c687bc3569",
+  "target": "frozen/virtio_01_c687bc3569/virtio_mmio.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 1,
+  "synthesized_functions": 21,
+  "unresolved_member_diagnostics": 4,
+  "remaining_error_count": 85,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:99:27: error: use of undeclared identifier 'VIRTIO_MMIO_DEVICE_FEATURES_SEL'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:100:34: error: use of undeclared identifier 'VIRTIO_MMIO_DEVICE_FEATURES'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:103:27: error: use of undeclared identifier 'VIRTIO_MMIO_DEVICE_FEATURES_SEL'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:104:35: error: use of undeclared identifier 'VIRTIO_MMIO_DEVICE_FEATURES'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:118:29: error: use of undeclared identifier 'VIRTIO_F_VERSION_1'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:123:27: error: use of undeclared identifier 'VIRTIO_MMIO_DRIVER_FEATURES_SEL'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:124:21: error: no member named 'features' in 'struct virtio_device'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:125:19: error: use of undeclared identifier 'VIRTIO_MMIO_DRIVER_FEATURES'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:127:27: error: use of undeclared identifier 'VIRTIO_MMIO_DRIVER_FEATURES_SEL'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:128:20: error: no member named 'features' in 'struct virtio_device'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:129:19: error: use of undeclared identifier 'VIRTIO_MMIO_DRIVER_FEATURES'", "/Users/adamclark/cy-fw/frozen/virtio_01_c687bc3569/virtio_mmio.c:138:38: error: use of undeclared identifier 'VIRTIO_MMIO_CONFIG'"],
+  "wall_seconds": 0.463
+}

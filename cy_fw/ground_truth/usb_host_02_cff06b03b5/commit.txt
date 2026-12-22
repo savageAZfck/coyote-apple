@@ -1,0 +1,4 @@
+cff06b03b530ae1fe8a13e93a7848f2130e00fb4
+8c22256bbafad3dc5fdbe9f684d045b67ff06a68
+2026-05-22T11:35:18+02:00
+usb: host: max3421: Fix shift-out-of-bounds in max3421_hub_control()

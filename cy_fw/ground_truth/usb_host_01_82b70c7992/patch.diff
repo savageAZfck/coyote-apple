@@ -1,0 +1,24 @@
+diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+index 608b6f3ec9f..83209db2996 100644
+--- a/drivers/usb/host/xhci-ring.c
++++ b/drivers/usb/host/xhci-ring.c
+@@ -4332,6 +4332,7 @@ static int queue_command(struct xhci_hcd *xhci, struct xhci_command *cmd,
+ 			 u32 field3, u32 field4, bool command_must_succeed)
+ {
+ 	int reserved_trbs = xhci->cmd_ring_reserved_trbs;
++	struct usb_hcd *hcd = xhci_to_hcd(xhci);
+ 	int ret;
+ 
+ 	if ((xhci->xhc_state & XHCI_STATE_DYING) ||
+@@ -4341,6 +4342,11 @@ static int queue_command(struct xhci_hcd *xhci, struct xhci_command *cmd,
+ 		return -ESHUTDOWN;
+ 	}
+ 
++	if (!HCD_HW_ACCESSIBLE(hcd)) {
++		xhci_warn(xhci, "Can't queue command, xHC not accessible\n");
++		return -ESHUTDOWN;
++	}
++
+ 	if (!command_must_succeed)
+ 		reserved_trbs++;
+ 

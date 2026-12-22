@@ -1,0 +1,61 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "mmc_host_01_d04e0151d3",
+  "function": "mmc_davinci_get_cd",
+  "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|614966eb21d638db",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "614966eb21d638db",
+  "reproduced_seed": 0,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "mmc_host_01_d04e0151d3",
+    "function": "mmc_davinci_get_cd",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "mmc_host": [
+        "dev",
+        "id",
+        "parent",
+        "platform_data"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "dev",
+      "get_cd",
+      "id",
+      "parent"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

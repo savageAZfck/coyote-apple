@@ -1,0 +1,89 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "function": "tegra_xusb_mbox_send",
+  "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|4ce8e5291dee0f36",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "4ce8e5291dee0f36",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_03_5a4c828b8b",
+    "function": "tegra_xusb_mbox_send",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "tegra_xusb.soc",
+      "cyfw_any.self",
+      "tegra_xusb_mbox_msg.soc"
+    ],
+    "valid_struct_shapes": {
+      "tegra_xusb": [
+        "cmd",
+        "data_in",
+        "dev",
+        "mbox",
+        "ops",
+        "owner",
+        "soc"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "owner",
+        "data_in",
+        "cmd"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "ops",
+        "mbox"
+      ],
+      "tegra_xusb_mbox_msg": [
+        "cmd",
+        "data_in",
+        "dev",
+        "mbox",
+        "ops",
+        "owner",
+        "soc"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cmd",
+      "dev",
+      "mbox",
+      "mbox_reg_readl",
+      "mbox_reg_writel",
+      "ops",
+      "soc"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

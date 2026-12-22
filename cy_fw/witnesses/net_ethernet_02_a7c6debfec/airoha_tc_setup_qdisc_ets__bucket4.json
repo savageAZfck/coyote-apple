@@ -1,0 +1,44 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_tc_setup_qdisc_ets",
+  "bucket_key": "net_ethernet_02_a7c6debfec|airoha_tc_setup_qdisc_ets|11|undefined_behavior|0bc1b17fdb98259c",
+  "source_line": 11,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "0bc1b17fdb98259c",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_02_a7c6debfec",
+    "function": "airoha_tc_setup_qdisc_ets",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "tc_ets_qopt_offload": [
+        "command",
+        "handle",
+        "parent"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "command",
+      "handle",
+      "parent"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 11,
+    "source_excerpt": "channel = channel % AIROHA_NUM_QOS_CHANNELS;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

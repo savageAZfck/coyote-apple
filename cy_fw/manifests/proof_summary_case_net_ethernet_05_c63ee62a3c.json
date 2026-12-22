@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 7,
+  "proofs_attempted": 7,
+  "proofs_emitted": 6,
+  "proofs_over_budget": 1,
+  "proof_wall_seconds": 19.233,
+  "max_proof_wall_seconds": 7.628,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "net_ethernet_05_c63ee62a3c", "function": "cn23xx_pf_soft_reset", "wall_seconds": 14.007}],
+  "proofs": [{"case_id": "net_ethernet_05_c63ee62a3c", "function": "cn23xx_bar1_idx_setup", "proof": "proofs/net_ethernet_05_c63ee62a3c__cn23xx_bar1_idx_setup.proof.json", "wall_seconds": 6.329, "verify_proof_pass": true}, {"case_id": "net_ethernet_05_c63ee62a3c", "function": "cn23xx_bar1_idx_write", "proof": "proofs/net_ethernet_05_c63ee62a3c__cn23xx_bar1_idx_write.proof.json", "wall_seconds": 0.863, "verify_proof_pass": true}, {"case_id": "net_ethernet_05_c63ee62a3c", "function": "cn23xx_enable_error_reporting", "proof": "proofs/net_ethernet_05_c63ee62a3c__cn23xx_enable_error_reporting.proof.json", "wall_seconds": 0.957, "verify_proof_pass": true}, {"case_id": "net_ethernet_05_c63ee62a3c", "function": "cn23xx_get_pcie_qlmport", "proof": "proofs/net_ethernet_05_c63ee62a3c__cn23xx_get_pcie_qlmport.proof.json", "wall_seconds": 1.922, "verify_proof_pass": true}, {"case_id": "net_ethernet_05_c63ee62a3c", "function": "cn23xx_get_vf_stats_callback", "proof": "proofs/net_ethernet_05_c63ee62a3c__cn23xx_get_vf_stats_callback.proof.json", "wall_seconds": 1.534, "verify_proof_pass": true}, {"case_id": "net_ethernet_05_c63ee62a3c", "function": "cn23xx_interrupt_handler", "proof": "proofs/net_ethernet_05_c63ee62a3c__cn23xx_interrupt_handler.proof.json", "wall_seconds": 7.628, "verify_proof_pass": true}]
+}

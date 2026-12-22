@@ -1,0 +1,227 @@
+{
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "commit": "de74d8fd10291763d97b218f09adcc7513c975e4",
+  "commit_date": "2026-06-29T18:48:54-07:00",
+  "commit_subject": "net/mlx5e: macsec: fix use-after-free of metadata_dst on RX SC delete",
+  "frozen_files": {
+    "devlink.h": "8e49f043656fc84ce44fc985c2f2603b9a6306a893981d20704c2d11de64770d",
+    "ecpf.h": "be863b5a2dd99685a7c38e946b985ada8869415f9e73f7a0cbbdb9257b4cf1be",
+    "en.h": "6d368d19226f5c395c611dadfe99350649544c7d0f7664960cfc1f50cf9e2307",
+    "en_accel.h": "a74367ca8047d82eea393a69d7b2afc1bbf2091aa053b26c874305a75dc84bb7",
+    "en_rep.h": "157df4c8aa19dcd323d54e28981e533477deb1148ae636c43b5a0456cbf03eba",
+    "en_stats.h": "0190750881918b8ef0d2b613e7c5448fd8b5c38db449d183f996d0cb77f6284e",
+    "en_tc.h": "cd649cff688a5b26b674cec069374c4aff9e946ddbd0ac9d360d6b2b73152fa6",
+    "eswitch.h": "547241ca815e5ea340f8a953cfebd2d8cb5cd375b44a253271fdb9efa654ec08",
+    "fs_cmd.h": "37d35fc36efd2011901a3c8db6dc7e2b70c416d9aed71b250525729b5cac99cb",
+    "fs_core.h": "fc491d19021d1ee3dac712c549f33d3fd57fb9ae48c37fa7b7a0da11946e0249",
+    "fs_ft_pool.h": "c78089e7a20f80f7934b4ef90fba990c622f09efa22d4f154a73c10d6cb0f1c8",
+    "fs_pool.h": "15d7e9baffe179ecc37111b84f21d082ebcaadd0fa87b1d613f75a5bf46e0de8",
+    "fs_tcp.h": "b41ccb469975768bd0c6f0b6f1f4ee11554a47317e25711e7411ab0c0b32640f",
+    "fw_reset.h": "d60e5828b76fbc2e4c62dea833e67cc35a43a014cabdf794cc8bf090f62e2316",
+    "hwmon.h": "cf6043f6a74892a70fd4d5c80d0b70771332d245b5637c5e02d2d875db24abc3",
+    "ipsec.h": "e8484876b7a73e5dcbc2f1596e26b38c70e36db98604306c5c347afb87fa186a",
+    "ipsec_rxtx.h": "9d1e86b33e7d5fa3690358b95d3c15cdb721182a71de080ee6ed5b034d3c7b6e",
+    "ktls.h": "7d7ebf5932bb0df758da1850e1a5663dcdb1bd7886616e909ff2a699b225e155",
+    "ktls_txrx.h": "d6ae6170aee2337ba34dd2f0dabd616411b279e9939183f099a8af89840cbc17",
+    "ktls_utils.h": "558cb1fdecd3e3d2998939c09ffab2b78bf914d0a0a3436dcf84b75330811698",
+    "macsec.c": "29e9b07d6c971ab70c244d1dd1def56c6217f371f73468675ebe88a4aecacc64",
+    "macsec.h": "f5e51e19fcc7c97063aeea30f7f879b067cb44c80c44c6437864d5522ab33cde",
+    "mlx5_core.h": "03b882eac0a983749363da1216d46fc92463e06f5c9af05eaab61dd25f601da1",
+    "mlx5_irq.h": "f10c5ae9c9a4ee47a68c445e176509931ff026d4fd6797b883074ac203f11feb",
+    "pci_irq.h": "e480a7ea355986e1b5ae15dedf601436aa01ada9816b0b859569b0dd5ca9641a",
+    "psp.h": "2b68747973d1974b7dcd5f4fb7d5fa5e67656c1ddbc0a9d553397ef41e14f2ca",
+    "psp_rxtx.h": "c8af69f35358873c3071aeffc4e2f935633d4999c7bb5e8a2f606da94a91b5f0",
+    "qos.h": "157ae5d421e3649f2b0c181773864c3b7bf9368da1860ddfe299f0cdd218c5f1",
+    "rdma.h": "53cc4ff2ced99cc8d7ed487ea89bc9db3bdae6494ded13173caf15b0bd9655f7",
+    "sh_devlink.h": "563837ccfb33eb2d12583409bf02348b4197ee75d75c6186c5bbc84979b87793",
+    "wq.h": "39d75c0a8b1591d241aced03c7798e3f1e8411ad5faec0dada46fe4ff3eaa837"
+  },
+  "frozen_tree_sha256": "8675a2220a75de2b12a6fefc45cc746b9f3b520e2d8ca0eba7e3a79d3d35bdf1",
+  "local_headers": [
+    {
+      "bytes": 2235,
+      "frozen_file": "devlink.h",
+      "sha256": "8e49f043656fc84ce44fc985c2f2603b9a6306a893981d20704c2d11de64770d",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/devlink.h"
+    },
+    {
+      "bytes": 887,
+      "frozen_file": "ecpf.h",
+      "sha256": "be863b5a2dd99685a7c38e946b985ada8869415f9e73f7a0cbbdb9257b4cf1be",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/ecpf.h"
+    },
+    {
+      "bytes": 41201,
+      "frozen_file": "en.h",
+      "sha256": "6d368d19226f5c395c611dadfe99350649544c7d0f7664960cfc1f50cf9e2307",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en.h"
+    },
+    {
+      "bytes": 6905,
+      "frozen_file": "en_accel.h",
+      "sha256": "a74367ca8047d82eea393a69d7b2afc1bbf2091aa053b26c874305a75dc84bb7",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/en_accel.h"
+    },
+    {
+      "bytes": 1065,
+      "frozen_file": "fs_tcp.h",
+      "sha256": "b41ccb469975768bd0c6f0b6f1f4ee11554a47317e25711e7411ab0c0b32640f",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/fs_tcp.h"
+    },
+    {
+      "bytes": 9809,
+      "frozen_file": "ipsec.h",
+      "sha256": "e8484876b7a73e5dcbc2f1596e26b38c70e36db98604306c5c347afb87fa186a",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h"
+    },
+    {
+      "bytes": 5477,
+      "frozen_file": "ipsec_rxtx.h",
+      "sha256": "9d1e86b33e7d5fa3690358b95d3c15cdb721182a71de080ee6ed5b034d3c7b6e",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_rxtx.h"
+    },
+    {
+      "bytes": 4090,
+      "frozen_file": "ktls.h",
+      "sha256": "7d7ebf5932bb0df758da1850e1a5663dcdb1bd7886616e909ff2a699b225e155",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls.h"
+    },
+    {
+      "bytes": 2554,
+      "frozen_file": "ktls_txrx.h",
+      "sha256": "d6ae6170aee2337ba34dd2f0dabd616411b279e9939183f099a8af89840cbc17",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h"
+    },
+    {
+      "bytes": 3360,
+      "frozen_file": "ktls_utils.h",
+      "sha256": "558cb1fdecd3e3d2998939c09ffab2b78bf914d0a0a3436dcf84b75330811698",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_utils.h"
+    },
+    {
+      "bytes": 1812,
+      "frozen_file": "macsec.h",
+      "sha256": "f5e51e19fcc7c97063aeea30f7f879b067cb44c80c44c6437864d5522ab33cde",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.h"
+    },
+    {
+      "bytes": 2290,
+      "frozen_file": "psp.h",
+      "sha256": "2b68747973d1974b7dcd5f4fb7d5fa5e67656c1ddbc0a9d553397ef41e14f2ca",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp.h"
+    },
+    {
+      "bytes": 3404,
+      "frozen_file": "psp_rxtx.h",
+      "sha256": "c8af69f35358873c3071aeffc4e2f935633d4999c7bb5e8a2f606da94a91b5f0",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.h"
+    },
+    {
+      "bytes": 8767,
+      "frozen_file": "en_rep.h",
+      "sha256": "157df4c8aa19dcd323d54e28981e533477deb1148ae636c43b5a0456cbf03eba",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_rep.h"
+    },
+    {
+      "bytes": 16133,
+      "frozen_file": "en_stats.h",
+      "sha256": "0190750881918b8ef0d2b613e7c5448fd8b5c38db449d183f996d0cb77f6284e",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_stats.h"
+    },
+    {
+      "bytes": 13672,
+      "frozen_file": "en_tc.h",
+      "sha256": "cd649cff688a5b26b674cec069374c4aff9e946ddbd0ac9d360d6b2b73152fa6",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_tc.h"
+    },
+    {
+      "bytes": 38009,
+      "frozen_file": "eswitch.h",
+      "sha256": "547241ca815e5ea340f8a953cfebd2d8cb5cd375b44a253271fdb9efa654ec08",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/eswitch.h"
+    },
+    {
+      "bytes": 5040,
+      "frozen_file": "fs_cmd.h",
+      "sha256": "37d35fc36efd2011901a3c8db6dc7e2b70c416d9aed71b250525729b5cac99cb",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/fs_cmd.h"
+    },
+    {
+      "bytes": 13203,
+      "frozen_file": "fs_core.h",
+      "sha256": "fc491d19021d1ee3dac712c549f33d3fd57fb9ae48c37fa7b7a0da11946e0249",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/fs_core.h"
+    },
+    {
+      "bytes": 537,
+      "frozen_file": "fs_ft_pool.h",
+      "sha256": "c78089e7a20f80f7934b4ef90fba990c622f09efa22d4f154a73c10d6cb0f1c8",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/fs_ft_pool.h"
+    },
+    {
+      "bytes": 1680,
+      "frozen_file": "fs_pool.h",
+      "sha256": "15d7e9baffe179ecc37111b84f21d082ebcaadd0fa87b1d613f75a5bf46e0de8",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/fs_pool.h"
+    },
+    {
+      "bytes": 1059,
+      "frozen_file": "fw_reset.h",
+      "sha256": "d60e5828b76fbc2e4c62dea833e67cc35a43a014cabdf794cc8bf090f62e2316",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/fw_reset.h"
+    },
+    {
+      "bytes": 644,
+      "frozen_file": "hwmon.h",
+      "sha256": "cf6043f6a74892a70fd4d5c80d0b70771332d245b5637c5e02d2d875db24abc3",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/hwmon.h"
+    },
+    {
+      "bytes": 19701,
+      "frozen_file": "mlx5_core.h",
+      "sha256": "03b882eac0a983749363da1216d46fc92463e06f5c9af05eaab61dd25f601da1",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/mlx5_core.h"
+    },
+    {
+      "bytes": 2690,
+      "frozen_file": "mlx5_irq.h",
+      "sha256": "f10c5ae9c9a4ee47a68c445e176509931ff026d4fd6797b883074ac203f11feb",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/mlx5_irq.h"
+    },
+    {
+      "bytes": 1298,
+      "frozen_file": "pci_irq.h",
+      "sha256": "e480a7ea355986e1b5ae15dedf601436aa01ada9816b0b859569b0dd5ca9641a",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/pci_irq.h"
+    },
+    {
+      "bytes": 1106,
+      "frozen_file": "qos.h",
+      "sha256": "157ae5d421e3649f2b0c181773864c3b7bf9368da1860ddfe299f0cdd218c5f1",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/qos.h"
+    },
+    {
+      "bytes": 565,
+      "frozen_file": "rdma.h",
+      "sha256": "53cc4ff2ced99cc8d7ed487ea89bc9db3bdae6494ded13173caf15b0bd9655f7",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/rdma.h"
+    },
+    {
+      "bytes": 360,
+      "frozen_file": "sh_devlink.h",
+      "sha256": "563837ccfb33eb2d12583409bf02348b4197ee75d75c6186c5bbc84979b87793",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/sh_devlink.h"
+    },
+    {
+      "bytes": 7924,
+      "frozen_file": "wq.h",
+      "sha256": "39d75c0a8b1591d241aced03c7798e3f1e8411ad5faec0dada46fe4ff3eaa837",
+      "upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/wq.h"
+    }
+  ],
+  "parent": "2e996ca81f9512c2d39d826a5146e5fe4ab28277",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892210,
+  "subsystem": "net_ethernet",
+  "target_upstream_path": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c"
+}

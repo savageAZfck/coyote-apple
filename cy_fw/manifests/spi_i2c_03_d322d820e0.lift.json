@@ -1,0 +1,463 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "spi_i2c_03_d322d820e0",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/spi_i2c_03_d322d820e0.slice.json",
+  "slices_selected": 27,
+  "slices_compiled": 23,
+  "lifted_functions": [
+    "dw_spi_dma_transfer_handler",
+    "dw_spi_dma_exit",
+    "dw_spi_dma_stop",
+    "dw_spi_dma_rx_done",
+    "dw_spi_dma_tx_done"
+  ],
+  "lifted_details": [
+    {
+      "function": "dw_spi_dma_transfer_handler",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_03_d322d820e0/dw_spi_dma_transfer_handler.cy",
+      "slice_sha256": "d0d5b7225ac2c618ecd6fab349e47b8bcbc0d251ea14cf0d2035a83d02af3911",
+      "preport_sha256": "1d17229df371fe0c601d8aa8232c676ab004f753dea5b803e9f1832f0a5cab38",
+      "cy_sha256": "bac40af554014e654857d9ab244370b5e3f90555c83b44e67a2dd74322065cdb",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dws",
+        "dws__dma_completion"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dw_spi_check_status stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dw_spi_dma_transfer_handler \u2194 dw_spi_dma_transfer_handler_inv"
+    },
+    {
+      "function": "dw_spi_dma_exit",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_03_d322d820e0/dw_spi_dma_exit.cy",
+      "slice_sha256": "5d5a4bf17569b2c7ac32bf39a5812b24a32eaed6767b429417d0075c55d89c57",
+      "preport_sha256": "2ae33e5b4fd010febb41b3d3d879fb65bad2301fdb4787b4e89507801fe57552",
+      "cy_sha256": "3065c1127df7a8b74385d0142c76162553198b9250f4668bd5df87734e704db2",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dws__txchan",
+        "dws__rxchan"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dmaengine_terminate_sync stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dw_spi_dma_exit \u2194 dw_spi_dma_exit_inv"
+    },
+    {
+      "function": "dw_spi_dma_stop",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_03_d322d820e0/dw_spi_dma_stop.cy",
+      "slice_sha256": "132d55c77bb2732d39bfb98af56adab73de699599d27c8f04802c1e199d3ac46",
+      "preport_sha256": "52287af7e8918d6d5cca2f7d72302d0d9eb8a4aab91e0d1a69ce6be37c51abe1",
+      "cy_sha256": "2d1d0be6716b40952fdcbce8dfe1657b2d1e429e550c956c0f16b58b81aef3f3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dws__dma_chan_busy",
+        "dws__txchan",
+        "dws__rxchan",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_bit return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dmaengine_terminate_sync stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "test_bit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dw_spi_dma_stop \u2194 dw_spi_dma_stop_inv"
+    },
+    {
+      "function": "dw_spi_dma_rx_done",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_03_d322d820e0/dw_spi_dma_rx_done.cy",
+      "slice_sha256": "6cc3372414f596b359c4e6d78e3a84d502a713680ab66ca5d2e89837cb1c1a8b",
+      "preport_sha256": "7e03b65005c9afdf1754b224bc578709c72aa6164ad5bc0b712abe8a51ec78ac",
+      "cy_sha256": "2f41f0cef38624b84484550ee8a1d2d6f42c0567e428cf940edb56ba75ecdaf6",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "arg__dma_chan_busy",
+        "arg__dma_completion",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "clear_bit stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_bit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dw_spi_dma_rx_done \u2194 dw_spi_dma_rx_done_inv"
+    },
+    {
+      "function": "dw_spi_dma_tx_done",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_03_d322d820e0/dw_spi_dma_tx_done.cy",
+      "slice_sha256": "0f1ad74bd6dffe88028bbbacd80efefee9649e9477ed6ca8a8e7f2f3a878ec5f",
+      "preport_sha256": "ac4b8a50b03e22cd62982f8b8b17375710f86210a9eff6002433dbface7f843a",
+      "cy_sha256": "fc8b815a6779bee94d607d41b824ab9eb645f645b1204962a1d71cbb8baa86a3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "arg__dma_chan_busy",
+        "arg__dma_completion",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "clear_bit stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_bit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dw_spi_dma_tx_done \u2194 dw_spi_dma_tx_done_inv"
+    }
+  ],
+  "lift_attempted": 23,
+  "revcheck_attempted": 5,
+  "revcheck_passed": 5,
+  "passing": 5,
+  "partial": 2,
+  "blocked": 20,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "dw_spi_dma_init_mfld",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_init_mfld.c:7:16: error: expected ';' after expression",
+      "error_file": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_init_mfld.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "dw_spi_dma_transfer_one",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_transfer_one.c:30:23: error: expression is not assignable",
+      "error_file": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_transfer_one.c",
+      "error_line": 30,
+      "error_token": "expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_init_generic",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_init_generic.c",
+      "error_line": 168,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dw_spi_dma_setup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_setup/dw_spi_dma_setup.c:25:844: error: use of undeclared identifier 'dw_spi_dma_transfer_handler'; did you mean 'in_dws__transfer_handler'?",
+      "error_file": "./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_setup/dw_spi_dma_setup.c",
+      "error_line": 25,
+      "error_token": "use of undeclared identifier 'dw_spi_dma_transfer_handler'; did you mean 'in_dws__transfer_handler'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_transfer_all",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_transfer_all.c",
+      "error_line": 506,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dw_spi_dma_caps_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_caps_init/dw_spi_dma_caps_init.c:22:23: error: variable has incomplete type 'struct dma_slave_caps'",
+      "error_file": "./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_caps_init/dw_spi_dma_caps_init.c",
+      "error_line": 22,
+      "error_token": "variable has incomplete type 'struct dma_slave_caps'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_maxburst_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.lv_max_burst_v0_0",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_maxburst_init.c",
+      "error_line": 37,
+      "error_token": "non_reversible_state_read_remaining:s.lv_max_burst_v0_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_transfer",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: dw_spi_dma_transfer \u2014 line 25: every reversible local needs an initializer",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_transfer.c",
+      "error_line": 638,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dw_spi_dma_submit_rx",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_submit_rx.c:6:14: error: expected ';' after expression",
+      "error_file": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_submit_rx.c",
+      "error_line": 6,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "dw_spi_dma_submit_tx",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_submit_tx.c:6:14: error: expected ';' after expression",
+      "error_file": "./slices/spi_i2c_03_d322d820e0/dw_spi_dma_submit_tx.c",
+      "error_line": 6,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "dw_spi_dma_tx_busy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_tx_busy.c",
+      "error_line": 282,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_rx_busy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_rx_busy.c",
+      "error_line": 367,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_wait_tx_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_wait_tx_done.c",
+      "error_line": 287,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "dw_spi_dma_wait_rx_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_wait_rx_done.c",
+      "error_line": 372,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "dw_spi_can_dma",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_03_d322d820e0/dw_spi_can_dma/dw_spi_can_dma.c:17:27: error: variable has incomplete type 'enum dma_slave_buswidth'",
+      "error_file": "./build/preport/spi_i2c_03_d322d820e0/dw_spi_can_dma/dw_spi_can_dma.c",
+      "error_line": 17,
+      "error_token": "variable has incomplete type 'enum dma_slave_buswidth'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_wait",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: dw_spi_dma_wait \u2014 line 20: reversible RHS does not support `*` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_wait.c",
+      "error_line": 259,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dw_spi_dma_convert_width",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_convert_width.c",
+      "error_line": 231,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_config_rx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_config_rx/dw_spi_dma_config_rx.c:20:25: error: variable has incomplete type 'struct dma_slave_config'",
+      "error_file": "./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_config_rx/dw_spi_dma_config_rx.c",
+      "error_line": 20,
+      "error_token": "variable has incomplete type 'struct dma_slave_config'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_config_tx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_config_tx/dw_spi_dma_config_tx.c:20:25: error: variable has incomplete type 'struct dma_slave_config'",
+      "error_file": "./build/preport/spi_i2c_03_d322d820e0/dw_spi_dma_config_tx/dw_spi_dma_config_tx.c",
+      "error_line": 20,
+      "error_token": "variable has incomplete type 'struct dma_slave_config'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_chan_filter",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_chan_filter.c",
+      "error_line": 26,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_setup_mfld",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_setup_mfld.c",
+      "error_line": 692,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_spi_dma_setup_generic",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_03_d322d820e0/dw_spi_dma_setup_generic.c",
+      "error_line": 707,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 2.579
+}

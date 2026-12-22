@@ -1,0 +1,73 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_01_d04e0151d3",
+  "function": "mmc_davinci_xfer_done",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "mmc_davinci_host.cmd",
+    "mmc_davinci_host.mmc",
+    "cyfw_any.self",
+    "mmc_data.cmd",
+    "mmc_data.mmc"
+  ],
+  "valid_struct_shapes": {
+    "mmc_davinci_host": [
+      "active_request",
+      "base",
+      "caps",
+      "cmd",
+      "data",
+      "data_dir",
+      "do_dma",
+      "error",
+      "mmc",
+      "mrq",
+      "sdio_int",
+      "sg",
+      "sg_len",
+      "stop"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "caps",
+      "error"
+    ],
+    "mmc_data": [
+      "active_request",
+      "base",
+      "caps",
+      "cmd",
+      "data",
+      "data_dir",
+      "do_dma",
+      "error",
+      "mmc",
+      "mrq",
+      "sdio_int",
+      "sg",
+      "sg_len",
+      "stop"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "active_request",
+    "base",
+    "caps",
+    "cmd",
+    "data",
+    "data_dir",
+    "do_dma",
+    "error",
+    "mmc",
+    "mrq",
+    "sdio_int",
+    "sg",
+    "sg_len",
+    "stop"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

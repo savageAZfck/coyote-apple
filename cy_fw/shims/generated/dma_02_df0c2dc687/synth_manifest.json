@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "dma_02_df0c2dc687",
+  "target": "frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 1,
+  "synthesized_types": 5,
+  "synthesized_functions": 53,
+  "unresolved_member_diagnostics": 31,
+  "remaining_error_count": 116,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac.h:124:17: error: no member named 'dev' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac.h:129:19: error: no member named 'chan' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac.h:144:28: error: incompatible integer to pointer conversion passing 'unsigned long' to parameter of type 'struct virt_dma_chan *' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:290:33: error: no member named 'chan' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:317:6: error: incompatible integer to pointer conversion assigning to 'struct axi_dma_lli *' from 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:370:16: error: use of undeclared identifier 'DMA_COMPLETE'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:373:30: error: no member named 'lock' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:375:8: error: incompatible integer to pointer conversion assigning to 'struct virt_dma_desc *' from 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:384:35: error: no member named 'lock' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:410:33: error: no member named 'dst_addr_width' in 'struct dma_slave_config'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:447:7: error: use of undeclared identifier 'DMA_MEM_TO_DEV'", "/Users/adamclark/cy-fw/frozen/dma_02_df0c2dc687/dw-axi-dmac-platform.c:449:31: error: no member named 'device_fc' in 'struct dma_slave_config'"],
+  "wall_seconds": 0.244
+}

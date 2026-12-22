@@ -1,0 +1,64 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_write_page",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "qcom_nand_controller.qspi",
+    "cyfw_any.self",
+    "spi_mem_op.qspi"
+  ],
+  "valid_struct_shapes": {
+    "qcom_nand_controller": [
+      "buf",
+      "cmd",
+      "data",
+      "data_buf",
+      "opcode",
+      "out",
+      "qspi"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "opcode",
+      "buf"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "out"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "data_buf"
+    ],
+    "spi_mem_op": [
+      "buf",
+      "cmd",
+      "data",
+      "data_buf",
+      "opcode",
+      "out",
+      "qspi"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmd",
+    "data",
+    "data_buf",
+    "qspi"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

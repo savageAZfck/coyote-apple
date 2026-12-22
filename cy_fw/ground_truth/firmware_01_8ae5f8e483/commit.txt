@@ -1,0 +1,4 @@
+8ae5f8e4836667fcaffdf2e3c6068b0a8b364dd8
+53716a4d745f1dac7aff33f3d1494b701eb2f888
+2026-06-30T10:18:24+01:00
+firmware: arm_ffa: Fix NULL dereference in ffa_partition_info_get()

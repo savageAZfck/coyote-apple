@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_QED_QED_ETH_IF_H
+#define CYFW_STUB_LINUX_QED_QED_ETH_IF_H
+#endif

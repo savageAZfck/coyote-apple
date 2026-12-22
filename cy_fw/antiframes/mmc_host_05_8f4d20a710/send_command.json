@@ -1,0 +1,103 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "send_command",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "vub300_mmc_host.udev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "app_spec",
+      "arg",
+      "arguments",
+      "blksz",
+      "block_boundary",
+      "block_count",
+      "block_size",
+      "blocks",
+      "bus_width",
+      "cmd",
+      "cmnd",
+      "cmnd_out_ep",
+      "command_complete",
+      "command_index",
+      "command_out_urb",
+      "command_type",
+      "data",
+      "datasize",
+      "dev",
+      "error",
+      "fbs",
+      "flags",
+      "head",
+      "header_size",
+      "header_type",
+      "opcode",
+      "port_number",
+      "resp_len",
+      "response_type",
+      "transfer_size",
+      "udev"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "head"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "header_size",
+      "header_type",
+      "port_number",
+      "command_type",
+      "response_type",
+      "command_index",
+      "arguments",
+      "block_count",
+      "block_size",
+      "transfer_size",
+      "block_boundary"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "vub300_mmc_host.udev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "app_spec",
+    "arg",
+    "blksz",
+    "blocks",
+    "bus_width",
+    "cmd",
+    "cmnd",
+    "cmnd_out_ep",
+    "command_complete",
+    "command_out_urb",
+    "data",
+    "datasize",
+    "dev",
+    "error",
+    "fbs",
+    "flags",
+    "opcode",
+    "resp_len",
+    "udev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

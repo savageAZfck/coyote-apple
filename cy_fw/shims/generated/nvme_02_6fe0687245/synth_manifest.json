@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "nvme_02_6fe0687245",
+  "target": "frozen/nvme_02_6fe0687245/apple.c",
+  "iterations": 12,
+  "syntax_only_ok": false,
+  "stub_headers_created": 1,
+  "synthesized_types": 16,
+  "synthesized_functions": 71,
+  "unresolved_member_diagnostics": 17,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:268:9: error: incompatible integer to pointer conversion returning 'unsigned long' from a function with result type 'struct nvme_request *' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:273:12: error: no member named 'q' in 'struct request'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:276:14: error: no member named 'mq_hctx' in 'struct request'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:407:32: error: array has incomplete element type 'struct nvme_id_power_state'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:471:22: error: field has incomplete type 'enum nvme_ctrl_type'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:472:19: error: field has incomplete type 'enum nvme_dctype'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:500:16: error: use of undeclared identifier 'NVMF_NQN_SIZE'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:505:24: error: field has incomplete type 'enum nvme_subsys_type'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:678:5: error: incompatible integer to pointer conversion assigning to 'struct request *' from 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:696:9: error: incompatible integer to pointer conversion returning 'unsigned long' from a function with result type 'struct request *' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:757:38: error: use of undeclared identifier 'SECTOR_SHIFT'", "/Users/adamclark/cy-fw/frozen/nvme_02_6fe0687245/nvme.h:765:35: error: use of undeclared identifier 'SECTOR_SHIFT'"],
+  "wall_seconds": 1.213
+}

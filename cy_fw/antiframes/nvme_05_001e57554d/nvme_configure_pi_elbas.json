@@ -1,0 +1,41 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_05_001e57554d",
+  "function": "nvme_configure_pi_elbas",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "nvme_ns_head": [
+      "elbaf",
+      "flbas",
+      "guard_type",
+      "pi_size",
+      "pic"
+    ],
+    "nvme_id_ns": [
+      "elbaf",
+      "flbas",
+      "guard_type",
+      "pi_size",
+      "pic"
+    ],
+    "nvme_id_ns_nvm": [
+      "elbaf",
+      "flbas",
+      "guard_type",
+      "pi_size",
+      "pic"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "elbaf",
+    "flbas",
+    "guard_type",
+    "pi_size",
+    "pic"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

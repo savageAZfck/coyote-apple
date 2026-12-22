@@ -1,0 +1,232 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "usb_host_05_679b771ea0",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/usb_host_05_679b771ea0.slice.json",
+  "slices_selected": 9,
+  "slices_compiled": 8,
+  "lifted_functions": [
+    "ehci_brcm_wait_for_sof",
+    "ehci_brcm_resume",
+    "ehci_brcm_remove"
+  ],
+  "lifted_details": [
+    {
+      "function": "ehci_brcm_wait_for_sof",
+      "status": "lifted",
+      "cy_file": "src/usb_host_05_679b771ea0/ehci_brcm_wait_for_sof.cy",
+      "slice_sha256": "a24de7a5a6f0610098e67f1fa80f3ed92da52cc63b6c250f6862117d9d040afc",
+      "preport_sha256": "29253d7681519b6ce6d15df967868db05c184bd77f3fc34d4575194873d1bf02",
+      "cy_sha256": "75f88897db4dfdace5adabee0b5ba294bf70131c875c0c61e7137c4c8d2c34f7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ehci",
+        "ehci__regs__frame_index",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "ehci_readl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "readl_relaxed_poll_timeout return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "ehci_err stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ehci_brcm_wait_for_sof \u2194 ehci_brcm_wait_for_sof_inv"
+    },
+    {
+      "function": "ehci_brcm_resume",
+      "status": "lifted",
+      "cy_file": "src/usb_host_05_679b771ea0/ehci_brcm_resume.cy",
+      "slice_sha256": "df539bc2ca91d093514bb8738ef9e09f4412b40dc11dc7fd5ab17e8c43c6b980",
+      "preport_sha256": "7a198372e4347320e5f1ba6d693aa3f5cd7c6385b10174b85736d0e28eea0302",
+      "cy_sha256": "dab00344595913b0cb850e0374f5daa1fcab67d62c0a19d9f89ef10360955807",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__clk",
+        "dev",
+        "dev__regs__brcm_insnreg",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_disable"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_enable"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "clk_prepare_enable return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "ehci_writel stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ehci_brcm_resume \u2194 ehci_brcm_resume_inv"
+    },
+    {
+      "function": "ehci_brcm_remove",
+      "status": "lifted",
+      "cy_file": "src/usb_host_05_679b771ea0/ehci_brcm_remove.cy",
+      "slice_sha256": "87516827ddf95069cef65d18bb677360c6a003ea32c222d603a2eae14c18c33a",
+      "preport_sha256": "5028f53117c2291a7a6e9713908f1a31dd0335a36084b1d4624240d793d9e2ea",
+      "cy_sha256": "01350dd625fb81d822d8d8ffb3e54608ffa10d76356c47890ede8e0f2ea3e106",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "dev__clk"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "usb_remove_hcd stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ehci_brcm_remove \u2194 ehci_brcm_remove_inv"
+    }
+  ],
+  "lift_attempted": 8,
+  "revcheck_attempted": 3,
+  "revcheck_passed": 3,
+  "passing": 3,
+  "partial": 1,
+  "blocked": 5,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "ehci_brcm_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_05_679b771ea0/ehci_brcm_probe.c:20:21: error: member reference base type 'unsigned long' is not a structure or union",
+      "error_file": "./slices/usb_host_05_679b771ea0/ehci_brcm_probe.c",
+      "error_line": 20,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ehci_brcm_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_05_679b771ea0/ehci_brcm_reset/ehci_brcm_reset.c:22:182: error: invalid operands to binary expression ('void *' and 'int64_t' (aka 'long long'))",
+      "error_file": "./build/preport/usb_host_05_679b771ea0/ehci_brcm_reset/ehci_brcm_reset.c",
+      "error_line": 22,
+      "error_token": "invalid operands to binary expression ('void *' and 'int64_t' (aka 'long long'))",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ehci_brcm_hub_control",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_05_679b771ea0/ehci_brcm_hub_control.c",
+      "error_line": 52,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ehci_brcm_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_05_679b771ea0/ehci_brcm_init.c",
+      "error_line": 262,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ehci_brcm_suspend",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: ehci_brcm_suspend \u2014 line 16: every reversible local needs an initializer",
+      "error_file": "slices/usb_host_05_679b771ea0/ehci_brcm_suspend.c",
+      "error_line": 201,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "ehci_brcm_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_05_679b771ea0/ehci_brcm_exit.c",
+      "error_line": 272,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 1.398
+}

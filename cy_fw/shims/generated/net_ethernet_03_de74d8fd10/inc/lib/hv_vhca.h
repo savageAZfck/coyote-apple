@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LIB_HV_VHCA_H
+#define CYFW_STUB_LIB_HV_VHCA_H
+#endif

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_NET_DEVLINK_H
+#define CYFW_STUB_NET_DEVLINK_H
+#endif

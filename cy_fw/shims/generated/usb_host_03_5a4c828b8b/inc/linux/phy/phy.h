@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_PHY_PHY_H
+#define CYFW_STUB_LINUX_PHY_PHY_H
+#endif

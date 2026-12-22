@@ -1,0 +1,63 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "download_offload_pseudocode",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "vub300_mmc_host.mmc",
+    "vub300_mmc_host.udev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "card",
+      "cis",
+      "dev",
+      "device",
+      "mmc",
+      "sdio_func",
+      "sdio_funcs",
+      "udev",
+      "vendor",
+      "vub_name"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "card"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "vub300_mmc_host.udev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "card",
+    "cis",
+    "dev",
+    "device",
+    "mmc",
+    "sdio_func",
+    "sdio_funcs",
+    "udev",
+    "vendor",
+    "vub_name"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

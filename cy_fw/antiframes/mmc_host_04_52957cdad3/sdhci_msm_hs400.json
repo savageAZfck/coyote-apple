@@ -1,0 +1,34 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "sdhci_msm_hs400",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "calibration_done",
+      "clock",
+      "enhanced_strobe",
+      "mmc",
+      "tuning_done"
+    ],
+    "mmc_ios": [
+      "calibration_done",
+      "clock",
+      "enhanced_strobe",
+      "mmc",
+      "tuning_done"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "calibration_done",
+    "clock",
+    "enhanced_strobe",
+    "mmc",
+    "tuning_done"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

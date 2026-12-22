@@ -1,0 +1,833 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "firmware_02_30b1f763bf",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/firmware_02_30b1f763bf.slice.json",
+  "slices_selected": 31,
+  "slices_compiled": 30,
+  "lifted_functions": [
+    "rsu_command_callback",
+    "error_details_show",
+    "spt0_address_show",
+    "spt1_address_show",
+    "state_show",
+    "version_show",
+    "retry_counter_show",
+    "fail_image_show",
+    "current_image_show",
+    "error_location_show",
+    "dcmf0_show",
+    "dcmf1_show",
+    "dcmf2_show",
+    "dcmf3_show",
+    "max_retry_show",
+    "stratix10_rsu_remove"
+  ],
+  "lifted_details": [
+    {
+      "function": "rsu_command_callback",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/rsu_command_callback.cy",
+      "slice_sha256": "df7382d06088629a8ba228ca736051516d1fc3bd12561f0a102743fa5ba126e2",
+      "preport_sha256": "05ca62d83b940132ec26b24a5d55eaeb64c5548e5256e36fb8fd0b6beca4cbd5",
+      "cy_sha256": "ad7a2f6d3baee89e7994742ac6a2b170126a8d584865ea85272d88799c81ad44",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "data__status",
+        "client__dev",
+        "client__completion"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_warn"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "complete stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rsu_command_callback \u2194 rsu_command_callback_inv"
+    },
+    {
+      "function": "error_details_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/error_details_show.cy",
+      "slice_sha256": "7ca4c9f715c8e59c33222c568dbbf56c310a642339db776ddbaedc4520e70d5d",
+      "preport_sha256": "478cc429a137fce19516945902886a58600ab67af1704e8b2b8df3bb884996d1",
+      "cy_sha256": "aafe1e22984cec4af430a612b4722208dda0bab0eef8ce5ac62d00ca9aa6030c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "error_details_show \u2194 error_details_show_inv"
+    },
+    {
+      "function": "spt0_address_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/spt0_address_show.cy",
+      "slice_sha256": "be06d6c93f158ff4e72d753537dbd6c5f3a78441366e95e54a38c45da2311a26",
+      "preport_sha256": "fc302d13b4e5dff7261b9dc15c4680af77b54d21eaa57f77578b0dd339d7f618",
+      "cy_sha256": "d38a1d55d941dec023fb2c8a71a17f81de93e6b3aca495c49ccb2b73e2979253",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "dev__spt0_address",
+        "buf",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sysfs_emit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "spt0_address_show \u2194 spt0_address_show_inv"
+    },
+    {
+      "function": "spt1_address_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/spt1_address_show.cy",
+      "slice_sha256": "03de11e39fc1de2f64da5b38ad44e2a2ce852c1cb696795b06d5bdb9cc3a57fc",
+      "preport_sha256": "a34abc7899f63066e59901319e30b3cfeea7f31538c51f59ba0b494f6cf75c69",
+      "cy_sha256": "9fc123a809e0573d8e6cfe26dd3eb7c6fcc3597b31d11deb087eadb9dd3d803e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "dev__spt1_address",
+        "buf",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sysfs_emit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "spt1_address_show \u2194 spt1_address_show_inv"
+    },
+    {
+      "function": "state_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/state_show.cy",
+      "slice_sha256": "2365afd4c515049878443f0acd9b098e584cecfb1c6c99c3b2a260f80695660d",
+      "preport_sha256": "106cd1eeeb3a75fac72878cdc047eee9f69ef37ff3c20e0db48974ef94cae0ff",
+      "cy_sha256": "6f509af7877c24170242345ed26826ee533b522697ee3cd5522dcc90ca626eb7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "state_show \u2194 state_show_inv"
+    },
+    {
+      "function": "version_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/version_show.cy",
+      "slice_sha256": "fe6864175681957f9e853d9ad3104fcd2044446bbfcef6f0140beff818e68e5f",
+      "preport_sha256": "4252fb1ff4587ef2dc5981cc9278756917199dc81488266ec7245a490eaa8ab9",
+      "cy_sha256": "aa214c31fefe1caddf1dc7d3657c94ac55945a88bd5865ec6d1ddd509e7b5b8d",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "version_show \u2194 version_show_inv"
+    },
+    {
+      "function": "retry_counter_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/retry_counter_show.cy",
+      "slice_sha256": "4571e50a27014f50814e81dfc3ff036eaf938124e2baaa8890df4a48718efcc7",
+      "preport_sha256": "cbdb8ea6c35d8b76d1091fa8d7d13381f073da834e6587b409816029ab158982",
+      "cy_sha256": "a37692d428f31a13667bfb23bd714a41e026a1fb5783bb33c6e2ccf6cf254e33",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__retry_counter",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "retry_counter_show \u2194 retry_counter_show_inv"
+    },
+    {
+      "function": "fail_image_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/fail_image_show.cy",
+      "slice_sha256": "af763356aeab21968f944d6b0d0817bc21e5b0d816edc16d318c5802b556146a",
+      "preport_sha256": "5c13f8571f0f7b4d9609dad020ca66acc330641ac1435b71060baf8fbb7c3283",
+      "cy_sha256": "3c63dbaf5cb956dfe85575397be237c872305cd480996bfd95cdf3c73b892678",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "fail_image_show \u2194 fail_image_show_inv"
+    },
+    {
+      "function": "current_image_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/current_image_show.cy",
+      "slice_sha256": "8e719cd8713284ec13c10e239f31af49a83e64af5210e907c048a7972af0ae7e",
+      "preport_sha256": "1dfa42392cb8f41385c499e18f6458880f6945bdfd3d6293dbd30f664a2982bb",
+      "cy_sha256": "1774b3e194126b14a14ef77793a32333a71e2dc4eef0e97358a7e10f70fc1b05",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "current_image_show \u2194 current_image_show_inv"
+    },
+    {
+      "function": "error_location_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/error_location_show.cy",
+      "slice_sha256": "3fb46f89ddfff9cff8ba11e19fc6f99b4dbd7773544c867d52072fec29f5297f",
+      "preport_sha256": "ad7e8b04ee15244b92e01c29dce2cd0fbc0339d38ef6264877d6f2be341b11ab",
+      "cy_sha256": "356682bd3c59b514cf4e2f35bd40f9fdae6b716317cf6297b6bc4b800e114003",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "error_location_show \u2194 error_location_show_inv"
+    },
+    {
+      "function": "dcmf0_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/dcmf0_show.cy",
+      "slice_sha256": "fa192daea8ba57888b9e907acb1c249e2b46ea930704881e4530f5e78cb1ff1b",
+      "preport_sha256": "3b2e879a958e3a067576ed6b22b66f8f1afa67273b222e58e955143ad93eec6b",
+      "cy_sha256": "104df772cda4284b706be83b305f8d7129347e1b048fb45c9929ea5674f436a7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__dcmf_version",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dcmf0_show \u2194 dcmf0_show_inv"
+    },
+    {
+      "function": "dcmf1_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/dcmf1_show.cy",
+      "slice_sha256": "ce25ab6fbd5080aee7cd66df54692edc89e71688854ab62fb0f540229e606382",
+      "preport_sha256": "97b555bd0af603cb79d49829e88c95573328261f5e50c842e29b925adab70996",
+      "cy_sha256": "88f93ea00a17d07b134acf40a25835d6a27dcdc2dd432406843d881389b22862",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__dcmf_version",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dcmf1_show \u2194 dcmf1_show_inv"
+    },
+    {
+      "function": "dcmf2_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/dcmf2_show.cy",
+      "slice_sha256": "1908ed6c7b5c0feb2c675a7dd6f25ab9b7e49cace66c16127885119fb7b2acb2",
+      "preport_sha256": "a09d382b2c90232e43537a9174dbdd74afa6e6c1804d6e075ad97fd32bcfabd8",
+      "cy_sha256": "48042dba2f4680e0b1c15983865eb584bc5848d676bf583c782ac321ffada8d1",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__dcmf_version",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dcmf2_show \u2194 dcmf2_show_inv"
+    },
+    {
+      "function": "dcmf3_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/dcmf3_show.cy",
+      "slice_sha256": "d1f46e179298d3226f8ad9b7042cb2b246d186e04be89c87fc0b4cdff03fe835",
+      "preport_sha256": "694602bd4f397220cacfb3c47fb42c74af84ffa8cf7898eeaaf2cc8cd22e8b7e",
+      "cy_sha256": "1d1a19eee6263f55ee95f720e3914d84cc122e8ae10822aa7e260f7114e94e64",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__dcmf_version",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sprintf return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dcmf3_show \u2194 dcmf3_show_inv"
+    },
+    {
+      "function": "max_retry_show",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/max_retry_show.cy",
+      "slice_sha256": "7648a6f0aaf675597580b2f7d93436cc0e2aa3e57e0f7278957e7e7288edd0f6",
+      "preport_sha256": "ccb82676b077c30b4f815a4caed32825510db88cc244efb94af3084ce7b2374e",
+      "cy_sha256": "ea1b498d9fd6997feacbfc313290ee130d46316659652c122155d466333ea748",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "buf",
+        "dev__max_retry",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sysfs_emit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max_retry_show \u2194 max_retry_show_inv"
+    },
+    {
+      "function": "stratix10_rsu_remove",
+      "status": "lifted",
+      "cy_file": "src/firmware_02_30b1f763bf/stratix10_rsu_remove.cy",
+      "slice_sha256": "d80cf711832e47e9eeea37e47a078f4f350710b5f0ac8ce61f86a24c2ce9835a",
+      "preport_sha256": "b4cc3ca2d10b994f287b9abdd9c13479198498f2e9b6291c1b9cc8b0da4a185f",
+      "cy_sha256": "324dfff7087173233bed551c300372d60c07a9ab599fe1234f0226de2cf01913",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev__chan"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "stratix10_svc_free_channel stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "stratix10_rsu_remove \u2194 stratix10_rsu_remove_inv"
+    }
+  ],
+  "lift_attempted": 30,
+  "revcheck_attempted": 16,
+  "revcheck_passed": 16,
+  "passing": 16,
+  "partial": 0,
+  "blocked": 15,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "stratix10_rsu_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.current_image",
+      "error_file": "slices/firmware_02_30b1f763bf/stratix10_rsu_probe.c",
+      "error_line": 715,
+      "error_token": "non_reversible_state_read_remaining:s.current_image",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rsu_send_async_msg",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_02_30b1f763bf/rsu_send_async_msg.c:61:12: error: called object type 'rsu_async_callback' (aka 'unsigned long') is not a function or function pointer",
+      "error_file": "./slices/firmware_02_30b1f763bf/rsu_send_async_msg.c",
+      "error_line": 61,
+      "error_token": "rsu_async_callback",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rsu_send_msg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/firmware_02_30b1f763bf/rsu_send_msg.c",
+      "error_line": 259,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "notify_store",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_02_30b1f763bf/notify_store.c",
+      "error_line": 608,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rsu_async_status_callback",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.current_image",
+      "error_file": "slices/firmware_02_30b1f763bf/rsu_async_status_callback.c",
+      "error_line": 114,
+      "error_token": "non_reversible_state_read_remaining:s.current_image",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rsu_dcmf_status_callback",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.dcmf0",
+      "error_file": "slices/firmware_02_30b1f763bf/rsu_dcmf_status_callback.c",
+      "error_line": 210,
+      "error_token": "non_reversible_state_read_remaining:s.dcmf0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dcmf2_status_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.dcmf2",
+      "error_file": "slices/firmware_02_30b1f763bf/dcmf2_status_show.c",
+      "error_line": 556,
+      "error_token": "non_reversible_state_read_remaining:s.dcmf2",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dcmf0_status_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.dcmf0",
+      "error_file": "slices/firmware_02_30b1f763bf/dcmf0_status_show.c",
+      "error_line": 528,
+      "error_token": "non_reversible_state_read_remaining:s.dcmf0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dcmf1_status_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.dcmf1",
+      "error_file": "slices/firmware_02_30b1f763bf/dcmf1_status_show.c",
+      "error_line": 542,
+      "error_token": "non_reversible_state_read_remaining:s.dcmf1",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dcmf3_status_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.dcmf3",
+      "error_file": "slices/firmware_02_30b1f763bf/dcmf3_status_show.c",
+      "error_line": 570,
+      "error_token": "non_reversible_state_read_remaining:s.dcmf3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "reboot_image_store",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_02_30b1f763bf/reboot_image_store.c",
+      "error_line": 583,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rsu_max_retry_callback",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/firmware_02_30b1f763bf/rsu_max_retry_callback/rsu_max_retry_callback.c:19:80: error: indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "error_file": "./build/preport/firmware_02_30b1f763bf/rsu_max_retry_callback/rsu_max_retry_callback.c",
+      "error_line": 19,
+      "error_token": "indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rsu_dcmf_version_callback",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/firmware_02_30b1f763bf/rsu_dcmf_version_callback/rsu_dcmf_version_callback.c:22:79: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/firmware_02_30b1f763bf/rsu_dcmf_version_callback/rsu_dcmf_version_callback.c",
+      "error_line": 22,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rsu_async_get_spt_table_callback",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "residual_pointer_type_after_lowering",
+      "error_file": "slices/firmware_02_30b1f763bf/rsu_async_get_spt_table_callback.c",
+      "error_line": 238,
+      "error_token": "residual_pointer_type_after_lowering",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "soc64_async_callback",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_02_30b1f763bf/soc64_async_callback.c",
+      "error_line": 304,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 5.842
+}

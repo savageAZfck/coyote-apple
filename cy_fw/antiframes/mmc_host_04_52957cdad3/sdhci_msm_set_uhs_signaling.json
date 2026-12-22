@@ -1,0 +1,48 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "sdhci_msm_set_uhs_signaling",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "calibration_done",
+      "clock",
+      "core_dll_config",
+      "ioaddr",
+      "ios",
+      "mmc",
+      "offset",
+      "timing"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "timing"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "calibration_done",
+    "clock",
+    "core_dll_config",
+    "ioaddr",
+    "ios",
+    "mmc",
+    "offset"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

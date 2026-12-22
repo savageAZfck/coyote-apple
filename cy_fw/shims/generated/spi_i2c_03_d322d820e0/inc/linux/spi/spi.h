@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_SPI_SPI_H
+#define CYFW_STUB_LINUX_SPI_SPI_H
+#endif

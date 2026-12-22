@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 6,
+  "proofs_attempted": 6,
+  "proofs_emitted": 4,
+  "proofs_over_budget": 2,
+  "proof_wall_seconds": 10.629,
+  "max_proof_wall_seconds": 4.921,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "mmc_host_03_4f28846aaf", "function": "davinci_acquire_dma_channels", "wall_seconds": 14.006}, {"case_id": "mmc_host_03_4f28846aaf", "function": "mmc_davinci_enable_sdio_irq", "wall_seconds": 14.032}],
+  "proofs": [{"case_id": "mmc_host_03_4f28846aaf", "function": "davinci_mmcsd_remove", "proof": "proofs/mmc_host_03_4f28846aaf__davinci_mmcsd_remove.proof.json", "wall_seconds": 1.941, "verify_proof_pass": true}, {"case_id": "mmc_host_03_4f28846aaf", "function": "davinci_mmcsd_suspend", "proof": "proofs/mmc_host_03_4f28846aaf__davinci_mmcsd_suspend.proof.json", "wall_seconds": 1.732, "verify_proof_pass": true}, {"case_id": "mmc_host_03_4f28846aaf", "function": "davinci_release_dma_channels", "proof": "proofs/mmc_host_03_4f28846aaf__davinci_release_dma_channels.proof.json", "wall_seconds": 4.921, "verify_proof_pass": true}, {"case_id": "mmc_host_03_4f28846aaf", "function": "mmc_davinci_sdio_irq", "proof": "proofs/mmc_host_03_4f28846aaf__mmc_davinci_sdio_irq.proof.json", "wall_seconds": 2.035, "verify_proof_pass": true}]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_io_op",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "qcom_nand_controller.regs",
+    "cyfw_any.self",
+    "spi_mem_op.regs"
+  ],
+  "valid_struct_shapes": {
+    "qcom_nand_controller": [
+      "buf",
+      "buf_count",
+      "buf_start",
+      "cmd",
+      "data",
+      "dev",
+      "flash_feature",
+      "in",
+      "opcode",
+      "out",
+      "reg_read_buf",
+      "regs"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "opcode",
+      "buf"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "out",
+      "in"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "flash_feature"
+    ],
+    "spi_mem_op": [
+      "buf",
+      "buf_count",
+      "buf_start",
+      "cmd",
+      "data",
+      "dev",
+      "flash_feature",
+      "in",
+      "opcode",
+      "out",
+      "reg_read_buf",
+      "regs"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "qcom_nand_controller.regs",
+    "spi_mem_op.regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "buf_count",
+    "buf_start",
+    "cmd",
+    "data",
+    "dev",
+    "flash_feature",
+    "reg_read_buf",
+    "regs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

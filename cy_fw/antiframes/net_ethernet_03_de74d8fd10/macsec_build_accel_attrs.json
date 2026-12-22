@@ -1,0 +1,43 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "function": "macsec_build_accel_attrs",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "mlx5e_macsec_sa": [
+      "epn_msb",
+      "epn_state",
+      "overlap"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "epn_msb",
+      "overlap"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "mlx5_macsec_obj_attrs": [
+      "epn_msb",
+      "epn_state",
+      "overlap"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "epn_state"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

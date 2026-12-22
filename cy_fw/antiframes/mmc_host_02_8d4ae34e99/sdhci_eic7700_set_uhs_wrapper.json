@@ -1,0 +1,29 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_02_8d4ae34e99",
+  "function": "sdhci_eic7700_set_uhs_wrapper",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "sdhci_host.mmc",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "caps2",
+      "mmc"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "caps2"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "caps2",
+    "mmc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

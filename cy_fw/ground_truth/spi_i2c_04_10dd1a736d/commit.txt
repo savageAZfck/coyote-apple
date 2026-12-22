@@ -1,0 +1,4 @@
+10dd1a736d557e310a77117832874729a0175d57
+2e9a7f68329be41792c0b123c28e6c53c2fa2249
+2026-06-23T17:53:08+02:00
+i2c: i801: fix hardware state machine corruption in error path

@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_01_7fc2c3dcae",
+  "function": "rzv2h_rspi_calc_bitrate",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {},
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

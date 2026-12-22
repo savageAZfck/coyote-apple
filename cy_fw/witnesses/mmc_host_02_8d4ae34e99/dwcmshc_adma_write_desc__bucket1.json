@@ -1,0 +1,34 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "mmc_host_02_8d4ae34e99",
+  "function": "dwcmshc_adma_write_desc",
+  "bucket_key": "mmc_host_02_8d4ae34e99|dwcmshc_adma_write_desc|17|integer_overflow|23bf6db9c4f81d22",
+  "source_line": 17,
+  "sanitizer_kind": "integer_overflow",
+  "branch_path_hash": "23bf6db9c4f81d22",
+  "reproduced_seed": 11126,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "mmc_host_02_8d4ae34e99",
+    "function": "dwcmshc_adma_write_desc",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {},
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "integer_overflow",
+    "source_line": 17,
+    "source_excerpt": "len -= tmplen;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

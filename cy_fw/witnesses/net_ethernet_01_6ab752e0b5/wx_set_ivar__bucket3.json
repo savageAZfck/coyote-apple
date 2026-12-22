@@ -1,0 +1,40 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_set_ivar",
+  "bucket_key": "net_ethernet_01_6ab752e0b5|wx_set_ivar|22|shift_out_of_bounds|662fd9aeee05ceb7",
+  "source_line": 22,
+  "sanitizer_kind": "shift_out_of_bounds",
+  "branch_path_hash": "662fd9aeee05ceb7",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_01_6ab752e0b5",
+    "function": "wx_set_ivar",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "wx": [
+        "flags"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "flags"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "shift_out_of_bounds",
+    "source_line": 22,
+    "source_excerpt": "ivar &= ~(0xFF << index);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

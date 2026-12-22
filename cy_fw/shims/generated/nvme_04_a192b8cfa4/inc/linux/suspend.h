@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_SUSPEND_H
+#define CYFW_STUB_LINUX_SUSPEND_H
+#endif

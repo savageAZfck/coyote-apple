@@ -1,0 +1,111 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_01_9d12eb9858",
+  "function": "switchtec_dma_chan_init",
+  "bucket_key": "dma_01_9d12eb9858|switchtec_dma_chan_init|39|bad_pointer_or_null|ab09e9260074787d",
+  "source_line": 39,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "ab09e9260074787d",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_01_9d12eb9858",
+    "function": "switchtec_dma_chan_init",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "switchtec_dma_dev.mmio_chan_fw",
+      "cyfw_any.self",
+      "device.parent",
+      "device.init_name",
+      "device.driver_data",
+      "device.dma_mask",
+      "device.of_node"
+    ],
+    "valid_struct_shapes": {
+      "switchtec_dma_dev": [
+        "bar",
+        "channels",
+        "complete_lock",
+        "desc_task",
+        "dev",
+        "device",
+        "device_node",
+        "dma_chan",
+        "dma_dev",
+        "hw_ctrl_lock",
+        "index",
+        "int_vec",
+        "irq",
+        "mmio_chan_fw",
+        "mmio_chan_hw",
+        "perf_cfg",
+        "phase_tag",
+        "submit_lock",
+        "swdma_chans",
+        "swdma_dev",
+        "valid_en_se"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "perf_cfg",
+        "valid_en_se",
+        "int_vec"
+      ],
+      "pci_dev": [
+        "vendor",
+        "device",
+        "dev"
+      ],
+      "device": [
+        "parent",
+        "init_name",
+        "driver_data",
+        "dma_mask",
+        "coherent_dma_mask",
+        "id",
+        "of_node"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "switchtec_dma_dev.mmio_chan_fw"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "bar",
+      "channels",
+      "complete_lock",
+      "desc_task",
+      "dev",
+      "device",
+      "device_node",
+      "dma_chan",
+      "dma_dev",
+      "hw_ctrl_lock",
+      "index",
+      "int_vec",
+      "irq",
+      "mmio_chan_fw",
+      "mmio_chan_hw",
+      "perf_cfg",
+      "phase_tag",
+      "submit_lock",
+      "swdma_chans",
+      "swdma_dev",
+      "valid_en_se"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 39,
+    "source_excerpt": "writel(FIELD_PREP(PERF_BURST_SCALE_MASK, 1) |"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

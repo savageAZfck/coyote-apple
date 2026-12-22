@@ -1,0 +1,45 @@
+{
+  "case_id": "firmware_05_bf296f83a3",
+  "commit": "bf296f83a3ddab1ab875edc4e8862cb10553064f",
+  "commit_date": "2026-05-29T14:11:22+02:00",
+  "commit_subject": "firmware: samsung: acpm: Fix missing LKMM barriers in sequence allocator",
+  "frozen_files": {
+    "exynos-acpm-dvfs.h": "99e550bcf863ea28675599ded0c37f1984f2262b6d6d0c7676053529d9e8f68c",
+    "exynos-acpm-pmic.h": "1032f06d0abf5e54cfc81c269fcbaf403de4315575b2c994e9d5961ab310889c",
+    "exynos-acpm.c": "1fb0fcd842ad3b44fbf8903689e2ac889506a94e886891a1daa5b80d5cb9d224",
+    "exynos-acpm.h": "546ae0f4071c53f1a5903fdb99e01b0c078b4a166793bb0a1549fd2995d05b97",
+    "ti_sci.h": "646778ea49c212a969f4682baf40b6e9794b7f2a6e8b9fbbb4c0c3bfd4d0ecf9"
+  },
+  "frozen_tree_sha256": "79ebec3ac5005056224ee4b719efc8895a2041becb2d56e31cb82a65951f0f32",
+  "local_headers": [
+    {
+      "bytes": 560,
+      "frozen_file": "exynos-acpm-dvfs.h",
+      "sha256": "99e550bcf863ea28675599ded0c37f1984f2262b6d6d0c7676053529d9e8f68c",
+      "upstream_path": "drivers/firmware/samsung/exynos-acpm-dvfs.h"
+    },
+    {
+      "bytes": 964,
+      "frozen_file": "exynos-acpm-pmic.h",
+      "sha256": "1032f06d0abf5e54cfc81c269fcbaf403de4315575b2c994e9d5961ab310889c",
+      "upstream_path": "drivers/firmware/samsung/exynos-acpm-pmic.h"
+    },
+    {
+      "bytes": 501,
+      "frozen_file": "exynos-acpm.h",
+      "sha256": "546ae0f4071c53f1a5903fdb99e01b0c078b4a166793bb0a1549fd2995d05b97",
+      "upstream_path": "drivers/firmware/samsung/exynos-acpm.h"
+    },
+    {
+      "bytes": 60370,
+      "frozen_file": "ti_sci.h",
+      "sha256": "646778ea49c212a969f4682baf40b6e9794b7f2a6e8b9fbbb4c0c3bfd4d0ecf9",
+      "upstream_path": "drivers/firmware/ti_sci.h"
+    }
+  ],
+  "parent": "c889b146478885344a220dd468e5a08de088cbc5",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892283,
+  "subsystem": "firmware",
+  "target_upstream_path": "drivers/firmware/samsung/exynos-acpm.c"
+}

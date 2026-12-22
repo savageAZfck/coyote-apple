@@ -1,0 +1,60 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_setup_global_mac_regs",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "octeon_device.pci_dev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "octeon_device": [
+      "dev",
+      "max_vfs",
+      "pci_dev",
+      "pcie_port",
+      "pf_num",
+      "rev_id",
+      "rings_per_vf",
+      "sriov_info",
+      "trs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "dev"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "trs",
+      "rings_per_vf",
+      "max_vfs"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "octeon_device.pci_dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dev",
+    "pci_dev",
+    "pcie_port",
+    "pf_num",
+    "rev_id",
+    "sriov_info"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

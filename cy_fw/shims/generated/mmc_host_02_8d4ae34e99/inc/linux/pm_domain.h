@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_PM_DOMAIN_H
+#define CYFW_STUB_LINUX_PM_DOMAIN_H
+#endif

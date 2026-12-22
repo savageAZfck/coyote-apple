@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "target": "frozen/net_ethernet_01_6ab752e0b5/wx_lib.c",
+  "iterations": 4,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 14,
+  "synthesized_functions": 80,
+  "unresolved_member_diagnostics": 12,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:889:10: error: use of undeclared identifier 'ETH_ALEN'", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:890:15: error: use of undeclared identifier 'ETH_ALEN'", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:927:10: error: use of undeclared identifier 'ETH_ALEN'", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1020:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1020:24: error: a parameter list without types is only allowed in a function definition", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1021:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1021:23: error: a parameter list without types is only allowed in a function definition", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1125:12: error: use of undeclared identifier 'IFNAMSIZ'", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1128:23: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1216:28: error: use of undeclared identifier 'ETH_ALEN'", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1238:16: error: use of undeclared identifier 'ETH_ALEN'", "/Users/adamclark/cy-fw/frozen/net_ethernet_01_6ab752e0b5/wx_type.h:1281:43: error: use of undeclared identifier 'VLAN_N_VID'"],
+  "wall_seconds": 0.223
+}

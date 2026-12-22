@@ -1,0 +1,54 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "sdhci_msm_check_power_status",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "sdhci_host.ops",
+    "sdhci_host.pdev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "card",
+      "core_generics",
+      "curr_io_level",
+      "curr_pwr_state",
+      "dev",
+      "mci_removed",
+      "mmc",
+      "offset",
+      "ops",
+      "pdev",
+      "pwr",
+      "pwr_irq_flag",
+      "pwr_irq_wait"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "sdhci_host.pdev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "card",
+    "core_generics",
+    "curr_io_level",
+    "curr_pwr_state",
+    "dev",
+    "get_cd",
+    "mci_removed",
+    "mmc",
+    "offset",
+    "ops",
+    "pdev",
+    "pwr",
+    "pwr_irq_flag",
+    "pwr_irq_wait"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

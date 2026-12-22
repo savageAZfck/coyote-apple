@@ -1,0 +1,61 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "sdhci_msm_cqe_add_host",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "sdhci_host.mmc",
+    "cyfw_any.self",
+    "platform_device.name",
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node"
+  ],
+  "valid_struct_shapes": {
+    "sdhci_host": [
+      "alloc_desc_sz",
+      "caps",
+      "caps2",
+      "desc_sz",
+      "dev",
+      "flags",
+      "mmc",
+      "ops"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "caps2"
+    ],
+    "platform_device": [
+      "name",
+      "id",
+      "dev"
+    ],
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "alloc_desc_sz",
+    "caps",
+    "caps2",
+    "desc_sz",
+    "dev",
+    "flags",
+    "mmc",
+    "ops"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

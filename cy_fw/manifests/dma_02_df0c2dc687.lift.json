@@ -1,0 +1,1213 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "dma_02_df0c2dc687",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/dma_02_df0c2dc687.slice.json",
+  "slices_selected": 67,
+  "slices_compiled": 65,
+  "lifted_functions": [
+    "axi_chan_config_write",
+    "axi_dma_ioread32",
+    "axi_dma_ioread64",
+    "axi_chan_ioread32",
+    "axi_dma_iowrite32",
+    "axi_dma_iowrite64",
+    "axi_chan_iowrite32",
+    "dma_chan_alloc_chan_resources",
+    "dma_chan_free_chan_resources",
+    "dma_chan_issue_pending",
+    "dma_chan_resume",
+    "axi_chan_get_xfer_width",
+    "dw_axi_dma_synchronize",
+    "axi_dma_suspend",
+    "dw_axi_dma_chan_slave_config"
+  ],
+  "lifted_details": [
+    {
+      "function": "axi_chan_config_write",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_chan_config_write.cy",
+      "slice_sha256": "4cf11bf24acbc3436b9ba471481d3aee14833c1f4a1002db3a1c673b78a987dd",
+      "preport_sha256": "7452e2bf7f395dcf0f9a4ec629597cf9bcc2bf9e3f70801391f4aef132fa18a9",
+      "cy_sha256": "fab87cd2e5aee58900a172a15a6893e950f68e0903f5fa8f257c2d8cda41d84f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "config__dst_multblk_type",
+        "config__src_multblk_type",
+        "chan__chip__dw__hdata__reg_map_8_channels",
+        "chan__chip__dw__hdata__use_cfg2",
+        "config__tt_fc",
+        "config__hs_sel_src",
+        "config__hs_sel_dst",
+        "config__src_per",
+        "config__dst_per",
+        "config__prior",
+        "chan"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "axi_chan_iowrite32 stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_chan_config_write \u2194 axi_chan_config_write_inv"
+    },
+    {
+      "function": "axi_dma_ioread32",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_dma_ioread32.cy",
+      "slice_sha256": "b2b88e01e2ae70ff6da1d5818bbe432c738d6c96d870dbd9c317949d214c7d2c",
+      "preport_sha256": "0bbd3a2bf08cbc343c7ce4be02d1d5150c008eb37d4e89d18122b7cdd8e83c91",
+      "cy_sha256": "1697b5a64e8440ab11434324f7163d0c177d6498a57aa56706a367196ef30458",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chip__regs",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread32#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_dma_ioread32 \u2194 axi_dma_ioread32_inv"
+    },
+    {
+      "function": "axi_dma_ioread64",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_dma_ioread64.cy",
+      "slice_sha256": "a56a0ecfbdc416c24e5a02e524c83bdd3a1f959c1a0741a35a155051c2537b03",
+      "preport_sha256": "2bcdcd49da80808abc82500d792e7d6d3812bdd0f6b0e481ec67238f82aca755",
+      "cy_sha256": "6064464d07dfcd2e7eec88891682996ba231516d68ea80ce0147ec5ed8b72de9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chip__regs",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread64#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_dma_ioread64 \u2194 axi_dma_ioread64_inv"
+    },
+    {
+      "function": "axi_chan_ioread32",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_chan_ioread32.cy",
+      "slice_sha256": "9855a7d657a8049af42625c23bdf199b2bed80c437893c7b8e37395f2e136e6f",
+      "preport_sha256": "403f87782217636462d2cbe4931dea4b7c6223e49e9f1e71d51812d050671949",
+      "cy_sha256": "89332f05821b1ef661f60d617100f1a8ebe4d96e4b44cda09f1bbb6e6507b84f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chan__chan_regs",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread32#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_chan_ioread32 \u2194 axi_chan_ioread32_inv"
+    },
+    {
+      "function": "axi_dma_iowrite32",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_dma_iowrite32.cy",
+      "slice_sha256": "34aa1d9bb51a1c7f4fb01a27b5f32e0d6613a344430e846d34645b4bd6bcaf10",
+      "preport_sha256": "46be3025456af4a34668ed18a249d795868f55cbbda663ca823a78b053e0f28d",
+      "cy_sha256": "09c4a0a59c83b8d58e211e91325efe071f39e3bf072cb02d6e790d11107434ae",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chip__regs",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite32#0 addr_arg=s.chip__regs + reg"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_dma_iowrite32 \u2194 axi_dma_iowrite32_inv"
+    },
+    {
+      "function": "axi_dma_iowrite64",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_dma_iowrite64.cy",
+      "slice_sha256": "9f1050c463139a7e8d01b354a726f254854a2b7598097267c30ba473be8583c1",
+      "preport_sha256": "1c07f9628332e98950e2a2a6379ba6d6acf64b7a8f177d34c04246baf6aaf92e",
+      "cy_sha256": "07fd67354132cc97bec97dc258dbf807d98bcc084358bc525d0a4b436826eee2",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chip__regs",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite64#0 addr_arg=s.chip__regs + reg"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_dma_iowrite64 \u2194 axi_dma_iowrite64_inv"
+    },
+    {
+      "function": "axi_chan_iowrite32",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_chan_iowrite32.cy",
+      "slice_sha256": "16d1c843345218c464501de5dba09384590c78e4be5f8cc6348019ffa58d85d9",
+      "preport_sha256": "cce7dc60105bc87c246d40a734fb1f7a393bbe0620bd57deb4bdc0bf9b978549",
+      "cy_sha256": "19656c3ee12632d2ef3c89246561ed2894b8a8ad6140f47bf087833780067fc4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chan__chan_regs",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite32#0 addr_arg=s.chan__chan_regs + reg"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_chan_iowrite32 \u2194 axi_chan_iowrite32_inv"
+    },
+    {
+      "function": "dma_chan_alloc_chan_resources",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/dma_chan_alloc_chan_resources.cy",
+      "slice_sha256": "6d430f6f70538c9bbdf10529e43e083cc5b1267d79b81bda7cb2a13a86729be9",
+      "preport_sha256": "e208f5fe9388a1f1f665cd35837e9831c4a14cbb8c89f3fa2e6e0f2ab68b970f",
+      "cy_sha256": "d1df40b4a95d2ad3e45a1f084d917ab1bb4e07f5439957e1bca326115cc9fae2",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 6,
+      "op_evidence": 9,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dchan",
+        "dchan__desc_pool",
+        "dchan__chip__dev",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_vdbg"
+        },
+        {
+          "kind": "field_store",
+          "field": "dchan__desc_pool",
+          "detail": "s.dchan__desc_pool ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "axi_chan_is_hw_enable return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "chan2dev return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "dev_name return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "dma_pool_create return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pm_runtime_get stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dma_chan_alloc_chan_resources \u2194 dma_chan_alloc_chan_resources_inv"
+    },
+    {
+      "function": "dma_chan_free_chan_resources",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/dma_chan_free_chan_resources.cy",
+      "slice_sha256": "ec616e0c796b2caa58d97121778aef687a8c74be139e2323ffe2afa78f797e35",
+      "preport_sha256": "e07974d7c989d155a9be2e5dc3e7801d4f2ce33233922d8805a9379d59733c5b",
+      "cy_sha256": "fc01b7e737175f7de5f9c90871b16bf14f2516f42dd398de5d4fd32f90c5197f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 6,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dchan",
+        "dchan__vc",
+        "dchan__desc_pool",
+        "dchan__descs_allocated",
+        "dchan__chip__dev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_vdbg"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_put"
+        },
+        {
+          "kind": "field_store",
+          "field": "dchan__desc_pool",
+          "detail": "s.dchan__desc_pool ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "axi_chan_is_hw_enable return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "axi_chan_disable stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dma_chan_free_chan_resources \u2194 dma_chan_free_chan_resources_inv"
+    },
+    {
+      "function": "dma_chan_issue_pending",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/dma_chan_issue_pending.cy",
+      "slice_sha256": "d17c87e5527b905af38191673227ae69096c01bbba24f0ff6d1089e8ddf070c5",
+      "preport_sha256": "8a75397ed8f2b93da69c2a44b6d7a7b3e3d2875a2d64c12c15c756e0d809e6cc",
+      "cy_sha256": "5ff9a7e3419d2e9ec0210062d28829752a0b1074a47d1a75dd7d683a14893ba4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dchan__vc",
+        "dchan",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "vchan_issue_pending return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dma_chan_issue_pending \u2194 dma_chan_issue_pending_inv"
+    },
+    {
+      "function": "dma_chan_resume",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/dma_chan_resume.cy",
+      "slice_sha256": "b370a7a33a31a875146faa4558eca30eda39eb1b73c7ab10b46a077bcd3d4305",
+      "preport_sha256": "6391976f05c331f7f5a583fa8679fb6d99dde8cef25293669a4a922dfc0e8ad5",
+      "cy_sha256": "14d72d1ffdbc744e318178d706cea691c577a9a735158169c71a4649841a3680",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dchan__vc",
+        "dchan__is_paused",
+        "dchan"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dma_chan_resume \u2194 dma_chan_resume_inv"
+    },
+    {
+      "function": "axi_chan_get_xfer_width",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_chan_get_xfer_width.cy",
+      "slice_sha256": "4b050a3094d43a5cb5bddadeb966b056d1455510b1ad853a6f1bf79bdec560ee",
+      "preport_sha256": "8120af20910e3c93bd5e525b650b68881c115288ab3ecf07ede021a126e471b3",
+      "cy_sha256": "23de5609dd8da411a82e6837933a3a754b9cc3af789641141525086420ce4cb7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chan__chip__dw__hdata__m_data_width",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "__ffs return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_chan_get_xfer_width \u2194 axi_chan_get_xfer_width_inv"
+    },
+    {
+      "function": "dw_axi_dma_synchronize",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/dw_axi_dma_synchronize.cy",
+      "slice_sha256": "ca11526b6af84ade993954d4d28345313fd56cd5418f83c443ddfbe7034642fc",
+      "preport_sha256": "9673c7f2abb1d699c55e36e4da572d0a39e025201fd9b29f9366a88aaced2e83",
+      "cy_sha256": "17d8e785844e1338207724f362f3f4c4eb0e63307943a0621b1796b9fae830c3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dchan__vc"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "vchan_synchronize stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dw_axi_dma_synchronize \u2194 dw_axi_dma_synchronize_inv"
+    },
+    {
+      "function": "axi_dma_suspend",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/axi_dma_suspend.cy",
+      "slice_sha256": "433434d41d549b985eef7b8e35aea548404a0cb645fbfb6a7a93a92fa7743159",
+      "preport_sha256": "2b0d4ba55992ef70da7e3128435b4a920d9b42d26b7a45d8906bec5615245eff",
+      "cy_sha256": "cb85840309dc14e617fde141f4cfe7d137e68d16a4765b81b9b9d07dcff1a8e4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chip",
+        "chip__core_clk",
+        "chip__cfgr_clk"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "axi_dma_irq_disable stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "axi_dma_suspend \u2194 axi_dma_suspend_inv"
+    },
+    {
+      "function": "dw_axi_dma_chan_slave_config",
+      "status": "lifted",
+      "cy_file": "src/dma_02_df0c2dc687/dw_axi_dma_chan_slave_config.cy",
+      "slice_sha256": "4f1cda52ca1b44a28a49d7a4000cdc6c2b14961ccb78525871fdd36593d6b5de",
+      "preport_sha256": "23bb7a597878c8a0e5d8b38a1e2922a4be2e289dbdf0af29d1dff088f90abdb3",
+      "cy_sha256": "2be2f83ced851b3f75eb60e6a93069f38807231c7532404224c30a088407b8e6",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dchan__config",
+        "config"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "memcpy stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dw_axi_dma_chan_slave_config \u2194 dw_axi_dma_chan_slave_config_inv"
+    }
+  ],
+  "lift_attempted": 65,
+  "revcheck_attempted": 15,
+  "revcheck_passed": 15,
+  "passing": 15,
+  "partial": 5,
+  "blocked": 47,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "dma_chan_prep_dma_memcpy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/dma_chan_prep_dma_memcpy.c",
+      "error_line": 916,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dw_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_02_df0c2dc687/dw_probe.c:65:11: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/dma_02_df0c2dc687/dw_probe.c",
+      "error_line": 65,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_axi_dma_set_hw_desc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/dw_axi_dma_set_hw_desc/dw_axi_dma_set_hw_desc.c:52:391: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/dma_02_df0c2dc687/dw_axi_dma_set_hw_desc/dw_axi_dma_set_hw_desc.c",
+      "error_line": 52,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_axi_dma_chan_prep_cyclic",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/dw_axi_dma_chan_prep_cyclic.c",
+      "error_line": 761,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dw_axi_dma_chan_prep_slave_sg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/dw_axi_dma_chan_prep_slave_sg.c",
+      "error_line": 838,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "parse_device_properties",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/dma_02_df0c2dc687/parse_device_properties.c",
+      "error_line": 1383,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "dma_chan_pause",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_02_df0c2dc687/dma_chan_pause.c",
+      "error_line": 1213,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "axi_chan_block_xfer_complete",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_block_xfer_complete.c",
+      "error_line": 1091,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "axi_chan_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_chan_resume/axi_chan_resume.c:28:97: error: use of undeclared identifier 'lv_val_v3_3'",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_chan_resume/axi_chan_resume.c",
+      "error_line": 28,
+      "error_token": "use of undeclared identifier 'lv_val_v3_3'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_desc_put",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_pool_free",
+      "error_file": "slices/dma_02_df0c2dc687/axi_desc_put.c",
+      "error_line": 330,
+      "error_token": "dma_unmap_without_map:dma_pool_free",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_chan_tx_status",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_02_df0c2dc687/dma_chan_tx_status.c:24:35: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/dma_02_df0c2dc687/dma_chan_tx_status.c",
+      "error_line": 24,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_chan_enable/axi_chan_enable.c:26:94: error: use of undeclared identifier 'lv_val_v2_2'",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_chan_enable/axi_chan_enable.c",
+      "error_line": 26,
+      "error_token": "use of undeclared identifier 'lv_val_v2_2'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_disable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_chan_disable/axi_chan_disable.c:25:94: error: use of undeclared identifier 'lv_val_v3_3'",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_chan_disable/axi_chan_disable.c",
+      "error_line": 25,
+      "error_token": "use of undeclared identifier 'lv_val_v3_3'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_irq_disable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_irq_disable.c",
+      "error_line": 162,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_axi_dma_interrupt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/dw_axi_dma_interrupt.c",
+      "error_line": 1145,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_block_xfer_start",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_block_xfer_start.c",
+      "error_line": 425,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_desc_alloc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_desc_alloc/axi_desc_alloc.c:12:2: error: expected ';' after struct",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_desc_alloc/axi_desc_alloc.c",
+      "error_line": 12,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_is_hw_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_chan_is_hw_enable/axi_chan_is_hw_enable.c:20:227: error: use of undeclared identifier 'lv_val_v2_2'; did you mean 'lv_val_v0_0'?",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_chan_is_hw_enable/axi_chan_is_hw_enable.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'lv_val_v2_2'; did you mean 'lv_val_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_handle_err",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_handle_err.c",
+      "error_line": 1057,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "axi_req_irqs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/dma_02_df0c2dc687/axi_req_irqs.c",
+      "error_line": 1453,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "axi_chan_irq_clear",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_irq_clear.c",
+      "error_line": 185,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_irq_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_irq_set.c",
+      "error_line": 175,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_irq_sig_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_irq_sig_set.c",
+      "error_line": 180,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_iowrite64",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: axi_chan_iowrite64 \u2014 line 17: reversible RHS does not support `>>` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_iowrite64.c",
+      "error_line": 88,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dma_chan_terminate_all",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 23: shift amount must be a constant in 0..63",
+      "error_file": "slices/dma_02_df0c2dc687/dma_chan_terminate_all.c",
+      "error_line": 1177,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_irq_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_irq_enable.c",
+      "error_line": 153,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_irq_disable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_irq_disable.c",
+      "error_line": 144,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "calculate_block_len",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/calculate_block_len/calculate_block_len.c:21:228: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/dma_02_df0c2dc687/calculate_block_len/calculate_block_len.c",
+      "error_line": 21,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_dump_lli",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_dump_lli.c",
+      "error_line": 1029,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_axi_dma_set_byte_halfword",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/dw_axi_dma_set_byte_halfword/dw_axi_dma_set_byte_halfword.c:23:565: error: use of undeclared identifier 'lv_val_v2_6'",
+      "error_file": "./build/preport/dma_02_df0c2dc687/dw_axi_dma_set_byte_halfword/dw_axi_dma_set_byte_halfword.c",
+      "error_line": 23,
+      "error_token": "use of undeclared identifier 'lv_val_v2_6'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_remove",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/dw_remove.c",
+      "error_line": 1632,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_enable.c",
+      "error_line": 135,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_disable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_disable.c",
+      "error_line": 126,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_irq_read",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_irq_read.c",
+      "error_line": 190,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "set_desc_dest_master",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/set_desc_dest_master.c",
+      "error_line": 632,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dw_axi_dma_set_hw_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/dw_axi_dma_set_hw_channel/dw_axi_dma_set_hw_channel.c:21:101: error: use of undeclared identifier 'lv_val_v2_3'; did you mean 'lv_val_v0_1'?",
+      "error_file": "./build/preport/dma_02_df0c2dc687/dw_axi_dma_set_hw_channel/dw_axi_dma_set_hw_channel.c",
+      "error_line": 21,
+      "error_token": "use of undeclared identifier 'lv_val_v2_3'; did you mean 'lv_val_v0_1'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "write_chan_llp",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/write_chan_llp.c",
+      "error_line": 395,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_list_dump_lli",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 16: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/dma_02_df0c2dc687/axi_chan_list_dump_lli.c",
+      "error_line": 1047,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "axi_chan_start_first_queued",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_chan_start_first_queued/axi_chan_start_first_queued.c:17:5: error: use of undeclared identifier 'vd'",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_chan_start_first_queued/axi_chan_start_first_queued.c",
+      "error_line": 17,
+      "error_token": "use of undeclared identifier 'vd'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_hw_init",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 17: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_hw_init.c",
+      "error_line": 266,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "vchan_desc_put",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/vchan_desc_put.c",
+      "error_line": 350,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "set_desc_last",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/set_desc_last.c",
+      "error_line": 603,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "set_desc_src_master",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/set_desc_src_master.c",
+      "error_line": 622,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_desc_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_desc_get/axi_desc_get.c:13:2: error: expected ';' after struct",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_desc_get/axi_desc_get.c",
+      "error_line": 13,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_resume",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: axi_dma_resume \u2014 line 17: every reversible local needs an initializer",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_resume.c",
+      "error_line": 1324,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dw_axi_dma_of_xlate",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/dma_02_df0c2dc687/dw_axi_dma_of_xlate.c",
+      "error_line": 1356,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "write_desc_dar",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/write_desc_dar.c",
+      "error_line": 617,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "write_desc_llp",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/write_desc_llp.c",
+      "error_line": 390,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "write_desc_sar",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/write_desc_sar.c",
+      "error_line": 612,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_chan_name",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_02_df0c2dc687/axi_chan_name/axi_chan_name.c:11:2: error: expected ';' after struct",
+      "error_file": "./build/preport/dma_02_df0c2dc687/axi_chan_name/axi_chan_name.c",
+      "error_line": 11,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_runtime_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_runtime_resume.c",
+      "error_line": 1349,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "axi_dma_runtime_suspend",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_02_df0c2dc687/axi_dma_runtime_suspend.c",
+      "error_line": 1342,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 5.744
+}

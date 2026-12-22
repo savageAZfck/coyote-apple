@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_SOC_QCOM_ICE_H
+#define CYFW_STUB_SOC_QCOM_ICE_H
+#endif

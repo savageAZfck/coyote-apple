@@ -1,0 +1,171 @@
+{
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "commit": "c63ee62a3c4ac1a1542f4c1a4b87e2f41df5a496",
+  "commit_date": "2026-06-26T18:40:52-07:00",
+  "commit_subject": "net: liquidio: fix BAR resource leak on PF number failure",
+  "frozen_files": {
+    "cn23xx_pf_device.c": "57db2e71531feb1926aa79b996b40adee994a81abaea612fb40db6448ae2de1a",
+    "cn23xx_pf_device.h": "06e175f3be2e5c040e238e0c7338aef0d13b21ddae69f1b49e910dfbbe5da74b",
+    "cn23xx_pf_regs.h": "0c5f77ec4212330817ce01abaa615cb35966589730adcebda42c497cb55b5213",
+    "cn23xx_vf_device.h": "5d59a3968a9695026f9fd2a67c8d3e19083317831ffdd4201dc88491ae0bd8fe",
+    "cn23xx_vf_regs.h": "4e21131d28ae7d5f67e2ccdbf4b9352e96281bb19dfefbb9e72810f7cb6d078a",
+    "cn66xx_device.h": "f31f948d4646c69c27491c2c7f021c7c6737404df02e6df51ee4d183d2967eda",
+    "cn66xx_regs.h": "d9fcb1dd4a8b4bb8c121610a928d631a4a1b53502b95ebb8f7328ad497503b5b",
+    "cn68xx_device.h": "85b21e886adf996fea5f57700b7e51082becbe35f52cd928a37402b66a8f073e",
+    "cn68xx_regs.h": "80034863240930c0c2542e1a0d9c0a2108bd971078bb8b510a5070ebf2b726d1",
+    "jme.h": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+    "lio_vf_rep.h": "54b4ad7402c19aeb7b8559d6182a30a08e5b5f80727f4e023d40196b372d0d90",
+    "liquidio_common.h": "094661e6c374e625a40fc974969e0c0465b58b1e091ac4b992ad7e36ff51d280",
+    "liquidio_image.h": "39dc6f7ca06421545f6027f6accfe56ff799d795061ed5921bb7c432398af380",
+    "octeon_config.h": "200d62709fb6dffb785a395cb3ff8dced295e32f8788e6712b0061c6a5a01374",
+    "octeon_device.h": "d97be8de69916da592daf41e7e6c4c1ff3177bf62a48f577b2b66759f6b7c572",
+    "octeon_droq.h": "17cb7b745ae98d68a5692c64eca2cf6caf74a528c09e1be9036bb57500ab4b86",
+    "octeon_iq.h": "8e49c7b342d0866e05edc1240a31b5ccfbfcce954c11183b8c0aecc7e0c9a809",
+    "octeon_mailbox.h": "7dbb75850c8383d9565c388789d6a7b24f667bfde76da55ea5b4aa52e4b6df8e",
+    "octeon_main.h": "7b55cd78b275aa1adbbd1013c9d7d01abf43b708deedc3b404f4d116a0ac2df3",
+    "octeon_mem_ops.h": "12df37adb029bb2a1f4b0d87d43fed805e152af2cae4499e894718275de6681b",
+    "octeon_network.h": "52402f45673e2fd369edfd0c85a7d16f3e4db7e90ed8519ba539f9b36400d762",
+    "octeon_nic.h": "1149216d86416ce477028ad06b0b2bad82561b643dbf2617bf7b82ee4bc52792",
+    "response_manager.h": "5d51d603f80ca54245ec318db2f5469311e3479ff4fee30a0e6b696bfa4feb49"
+  },
+  "frozen_tree_sha256": "4e7287e07ba9a37dc60e81a3ad4deadf0144827260366433b37a9db73f77ce93",
+  "local_headers": [
+    {
+      "bytes": 2035,
+      "frozen_file": "cn23xx_pf_device.h",
+      "sha256": "06e175f3be2e5c040e238e0c7338aef0d13b21ddae69f1b49e910dfbbe5da74b",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn23xx_pf_device.h"
+    },
+    {
+      "bytes": 23849,
+      "frozen_file": "cn23xx_pf_regs.h",
+      "sha256": "0c5f77ec4212330817ce01abaa615cb35966589730adcebda42c497cb55b5213",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn23xx_pf_regs.h"
+    },
+    {
+      "bytes": 1585,
+      "frozen_file": "cn23xx_vf_device.h",
+      "sha256": "5d59a3968a9695026f9fd2a67c8d3e19083317831ffdd4201dc88491ae0bd8fe",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn23xx_vf_device.h"
+    },
+    {
+      "bytes": 11769,
+      "frozen_file": "cn23xx_vf_regs.h",
+      "sha256": "4e21131d28ae7d5f67e2ccdbf4b9352e96281bb19dfefbb9e72810f7cb6d078a",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn23xx_vf_regs.h"
+    },
+    {
+      "bytes": 3627,
+      "frozen_file": "cn66xx_device.h",
+      "sha256": "f31f948d4646c69c27491c2c7f021c7c6737404df02e6df51ee4d183d2967eda",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn66xx_device.h"
+    },
+    {
+      "bytes": 21338,
+      "frozen_file": "cn66xx_regs.h",
+      "sha256": "d9fcb1dd4a8b4bb8c121610a928d631a4a1b53502b95ebb8f7328ad497503b5b",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn66xx_regs.h"
+    },
+    {
+      "bytes": 1008,
+      "frozen_file": "cn68xx_device.h",
+      "sha256": "85b21e886adf996fea5f57700b7e51082becbe35f52cd928a37402b66a8f073e",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn68xx_device.h"
+    },
+    {
+      "bytes": 1713,
+      "frozen_file": "cn68xx_regs.h",
+      "sha256": "80034863240930c0c2542e1a0d9c0a2108bd971078bb8b510a5070ebf2b726d1",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/cn68xx_regs.h"
+    },
+    {
+      "bytes": 1573,
+      "frozen_file": "lio_vf_rep.h",
+      "sha256": "54b4ad7402c19aeb7b8559d6182a30a08e5b5f80727f4e023d40196b372d0d90",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/lio_vf_rep.h"
+    },
+    {
+      "bytes": 23610,
+      "frozen_file": "liquidio_common.h",
+      "sha256": "094661e6c374e625a40fc974969e0c0465b58b1e091ac4b992ad7e36ff51d280",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/liquidio_common.h"
+    },
+    {
+      "bytes": 1844,
+      "frozen_file": "liquidio_image.h",
+      "sha256": "39dc6f7ca06421545f6027f6accfe56ff799d795061ed5921bb7c432398af380",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/liquidio_image.h"
+    },
+    {
+      "bytes": 14808,
+      "frozen_file": "octeon_config.h",
+      "sha256": "200d62709fb6dffb785a395cb3ff8dced295e32f8788e6712b0061c6a5a01374",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_config.h"
+    },
+    {
+      "bytes": 25009,
+      "frozen_file": "octeon_device.h",
+      "sha256": "d97be8de69916da592daf41e7e6c4c1ff3177bf62a48f577b2b66759f6b7c572",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_device.h"
+    },
+    {
+      "bytes": 12743,
+      "frozen_file": "octeon_droq.h",
+      "sha256": "17cb7b745ae98d68a5692c64eca2cf6caf74a528c09e1be9036bb57500ab4b86",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_droq.h"
+    },
+    {
+      "bytes": 10650,
+      "frozen_file": "octeon_iq.h",
+      "sha256": "8e49c7b342d0866e05edc1240a31b5ccfbfcce954c11183b8c0aecc7e0c9a809",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_iq.h"
+    },
+    {
+      "bytes": 3198,
+      "frozen_file": "octeon_mailbox.h",
+      "sha256": "7dbb75850c8383d9565c388789d6a7b24f667bfde76da55ea5b4aa52e4b6df8e",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_mailbox.h"
+    },
+    {
+      "bytes": 6968,
+      "frozen_file": "octeon_main.h",
+      "sha256": "7b55cd78b275aa1adbbd1013c9d7d01abf43b708deedc3b404f4d116a0ac2df3",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_main.h"
+    },
+    {
+      "bytes": 2297,
+      "frozen_file": "octeon_mem_ops.h",
+      "sha256": "12df37adb029bb2a1f4b0d87d43fed805e152af2cae4499e894718275de6681b",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_mem_ops.h"
+    },
+    {
+      "bytes": 15012,
+      "frozen_file": "octeon_network.h",
+      "sha256": "52402f45673e2fd369edfd0c85a7d16f3e4db7e90ed8519ba539f9b36400d762",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_network.h"
+    },
+    {
+      "bytes": 8010,
+      "frozen_file": "octeon_nic.h",
+      "sha256": "1149216d86416ce477028ad06b0b2bad82561b643dbf2617bf7b82ee4bc52792",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/octeon_nic.h"
+    },
+    {
+      "bytes": 5276,
+      "frozen_file": "response_manager.h",
+      "sha256": "5d51d603f80ca54245ec318db2f5469311e3479ff4fee30a0e6b696bfa4feb49",
+      "upstream_path": "drivers/net/ethernet/cavium/liquidio/response_manager.h"
+    },
+    {
+      "bytes": 30678,
+      "frozen_file": "jme.h",
+      "sha256": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+      "upstream_path": "drivers/net/ethernet/jme.h"
+    }
+  ],
+  "parent": "96ca1e658ae459276292bd6d971ab5d8c7e0379a",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892220,
+  "subsystem": "net_ethernet",
+  "target_upstream_path": "drivers/net/ethernet/cavium/liquidio/cn23xx_pf_device.c"
+}

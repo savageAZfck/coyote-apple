@@ -1,0 +1,120 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "adapter_alloc_sq",
+  "bucket_key": "nvme_04_a192b8cfa4|adapter_alloc_sq|None|asan_memory_error|2f6ff20a88abf478",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "2f6ff20a88abf478",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_04_a192b8cfa4",
+    "function": "adapter_alloc_sq",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "nvme_dev": [
+        "admin_q",
+        "cqid",
+        "create_sq",
+        "ctrl",
+        "opcode",
+        "prp1",
+        "q_depth",
+        "qsize",
+        "quirks",
+        "sq_dma_addr",
+        "sq_flags",
+        "sqid"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "opcode",
+        "prp1",
+        "sqid",
+        "qsize",
+        "sq_flags",
+        "cqid"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "nvme_queue": [
+        "admin_q",
+        "cqid",
+        "create_sq",
+        "ctrl",
+        "opcode",
+        "prp1",
+        "q_depth",
+        "qsize",
+        "quirks",
+        "sq_dma_addr",
+        "sq_flags",
+        "sqid"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [
+      {
+        "owner": "nvme_dev",
+        "field": "q_depth",
+        "value": 16,
+        "power_of_two": true
+      },
+      {
+        "owner": "nvme_dev",
+        "field": "qsize",
+        "value": 16,
+        "power_of_two": true
+      },
+      {
+        "owner": "cyfw_v3",
+        "field": "qsize",
+        "value": 16,
+        "power_of_two": true
+      },
+      {
+        "owner": "nvme_queue",
+        "field": "q_depth",
+        "value": 16,
+        "power_of_two": true
+      },
+      {
+        "owner": "nvme_queue",
+        "field": "qsize",
+        "value": 16,
+        "power_of_two": true
+      }
+    ],
+    "dereferenced_member_tokens": [
+      "ctrl",
+      "q_depth",
+      "quirks",
+      "sq_dma_addr"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

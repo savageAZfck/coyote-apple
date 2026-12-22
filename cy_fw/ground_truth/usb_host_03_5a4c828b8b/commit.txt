@@ -1,0 +1,4 @@
+5a4c828b8b29b47534814ade26d9aee09d5101fc
+68aa70648b625fa684bc0b71bbfd905f4943ca20
+2026-05-22T10:35:50+02:00
+xhci: tegra: Fix ghost USB device on dual-role port unplug

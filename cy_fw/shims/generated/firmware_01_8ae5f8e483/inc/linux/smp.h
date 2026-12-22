@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_SMP_H
+#define CYFW_STUB_LINUX_SMP_H
+#endif

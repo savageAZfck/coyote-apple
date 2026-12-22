@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_IF_LINK_H
+#define CYFW_STUB_LINUX_IF_LINK_H
+#endif

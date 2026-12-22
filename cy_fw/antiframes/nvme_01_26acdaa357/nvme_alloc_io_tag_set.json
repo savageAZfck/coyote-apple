@@ -1,0 +1,89 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_01_26acdaa357",
+  "function": "nvme_alloc_io_tag_set",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "nvme_ctrl.ops",
+    "cyfw_any.self",
+    "blk_mq_tag_set.driver_data",
+    "blk_mq_tag_set.ops"
+  ],
+  "valid_struct_shapes": {
+    "nvme_ctrl": [
+      "cmd_size",
+      "connect_q",
+      "driver_data",
+      "features",
+      "flags",
+      "nr_hw_queues",
+      "nr_maps",
+      "numa_node",
+      "ops",
+      "queue_count",
+      "queue_depth",
+      "quirks",
+      "reserved_tags",
+      "sqsize",
+      "tagset",
+      "timeout"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "flags"
+    ],
+    "blk_mq_tag_set": [
+      "queue_depth",
+      "driver_data",
+      "ops",
+      "reserved_tags",
+      "numa_node",
+      "flags",
+      "cmd_size",
+      "nr_hw_queues",
+      "timeout",
+      "nr_maps"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [
+    {
+      "owner": "nvme_ctrl",
+      "field": "queue_depth",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "nvme_ctrl",
+      "field": "sqsize",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "blk_mq_tag_set",
+      "field": "queue_depth",
+      "value": 16,
+      "power_of_two": true
+    }
+  ],
+  "dereferenced_member_tokens": [
+    "cmd_size",
+    "connect_q",
+    "driver_data",
+    "flags",
+    "nr_hw_queues",
+    "nr_maps",
+    "numa_node",
+    "ops",
+    "queue_count",
+    "queue_depth",
+    "quirks",
+    "reserved_tags",
+    "sqsize",
+    "tagset",
+    "timeout"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

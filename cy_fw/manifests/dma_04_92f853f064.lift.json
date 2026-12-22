@@ -1,0 +1,844 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "dma_04_92f853f064",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/dma_04_92f853f064.slice.json",
+  "slices_selected": 62,
+  "slices_compiled": 48,
+  "lifted_functions": [
+    "desc_check_and_set_metadata_mode",
+    "get_dma_id",
+    "dmaengine_debug_register",
+    "dmaengine_unmap_put",
+    "dmaengine_debug_unregister",
+    "dma_device_put"
+  ],
+  "lifted_details": [
+    {
+      "function": "desc_check_and_set_metadata_mode",
+      "status": "lifted",
+      "cy_file": "src/dma_04_92f853f064/desc_check_and_set_metadata_mode.cy",
+      "slice_sha256": "469e8095a8031a2cfab1066ef29af60f7202b4f043a4edfe5743795d1ee071af",
+      "preport_sha256": "1795c7d8e9b3a6361afc0f46ae165e4a8a6dec427ef325ac686c81317492a642",
+      "cy_sha256": "4150d01633f8abbf5c8b1a006313741631beacd178353ffa585e3eb0c1372e08",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "desc__desc_metadata_mode",
+        "desc__chan",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "desc__desc_metadata_mode",
+          "detail": "s.desc__desc_metadata_mode ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "dmaengine_is_metadata_mode_supported return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "desc_check_and_set_metadata_mode \u2194 desc_check_and_set_metadata_mode_inv"
+    },
+    {
+      "function": "get_dma_id",
+      "status": "lifted",
+      "cy_file": "src/dma_04_92f853f064/get_dma_id.cy",
+      "slice_sha256": "cc0aa7288dfabd62bef9d3acf3b058d12a20a61c09d5b952f83c3fcd3716b41b",
+      "preport_sha256": "f9283a38dd440fac9410ebfcb96f4632fa96196e2fd0e2ea2c6c282f8a7b3d6a",
+      "cy_sha256": "dbe99f2169706ab78bef49e199d3289755369de1d62d20edc8fced23cb890043",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "device__dev_id",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "device__dev_id",
+          "detail": "s.device__dev_id ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "ida_alloc return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "get_dma_id \u2194 get_dma_id_inv"
+    },
+    {
+      "function": "dmaengine_debug_register",
+      "status": "lifted",
+      "cy_file": "src/dma_04_92f853f064/dmaengine_debug_register.cy",
+      "slice_sha256": "c49802ad4665dff53977edd8e112e1389636963e56033c0832e52e5eafa38ca4",
+      "preport_sha256": "d16927da0760c96530c6b1cf953dff516487417a5ac4b422964f42f03b918e04",
+      "cy_sha256": "c7862e7a434a3f7648952c18e3628ba52e96b1bec178b77a32358d89d8c2939c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dma_dev__dbg_dev_root",
+        "dma_dev__dev",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "dma_dev__dbg_dev_root",
+          "detail": "s.dma_dev__dbg_dev_root ="
+        },
+        {
+          "kind": "field_store",
+          "field": "dma_dev__dbg_dev_root",
+          "detail": "s.dma_dev__dbg_dev_root ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "dev_name return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "debugfs_create_dir return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dmaengine_debug_register \u2194 dmaengine_debug_register_inv"
+    },
+    {
+      "function": "dmaengine_unmap_put",
+      "status": "lifted",
+      "cy_file": "src/dma_04_92f853f064/dmaengine_unmap_put.cy",
+      "slice_sha256": "d57928280579b6fbd2db6a65fc5272c1a6d05d1664bdeb4d96b2f596c806270b",
+      "preport_sha256": "c3f355df2b3fa1cc54c0212eaa42d7d1f9c464f00136a029edccdbcb25939991",
+      "cy_sha256": "db66673b4e02ff00991bd9261639a02889afb0ac0a657977a2bbd7ca3f4d1516",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "unmap",
+        "unmap__kref"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kref_put stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dmaengine_unmap_put \u2194 dmaengine_unmap_put_inv"
+    },
+    {
+      "function": "dmaengine_debug_unregister",
+      "status": "lifted",
+      "cy_file": "src/dma_04_92f853f064/dmaengine_debug_unregister.cy",
+      "slice_sha256": "d383400259486dacc0bd8cc509d6ffad0e4e5f5521858aae3a1d1b1260fbe971",
+      "preport_sha256": "a2cfa82efbc5f378b196753193ece8ed27d8f85908fdb971c0f8c3f54ef60c85",
+      "cy_sha256": "64aa5693781e6c88b2ca943b6596240b6badc30c892d67de87f3ea2a36407829",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dma_dev__dbg_dev_root"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "dma_dev__dbg_dev_root",
+          "detail": "s.dma_dev__dbg_dev_root ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "debugfs_remove_recursive stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dmaengine_debug_unregister \u2194 dmaengine_debug_unregister_inv"
+    },
+    {
+      "function": "dma_device_put",
+      "status": "lifted",
+      "cy_file": "src/dma_04_92f853f064/dma_device_put.cy",
+      "slice_sha256": "3528b61815534fad0e836ec9f34ace268502c41aff21a48eb09763be07ddefdd",
+      "preport_sha256": "3d1f49715462a5263ec27ba05fce8610b07c9b437d33af6d2b57afb35d0b3ac5",
+      "cy_sha256": "7d4737eaf635d27852ebacbea26441ec2e57984d75a888b71680f8c811e10f07",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "device__ref"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "lockdep_assert_held stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dma_device_put \u2194 dma_device_put_inv"
+    }
+  ],
+  "lift_attempted": 48,
+  "revcheck_attempted": 6,
+  "revcheck_passed": 6,
+  "passing": 6,
+  "partial": 2,
+  "blocked": 54,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "dma_async_device_register",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dma_async_device_register.c",
+      "error_line": 1173,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "__dma_async_device_channel_register",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_04_92f853f064/__dma_async_device_channel_register.c",
+      "error_line": 1071,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dma_chan_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dma_chan_get.c",
+      "error_line": 448,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dmaengine_desc_set_metadata_len",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_1",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_desc_set_metadata_len.c",
+      "error_line": 1539,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_1",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaengine_desc_attach_metadata",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_1",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_desc_attach_metadata.c",
+      "error_line": 1501,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_1",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaengine_desc_get_metadata_ptr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_1",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_desc_get_metadata_ptr.c",
+      "error_line": 1520,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_1",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_get_slave_caps",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/dma_04_92f853f064/dma_get_slave_caps_shim.h:282:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/dma_04_92f853f064/dma_get_slave_caps_shim.h",
+      "error_line": 282,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "dma_request_chan",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/dma_04_92f853f064/dma_request_chan_shim.h:285:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/dma_04_92f853f064/dma_request_chan_shim.h",
+      "error_line": 285,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "private_candidate",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/private_candidate.c:28:16: error: called object type 'dma_filter_fn' (aka 'unsigned long') is not a function or function pointer",
+      "error_file": "./slices/dma_04_92f853f064/private_candidate.c",
+      "error_line": 28,
+      "error_token": "dma_filter_fn",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dma_sync_wait",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_04_92f853f064/dma_sync_wait.c",
+      "error_line": 522,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "dmaengine_unmap",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/dmaengine_unmap.c:4:39: error: no member named 'kref' in 'dmaengine_unmap_data'",
+      "error_file": "./slices/dma_04_92f853f064/dmaengine_unmap.c",
+      "error_line": 4,
+      "error_token": "kref",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "dma_chan_put",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/dma_04_92f853f064/dma_chan_put.c",
+      "error_line": 496,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_channel_table_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/dma_channel_table_init.c:7:30: error: member reference base type 'unsigned long' is not a structure or union",
+      "error_file": "./slices/dma_04_92f853f064/dma_channel_table_init.c",
+      "error_line": 7,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_wait_for_async_tx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_04_92f853f064/dma_wait_for_async_tx.c",
+      "error_line": 1562,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "min_chan",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/dma_04_92f853f064/min_chan.c",
+      "error_line": 322,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "device_has_all_tx_types",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/dma_04_92f853f064/device_has_all_tx_types.c",
+      "error_line": 1022,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "dma_release_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_04_92f853f064/dma_release_channel/dma_release_channel.c:24:675: error: expected expression",
+      "error_file": "./build/preport/dma_04_92f853f064/dma_release_channel/dma_release_channel.c",
+      "error_line": 24,
+      "error_token": "expected expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "find_candidate",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_04_92f853f064/find_candidate/find_candidate.c:16:2: error: expected ';' after struct",
+      "error_file": "./build/preport/dma_04_92f853f064/find_candidate/find_candidate.c",
+      "error_line": 16,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaengine_init_unmap_pool",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_init_unmap_pool.c",
+      "error_line": 1430,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_channel_rebalance",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/dma_channel_rebalance.c:10:46: error: expected ';' after expression",
+      "error_file": "./slices/dma_04_92f853f064/dma_channel_rebalance.c",
+      "error_line": 10,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "dma_run_dependencies",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dma_run_dependencies.c",
+      "error_line": 1590,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "__dma_async_device_channel_unregister",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_04_92f853f064/__dma_async_device_channel_unregister.c",
+      "error_line": 1139,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "dma_request_chan_by_mask",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dma_request_chan_by_mask.c",
+      "error_line": 882,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_get_slave_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_04_92f853f064/dma_get_slave_channel/dma_get_slave_channel.c:14:2: error: expected ';' after struct",
+      "error_file": "./build/preport/dma_04_92f853f064/dma_get_slave_channel/dma_get_slave_channel.c",
+      "error_line": 14,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_get_any_slave_channel",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/dma_get_any_slave_channel.c:4:16: error: expected ';' after expression",
+      "error_file": "./slices/dma_04_92f853f064/dma_get_any_slave_channel.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "__dma_request_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/dma_04_92f853f064/__dma_request_channel.c",
+      "error_line": 757,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaengine_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_get.c",
+      "error_line": 964,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_device_satisfies_mask",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/dma_04_92f853f064/dma_device_satisfies_mask_shim.h:280:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/dma_04_92f853f064/dma_device_satisfies_mask_shim.h",
+      "error_line": 280,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "memcpy_count_show",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/memcpy_count_show.c:13:27: error: expected ';' after expression",
+      "error_file": "./slices/dma_04_92f853f064/memcpy_count_show.c",
+      "error_line": 13,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "bytes_transferred_show",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/bytes_transferred_show.c:13:27: error: expected ';' after expression",
+      "error_file": "./slices/dma_04_92f853f064/bytes_transferred_show.c",
+      "error_line": 13,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "dmaengine_put",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_put.c",
+      "error_line": 1003,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_issue_pending_all",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "rcu_critical_section",
+      "error_file": "slices/dma_04_92f853f064/dma_issue_pending_all.c",
+      "error_line": 556,
+      "error_token": "rcu_critical_section",
+      "ast_node_kind": "FunctionDecl/CallExpr"
+    },
+    {
+      "function": "balance_ref_count",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_04_92f853f064/balance_ref_count.c",
+      "error_line": 415,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "dmaengine_dbg_summary_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_dbg_summary_show.c",
+      "error_line": 85,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_chan_is_local",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: dma_chan_is_local \u2014 line 17: reversible RHS does not support `||` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/dma_04_92f853f064/dma_chan_is_local.c",
+      "error_line": 304,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dma_async_tx_descriptor_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_04_92f853f064/dma_async_tx_descriptor_init/dma_async_tx_descriptor_init.c:17:95: error: expected expression",
+      "error_file": "./build/preport/dma_04_92f853f064/dma_async_tx_descriptor_init/dma_async_tx_descriptor_init.c",
+      "error_line": 17,
+      "error_token": "expected expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaengine_get_unmap_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_get_unmap_data.c",
+      "error_line": 1457,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_filter_match",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/dma_04_92f853f064/dma_filter_match_shim.h:280:20: error: field has incomplete type 'struct cyfw_v3'",
+      "error_file": "./shims/slices/dma_04_92f853f064/dma_filter_match_shim.h",
+      "error_line": 280,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "TypeLoc/RecordDecl"
+    },
+    {
+      "function": "dmaengine_summary_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_summary_show.c",
+      "error_line": 104,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "devm_dma_request_chan",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/devm_dma_request_chan.c",
+      "error_line": 944,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__get_unmap_pool",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/__get_unmap_pool.c",
+      "error_line": 1363,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_async_device_unregister",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dma_async_device_unregister.c",
+      "error_line": 1301,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaenginem_async_device_register",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: dmaenginem_async_device_register \u2014 line 16: every reversible local needs an initializer",
+      "error_file": "slices/dma_04_92f853f064/dmaenginem_async_device_register.c",
+      "error_line": 1334,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dmaengine_destroy_unmap_pool",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_destroy_unmap_pool.c",
+      "error_line": 1416,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "in_use_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_04_92f853f064/in_use_show/in_use_show.c:18:76: error: use of undeclared identifier 'chan'",
+      "error_file": "./build/preport/dma_04_92f853f064/in_use_show/in_use_show.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'chan'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "chan_dev_release",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/chan_dev_release.c:6:13: error: no member named 'device' in 'dma_chan_dev'",
+      "error_file": "./slices/dma_04_92f853f064/chan_dev_release.c",
+      "error_line": 6,
+      "error_token": "device",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "dma_bus_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dma_bus_init.c",
+      "error_line": 1624,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_device_release",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/dma_device_release.c:4:30: error: no member named 'ref' in 'dma_device'",
+      "error_file": "./slices/dma_04_92f853f064/dma_device_release.c",
+      "error_line": 4,
+      "error_token": "ref",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "dma_async_device_channel_register",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dma_async_device_channel_register.c",
+      "error_line": 1124,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_chan_to_owner",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dma_chan_to_owner.c",
+      "error_line": 404,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaengine_debugfs_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dmaengine_debugfs_init.c",
+      "error_line": 137,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaenginem_release_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dmaenginem_release_channel.c",
+      "error_line": 929,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dmaenginem_async_device_unregister",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dmaenginem_async_device_unregister.c",
+      "error_line": 1323,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_find_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/dma_04_92f853f064/dma_find_channel.c",
+      "error_line": 547,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dev_to_dma_chan",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_04_92f853f064/dev_to_dma_chan.c:6:13: error: no member named 'device' in 'dma_chan_dev'",
+      "error_file": "./slices/dma_04_92f853f064/dev_to_dma_chan.c",
+      "error_line": 6,
+      "error_token": "device",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "dma_async_device_channel_unregister",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_04_92f853f064/dma_async_device_channel_unregister.c",
+      "error_line": 1157,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 2.529
+}

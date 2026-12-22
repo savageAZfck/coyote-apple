@@ -1,0 +1,99 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "function": "mlx5e_macsec_init_sa",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "macsec_context.secy",
+    "cyfw_any.self",
+    "mlx5e_macsec_sa.secy"
+  ],
+  "valid_struct_shapes": {
+    "macsec_context": [
+      "active",
+      "aso",
+      "aso_pdn",
+      "enc_key_id",
+      "encrypt",
+      "epn_enabled",
+      "epn_state",
+      "macsec",
+      "macsec_obj_id",
+      "mdev",
+      "netdev",
+      "next_pn",
+      "pdn",
+      "replay_protect",
+      "replay_window",
+      "salt",
+      "sci",
+      "secy",
+      "ssci"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "pdn",
+      "epn_enabled"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "replay_window",
+      "replay_protect"
+    ],
+    "mlx5e_macsec_sa": [
+      "active",
+      "aso",
+      "aso_pdn",
+      "enc_key_id",
+      "encrypt",
+      "epn_enabled",
+      "epn_state",
+      "macsec",
+      "macsec_obj_id",
+      "mdev",
+      "netdev",
+      "next_pn",
+      "pdn",
+      "replay_protect",
+      "replay_window",
+      "salt",
+      "sci",
+      "secy",
+      "ssci"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "active",
+    "aso",
+    "enc_key_id",
+    "epn_state",
+    "macsec",
+    "macsec_obj_id",
+    "mdev",
+    "netdev",
+    "next_pn",
+    "replay_protect",
+    "replay_window",
+    "salt",
+    "sci",
+    "secy",
+    "ssci"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

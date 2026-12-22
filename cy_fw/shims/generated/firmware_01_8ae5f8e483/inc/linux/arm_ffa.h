@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_ARM_FFA_H
+#define CYFW_STUB_LINUX_ARM_FFA_H
+#endif

@@ -1,0 +1,32 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_01_26acdaa357",
+  "function": "nvme_fail_nonready_command",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "request.end_io"
+  ],
+  "valid_struct_shapes": {
+    "nvme_ctrl": [
+      "cmd_flags",
+      "flags",
+      "rq_flags"
+    ],
+    "request": [
+      "tag",
+      "end_io",
+      "bio",
+      "cmd_flags",
+      "rq_flags"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmd_flags",
+    "flags",
+    "rq_flags"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,4 @@
+7fc2c3dcae28347a30ccd76c8817e5719005f1c3
+eeda4e1e6d7e178f9638b039f93a01ba2066bbfa
+2026-06-30T19:58:20+01:00
+spi: rzv2h-rspi: Fix DMA transfer error handling for signal interruption

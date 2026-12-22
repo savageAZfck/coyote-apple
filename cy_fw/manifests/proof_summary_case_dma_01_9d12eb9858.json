@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 4,
+  "proofs_attempted": 4,
+  "proofs_emitted": 4,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 28.945,
+  "max_proof_wall_seconds": 11.819,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "dma_01_9d12eb9858", "function": "switchtec_dma_chan_free", "proof": "proofs/dma_01_9d12eb9858__switchtec_dma_chan_free.proof.json", "wall_seconds": 11.819, "verify_proof_pass": true}, {"case_id": "dma_01_9d12eb9858", "function": "switchtec_dma_isr", "proof": "proofs/dma_01_9d12eb9858__switchtec_dma_isr.proof.json", "wall_seconds": 4.903, "verify_proof_pass": true}, {"case_id": "dma_01_9d12eb9858", "function": "switchtec_dma_remove", "proof": "proofs/dma_01_9d12eb9858__switchtec_dma_remove.proof.json", "wall_seconds": 11.258, "verify_proof_pass": true}, {"case_id": "dma_01_9d12eb9858", "function": "wait_for_chan_status", "proof": "proofs/dma_01_9d12eb9858__wait_for_chan_status.proof.json", "wall_seconds": 0.965, "verify_proof_pass": true}]
+}

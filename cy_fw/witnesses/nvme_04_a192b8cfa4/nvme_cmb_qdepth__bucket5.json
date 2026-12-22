@@ -1,0 +1,49 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_cmb_qdepth",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_cmb_qdepth|6|integer_overflow|5f3866b3468c8c67",
+  "source_line": 6,
+  "sanitizer_kind": "integer_overflow",
+  "branch_path_hash": "5f3866b3468c8c67",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_04_a192b8cfa4",
+    "function": "nvme_cmb_qdepth",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "nvme_dev": [
+        "cmb_size",
+        "q_depth"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [
+      {
+        "owner": "nvme_dev",
+        "field": "q_depth",
+        "value": 16,
+        "power_of_two": true
+      }
+    ],
+    "dereferenced_member_tokens": [
+      "cmb_size",
+      "q_depth"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "integer_overflow",
+    "source_line": 6,
+    "source_excerpt": "unsigned q_size_aligned = roundup(q_depth * entry_size,"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -266,6 +266,25 @@ nodes, one organism, five substrate × site strata, and one witness chain live.
 
 ---
 
+## Kernel driver pipeline (`cy_fw`)
+
+The `cy_fw/` tree is the folded-in fail-closed pipeline for unmodified Linux
+kernel driver and bus/firmware source: selection, freeze, header synthesis,
+verbatim slicing, reversible `.cy` lifting through `coyote-apple port`, bounded
+RUP proof checking, and sanitizer/fault fuzzing. Its artifacts stay under
+`cy_fw/` and `cy_fw/ground_truth/` remains mode `000` until scoring unlocks it.
+
+```bash
+make cy-fw-build     # rustc + cc tools into cy_fw/build
+make cy-fw-verify    # offline audit: seals, proofs, reproducers, $0.00 API
+make cy-fw-score     # verify seal -> unlock ground_truth -> score
+```
+
+See [cy_fw/README.md](cy_fw/README.md) for the full command list and
+[CY_FW_SCORECARD.md](cy_fw/CY_FW_SCORECARD.md) for measured results.
+
+---
+
 ## Repository map
 
 ```text
@@ -276,6 +295,8 @@ src/          engines and verbs: adiabatic, certify, enc_rev, fleet, flow, dp,
 examples/     .cy corpus: reversible demos (arx, seal, rev_if_nested, revtrain,
               enc_rev), prod_md mirror, ballistic_gas, revmind
 demo/         five_strata.sh live stack, films and renderers
+cy_fw/        fail-closed Linux kernel driver/bus slice lift, proof, and fuzz
+              pipeline; see cy_fw/README.md and run `make cy-fw-verify`
 lib/std/      standard library ports
 docs/         MEGAPLAN-14B-SPLIT.md, MEGAPLAN_14B.md, MEGAPLAN_TRIBRAIN.md,
               HANDOFF-14B.md, SPEC14B.md

@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "target": "frozen/mmc_host_05_8f4d20a710/vub300.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 3,
+  "synthesized_functions": 36,
+  "unresolved_member_diagnostics": 1,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:266:47: error: array has incomplete element type 'const struct usb_device_id'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:281:16: error: incomplete definition of type 'struct usb_interface'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:283:18: error: incomplete definition of type 'struct usb_interface'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:445:64: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:446:9: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:447:35: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:453:64: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:454:9: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:455:35: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:465:26: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:575:5: error: use of undeclared identifier 'USB_DIR_IN'", "/Users/adamclark/cy-fw/frozen/mmc_host_05_8f4d20a710/vub300.c:575:18: error: use of undeclared identifier 'USB_TYPE_VENDOR'"],
+  "wall_seconds": 0.143
+}

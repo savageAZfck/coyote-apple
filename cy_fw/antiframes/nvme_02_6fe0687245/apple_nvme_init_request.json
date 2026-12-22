@@ -1,0 +1,38 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_02_6fe0687245",
+  "function": "apple_nvme_init_request",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "blk_mq_tag_set.driver_data",
+    "request.end_io"
+  ],
+  "valid_struct_shapes": {
+    "blk_mq_tag_set": [
+      "queue_depth",
+      "driver_data"
+    ],
+    "request": [
+      "tag",
+      "end_io",
+      "bio"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [
+    {
+      "owner": "blk_mq_tag_set",
+      "field": "queue_depth",
+      "value": 16,
+      "power_of_two": true
+    }
+  ],
+  "dereferenced_member_tokens": [
+    "cmd",
+    "ctrl",
+    "driver_data",
+    "q"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

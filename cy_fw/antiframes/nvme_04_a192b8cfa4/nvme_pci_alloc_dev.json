@@ -1,0 +1,82 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_pci_alloc_dev",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node"
+  ],
+  "valid_struct_shapes": {
+    "pci_dev": [
+      "vendor",
+      "device",
+      "dev"
+    ],
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ],
+    "pci_device_id": [
+      "ctrl",
+      "dev",
+      "disabled_quirks",
+      "driver_data",
+      "enabled_quirks",
+      "max_hw_sectors",
+      "max_integrity_segments",
+      "max_segments",
+      "nr_allocated_queues",
+      "nr_poll_queues",
+      "nr_write_queues",
+      "queues",
+      "quirks",
+      "reset_work",
+      "shutdown_lock"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "quirks",
+      "max_hw_sectors",
+      "max_segments",
+      "max_integrity_segments"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "ctrl",
+    "dev",
+    "disabled_quirks",
+    "driver_data",
+    "enabled_quirks",
+    "nr_allocated_queues",
+    "nr_poll_queues",
+    "nr_write_queues",
+    "queues",
+    "sg",
+    "shutdown_lock"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

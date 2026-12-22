@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "mmc_host_03_4f28846aaf",
+  "target": "frozen/mmc_host_03_4f28846aaf/davinci_mmc.c",
+  "iterations": 4,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 1,
+  "synthesized_functions": 46,
+  "unresolved_member_diagnostics": 5,
+  "remaining_error_count": 180,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:224:11: error: no member named 'addr' in 'struct sg_mapping_iter'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:226:15: error: no member named 'length' in 'struct sg_mapping_iter'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:227:12: error: no member named 'length' in 'struct sg_mapping_iter'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:253:7: error: no member named 'consumed' in 'struct sg_mapping_iter'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:286:7: error: use of undeclared identifier 'MMC_RSP_R1B'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:293:7: error: use of undeclared identifier 'MMC_RSP_R1'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:296:7: error: use of undeclared identifier 'MMC_RSP_R2'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:299:7: error: use of undeclared identifier 'MMC_RSP_R3'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:310:16: error: incomplete definition of type 'struct mmc_command'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:316:23: error: use of undeclared identifier 'MMC_CTLR_VERSION_2'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:321:9: error: incomplete definition of type 'struct mmc_command'", "/Users/adamclark/cy-fw/frozen/mmc_host_03_4f28846aaf/davinci_mmc.c:328:24: error: use of undeclared identifier 'MMC_BUSMODE_PUSHPULL'"],
+  "wall_seconds": 0.355
+}

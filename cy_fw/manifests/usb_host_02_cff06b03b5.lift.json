@@ -1,0 +1,790 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "usb_host_02_cff06b03b5",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/usb_host_02_cff06b03b5.slice.json",
+  "slices_selected": 45,
+  "slices_compiled": 44,
+  "lifted_functions": [
+    "hub_descriptor",
+    "max3421_transfer_out_done",
+    "max3421_irq_handler",
+    "max3421_endpoint_disable",
+    "max3421_reset_port",
+    "max3421_start",
+    "max3421_transfer_in",
+    "max3421_ctrl_setup"
+  ],
+  "lifted_details": [
+    {
+      "function": "hub_descriptor",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/hub_descriptor.cy",
+      "slice_sha256": "06bbca73e81917442660f6ae8753c0d474538efc9529776b89a90578d8e8ad0c",
+      "preport_sha256": "2e954658c6f7ffd406777f0d2410a92c7ebf65c286204394f2409ff84ecb796a",
+      "cy_sha256": "8a200ca57e20cb78e0f1e11cebe73c87f83bdcefa80d3b902aedde2f7c345772",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "desc",
+        "desc__bDescriptorType",
+        "desc__bDescLength",
+        "desc__wHubCharacteristics",
+        "desc__bNbrPorts"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "desc__bDescriptorType",
+          "detail": "s.desc__bDescriptorType ="
+        },
+        {
+          "kind": "field_store",
+          "field": "desc__bDescLength",
+          "detail": "s.desc__bDescLength ="
+        },
+        {
+          "kind": "field_store",
+          "field": "desc__wHubCharacteristics",
+          "detail": "s.desc__wHubCharacteristics ="
+        },
+        {
+          "kind": "field_store",
+          "field": "desc__bNbrPorts",
+          "detail": "s.desc__bNbrPorts ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "memset stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "hub_descriptor \u2194 hub_descriptor_inv"
+    },
+    {
+      "function": "max3421_transfer_out_done",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/max3421_transfer_out_done.cy",
+      "slice_sha256": "17edaa112a186a74903d86b7af958165b6676b02f3772649c06d0b78874b2ade",
+      "preport_sha256": "0c94ee3c9253c5b40ad7a1bdc6c20ed81788f813b8b93bbcbbc25f0f6db39067",
+      "cy_sha256": "083b1636e260ee6f0d52a7be1d61298648ee90d17f57c6da803f76b9d62b61a9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "urb__actual_length",
+        "hcd__curr_len",
+        "urb__transfer_buffer_length",
+        "urb__transfer_flags",
+        "urb__dev",
+        "urb__pipe",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "usb_maxpacket return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max3421_transfer_out_done \u2194 max3421_transfer_out_done_inv"
+    },
+    {
+      "function": "max3421_irq_handler",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/max3421_irq_handler.cy",
+      "slice_sha256": "64e8a0c7f07e5bff5bda36b384cc560b4484b0c24241c97a2f1cf26d9c29854c",
+      "preport_sha256": "3f67f03222b239fd70a051234ce98d8b3bff2241a2c87b00a3375ce9bc96f9c5",
+      "cy_sha256": "9b6609c7251a692f5d0adbd91403f844e26161afde93542cc8ffe145005f987f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev_id__spi_thread",
+        "dev_id__todo",
+        "dev_id__irq",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "wake_up_process stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "test_and_set_bit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max3421_irq_handler \u2194 max3421_irq_handler_inv"
+    },
+    {
+      "function": "max3421_endpoint_disable",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/max3421_endpoint_disable.cy",
+      "slice_sha256": "8435cbafea57918b60685f9895dccc901345fdbf1c0fad85d792b493bbfc1ff5",
+      "preport_sha256": "d018093a000f6cb3b7765493c760d5e7bf1aff3da66e2649b59a03442e399730",
+      "cy_sha256": "5ea8a746a5b16418a04e8f6b3a0f623452a382fc9db5082fe3370c7e546f31e9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "hcd__lock",
+        "ep__hcpriv",
+        "ep__ep_list",
+        "ep",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "ep__hcpriv",
+          "detail": "s.ep__hcpriv ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "list_empty return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max3421_endpoint_disable \u2194 max3421_endpoint_disable_inv"
+    },
+    {
+      "function": "max3421_reset_port",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/max3421_reset_port.cy",
+      "slice_sha256": "25f287ab2d8af3fceff6a1c362ae988419cc42f66b34de8aceee2890652c094e",
+      "preport_sha256": "2330c0343117c14d0d3fb880df098ae70694a8e49f88c8137964fb1d833a3f9f",
+      "cy_sha256": "39a119bb9be1b32f60b57985d98630100853856dd212817f321efe5ae48edb18",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "hcd__port_status",
+        "hcd__todo",
+        "hcd__spi_thread"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "set_bit stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max3421_reset_port \u2194 max3421_reset_port_inv"
+    },
+    {
+      "function": "max3421_start",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/max3421_start.cy",
+      "slice_sha256": "01c88b6115a255f4ad08bd593c1d234701cc5fab77d34217a45548b889d4727e",
+      "preport_sha256": "559078bd911a157dd13a1387529a7d88be6b443e01371ab42491bb326a75a1cd",
+      "cy_sha256": "db15893b40ef00f3cdce3265156a7db2430809187e89f9a033ec9cef9f474d42",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "hcd__lock",
+        "hcd__rh_state",
+        "hcd__ep_list",
+        "hcd__power_budget",
+        "hcd__state",
+        "hcd__uses_new_polling"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "hcd__rh_state",
+          "detail": "s.hcd__rh_state ="
+        },
+        {
+          "kind": "field_store",
+          "field": "hcd__power_budget",
+          "detail": "s.hcd__power_budget ="
+        },
+        {
+          "kind": "field_store",
+          "field": "hcd__state",
+          "detail": "s.hcd__state ="
+        },
+        {
+          "kind": "field_store",
+          "field": "hcd__uses_new_polling",
+          "detail": "s.hcd__uses_new_polling ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_init stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max3421_start \u2194 max3421_start_inv"
+    },
+    {
+      "function": "max3421_transfer_in",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/max3421_transfer_in.cy",
+      "slice_sha256": "4f65c5beadc556d4967eb9ee1e4112139f5cf3ae44d7c0ee83a0437aae57b3ce",
+      "preport_sha256": "e4983d02056b531a9798f82abd50486eb318ed975ec3d2aba8f98ddc28d90f52",
+      "cy_sha256": "7804f6a03a56a45525104a9ebf75160651e4ebaf3f825ee02dae06e5ab80ba8f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "urb__pipe",
+        "hcd__curr_len",
+        "hcd__hien",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "hcd__curr_len",
+          "detail": "s.hcd__curr_len ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "usb_pipeendpoint return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "MAX3421_HXFR_BULK_IN return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max3421_transfer_in \u2194 max3421_transfer_in_inv"
+    },
+    {
+      "function": "max3421_ctrl_setup",
+      "status": "lifted",
+      "cy_file": "src/usb_host_02_cff06b03b5/max3421_ctrl_setup.cy",
+      "slice_sha256": "27b7ff92ad44fe102c3b6ec47eec4e76791a5a94243160d99e761e150f71c59d",
+      "preport_sha256": "f1bfd3ed87c629e21047b0a82787e76121bc9902f40f4980de0b779046ea79b4",
+      "cy_sha256": "f53b21093242237e20a40fa73351d4a028f863a6c4ccd92aabd8c345d8964e94",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "hcd",
+        "urb__setup_packet"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spi_wr_buf stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "max3421_ctrl_setup \u2194 max3421_ctrl_setup_inv"
+    }
+  ],
+  "lift_attempted": 44,
+  "revcheck_attempted": 8,
+  "revcheck_passed": 8,
+  "passing": 8,
+  "partial": 2,
+  "blocked": 35,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "max3421_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_probe.c",
+      "error_line": 1820,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "max3421_handle_irqs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_handle_irqs.c",
+      "error_line": 1189,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_hub_control",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_hub_control.c",
+      "error_line": 1670,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "max3421_select_and_start_urb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_select_and_start_urb.c",
+      "error_line": 628,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "max3421_detect_conn",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_detect_conn.c",
+      "error_line": 1075,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "max3421_spi_thread",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_spi_thread.c",
+      "error_line": 1370,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "max3421_urb_enqueue",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_urb_enqueue.c",
+      "error_line": 1498,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "max3421_urb_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_urb_done/max3421_urb_done.c:22:303: error: use of undeclared identifier 'urb'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_urb_done/max3421_urb_done.c",
+      "error_line": 22,
+      "error_token": "use of undeclared identifier 'urb'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_recv_data_available",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_recv_data_available/max3421_recv_data_available.c:18:495: error: use of undeclared identifier 'lv_rcvbc_v2_4'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_recv_data_available/max3421_recv_data_available.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'lv_rcvbc_v2_4'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_hub_status_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_hub_status_data.c",
+      "error_line": 1604,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "max3421_transfer_in_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_transfer_in_done.c",
+      "error_line": 938,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_gpout_set_value",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_gpout_set_value/max3421_gpout_set_value.c:16:261: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_gpout_set_value/max3421_gpout_set_value.c",
+      "error_line": 16,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_transfer_out",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_transfer_out/max3421_transfer_out.c:29:77: error: use of undeclared identifier 'src'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_transfer_out/max3421_transfer_out.c",
+      "error_line": 29,
+      "error_token": "use of undeclared identifier 'src'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dump_eps",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/dump_eps.c",
+      "error_line": 1148,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_host_transfer_done",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_host_transfer_done/max3421_host_transfer_done.c:38:175: error: expected expression",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_host_transfer_done/max3421_host_transfer_done.c",
+      "error_line": 38,
+      "error_token": "expected expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_check_unlink",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_check_unlink.c",
+      "error_line": 763,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_handle_error",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_handle_error.c",
+      "error_line": 849,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "max3421_urb_dequeue",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_urb_dequeue.c",
+      "error_line": 1550,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "spi_rd_buf",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/spi_rd_buf.c",
+      "error_line": 390,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "spi_wr_buf",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_02_cff06b03b5/spi_wr_buf.c",
+      "error_line": 416,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_next_transfer",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_next_transfer/max3421_next_transfer.c:28:89: error: use of undeclared identifier 'max3421_ep'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_next_transfer/max3421_next_transfer.c",
+      "error_line": 28,
+      "error_token": "use of undeclared identifier 'max3421_ep'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_reset_hcd",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_reset_hcd.c",
+      "error_line": 1282,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "max3421_remove",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_remove/max3421_remove.c:18:32: error: use of undeclared identifier 'max3421_hcd'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_remove/max3421_remove.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'max3421_hcd'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_set_speed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_set_speed/max3421_set_speed.c:20:502: error: use of undeclared identifier 'lv_mode_v2_6'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_set_speed/max3421_set_speed.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'lv_mode_v2_6'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_of_vbus_en_pin",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: max3421_of_vbus_en_pin \u2014 line 19: arrays are not reversible state \u2014 use scalar fields",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_of_vbus_en_pin.c",
+      "error_line": 1798,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "spi_rd8",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/spi_rd8/spi_rd8.c:17:25: error: variable has incomplete type 'struct spi_transfer'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/spi_rd8/spi_rd8.c",
+      "error_line": 17,
+      "error_token": "variable has incomplete type 'struct spi_transfer'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "spi_wr8",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/spi_wr8/spi_wr8.c:16:25: error: variable has incomplete type 'struct spi_transfer'",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/spi_wr8/spi_wr8.c",
+      "error_line": 16,
+      "error_token": "variable has incomplete type 'struct spi_transfer'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_02_cff06b03b5/max3421_reset/max3421_reset.c:19:15: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/usb_host_02_cff06b03b5/max3421_reset/max3421_reset.c",
+      "error_line": 19,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_bus_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_bus_resume.c",
+      "error_line": 1774,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_bus_suspend",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_bus_suspend.c",
+      "error_line": 1768,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "frame_diff",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_02_cff06b03b5/frame_diff.c",
+      "error_line": 322,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_slow_retransmit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_slow_retransmit.c",
+      "error_line": 803,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_set_address",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 19: shift amount must be a constant in 0..63",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_set_address.c",
+      "error_line": 482,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_stop",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_stop.c",
+      "error_line": 1493,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "hcd_to_max3421",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_02_cff06b03b5/hcd_to_max3421.c",
+      "error_line": 328,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_get_frame_number",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_02_cff06b03b5/max3421_get_frame_number.c",
+      "error_line": 1593,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "max3421_to_hcd",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_02_cff06b03b5/max3421_to_hcd.c:5:9: error: no member named 'hcd_priv' in 'usb_hcd'",
+      "error_file": "./slices/usb_host_02_cff06b03b5/max3421_to_hcd.c",
+      "error_line": 5,
+      "error_token": "hcd_priv",
+      "ast_node_kind": "MemberExpr"
+    }
+  ],
+  "wall_seconds": 4.833
+}

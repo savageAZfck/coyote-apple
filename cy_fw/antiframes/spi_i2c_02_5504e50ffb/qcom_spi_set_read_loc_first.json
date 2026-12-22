@@ -1,0 +1,40 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_set_read_loc_first",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "qcom_nand_controller.regs",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "qcom_nand_controller": [
+      "read_location0",
+      "read_location1",
+      "read_location2",
+      "read_location3",
+      "regs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "read_location0",
+      "read_location1",
+      "read_location2",
+      "read_location3"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "qcom_nand_controller.regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "read_location0",
+    "read_location1",
+    "read_location2",
+    "read_location3",
+    "regs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

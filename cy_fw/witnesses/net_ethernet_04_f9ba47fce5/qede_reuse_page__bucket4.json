@@ -1,0 +1,85 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "function": "qede_reuse_page",
+  "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|a8c2abf8ef38dc80",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "a8c2abf8ef38dc80",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_04_f9ba47fce5",
+    "function": "qede_reuse_page",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "qede_rx_queue": [
+        "addr",
+        "data",
+        "hi",
+        "lo",
+        "mapping",
+        "page_offset",
+        "rx_bd_ring",
+        "rx_headroom",
+        "sw_rx_prod",
+        "sw_rx_ring"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "hi",
+        "lo"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "sw_rx_data": [
+        "addr",
+        "data",
+        "hi",
+        "lo",
+        "mapping",
+        "page_offset",
+        "rx_bd_ring",
+        "rx_headroom",
+        "sw_rx_prod",
+        "sw_rx_ring"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "addr",
+      "data",
+      "mapping",
+      "page_offset",
+      "rx_bd_ring",
+      "rx_headroom",
+      "sw_rx_prod",
+      "sw_rx_ring"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

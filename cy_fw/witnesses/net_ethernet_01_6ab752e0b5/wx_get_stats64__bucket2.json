@@ -1,0 +1,94 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_get_stats64",
+  "bucket_key": "net_ethernet_01_6ab752e0b5|wx_get_stats64|13|out_of_bounds|95bb615e23922c19",
+  "source_line": 13,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "95bb615e23922c19",
+  "reproduced_seed": 22222,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_01_6ab752e0b5",
+    "function": "wx_get_stats64",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "rtnl_link_stats64": [
+        "bytes",
+        "crcerrs",
+        "multicast",
+        "num_rx_queues",
+        "num_tx_queues",
+        "packets",
+        "qmprc",
+        "rlec",
+        "rx_bytes",
+        "rx_crc_errors",
+        "rx_errors",
+        "rx_length_errors",
+        "rx_packets",
+        "rx_ring",
+        "stats",
+        "syncp",
+        "tx_bytes",
+        "tx_packets",
+        "tx_ring"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "packets",
+        "bytes"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "crcerrs",
+      "multicast",
+      "num_rx_queues",
+      "num_tx_queues",
+      "qmprc",
+      "rlec",
+      "rx_bytes",
+      "rx_crc_errors",
+      "rx_errors",
+      "rx_length_errors",
+      "rx_packets",
+      "rx_ring",
+      "stats",
+      "syncp",
+      "tx_bytes",
+      "tx_packets",
+      "tx_ring"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 13,
+    "source_excerpt": "struct wx_ring *ring = READ_ONCE(wx->rx_ring[i]);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

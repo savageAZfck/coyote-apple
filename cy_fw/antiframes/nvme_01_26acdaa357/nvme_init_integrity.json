@@ -1,0 +1,69 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_01_26acdaa357",
+  "function": "nvme_init_integrity",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "nvme_ns_head": [
+      "csum_type",
+      "features",
+      "flags",
+      "guard_type",
+      "integrity",
+      "metadata_size",
+      "ms",
+      "pi_offset",
+      "pi_size",
+      "pi_tuple_size",
+      "pi_type",
+      "tag_size"
+    ],
+    "queue_limits": [
+      "csum_type",
+      "features",
+      "flags",
+      "guard_type",
+      "integrity",
+      "metadata_size",
+      "ms",
+      "pi_offset",
+      "pi_size",
+      "pi_tuple_size",
+      "pi_type",
+      "tag_size"
+    ],
+    "nvme_ns_info": [
+      "csum_type",
+      "features",
+      "flags",
+      "guard_type",
+      "integrity",
+      "metadata_size",
+      "ms",
+      "pi_offset",
+      "pi_size",
+      "pi_tuple_size",
+      "pi_type",
+      "tag_size"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "csum_type",
+    "features",
+    "flags",
+    "guard_type",
+    "integrity",
+    "metadata_size",
+    "ms",
+    "pi_offset",
+    "pi_size",
+    "pi_tuple_size",
+    "pi_type",
+    "tag_size"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

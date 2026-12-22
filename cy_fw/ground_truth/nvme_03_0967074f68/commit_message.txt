@@ -1,0 +1,11 @@
+nvme: fix FDP fdpcidx bounds check
+
+The fdpcidx bounds check sets n = NUMFDPC + 1 but used > instead of >=,
+incorrectly accepting fdp_idx when it equals n (i.e. NUMFDPC + 1).
+
+Fixes: 30b5f20bb2dd ("nvme: register fdp parameters with the block layer")
+Reviewed-by: Nitesh Shetty <nj.shetty@samsung.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: liuxixin <gliuxen@gmail.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+

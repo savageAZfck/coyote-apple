@@ -1,0 +1,690 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/net_ethernet_04_f9ba47fce5.slice.json",
+  "slices_selected": 50,
+  "slices_compiled": 31,
+  "lifted_functions": [
+    "map_frag_to_bd",
+    "qede_msix_fp_int",
+    "qede_set_skb_csum",
+    "qede_skb_receive"
+  ],
+  "lifted_details": [
+    {
+      "function": "map_frag_to_bd",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_04_f9ba47fce5/map_frag_to_bd.cy",
+      "slice_sha256": "397a465b330694a1321f80a3ac1d766264fb94f0859796dc881888944f6f3be8",
+      "preport_sha256": "d86a4be56ac54e5e212b04c14ee6685a812cb5d0b4c6773fe9e709a9ab2377e2",
+      "cy_sha256": "2aed088879f3fea6fc7dc2ef6d5857875ca85399c114d43b0c8e10796f3d6995",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 5,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "txq__dev",
+        "frag",
+        "bd",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "skb_frag_size return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "skb_frag_dma_map return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "dma_mapping_error return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "skb_frag_size return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "BD_SET_UNMAP_ADDR_LEN stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "map_frag_to_bd \u2194 map_frag_to_bd_inv"
+    },
+    {
+      "function": "qede_msix_fp_int",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_04_f9ba47fce5/qede_msix_fp_int.cy",
+      "slice_sha256": "5a714e41c9901627e75d6e55e7551c6c223ab795f0cdbfefe1a1cee0239defed",
+      "preport_sha256": "0401299d4ed1d7a552ee30642a10881aa5dc02d87621155080f0862778b07a71",
+      "cy_sha256": "a5146efcfd86057e39af6156d1821d8cfbc983aa4ed58600069fe82588218874",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "fp_cookie__sb_info",
+        "fp_cookie__napi"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "qed_sb_ack stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qede_msix_fp_int \u2194 qede_msix_fp_int_inv"
+    },
+    {
+      "function": "qede_set_skb_csum",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_04_f9ba47fce5/qede_set_skb_csum.cy",
+      "slice_sha256": "89d216c342764999e70bd39deae8ac16056951810ce13565874123cc3e39a3a9",
+      "preport_sha256": "5193503d7bc2c869c1cc967ddebcc7aa3ca89edd236438429a492faf255a5477",
+      "cy_sha256": "54e2d9b42e7c271352c8f1a8d3e8a8877fffe0f10c76836e69a7296922e698e8",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "skb",
+        "skb__ip_summed",
+        "skb__csum_level",
+        "skb__encapsulation"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "skb__ip_summed",
+          "detail": "s.skb__ip_summed ="
+        },
+        {
+          "kind": "field_store",
+          "field": "skb__csum_level",
+          "detail": "s.skb__csum_level ="
+        },
+        {
+          "kind": "field_store",
+          "field": "skb__encapsulation",
+          "detail": "s.skb__encapsulation ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "skb_checksum_none_assert stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qede_set_skb_csum \u2194 qede_set_skb_csum_inv"
+    },
+    {
+      "function": "qede_skb_receive",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_04_f9ba47fce5/qede_skb_receive.cy",
+      "slice_sha256": "1bf139d3eebfa69e98c8d2f95ee2aa16d061dd1d03990818f780d5ffe00eb477",
+      "preport_sha256": "c594a0db6c0906ecaa368c8698aadcd74c5aac78addd5d29865d8202c6d73ae1",
+      "cy_sha256": "6c9aae5313e5f12ef1c1c8f4552d9dd6b16f8faa41fedab85529d99f0517f234",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "skb",
+        "fp__napi",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "htons return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "__vlan_hwaccel_put_tag stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qede_skb_receive \u2194 qede_skb_receive_inv"
+    }
+  ],
+  "lift_attempted": 31,
+  "revcheck_attempted": 4,
+  "revcheck_passed": 4,
+  "passing": 4,
+  "partial": 1,
+  "blocked": 45,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "qede_start_xmit",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_start_xmit.c:50:32: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_start_xmit.c",
+      "error_line": 50,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_tx_int",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_tx_int.c:11:27: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_tx_int.c",
+      "error_line": 11,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_rx_xdp",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_unmap_page",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_rx_xdp.c",
+      "error_line": 1080,
+      "error_token": "dma_unmap_without_map:dma_unmap_page",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_rx_process_cqe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_rx_process_cqe.c:10:2: error: use of 'eth_rx_cqe' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_rx_process_cqe.c",
+      "error_line": 10,
+      "error_token": "eth_rx_cqe",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_free_tx_pkt",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_free_tx_pkt.c:38:35: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_free_tx_pkt.c",
+      "error_line": 38,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_tpa_end",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_tpa_end.c:45:20: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_tpa_end.c",
+      "error_line": 45,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_rx_build_jumbo",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_rx_build_jumbo.c",
+      "error_line": 1170,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "qede_fill_frag_skb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_fill_frag_skb.c",
+      "error_line": 665,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "qede_alloc_rx_buffer",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_alloc_rx_buffer.c",
+      "error_line": 28,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_tpa_start",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_tpa_start.c",
+      "error_line": 832,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "qede_free_failed_tx_pkt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_free_failed_tx_pkt.c",
+      "error_line": 132,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_poll_is_more_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_poll_is_more_work.c:29:37: error: expected ';' after expression",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_poll_is_more_work.c",
+      "error_line": 29,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "qede_xdp_transmit",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_xdp_transmit.c:27:13: error: passing 'struct cyfw_v3' to parameter of incompatible type 'void *'",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_xdp_transmit.c",
+      "error_line": 27,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_poll",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_poll.c:4:29: error: no member named 'napi' in 'qede_fastpath'",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_poll.c",
+      "error_line": 4,
+      "error_token": "napi",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "qede_update_tx_producer",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_04_f9ba47fce5/qede_update_tx_producer/qede_update_tx_producer.c:16:153: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/net_ethernet_04_f9ba47fce5/qede_update_tx_producer/qede_update_tx_producer.c",
+      "error_line": 16,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_xdp_tx_int",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_xdp_tx_int.c:9:27: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_xdp_tx_int.c",
+      "error_line": 9,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_rx_int",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_rx_int.c:9:29: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_rx_int.c",
+      "error_line": 9,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_rx_build_skb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_rx_build_skb.c",
+      "error_line": 790,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "qede_realloc_rx_buffer",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_unmap_page",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_realloc_rx_buffer.c",
+      "error_line": 559,
+      "error_token": "dma_unmap_without_map:dma_unmap_page",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_features_check",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_features_check.c:10:13: error: called object type 'unsigned long' is not a function or function pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_features_check.c",
+      "error_line": 10,
+      "error_token": "unsigned long",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "qede_xdp_xmit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.bitfields",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_xdp_xmit.c",
+      "error_line": 305,
+      "error_token": "non_reversible_state_read_remaining:s.bitfields",
+      "ast_node_kind": "FieldDecl"
+    },
+    {
+      "function": "qede_gro_receive",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_gro_receive.c:13:20: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_gro_receive.c",
+      "error_line": 13,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_tpa_rx_build_skb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_04_f9ba47fce5/qede_tpa_rx_build_skb/qede_tpa_rx_build_skb.c:21:3: error: use of undeclared identifier 'skb'",
+      "error_file": "./build/preport/net_ethernet_04_f9ba47fce5/qede_tpa_rx_build_skb/qede_tpa_rx_build_skb.c",
+      "error_line": 21,
+      "error_token": "use of undeclared identifier 'skb'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_update_rx_prod",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_update_rx_prod.c",
+      "error_line": 589,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_set_params_for_ipv6_ext",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_set_params_for_ipv6_ext.c:19:29: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_set_params_for_ipv6_ext.c",
+      "error_line": 19,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_recycle_rx_bd_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_recycle_rx_bd_ring.c",
+      "error_line": 548,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_reuse_page",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_reuse_page.c",
+      "error_line": 525,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_pkt_req_lin",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_pkt_req_lin.c:16:27: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_pkt_req_lin.c",
+      "error_line": 16,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_tpa_cont",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_04_f9ba47fce5/qede_tpa_cont/qede_tpa_cont.c:17:60: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_04_f9ba47fce5/qede_tpa_cont/qede_tpa_cont.c",
+      "error_line": 17,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_has_rx_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_has_rx_work.c:9:29: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_has_rx_work.c",
+      "error_line": 9,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_txq_has_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_txq_has_work.c:8:27: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_txq_has_work.c",
+      "error_line": 8,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_set_gro_params",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_set_gro_params.c:10:20: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_set_gro_params.c",
+      "error_line": 10,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_xmit_type",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_xmit_type.c:12:22: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_xmit_type.c",
+      "error_line": 12,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_check_tunn_csum",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_check_tunn_csum.c",
+      "error_line": 712,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_build_skb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_04_f9ba47fce5/qede_build_skb/qede_build_skb.c:17:5: error: use of undeclared identifier 'buf'",
+      "error_file": "./build/preport/net_ethernet_04_f9ba47fce5/qede_build_skb/qede_build_skb.c",
+      "error_line": 17,
+      "error_token": "use of undeclared identifier 'buf'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_rx_bd_ring_consume",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: qede_rx_bd_ring_consume \u2014 line 14: reversible updates may only target the state argument \u2014 `Add` on a local is not invertible",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_rx_bd_ring_consume.c",
+      "error_line": 516,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "qede_gro_ip_csum",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_04_f9ba47fce5/qede_gro_ip_csum/qede_gro_ip_csum.c:20:53: error: use of undeclared identifier 'th'",
+      "error_file": "./build/preport/net_ethernet_04_f9ba47fce5/qede_gro_ip_csum/qede_gro_ip_csum.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'th'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_gro_ipv6_csum",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_04_f9ba47fce5/qede_gro_ipv6_csum/qede_gro_ipv6_csum.c:20:53: error: use of undeclared identifier 'th'",
+      "error_file": "./build/preport/net_ethernet_04_f9ba47fce5/qede_gro_ipv6_csum/qede_gro_ipv6_csum.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'th'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_get_skb_hlen",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_get_skb_hlen.c",
+      "error_line": 261,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_check_notunn_csum",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_check_notunn_csum.c",
+      "error_line": 1036,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_rx_process_tpa_cqe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_04_f9ba47fce5/qede_rx_process_tpa_cqe.c:5:8: error: use of 'eth_rx_cqe' with tag type that does not match previous declaration",
+      "error_file": "./slices/net_ethernet_04_f9ba47fce5/qede_rx_process_tpa_cqe.c",
+      "error_line": 5,
+      "error_token": "eth_rx_cqe",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_pkt_is_ip_fragmented",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.flags",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_pkt_is_ip_fragmented.c",
+      "error_line": 1065,
+      "error_token": "non_reversible_state_read_remaining:s.flags",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_select_queue",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_04_f9ba47fce5/qede_select_queue/qede_select_queue.c:18:93: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/net_ethernet_04_f9ba47fce5/qede_select_queue/qede_select_queue.c",
+      "error_line": 18,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_tunn_exist",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_tunn_exist.c",
+      "error_line": 706,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_check_csum",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_check_csum.c",
+      "error_line": 1057,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qede_get_rxhash",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_04_f9ba47fce5/qede_get_rxhash.c",
+      "error_line": 609,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 1.766
+}

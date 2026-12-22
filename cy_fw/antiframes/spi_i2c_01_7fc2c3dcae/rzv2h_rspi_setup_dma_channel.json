@@ -1,0 +1,65 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_01_7fc2c3dcae",
+  "function": "rzv2h_rspi_setup_dma_channel",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "rzv2h_rspi_priv.pdev",
+    "rzv2h_rspi_priv.resource",
+    "cyfw_any.self",
+    "cyfw_any.resource",
+    "sg_table.sgl"
+  ],
+  "valid_struct_shapes": {
+    "rzv2h_rspi_priv": [
+      "callback",
+      "callback_param",
+      "direction",
+      "dst_addr",
+      "dst_addr_width",
+      "nents",
+      "pdev",
+      "resource",
+      "sgl",
+      "src_addr",
+      "src_addr_width",
+      "start"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "resource",
+      "start"
+    ],
+    "dma_chan": [
+      "dummy"
+    ],
+    "sg_table": [
+      "sgl",
+      "nents",
+      "orig_nents"
+    ],
+    "scatterlist": [
+      "dma_address",
+      "length",
+      "offset",
+      "page_link",
+      "dma_length"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "rzv2h_rspi_priv.pdev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "callback",
+    "callback_param",
+    "nents",
+    "pdev",
+    "resource",
+    "sgl",
+    "start"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

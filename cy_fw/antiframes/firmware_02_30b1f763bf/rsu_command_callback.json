@@ -1,0 +1,31 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_02_30b1f763bf",
+  "function": "rsu_command_callback",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "stratix10_svc_client": [
+      "completion",
+      "dev",
+      "priv",
+      "status"
+    ],
+    "stratix10_svc_cb_data": [
+      "completion",
+      "dev",
+      "priv",
+      "status"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "completion",
+    "dev",
+    "priv",
+    "status"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

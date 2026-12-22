@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_CRASH_DUMP_H
+#define CYFW_STUB_LINUX_CRASH_DUMP_H
+#endif

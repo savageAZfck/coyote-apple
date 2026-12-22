@@ -1,0 +1,40 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_03_0967074f68",
+  "function": "nvme_mps_to_sectors",
+  "bucket_key": "nvme_03_0967074f68|nvme_mps_to_sectors|6|shift_out_of_bounds|121eee7070713cd1",
+  "source_line": 6,
+  "sanitizer_kind": "shift_out_of_bounds",
+  "branch_path_hash": "121eee7070713cd1",
+  "reproduced_seed": 22222,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_03_0967074f68",
+    "function": "nvme_mps_to_sectors",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "nvme_ctrl": [
+        "cap"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cap"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "shift_out_of_bounds",
+    "source_line": 6,
+    "source_excerpt": "if (check_shl_overflow(1U, units + page_shift - 9, &val))"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

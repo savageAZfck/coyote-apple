@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "usb_host_05_679b771ea0",
+  "target": "frozen/usb_host_05_679b771ea0/ehci-brcm.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 1,
+  "synthesized_functions": 25,
+  "unresolved_member_diagnostics": 0,
+  "remaining_error_count": 36,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci.h:268:33: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci.h:272:9: error: offsetof of incomplete type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:29:46: error: incomplete definition of type 'struct ehci_regs'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:34:46: error: incomplete definition of type 'struct ehci_regs'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:68:14: error: use of undeclared identifier 'HCS_N_PORTS_MAX'; did you mean 'HCS_N_PORTS'?", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:70:26: error: incomplete definition of type 'struct ehci_regs'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:76:18: error: use of undeclared identifier 'GetPortStatus'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:80:38: error: use of undeclared identifier 'PORT_RESUME'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:86:3: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:104:34: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:105:52: error: incomplete definition of type 'struct ehci_caps'", "/Users/adamclark/cy-fw/frozen/usb_host_05_679b771ea0/ehci-brcm.c:106:35: error: incomplete definition of type 'struct usb_hcd'"],
+  "wall_seconds": 0.112
+}

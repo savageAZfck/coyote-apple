@@ -1,0 +1,108 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "virtio_03_95c7b0ad6c",
+  "function": "virtinput_probe",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "virtio_device.config",
+    "virtio_device.idev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "virtio_device": [
+      "absbit",
+      "bustype",
+      "config",
+      "dev",
+      "evbit",
+      "event",
+      "id",
+      "idev",
+      "ids",
+      "index",
+      "keybit",
+      "ledbit",
+      "lock",
+      "mscbit",
+      "name",
+      "parent",
+      "phys",
+      "priv",
+      "product",
+      "propbit",
+      "ready",
+      "relbit",
+      "serial",
+      "sndbit",
+      "string",
+      "swbit",
+      "uniq",
+      "vdev",
+      "vendor",
+      "version"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "name",
+      "phys",
+      "uniq",
+      "id",
+      "dev",
+      "event",
+      "evbit",
+      "absbit"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "bustype",
+      "parent"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "virtio_device.idev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "absbit",
+    "config",
+    "del_vqs",
+    "dev",
+    "device",
+    "evbit",
+    "event",
+    "id",
+    "idev",
+    "index",
+    "kernel",
+    "keybit",
+    "ledbit",
+    "lock",
+    "mscbit",
+    "name",
+    "phys",
+    "priv",
+    "propbit",
+    "ready",
+    "relbit",
+    "serial",
+    "sndbit",
+    "swbit",
+    "uniq",
+    "vdev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

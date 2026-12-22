@@ -1,0 +1,75 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_setup_pf_mbox",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "octeon_device": [
+      "ctxptr",
+      "hw_addr",
+      "lock",
+      "max_vfs",
+      "mbox",
+      "mbox_int_reg",
+      "mbox_poll_wk",
+      "mbox_read_reg",
+      "mbox_write_reg",
+      "mmio",
+      "oct_dev",
+      "pcie_port",
+      "pf_num",
+      "q_no",
+      "rev_id",
+      "rings_per_vf",
+      "sriov_info",
+      "state",
+      "work"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "max_vfs",
+      "rings_per_vf",
+      "hw_addr",
+      "ctxptr"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "lock",
+    "mbox",
+    "mbox_int_reg",
+    "mbox_poll_wk",
+    "mbox_read_reg",
+    "mbox_write_reg",
+    "mmio",
+    "oct_dev",
+    "pcie_port",
+    "pf_num",
+    "q_no",
+    "rev_id",
+    "sriov_info",
+    "state"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

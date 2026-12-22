@@ -1,0 +1,4 @@
+4f28846aaf8db9668e338b8987973f8935edff34
+5808ef063b5e9342cb223bb9d07a6d5f6ac8711d
+2026-05-11T17:13:42+02:00
+mmc: davinci: avoid NULL deref of host->data in IRQ handler

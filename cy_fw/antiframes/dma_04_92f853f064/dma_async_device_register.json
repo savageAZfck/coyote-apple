@@ -1,0 +1,71 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_04_92f853f064",
+  "function": "dma_async_device_register",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "dma_device.dev",
+    "cyfw_any.self",
+    "cyfw_any.driver"
+  ],
+  "valid_struct_shapes": {
+    "dma_device": [
+      "dummy",
+      "dev",
+      "owner",
+      "cap_mask",
+      "device_prep_dma_memcpy",
+      "device_prep_dma_xor",
+      "device_prep_dma_xor_val",
+      "device_prep_dma_pq",
+      "device_prep_dma_pq_val",
+      "device_prep_dma_memset",
+      "device_prep_dma_interrupt",
+      "device_prep_dma_cyclic",
+      "device_prep_interleaved_dma",
+      "device_tx_status",
+      "device_issue_pending",
+      "device_release",
+      "ref",
+      "chan_ida",
+      "global_node",
+      "privatecnt",
+      "chancnt",
+      "dev_id"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "driver",
+      "chan",
+      "device",
+      "owner"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "dma_device.dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cap_mask",
+    "chan",
+    "chan_ida",
+    "chancnt",
+    "channels",
+    "dev",
+    "dev_id",
+    "device",
+    "device_issue_pending",
+    "device_prep_",
+    "device_release",
+    "device_tx_status",
+    "driver",
+    "global_node",
+    "local",
+    "owner",
+    "privatecnt",
+    "ref"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_MMC_SDIO_IDS_H
+#define CYFW_STUB_LINUX_MMC_SDIO_IDS_H
+#endif

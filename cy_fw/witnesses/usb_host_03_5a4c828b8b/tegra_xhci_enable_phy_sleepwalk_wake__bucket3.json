@@ -1,0 +1,91 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "function": "tegra_xhci_enable_phy_sleepwalk_wake",
+  "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|79566925bf223334",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "79566925bf223334",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_03_5a4c828b8b",
+    "function": "tegra_xhci_enable_phy_sleepwalk_wake",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "tegra_xusb.soc",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "tegra_xusb": [
+        "count",
+        "hcd",
+        "name",
+        "num",
+        "num_ports",
+        "num_types",
+        "padctl",
+        "phy_types",
+        "phys",
+        "ports",
+        "soc",
+        "usb2",
+        "usb2_rhub",
+        "usb3_rhub"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "name",
+        "num",
+        "usb2"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2",
+        "count"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "num_types",
+        "phy_types",
+        "ports"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "hcd",
+      "num_ports",
+      "num_types",
+      "padctl",
+      "phy_types",
+      "phys",
+      "ports",
+      "soc",
+      "usb2_rhub",
+      "usb3_rhub"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

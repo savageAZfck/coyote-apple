@@ -1,0 +1,27 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_01_8ae5f8e483",
+  "function": "ffa_xa_add_partition_info",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "ffa_device": [
+      "dev",
+      "node",
+      "partition_info",
+      "rw_lock",
+      "vm_id"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dev",
+    "node",
+    "partition_info",
+    "rw_lock",
+    "vm_id"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "__command_read_data",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "bytes_xfered",
+      "command_out_urb",
+      "command_res_urb",
+      "data_inp_ep",
+      "datasize",
+      "error",
+      "expires",
+      "large_usb_packets",
+      "sg",
+      "sg_len",
+      "sg_request",
+      "sg_transfer_timer",
+      "status",
+      "udev"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "expires",
+      "status"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "mmc_command": [
+      "bytes_xfered",
+      "command_out_urb",
+      "command_res_urb",
+      "data_inp_ep",
+      "datasize",
+      "error",
+      "expires",
+      "large_usb_packets",
+      "sg",
+      "sg_len",
+      "sg_request",
+      "sg_transfer_timer",
+      "status",
+      "udev"
+    ],
+    "mmc_data": [
+      "bytes_xfered",
+      "command_out_urb",
+      "command_res_urb",
+      "data_inp_ep",
+      "datasize",
+      "error",
+      "expires",
+      "large_usb_packets",
+      "sg",
+      "sg_len",
+      "sg_request",
+      "sg_transfer_timer",
+      "status",
+      "udev"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bytes_xfered",
+    "command_out_urb",
+    "command_res_urb",
+    "data_inp_ep",
+    "datasize",
+    "error",
+    "large_usb_packets",
+    "sg",
+    "sg_len",
+    "sg_request",
+    "sg_transfer_timer",
+    "udev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

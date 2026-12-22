@@ -1,0 +1,707 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "usb_host_04_452af0f9ff",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/usb_host_04_452af0f9ff.slice.json",
+  "slices_selected": 42,
+  "slices_compiled": 35,
+  "lifted_functions": [
+    "xhci_ring_cycle_show",
+    "xhci_stream_id_show",
+    "xhci_debugfs_free_regset",
+    "xhci_ring_open",
+    "xhci_device_name_show",
+    "xhci_context_open",
+    "xhci_port_open",
+    "xhci_portli_open",
+    "xhci_stream_id_open"
+  ],
+  "lifted_details": [
+    {
+      "function": "xhci_ring_cycle_show",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_ring_cycle_show.cy",
+      "slice_sha256": "095320937c785b2f9a1556b70ab64fb94cbec24c5150dde534b4fd3a914c4b66",
+      "preport_sha256": "51aa333fa3fad850521a454cdfe925f9c1f61f5389a27298886af9b02025e9e4",
+      "cy_sha256": "f61f8a2f7dd0f4361861503d7778a780ea2f0f06f4d2cd0396085bb65e19a72c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "s__cycle_state"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "seq_printf stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_ring_cycle_show \u2194 xhci_ring_cycle_show_inv"
+    },
+    {
+      "function": "xhci_stream_id_show",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_stream_id_show.cy",
+      "slice_sha256": "1a28c171ab256e1100f96f91143e90c7a51a7df226083b0a4d038c37e0c62cc0",
+      "preport_sha256": "ccf1668d53c8bf387a6c8bc148f0a0a38ed5a283941938772945c1892198d922",
+      "cy_sha256": "1d24eac268e40a2765b69d29b31523ccf1e7f2b30d0a1344ebe699af663160ad",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "s__stream_info",
+        "s__stream_id",
+        "s__stream_info__num_streams"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "seq_printf stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_stream_id_show \u2194 xhci_stream_id_show_inv"
+    },
+    {
+      "function": "xhci_debugfs_free_regset",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_debugfs_free_regset.cy",
+      "slice_sha256": "f77b45cc30eb7844afd68eebef5c016e06ab977675b5aa175b0badddef2183d5",
+      "preport_sha256": "5a73daad870c214122d39bc7eab775d02ac3fb139af3eae327028b7c64fa2885",
+      "cy_sha256": "4608bbf501d57854196867c4f3d894ba4304796ed95c5a26d799194e0a96016d",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "regset",
+        "regset__list"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "list_del stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_debugfs_free_regset \u2194 xhci_debugfs_free_regset_inv"
+    },
+    {
+      "function": "xhci_ring_open",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_ring_open.cy",
+      "slice_sha256": "129e7916815244ff1cc6ae5d0bc48850e02a80f373cacc36670ca2784a22fbc5",
+      "preport_sha256": "f2cbbdd1ac6c59ea9ba500c7c6640209227f4405f777edb07f0d29abc3d3ef7b",
+      "cy_sha256": "ad5dec0d42ad26a6eb33030443eb04c4fee51527cd970f533046699d128f80fe",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "file",
+        "file__show",
+        "inode__i_private",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "single_open return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_ring_open \u2194 xhci_ring_open_inv"
+    },
+    {
+      "function": "xhci_device_name_show",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_device_name_show.cy",
+      "slice_sha256": "f4b2e4c6e1b5c16d848deb54f3ecfbeca4bff870e1474fd4c70faa1fe9cb13ef",
+      "preport_sha256": "f44368af906d3955be8bc641affd2a9f9aa16a0242282a0410e2b1b97b40eea2",
+      "cy_sha256": "9895107519091dd482a820f8d0db42fc7fbca85cfafe31b9cad0cabd5de7412c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "s__udev__dev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "dev_name return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "seq_printf stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_device_name_show \u2194 xhci_device_name_show_inv"
+    },
+    {
+      "function": "xhci_context_open",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_context_open.cy",
+      "slice_sha256": "ef8bc4e5243ad7adf6dd7f2fcb34b71158b144f6208380da08166b3e6a949e50",
+      "preport_sha256": "000d939ebd7b89397d04b7028a3beda6355dc1c042dacaaabf86afaea7f0e0a7",
+      "cy_sha256": "e50de095903e69bbe268eab7e16039b2bf61c1ada635a1a65ade76d5b921ec89",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "file",
+        "file__show",
+        "inode__i_private",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "single_open return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_context_open \u2194 xhci_context_open_inv"
+    },
+    {
+      "function": "xhci_port_open",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_port_open.cy",
+      "slice_sha256": "634ebad10d5b6278ee5729f0a58cf2ec4ad5d61f3464337a5b703bbfadfbf362",
+      "preport_sha256": "c2dcdcb444b9f7fb964055091e42358f3412eb8b4ae6d2920cbe035673c1fc38",
+      "cy_sha256": "d9f57d009bd4daa90aa3cc93104e46b2d596bba80c26e188940ed4d2e1408c1c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "file",
+        "inode__i_private",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "single_open return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_port_open \u2194 xhci_port_open_inv"
+    },
+    {
+      "function": "xhci_portli_open",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_portli_open.cy",
+      "slice_sha256": "aa91c9ce2c863d67a7e868aa399511faac44647e95faf406493c081d6ed06797",
+      "preport_sha256": "d4bf9d1bfd3b6d9b35cafb6aa7af1a0d6eb0ef51a0077bc44d93b18349ef46bb",
+      "cy_sha256": "9b53b9ec7eb58ff254cbd59b7ec8fe8266facf1ddba88ac35fed6322b455fe08",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "file",
+        "inode__i_private",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "single_open return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_portli_open \u2194 xhci_portli_open_inv"
+    },
+    {
+      "function": "xhci_stream_id_open",
+      "status": "lifted",
+      "cy_file": "src/usb_host_04_452af0f9ff/xhci_stream_id_open.cy",
+      "slice_sha256": "af30416741239eb65bd99da6eb954a6350f60b62ffe9535afee61f3f5ce77d72",
+      "preport_sha256": "f92cd795d8d1e33c77d7a588348279464c3065dcd152a1c992364644292d42ba",
+      "cy_sha256": "8ffb317ce23cc30aa7e21ef7350fb955ee5d587a53bc6ff583fd9c3fb16a02fa",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "file",
+        "inode__i_private",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "single_open return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_stream_id_open \u2194 xhci_stream_id_open_inv"
+    }
+  ],
+  "lift_attempted": 35,
+  "revcheck_attempted": 9,
+  "revcheck_passed": 9,
+  "passing": 9,
+  "partial": 3,
+  "blocked": 30,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "xhci_port_write",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: xhci_port_write \u2014 line 29: arrays are not reversible state \u2014 use scalar fields",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_port_write.c",
+      "error_line": 343,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "xhci_debugfs_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_04_452af0f9ff/xhci_debugfs_init.c:4:43: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_04_452af0f9ff/xhci_debugfs_init.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_endpoint",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_04_452af0f9ff/xhci_debugfs_create_endpoint.c:12:2: error: statement requires expression of scalar type ('struct cyfw_v3' invalid)",
+      "error_file": "./slices/usb_host_04_452af0f9ff/xhci_debugfs_create_endpoint.c",
+      "error_line": 12,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_ring_dump_segment",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_04_452af0f9ff/xhci_ring_dump_segment.c:7:2: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_04_452af0f9ff/xhci_ring_dump_segment.c",
+      "error_line": 7,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_stream_id_write",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_04_452af0f9ff/xhci_stream_id_write/xhci_stream_id_write.c:21:462: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/usb_host_04_452af0f9ff/xhci_stream_id_write/xhci_stream_id_write.c",
+      "error_line": 21,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_stream_files",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_04_452af0f9ff/xhci_debugfs_create_stream_files.c:9:16: error: invalid argument type 'struct cyfw_v3' to unary expression",
+      "error_file": "./slices/usb_host_04_452af0f9ff/xhci_debugfs_create_stream_files.c",
+      "error_line": 9,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_port_bw_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_port_bw_show.c",
+      "error_line": 672,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "xhci_debugfs_extcap_regset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_extcap_regset.c",
+      "error_line": 141,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "xhci_endpoint_context_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_04_452af0f9ff/xhci_endpoint_context_show/xhci_endpoint_context_show.c:27:72: error: use of undeclared identifier 'xhci'",
+      "error_file": "./build/preport/usb_host_04_452af0f9ff/xhci_endpoint_context_show/xhci_endpoint_context_show.c",
+      "error_line": 27,
+      "error_token": "use of undeclared identifier 'xhci'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_ring_dequeue_show",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: xhci_ring_dequeue_show \u2014 line 15: every reversible local needs an initializer",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_ring_dequeue_show.c",
+      "error_line": 176,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "xhci_ring_enqueue_show",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: xhci_ring_enqueue_show \u2014 line 15: every reversible local needs an initializer",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_ring_enqueue_show.c",
+      "error_line": 165,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "xhci_ring_trb_show",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_04_452af0f9ff/xhci_ring_trb_show.c:7:46: error: expected ';' after expression",
+      "error_file": "./slices/usb_host_04_452af0f9ff/xhci_ring_trb_show.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "xhci_stream_context_array_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_04_452af0f9ff/xhci_stream_context_array_show/xhci_stream_context_array_show.c:21:3: error: use of undeclared identifier 'stream_ctx'",
+      "error_file": "./build/preport/usb_host_04_452af0f9ff/xhci_stream_context_array_show/xhci_stream_context_array_show.c",
+      "error_line": 21,
+      "error_token": "use of undeclared identifier 'stream_ctx'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_portli_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_portli_show.c",
+      "error_line": 386,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_ring_dir",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_create_ring_dir.c",
+      "error_line": 440,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_remove_endpoint",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_04_452af0f9ff/xhci_debugfs_remove_endpoint/xhci_debugfs_remove_endpoint.c:15:32: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/usb_host_04_452af0f9ff/xhci_debugfs_remove_endpoint/xhci_debugfs_remove_endpoint.c",
+      "error_line": 15,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_slot",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_create_slot.c",
+      "error_line": 614,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_portsc_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_portsc_show.c",
+      "error_line": 326,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_alloc_regset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_04_452af0f9ff/xhci_debugfs_alloc_regset/xhci_debugfs_alloc_regset.c:11:2: error: expected ';' after struct",
+      "error_file": "./build/preport/usb_host_04_452af0f9ff/xhci_debugfs_alloc_regset/xhci_debugfs_alloc_regset.c",
+      "error_line": 11,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_remove_slot",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_remove_slot.c",
+      "error_line": 634,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__printf",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_04_452af0f9ff/__printf.c:9:9: error: expected ';' after expression",
+      "error_file": "./slices/usb_host_04_452af0f9ff/__printf.c",
+      "error_line": 9,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "xhci_slot_context_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_04_452af0f9ff/xhci_slot_context_show/xhci_slot_context_show.c:24:38: error: use of undeclared identifier 'xhci'",
+      "error_file": "./build/preport/usb_host_04_452af0f9ff/xhci_slot_context_show/xhci_slot_context_show.c",
+      "error_line": 24,
+      "error_token": "use of undeclared identifier 'xhci'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "bw_context_open",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_04_452af0f9ff/bw_context_open.c:6:46: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_04_452af0f9ff/bw_context_open.c",
+      "error_line": 6,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_exit.c",
+      "error_line": 829,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_ports",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_create_ports.c",
+      "error_line": 654,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_fs_bw_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_fs_bw_show.c",
+      "error_line": 726,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_hs_bw_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_hs_bw_show.c",
+      "error_line": 717,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_ss_bw_show",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_ss_bw_show.c",
+      "error_line": 708,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_files",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_create_files.c",
+      "error_line": 427,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_context_files",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_create_context_files.c",
+      "error_line": 454,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_root",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_create_root.c",
+      "error_line": 841,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_remove_root",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_remove_root.c",
+      "error_line": 846,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_debugfs_create_bandwidth",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_04_452af0f9ff/xhci_debugfs_create_bandwidth.c",
+      "error_line": 764,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 3.407
+}

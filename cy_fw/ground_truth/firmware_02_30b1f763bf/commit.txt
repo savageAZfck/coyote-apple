@@ -1,0 +1,4 @@
+30b1f763bfc1b0db42f58904ec378066cc886c44
+4b0a32016347bfd6ae9849f21b1b767905f68d14
+2026-06-08T22:37:35+09:00
+firmware: stratix10-rsu: avoid blocking reboot_image sysfs when busy

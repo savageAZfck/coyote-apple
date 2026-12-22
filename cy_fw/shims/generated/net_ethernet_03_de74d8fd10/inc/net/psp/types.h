@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_NET_PSP_TYPES_H
+#define CYFW_STUB_NET_PSP_TYPES_H
+#endif

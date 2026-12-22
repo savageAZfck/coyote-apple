@@ -1,0 +1,777 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "virtio_01_c687bc3569",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/virtio_01_c687bc3569.slice.json",
+  "slices_selected": 30,
+  "slices_compiled": 28,
+  "lifted_functions": [
+    "vm_del_vq",
+    "vm_get_features",
+    "vm_set_status",
+    "vm_get_status",
+    "vm_reset",
+    "vm_notify",
+    "vm_notify_with_data",
+    "vm_generation",
+    "virtio_mmio_restore",
+    "vm_cmdline_get_device",
+    "vm_synchronize_cbs",
+    "virtio_mmio_freeze",
+    "virtio_mmio_remove"
+  ],
+  "lifted_details": [
+    {
+      "function": "vm_del_vq",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_del_vq.cy",
+      "slice_sha256": "b67f83dfcf75023cd2b4a43db12b8d70aa8e6aa77ffce55989b0092b5da44bb8",
+      "preport_sha256": "d11469f39ade7896b94093cee1f4216daab89eb5bb3b10c81503ea31996571db",
+      "cy_sha256": "acd43431ba3a4e8f5da73bae742312a2ac40ad6b5c7490eb11bddfc5d0f7482f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vq__index",
+        "vq__base",
+        "vq__version",
+        "vq",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "mmio_out_1",
+        "mmio_addr_1",
+        "mmio_out_2",
+        "mmio_addr_2"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.vq__base + VIRTIO_MMIO_QUEUE_SEL"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_1",
+          "detail": "writel#1 addr_arg=s.vq__base + VIRTIO_MMIO_QUEUE_PFN"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_2",
+          "detail": "writel#2 addr_arg=s.vq__base + VIRTIO_MMIO_QUEUE_READY"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "WARN_ON"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "vring_del_virtqueue stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_del_vq \u2194 vm_del_vq_inv"
+    },
+    {
+      "function": "vm_get_features",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_get_features.cy",
+      "slice_sha256": "0fd89dafa3e992d5c3f7f5581d6d4a18f0181982b636f3128c903fd035909d44",
+      "preport_sha256": "9c7596e828670ae03ed309101b330c53150167886b6c265cecfb00cef99304e6",
+      "cy_sha256": "1e302d178677a849cadd4adff81d85742098a9f34223098740d549a678a6f281",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdev__base",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "mmio_in_0",
+        "mmio_out_1",
+        "mmio_addr_1",
+        "mmio_in_1"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.vdev__base + VIRTIO_MMIO_DEVICE_FEATURES_SEL"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_1",
+          "detail": "writel#1 addr_arg=s.vdev__base + VIRTIO_MMIO_DEVICE_FEATURES_SEL"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_1",
+          "detail": "readl#1"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_get_features \u2194 vm_get_features_inv"
+    },
+    {
+      "function": "vm_set_status",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_set_status.cy",
+      "slice_sha256": "9bbe438c1bc666678c82317dc76094ae551c337dc2fdb805761a1ff85b826224",
+      "preport_sha256": "5046df871418ef12e32651ffe35375d62e60accd8d336d16d78582e6a76794e0",
+      "cy_sha256": "26517e89632248155649055179b38578d6f80c628e965977659eedb257488819",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdev__base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "BUG_ON"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.vdev__base + VIRTIO_MMIO_STATUS"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_set_status \u2194 vm_set_status_inv"
+    },
+    {
+      "function": "vm_get_status",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_get_status.cy",
+      "slice_sha256": "c717f7b4a1e41a24d0fd3516c484382aef4a05f4d72b2c5c74d4e7493648239f",
+      "preport_sha256": "0a8a3b2a09b6aa9c476426ca5177e8752fc908b8679d87dc1227c774becca81f",
+      "cy_sha256": "71e21bedc40450341beb7a98b544cd18d36300f9d21dbec1243eb34db22ac995",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdev__base",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_get_status \u2194 vm_get_status_inv"
+    },
+    {
+      "function": "vm_reset",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_reset.cy",
+      "slice_sha256": "c41a42c02f59bbffc7e77480fb28afffb9b10dce38b303ccd80cc6d5545f47bd",
+      "preport_sha256": "c53d25bffbfe801888c84b21f583fb5bf610b268902c7129147ee1cf4de5b812",
+      "cy_sha256": "3c8f77d8504fea95fa59d0f4be7a9fcffeb33be6647eb3c4c418304c40000064",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdev__base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.vdev__base + VIRTIO_MMIO_STATUS"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_reset \u2194 vm_reset_inv"
+    },
+    {
+      "function": "vm_notify",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_notify.cy",
+      "slice_sha256": "0eea318fdd20da0754a841fe9a9dfe0f1866796c538dd3b88f5cace37d56c764",
+      "preport_sha256": "afb456d4c5bc1a1a1e240cf9737316ca1fe105d9ed873e6b9b34d2934d5e7f6c",
+      "cy_sha256": "0a333f1f455ce75ccd351b7e48162764e12c8c3a5fe10beff902cc6ad7c98692",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vq__index",
+        "vq__base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.vq__base + VIRTIO_MMIO_QUEUE_NOTIFY"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_notify \u2194 vm_notify_inv"
+    },
+    {
+      "function": "vm_notify_with_data",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_notify_with_data.cy",
+      "slice_sha256": "046d5061300d31eb6787d05baf8fdde09c6a2db7d13710e408d338eae34cb333",
+      "preport_sha256": "f20374e3dcc2f0a296e35305f8d744eb134a6e2d58aed635ac536b073dbaf696",
+      "cy_sha256": "e8d380993582c72e063080430d1039d25be8fc09f99ed01b36bc3a84750ae865",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vq",
+        "vq__base",
+        "ext_ret_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.vq__base + VIRTIO_MMIO_QUEUE_NOTIFY"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "vring_notification_data return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_notify_with_data \u2194 vm_notify_with_data_inv"
+    },
+    {
+      "function": "vm_generation",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_generation.cy",
+      "slice_sha256": "55575a54e4e4fd10f75704fb7dbe7b0785640858fea4fa68306384f0be0a9432",
+      "preport_sha256": "9cb8516483fc936372e921cda015ee3e3c66c08d3fa4bd45672a603923068ae4",
+      "cy_sha256": "e56723e525d2450935d682d2c7ba6f2655d7fe723f741dad3f05c6473eb00797",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdev__version",
+        "vdev__base",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_generation \u2194 vm_generation_inv"
+    },
+    {
+      "function": "virtio_mmio_restore",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/virtio_mmio_restore.cy",
+      "slice_sha256": "50c732c57da6b91545cb401b81a98fd5efe1de1ed7f3e7e89812ca60dd79d67d",
+      "preport_sha256": "ddec313f117c73967709e3db99c5f9b809a1536d43588d4783bef12e2320128b",
+      "cy_sha256": "1ae3a6408e4bc35a97982b641eea12a81327bb3aaffee80fbb8c4387fa564386",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__version",
+        "dev__base",
+        "dev__vdev",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.dev__base + VIRTIO_MMIO_GUEST_PAGE_SIZE"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "virtio_device_restore return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "virtio_mmio_restore \u2194 virtio_mmio_restore_inv"
+    },
+    {
+      "function": "vm_cmdline_get_device",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_cmdline_get_device.cy",
+      "slice_sha256": "76854f25fe9b7ea37fbf9da02e4e13311783596505ead1bde09d58da9c726bef",
+      "preport_sha256": "2091226d69800a78a8ca50a7631a41c5191a8eaf7f6cc0a911d0e249503f0100",
+      "cy_sha256": "b17bc6c6362dab7fb9c81289b1afad17ab890518211909205eb904787b1501f1",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "data",
+        "dev__resource",
+        "dev__id",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "strlen return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "snprintf stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_cmdline_get_device \u2194 vm_cmdline_get_device_inv"
+    },
+    {
+      "function": "vm_synchronize_cbs",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/vm_synchronize_cbs.cy",
+      "slice_sha256": "f2812ffc7aa0e9f0d937e2a4a1a3af210f766da72825ad770a20a11ab169a6e4",
+      "preport_sha256": "05a04b69ecafd2c67dfbd007359c42c868be1fda2a3f222f42f8105dff74e338",
+      "cy_sha256": "a0fb48481cb2bcf29459840856b22955684eff9d2c7c00881f1adf0c7b03c718",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdev__pdev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "platform_get_irq return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "synchronize_irq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vm_synchronize_cbs \u2194 vm_synchronize_cbs_inv"
+    },
+    {
+      "function": "virtio_mmio_freeze",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/virtio_mmio_freeze.cy",
+      "slice_sha256": "68d1c424c91e008e7264233b227e4cf03201b7c41ca2675ac14fa77f37951700",
+      "preport_sha256": "59d6d3e0f9327c8c501953a9cd069ca7e6443d8c21607224438c46068f8937b4",
+      "cy_sha256": "a5cf523728f77d804b85e7e057d70273c3b50ccd4ff01eadea5b11dbb656639f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__vdev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "virtio_device_freeze return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "virtio_mmio_freeze \u2194 virtio_mmio_freeze_inv"
+    },
+    {
+      "function": "virtio_mmio_remove",
+      "status": "lifted",
+      "cy_file": "src/virtio_01_c687bc3569/virtio_mmio_remove.cy",
+      "slice_sha256": "cf1c0bbe2e597b27df7ad7a58164d04cbd14648419134cd97eadd729648ed455",
+      "preport_sha256": "ba0a367e220b6d43fdac174a35b75f0e073326ff46c131c0ace650dea521eecc",
+      "cy_sha256": "ed908c90b0dacff3f3fe7e1cfc2620e1564e1e1204f93986d6a4f5e66fc932be",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev__vdev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "unregister_virtio_device stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "virtio_mmio_remove \u2194 virtio_mmio_remove_inv"
+    }
+  ],
+  "lift_attempted": 28,
+  "revcheck_attempted": 13,
+  "revcheck_passed": 13,
+  "passing": 13,
+  "partial": 2,
+  "blocked": 15,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "vm_setup_vq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "function_pointer_param:void (*callback)(struct virtqueue *vq)",
+      "error_file": "slices/virtio_01_c687bc3569/vm_setup_vq.c",
+      "error_line": 346,
+      "error_token": "function_pointer_param:void",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "virtio_mmio_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/virtio_01_c687bc3569/virtio_mmio_probe.c",
+      "error_line": 572,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "vm_interrupt",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_01_c687bc3569/vm_interrupt.c:19:47: error: expected ';' after expression",
+      "error_file": "./slices/virtio_01_c687bc3569/vm_interrupt.c",
+      "error_line": 19,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "vm_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/virtio_01_c687bc3569/vm_get/vm_get.c:22:10: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/virtio_01_c687bc3569/vm_get/vm_get.c",
+      "error_line": 22,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vm_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/virtio_01_c687bc3569/vm_set/vm_set.c:28:29: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/virtio_01_c687bc3569/vm_set/vm_set.c",
+      "error_line": 28,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vm_get_shm_region",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: vm_get_shm_region \u2014 line 21: unsupported expression in reversible RHS",
+      "error_file": "slices/virtio_01_c687bc3569/vm_get_shm_region.c",
+      "error_line": 492,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "vm_find_vqs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/virtio_01_c687bc3569/vm_find_vqs.c",
+      "error_line": 446,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vm_finalize_features",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: vm_finalize_features \u2014 line 28: unsupported expression in reversible RHS",
+      "error_file": "slices/virtio_01_c687bc3569/vm_finalize_features.c",
+      "error_line": 109,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "vm_cmdline_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/virtio_01_c687bc3569/vm_cmdline_set.c",
+      "error_line": 672,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vm_del_vqs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/virtio_01_c687bc3569/vm_del_vqs.c",
+      "error_line": 328,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_mmio_release_dev",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_01_c687bc3569/virtio_mmio_release_dev.c:5:4: error: no member named 'dev' in 'virtio_device'",
+      "error_file": "./slices/virtio_01_c687bc3569/virtio_mmio_release_dev.c",
+      "error_line": 5,
+      "error_token": "dev",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "vm_bus_name",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_01_c687bc3569/vm_bus_name.c",
+      "error_line": 485,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vm_cmdline_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_01_c687bc3569/vm_cmdline_get.c",
+      "error_line": 743,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vm_unregister_cmdline_devices",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_01_c687bc3569/vm_unregister_cmdline_devices.c",
+      "error_line": 766,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_mmio_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_01_c687bc3569/virtio_mmio_init.c",
+      "error_line": 813,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_mmio_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_01_c687bc3569/virtio_mmio_exit.c",
+      "error_line": 818,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vm_unregister_cmdline_device",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_01_c687bc3569/vm_unregister_cmdline_device.c",
+      "error_line": 758,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 4.558
+}

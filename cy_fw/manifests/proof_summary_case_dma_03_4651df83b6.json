@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 14,
+  "proofs_attempted": 14,
+  "proofs_emitted": 9,
+  "proofs_over_budget": 5,
+  "proof_wall_seconds": 32.334,
+  "max_proof_wall_seconds": 12.103,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "dma_03_4651df83b6", "function": "tegra_dma_chan_decode_error", "wall_seconds": 14.035}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_device_resume", "wall_seconds": 14.030}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_issue_pending", "wall_seconds": 14.067}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_sid_free", "wall_seconds": 14.017}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_sid_reserve", "wall_seconds": 14.020}],
+  "proofs": [{"case_id": "dma_03_4651df83b6", "function": "tdc_read", "proof": "proofs/dma_03_4651df83b6__tdc_read.proof.json", "wall_seconds": 1.990, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tdc_write", "proof": "proofs/dma_03_4651df83b6__tdc_write.proof.json", "wall_seconds": 1.942, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_chan_synchronize", "proof": "proofs/dma_03_4651df83b6__tegra_dma_chan_synchronize.proof.json", "wall_seconds": 1.539, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_disable", "proof": "proofs/dma_03_4651df83b6__tegra_dma_disable.proof.json", "wall_seconds": 1.811, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_free_chan_resources", "proof": "proofs/dma_03_4651df83b6__tegra_dma_free_chan_resources.proof.json", "wall_seconds": 12.103, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_program_sid", "proof": "proofs/dma_03_4651df83b6__tegra_dma_program_sid.proof.json", "wall_seconds": 1.549, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_resume", "proof": "proofs/dma_03_4651df83b6__tegra_dma_resume.proof.json", "wall_seconds": 1.629, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_slave_config", "proof": "proofs/dma_03_4651df83b6__tegra_dma_slave_config.proof.json", "wall_seconds": 3.968, "verify_proof_pass": true}, {"case_id": "dma_03_4651df83b6", "function": "tegra_dma_xfer_complete", "proof": "proofs/dma_03_4651df83b6__tegra_dma_xfer_complete.proof.json", "wall_seconds": 5.805, "verify_proof_pass": true}]
+}

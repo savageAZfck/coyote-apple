@@ -1,0 +1,48 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_02_30b1f763bf",
+  "function": "stratix10_rsu_probe",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "platform_device.name",
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node"
+  ],
+  "valid_struct_shapes": {
+    "platform_device": [
+      "name",
+      "id",
+      "dev"
+    ],
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "chan",
+    "client",
+    "completion",
+    "dcmf_status",
+    "dcmf_version",
+    "dev",
+    "lock",
+    "max_retry",
+    "retry_counter",
+    "spt0_address",
+    "spt1_address",
+    "status"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

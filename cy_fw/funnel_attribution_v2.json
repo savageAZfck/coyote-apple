@@ -1,0 +1,79 @@
+{
+  "schema": "cyfw.funnel_attribution/2",
+  "scope": "aggregate_counts_only_inside_score_cy_fw.py",
+  "ground_truth_unlocked_inside_scorer_only": true,
+  "v2_baseline": {
+    "cases": 40,
+    "slices_selected": 465,
+    "slices_compiled": 148,
+    "blocked_slices": 317
+  },
+  "patched_functions_total": 71,
+  "cases_with_detected_patched_function": 37,
+  "cases_without_detected_patched_function": 3,
+  "patched_fn_not_selected": 36,
+  "patched_fn_failed_compile": 30,
+  "patched_fn_fuzzed_without_trigger": 5,
+  "patched_fn_compiled_other": 0,
+  "diagnostic_class_counts": {
+    "called_object": 3,
+    "compile_error_token": 15,
+    "member_reference": 9,
+    "other": 1,
+    "subscript": 2
+  },
+  "top_15_missing_tokens": [
+    {
+      "kind": "type",
+      "token": "acpm_xfer",
+      "count": 6
+    },
+    {
+      "kind": "type",
+      "token": "vp_vq_vector_policy",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "macsec_rx_sc",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "dma_slave_buswidth",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "mpc_i2c_data",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "platform_device_id",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "cqhci_crypto_capabilities",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "dma_status",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "stratix10_svc_command_code",
+      "count": 1
+    },
+    {
+      "kind": "type",
+      "token": "acpm_rx_data",
+      "count": 1
+    }
+  ],
+  "fuzzed_without_trigger_pct": 7.042,
+  "api_cost_usd": 0.0
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "virtio_05_89a216ed97",
+  "commit": "89a216ed973e49d6f39a6976bcead3b631171b64",
+  "commit_date": "2025-08-01T09:11:07-04:00",
+  "commit_subject": "virtio: fix comments, readability",
+  "frozen_files": {
+    "virtio.c": "d8f16dcbc7a86985d4b4e454aeae5ad20af34562b0559de6f992d436f31da357",
+    "virtio_pci_common.h": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+    "virtio_rtc_internal.h": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386"
+  },
+  "frozen_tree_sha256": "aff06f04c1cf2c38e33bbc900d6a3cdfde8390866e90ab4bc1f6c8be346cd48d",
+  "local_headers": [
+    {
+      "bytes": 6411,
+      "frozen_file": "virtio_pci_common.h",
+      "sha256": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+      "upstream_path": "drivers/virtio/virtio_pci_common.h"
+    },
+    {
+      "bytes": 3265,
+      "frozen_file": "virtio_rtc_internal.h",
+      "sha256": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386",
+      "upstream_path": "drivers/virtio/virtio_rtc_internal.h"
+    }
+  ],
+  "parent": "347e9f5043c89695b01e66b3ed111755afcf1911",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892185,
+  "subsystem": "virtio",
+  "target_upstream_path": "drivers/virtio/virtio.c"
+}

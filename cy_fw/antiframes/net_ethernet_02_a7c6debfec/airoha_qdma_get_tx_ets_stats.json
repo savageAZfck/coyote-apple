@@ -1,0 +1,41 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_qdma_get_tx_ets_stats",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "tc_ets_qopt_offload": [
+      "bstats",
+      "cpu_tx_packets",
+      "fwd_tx_packets",
+      "qdma",
+      "stats"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cpu_tx_packets",
+    "fwd_tx_packets",
+    "qdma",
+    "stats"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

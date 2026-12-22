@@ -1,0 +1,25 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "function": "get_macsec_tx_sa_from_obj_id",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "mlx5e_macsec": [
+      "active",
+      "macsec_device_list_head",
+      "macsec_obj_id",
+      "tx_sa"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "active",
+    "macsec_device_list_head",
+    "macsec_obj_id",
+    "tx_sa"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

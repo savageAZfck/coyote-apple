@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_CPU_RMAP_H
+#define CYFW_STUB_LINUX_CPU_RMAP_H
+#endif

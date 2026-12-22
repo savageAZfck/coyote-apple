@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_OF_DEVICE_H
+#define CYFW_STUB_LINUX_OF_DEVICE_H
+#endif

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_ARM_SMCCC_H
+#define CYFW_STUB_LINUX_ARM_SMCCC_H
+#endif

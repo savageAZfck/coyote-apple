@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_VDPA_H
+#define CYFW_STUB_LINUX_VDPA_H
+#endif

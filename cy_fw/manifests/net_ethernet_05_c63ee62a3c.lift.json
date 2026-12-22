@@ -1,0 +1,701 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/net_ethernet_05_c63ee62a3c.slice.json",
+  "slices_selected": 34,
+  "slices_compiled": 34,
+  "lifted_functions": [
+    "cn23xx_bar1_idx_setup",
+    "cn23xx_interrupt_handler",
+    "cn23xx_enable_error_reporting",
+    "cn23xx_bar1_idx_write",
+    "cn23xx_pf_soft_reset",
+    "cn23xx_get_pcie_qlmport",
+    "cn23xx_get_vf_stats_callback"
+  ],
+  "lifted_details": [
+    {
+      "function": "cn23xx_bar1_idx_setup",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_05_c63ee62a3c/cn23xx_bar1_idx_setup.cy",
+      "slice_sha256": "95ddca9368b4612ca40e9508f36ac8d61846b829e7fd18363f71c5f240837993",
+      "preport_sha256": "26e2adb7ce6a9de708342ddf5d0d6a7893e327a056906b5efda9a41909f1defa",
+      "cy_sha256": "d06ba57e9d668fb7e46d32474d53c3fc2972f94c62ed361360c8aa1fa10cc194",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 9,
+      "op_evidence": 9,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "oct",
+        "oct__pcie_port",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3",
+        "ext_ret_4",
+        "ext_ret_5",
+        "ext_ret_6",
+        "ext_ret_7"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "CN23XX_PEM_BAR1_INDEX_REG return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "lio_pci_readq return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "CN23XX_PEM_BAR1_INDEX_REG return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "lio_pci_writeq stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "CN23XX_PEM_BAR1_INDEX_REG return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_4",
+          "detail": "lio_pci_readq return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_5",
+          "detail": "CN23XX_PEM_BAR1_INDEX_REG return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_6",
+          "detail": "CN23XX_PEM_BAR1_INDEX_REG return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_7",
+          "detail": "lio_pci_readq return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "cn23xx_bar1_idx_setup \u2194 cn23xx_bar1_idx_setup_inv"
+    },
+    {
+      "function": "cn23xx_interrupt_handler",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_05_c63ee62a3c/cn23xx_interrupt_handler.cy",
+      "slice_sha256": "b74600cf14bf134d6cc36ade1fc9e1d9ddda2cd8f72c156ae6ac09a008ede13b",
+      "preport_sha256": "ac37646306d892edffcfd4ff97476f978710cd20f522d924aa595d697ede4300",
+      "cy_sha256": "c134f568c793b37bb2d61f801e1e6c94bec92cd201248b80224919b200f179c3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 6,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__pci_dev__dev",
+        "dev",
+        "dev__intr_sum_reg64",
+        "dev__int_status",
+        "dev__octeon_id",
+        "dev__msix_on",
+        "mmio_in_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readq#0"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writeq#0 addr_arg=s.dev__intr_sum_reg64"
+        },
+        {
+          "kind": "field_store",
+          "field": "dev__int_status",
+          "detail": "s.dev__int_status ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "cn23xx_handle_pf_mbox_intr stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "cn23xx_interrupt_handler \u2194 cn23xx_interrupt_handler_inv"
+    },
+    {
+      "function": "cn23xx_enable_error_reporting",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_05_c63ee62a3c/cn23xx_enable_error_reporting.cy",
+      "slice_sha256": "ad1601bd4b97ac176c236ca85479d3dbb9363f36281acbe3a6b34339b6ff56eb",
+      "preport_sha256": "5ed1ae6cf3bb3b7064c26e2148fbeb177313850c9a38527105e2e20b2377c2fe",
+      "cy_sha256": "50c5d4efd0b237b2da3770616d5a567a599104cb77c20590699d494eb8b758b9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "oct__pci_dev",
+        "oct__pci_dev__dev",
+        "oct__octeon_id"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pci_read_config_dword stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "cn23xx_enable_error_reporting \u2194 cn23xx_enable_error_reporting_inv"
+    },
+    {
+      "function": "cn23xx_bar1_idx_write",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_05_c63ee62a3c/cn23xx_bar1_idx_write.cy",
+      "slice_sha256": "59ba0889264a0e40120025ad46fc74b464ae1a84d82659f62fa8f04d8e0356b2",
+      "preport_sha256": "a4eda7697ddbb2cf89ec5df463cc4fd4b645d4cc7df740cb4c699a0c54601536",
+      "cy_sha256": "8e1e6e09135577de42571d57c27fd653112efc9114170d4291822e830be4cffd",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "oct",
+        "oct__pcie_port",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "CN23XX_PEM_BAR1_INDEX_REG return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "lio_pci_writeq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "cn23xx_bar1_idx_write \u2194 cn23xx_bar1_idx_write_inv"
+    },
+    {
+      "function": "cn23xx_pf_soft_reset",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_05_c63ee62a3c/cn23xx_pf_soft_reset.cy",
+      "slice_sha256": "b00a551f53dee8a140cda942bfe903fe6b5feb3cc11587ee7340ae4444cecb64",
+      "preport_sha256": "857c27f7f4ed986fcd03f44ebc03f6a92afa937cf649424dd4b6e033e6132257",
+      "cy_sha256": "3ccbfb2a048bb09fdbe4179f6e256d4e074ab083a5506a181169f59066a3f57f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "oct",
+        "oct__pci_dev__dev",
+        "oct__octeon_id",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "octeon_write_csr64 stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "octeon_read_csr64 return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "cn23xx_pf_soft_reset \u2194 cn23xx_pf_soft_reset_inv"
+    },
+    {
+      "function": "cn23xx_get_pcie_qlmport",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_05_c63ee62a3c/cn23xx_get_pcie_qlmport.cy",
+      "slice_sha256": "28581e69c5fef4b6764ea2149120c8ba6950694649ab07de269b8783e89a7d41",
+      "preport_sha256": "f7d1d29b2e8a36532e88e12bdf73b4f88ad3ea11fb3a541f7286b6414c1747d9",
+      "cy_sha256": "0d6ab71b8e58bcd09a4af111ad6324ffaade0ea5c3c70df8861279a0712bb1e0",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "oct__pcie_port",
+        "oct",
+        "oct__pci_dev__dev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "field_store",
+          "field": "oct__pcie_port",
+          "detail": "s.oct__pcie_port ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "octeon_read_csr return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "cn23xx_get_pcie_qlmport \u2194 cn23xx_get_pcie_qlmport_inv"
+    },
+    {
+      "function": "cn23xx_get_vf_stats_callback",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_05_c63ee62a3c/cn23xx_get_vf_stats_callback.cy",
+      "slice_sha256": "7a03d4c9b601e59605078ae8647d66d2bf6a20b59dcc344237d03ede4a28ea34",
+      "preport_sha256": "53d5e9d22c48b94203b5afc18f28678501e86c555488fa8893736b6c1d89419a",
+      "cy_sha256": "9c76a21e18a67720ec0ca5cc7ff0ae41e721035e6a128395261b5f9a0b8c79f3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "arg__stats",
+        "cmd__data",
+        "arg__status"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "memcpy stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "cn23xx_get_vf_stats_callback \u2194 cn23xx_get_vf_stats_callback_inv"
+    }
+  ],
+  "lift_attempted": 34,
+  "revcheck_attempted": 7,
+  "revcheck_passed": 7,
+  "passing": 7,
+  "partial": 2,
+  "blocked": 25,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "setup_cn23xx_octeon_pf_device",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_05_c63ee62a3c/setup_cn23xx_octeon_pf_device/setup_cn23xx_octeon_pf_device.c:25:184: error: expected ')'",
+      "error_file": "./build/preport/net_ethernet_05_c63ee62a3c/setup_cn23xx_octeon_pf_device/setup_cn23xx_octeon_pf_device.c",
+      "error_line": 25,
+      "error_token": "expected ')'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_sriov_config",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_sriov_config/cn23xx_sriov_config.c:28:248: error: assignment to cast is illegal, lvalue casts are not supported",
+      "error_file": "./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_sriov_config/cn23xx_sriov_config.c",
+      "error_line": 28,
+      "error_token": "assignment to cast is illegal, lvalue casts are not supported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_pf_setup_global_output_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_pf_setup_global_output_regs.c",
+      "error_line": 306,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_get_vf_stats",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_get_vf_stats.c",
+      "error_line": 1263,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "cn23xx_enable_pf_interrupt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_enable_pf_interrupt/cn23xx_enable_pf_interrupt.c:31:25: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_enable_pf_interrupt/cn23xx_enable_pf_interrupt.c",
+      "error_line": 31,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_pf_setup_global_input_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "residual_pointer_type_after_lowering",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_pf_setup_global_input_regs.c",
+      "error_line": 231,
+      "error_token": "residual_pointer_type_after_lowering",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_disable_pf_interrupt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_disable_pf_interrupt/cn23xx_disable_pf_interrupt.c:30:25: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_disable_pf_interrupt/cn23xx_disable_pf_interrupt.c",
+      "error_line": 30,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_setup_iq_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_setup_iq_regs.c",
+      "error_line": 418,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_enable_io_queues",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_enable_io_queues.c",
+      "error_line": 619,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "cn23xx_pf_msix_interrupt_handler",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_pf_msix_interrupt_handler.c",
+      "error_line": 771,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_setup_pf_mbox",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_setup_pf_mbox.c",
+      "error_line": 540,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "cn23xx_pf_mbox_thread",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_pf_mbox_thread.c",
+      "error_line": 509,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_update_read_index",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_update_read_index.c",
+      "error_line": 912,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_get_pf_num",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 28: expected `;`, found Punct(\",\")",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_get_pf_num.c",
+      "error_line": 985,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_reset_io_queues",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_reset_io_queues.c",
+      "error_line": 176,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "cn23xx_setup_global_mac_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_setup_global_mac_regs/cn23xx_setup_global_mac_regs.c:27:467: error: use of undeclared identifier 'lv_reg_val_v3_6'",
+      "error_file": "./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_setup_global_mac_regs/cn23xx_setup_global_mac_regs.c",
+      "error_line": 27,
+      "error_token": "use of undeclared identifier 'lv_reg_val_v3_6'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_handle_pf_mbox_intr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_handle_pf_mbox_intr.c",
+      "error_line": 813,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_disable_io_queues",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_disable_io_queues.c",
+      "error_line": 696,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "cn23xx_bar1_idx_read",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_bar1_idx_read/cn23xx_bar1_idx_read.c:15:13: error: assignment to cast is illegal, lvalue casts are not supported",
+      "error_file": "./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_bar1_idx_read/cn23xx_bar1_idx_read.c",
+      "error_line": 15,
+      "error_token": "assignment to cast is illegal, lvalue casts are not supported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_setup_reg_address",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_setup_reg_address.c",
+      "error_line": 1031,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_setup_oq_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_setup_oq_regs.c",
+      "error_line": 459,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_tell_vf_its_macaddr_changed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.type",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_tell_vf_its_macaddr_changed.c",
+      "error_line": 1231,
+      "error_token": "non_reversible_state_read_remaining:s.type",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_coprocessor_clock",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_coprocessor_clock.c",
+      "error_line": 100,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_free_pf_mbox",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_free_pf_mbox.c",
+      "error_line": 602,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_fw_loaded",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: cn23xx_fw_loaded \u2014 line 18: reversible RHS does not support `>>` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_fw_loaded.c",
+      "error_line": 1211,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "cn23xx_pf_get_oq_ticks",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_pf_get_oq_ticks/cn23xx_pf_get_oq_ticks.c:15:68: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/net_ethernet_05_c63ee62a3c/cn23xx_pf_get_oq_ticks/cn23xx_pf_get_oq_ticks.c",
+      "error_line": 15,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cn23xx_setup_pf_device_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_05_c63ee62a3c/cn23xx_setup_pf_device_regs.c",
+      "error_line": 395,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 3.843
+}

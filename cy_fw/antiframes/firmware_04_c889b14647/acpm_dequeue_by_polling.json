@@ -1,0 +1,43 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_04_c889b14647",
+  "function": "acpm_dequeue_by_polling",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "acpm_chan.acpm",
+    "cyfw_any.self",
+    "acpm_xfer.acpm"
+  ],
+  "valid_struct_shapes": {
+    "acpm_chan": [
+      "acpm",
+      "bitmap_seqnum",
+      "dev",
+      "id",
+      "txd"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "dev"
+    ],
+    "acpm_xfer": [
+      "acpm",
+      "bitmap_seqnum",
+      "dev",
+      "id",
+      "txd"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "acpm",
+    "bitmap_seqnum",
+    "dev",
+    "id",
+    "txd"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

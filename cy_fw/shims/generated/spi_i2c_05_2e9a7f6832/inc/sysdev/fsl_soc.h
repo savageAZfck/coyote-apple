@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_SYSDEV_FSL_SOC_H
+#define CYFW_STUB_SYSDEV_FSL_SOC_H
+#endif

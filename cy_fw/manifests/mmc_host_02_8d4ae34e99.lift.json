@@ -1,0 +1,907 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "mmc_host_02_8d4ae34e99",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/mmc_host_02_8d4ae34e99.slice.json",
+  "slices_selected": 70,
+  "slices_compiled": 70,
+  "lifted_functions": [
+    "rk35xx_sdhci_cqe_disable",
+    "rk35xx_sdhci_cqe_pre_enable",
+    "rk35xx_sdhci_cqe_post_disable",
+    "dwcmshc_remove",
+    "rk35xx_get_max_clock"
+  ],
+  "lifted_details": [
+    {
+      "function": "rk35xx_sdhci_cqe_disable",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_02_8d4ae34e99/rk35xx_sdhci_cqe_disable.cy",
+      "slice_sha256": "7fb4665375c2ad927346c1c652694e8b81ce5f7d33b25d1bc000878146144699",
+      "preport_sha256": "87a9bd1a1e4fae8327565e073975125b8883881d97dd0d81d8a951b265c216e3",
+      "cy_sha256": "dec60efc80a8d16924e5f05f0a3c517da3f450035223da941a91bc519132382d",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc__lock",
+        "mmc",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sdhci_readl return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rk35xx_sdhci_cqe_disable \u2194 rk35xx_sdhci_cqe_disable_inv"
+    },
+    {
+      "function": "rk35xx_sdhci_cqe_pre_enable",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_02_8d4ae34e99/rk35xx_sdhci_cqe_pre_enable.cy",
+      "slice_sha256": "0333dac7f445f9457616495566f92a101ddf3a84f00e572809043586bdaaf9b6",
+      "preport_sha256": "264d89b5d2c9bb5ae64d7fb746dc1d165990c945c845f63793b56d9b4c76bf47",
+      "cy_sha256": "b66232d7e007e5f1ec5b6f2e2541911c7019fb66fe311225d994aa0fd82e814b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc",
+        "mmc__vendor_specific_area2",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sdhci_readl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "sdhci_writel stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "sdhci_readl return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rk35xx_sdhci_cqe_pre_enable \u2194 rk35xx_sdhci_cqe_pre_enable_inv"
+    },
+    {
+      "function": "rk35xx_sdhci_cqe_post_disable",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_02_8d4ae34e99/rk35xx_sdhci_cqe_post_disable.cy",
+      "slice_sha256": "a0d195fda520021c1c14eb148728dc97b628f9c29d2572bc54d7842a13f61d9f",
+      "preport_sha256": "35760b972aeb0dc82beecf3c16c1d7fb33ae210b0bf79ff25c29552b5865a0b3",
+      "cy_sha256": "5563f34d1089db75c66de7abd0db73066b100033f60501e69e55187a7bbc632e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "mmc",
+        "mmc__vendor_specific_area2",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "sdhci_readl return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "sdhci_writel stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rk35xx_sdhci_cqe_post_disable \u2194 rk35xx_sdhci_cqe_post_disable_inv"
+    },
+    {
+      "function": "dwcmshc_remove",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_02_8d4ae34e99/dwcmshc_remove.cy",
+      "slice_sha256": "01d085a08da3016b20961ab834f57e7063724b174626e0fa07b4b2722bbcf332",
+      "preport_sha256": "ae0cf10a63f4c96bb6c4047ab80c266f2f9079d598d16273fbf7a3c7889b269a",
+      "cy_sha256": "67884251d6fb8888c3bf644a3a46097156f15235faabdb286b74dce54b6103fe",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev__dev",
+        "pdev",
+        "pdev__clk",
+        "pdev__bus_clk",
+        "pdev__num_other_clks",
+        "pdev__other_clks"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_get_sync"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "pm_runtime_disable"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pm_runtime_put_noidle stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "dwcmshc_remove \u2194 dwcmshc_remove_inv"
+    },
+    {
+      "function": "rk35xx_get_max_clock",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_02_8d4ae34e99/rk35xx_get_max_clock.cy",
+      "slice_sha256": "d3e8519eedf96d50e847c618214a484a220d985b340b0768981770621c5735b6",
+      "preport_sha256": "2f47028aa2e8dc43153a4be74786e1e952f2127814c25d8739dffd1032054a85",
+      "cy_sha256": "8cf364ba62342dc06da8c639d780c38a8b0987025630cdf5d4c1b578b4a2d767",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "host__clk",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "clk_round_rate return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "rk35xx_get_max_clock \u2194 rk35xx_get_max_clock_inv"
+    }
+  ],
+  "lift_attempted": 70,
+  "revcheck_attempted": 5,
+  "revcheck_passed": 5,
+  "passing": 5,
+  "partial": 19,
+  "blocked": 46,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "dwcmshc_rk3568_set_clock",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_rk3568_set_clock.c",
+      "error_line": 751,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dwcmshc_cqhci_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_cqhci_init.c",
+      "error_line": 2272,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "sdhci_eic7700_set_uhs_signaling",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 12: field `St_sdhci_eic7700_set_uhs_signaling.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_set_uhs_signaling.c",
+      "error_line": 1707,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sg2042_sdhci_phy_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sg2042_sdhci_phy_init.c",
+      "error_line": 1222,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_probe.c",
+      "error_line": 2400,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "sdhci_eic7700_phase_code_tuning",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_phase_code_tuning.c",
+      "error_line": 1593,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_phy_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.timing",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_phy_init.c",
+      "error_line": 452,
+      "error_token": "non_reversible_state_read_remaining:s.timing",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cv18xx_sdhci_reset",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 19: field `St_cv18xx_sdhci_reset.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/cv18xx_sdhci_reset.c",
+      "error_line": 1086,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_eic7700_config_phy",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 21: field `St_sdhci_eic7700_config_phy.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_config_phy.c",
+      "error_line": 1452,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_k230_phy_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_k230_phy_init/dwcmshc_k230_phy_init.c:28:373: error: use of undeclared identifier 'PHY_PAD_TXSLEW_CTRL_P_k230'",
+      "error_file": "./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_k230_phy_init/dwcmshc_k230_phy_init.c",
+      "error_line": 28,
+      "error_token": "use of undeclared identifier 'PHY_PAD_TXSLEW_CTRL_P_k230'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_k230_config_phy_delay",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 16: field `St_sdhci_k230_config_phy_delay.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_k230_config_phy_delay.c",
+      "error_line": 1848,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_eic7700_executing_tuning",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 12: field `St_sdhci_eic7700_executing_tuning.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_executing_tuning.c",
+      "error_line": 1674,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "th1520_execute_tuning",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/th1520_execute_tuning.c",
+      "error_line": 983,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "cv18xx_sdhci_set_tap",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 14: field `St_cv18xx_sdhci_set_tap.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/cv18xx_sdhci_set_tap.c",
+      "error_line": 1115,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_resume.c",
+      "error_line": 2575,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "dwcmshc_set_tran_desc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_set_tran_desc/dwcmshc_set_tran_desc.c:16:369: error: indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "error_file": "./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_set_tran_desc/dwcmshc_set_tran_desc.c",
+      "error_line": 16,
+      "error_token": "indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "rk35xx_sdhci_reset",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 10: field `St_rk35xx_sdhci_reset.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/rk35xx_sdhci_reset.c",
+      "error_line": 886,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_k230_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_k230_init.c",
+      "error_line": 1953,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "rk35xx_sdhci_cqe_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/rk35xx_sdhci_cqe_enable.c",
+      "error_line": 701,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "eic7700_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/eic7700_init.c",
+      "error_line": 1767,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_k230_sdhci_reset",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 9: field `St_dwcmshc_k230_sdhci_reset.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_k230_sdhci_reset.c",
+      "error_line": 1932,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_rk35xx_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_rk35xx_init.c",
+      "error_line": 908,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_eic7700_config_phy_delay",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_config_phy_delay.c",
+      "error_line": 1442,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_adma_write_desc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_adma_write_desc.c",
+      "error_line": 380,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_set_uhs_signaling",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_set_uhs_signaling/dwcmshc_set_uhs_signaling.c:37:188: error: use of undeclared identifier 'lv_ctrl_2_v3_4'",
+      "error_file": "./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_set_uhs_signaling/dwcmshc_set_uhs_signaling.c",
+      "error_line": 37,
+      "error_token": "use of undeclared identifier 'lv_ctrl_2_v3_4'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_enable_card_clk",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_enable_card_clk.c",
+      "error_line": 337,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "th1520_sdhci_set_phy",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 11: field `St_th1520_sdhci_set_phy.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/th1520_sdhci_set_phy.c",
+      "error_line": 512,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "th1520_sdhci_reset",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 10: field `St_th1520_sdhci_reset.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/th1520_sdhci_reset.c",
+      "error_line": 1040,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_hpe_vendor_specific",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 16: field `St_dwcmshc_hpe_vendor_specific.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_hpe_vendor_specific.c",
+      "error_line": 1305,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_disable_card_clk",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_disable_card_clk.c",
+      "error_line": 2517,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_hpe_set_emmc",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 9: field `St_dwcmshc_hpe_set_emmc.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_hpe_set_emmc.c",
+      "error_line": 1323,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_reset.c",
+      "error_line": 399,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cv18xx_sdhci_post_tuning",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/cv18xx_sdhci_post_tuning.c",
+      "error_line": 1156,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_sdhci_cqe_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_sdhci_cqe_enable.c",
+      "error_line": 631,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cv18xx_sdhci_execute_tuning",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/cv18xx_sdhci_execute_tuning.c",
+      "error_line": 1167,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "dwcmshc_cqe_irq_handler",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 8: field `St_dwcmshc_cqe_irq_handler.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_cqe_irq_handler.c",
+      "error_line": 618,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_hs400_enhanced_strobe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_hs400_enhanced_strobe/dwcmshc_hs400_enhanced_strobe.c:18:293: error: use of undeclared identifier 'lv_vendor_v2_3'",
+      "error_file": "./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_hs400_enhanced_strobe/dwcmshc_hs400_enhanced_strobe.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'lv_vendor_v2_3'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_k230_sdhci_set_clock",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_k230_sdhci_set_clock.c",
+      "error_line": 1832,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_eic7700_set_clock",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 10: field `St_sdhci_eic7700_set_clock.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_set_clock.c",
+      "error_line": 1421,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_hpe_set_clock",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 10: field `St_dwcmshc_hpe_set_clock.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_hpe_set_clock.c",
+      "error_line": 1354,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_suspend",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: dwcmshc_suspend \u2014 line 22: every reversible local needs an initializer",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_suspend.c",
+      "error_line": 2547,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "dwcmshc_get_enable_other_clks",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_get_enable_other_clks/dwcmshc_get_enable_other_clks.c:21:22: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_get_enable_other_clks/dwcmshc_get_enable_other_clks.c",
+      "error_line": 21,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_eic7700_delay_tuning",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_delay_tuning.c",
+      "error_line": 1552,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_eic7700_reset_init",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: sdhci_eic7700_reset_init \u2014 line 17: every reversible local needs an initializer",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_reset_init.c",
+      "error_line": 1507,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "sg2042_sdhci_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sg2042_sdhci_reset.c",
+      "error_line": 1284,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "th1520_set_uhs_signaling",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_02_8d4ae34e99/th1520_set_uhs_signaling/th1520_set_uhs_signaling.c:17:258: error: expected expression",
+      "error_file": "./build/preport/mmc_host_02_8d4ae34e99/th1520_set_uhs_signaling/th1520_set_uhs_signaling.c",
+      "error_line": 17,
+      "error_token": "expected expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_check_auto_cmd23",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_check_auto_cmd23.c",
+      "error_line": 429,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_hpe_gsc_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_hpe_gsc_init/dwcmshc_hpe_gsc_init.c:17:97: error: use of undeclared identifier 'soc_ctrl'",
+      "error_file": "./build/preport/mmc_host_02_8d4ae34e99/dwcmshc_hpe_gsc_init/dwcmshc_hpe_gsc_init.c",
+      "error_line": 17,
+      "error_token": "use of undeclared identifier 'soc_ctrl'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sdhci_eic7700_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_reset.c",
+      "error_line": 1498,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "th1520_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/th1520_init.c",
+      "error_line": 1057,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "dwcmshc_rk3576_postinit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_rk3576_postinit.c",
+      "error_line": 960,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_rk35xx_postinit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_rk35xx_postinit.c",
+      "error_line": 946,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_hpe_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_hpe_reset.c",
+      "error_line": 1334,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "cv18xx_retry_tuning",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/cv18xx_retry_tuning.c",
+      "error_line": 1142,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "sdhci_eic7700_set_uhs_wrapper",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 11: field `St_sdhci_eic7700_set_uhs_wrapper.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sdhci_eic7700_set_uhs_wrapper.c",
+      "error_line": 1757,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_get_max_clock",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 9: field `St_dwcmshc_get_max_clock.host` collides with a Coyote keyword \u2014 rename it",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_get_max_clock.c",
+      "error_line": 412,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_bf3_hw_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_bf3_hw_reset.c",
+      "error_line": 2018,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_execute_tuning",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_execute_tuning.c",
+      "error_line": 600,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_cqhci_dumpregs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_cqhci_dumpregs.c",
+      "error_line": 679,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_request.c",
+      "error_line": 445,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_runtime_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_runtime_resume.c",
+      "error_line": 2627,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_runtime_suspend",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_runtime_suspend.c",
+      "error_line": 2618,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dwcmshc_hpe_set_uhs_signaling",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/dwcmshc_hpe_set_uhs_signaling.c",
+      "error_line": 1341,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sg2042_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/sg2042_init.c",
+      "error_line": 1292,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "eic7700_convert_drive_impedance_ohm",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_02_8d4ae34e99/eic7700_convert_drive_impedance_ohm.c",
+      "error_line": 1533,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 3.463
+}

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_CTYPE_H
+#define CYFW_STUB_LINUX_CTYPE_H
+#endif

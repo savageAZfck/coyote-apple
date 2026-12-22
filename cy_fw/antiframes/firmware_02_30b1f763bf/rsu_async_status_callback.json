@@ -1,0 +1,97 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_02_30b1f763bf",
+  "function": "rsu_async_status_callback",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node"
+  ],
+  "valid_struct_shapes": {
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ],
+    "stratix10_rsu_priv": [
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a7",
+      "a8",
+      "a9",
+      "current_image",
+      "error_details",
+      "error_location",
+      "fail_image",
+      "kaddr1",
+      "retry_counter",
+      "state",
+      "status",
+      "version"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "current_image",
+      "fail_image",
+      "state",
+      "version",
+      "error_location",
+      "error_details"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "stratix10_svc_cb_data": [
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a7",
+      "a8",
+      "a9",
+      "current_image",
+      "error_details",
+      "error_location",
+      "fail_image",
+      "kaddr1",
+      "retry_counter",
+      "state",
+      "status",
+      "version"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "a2",
+    "a3",
+    "a4",
+    "a5",
+    "a7",
+    "a8",
+    "a9",
+    "kaddr1",
+    "retry_counter",
+    "status"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

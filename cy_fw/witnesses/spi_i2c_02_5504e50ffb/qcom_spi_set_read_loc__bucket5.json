@@ -1,0 +1,50 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_set_read_loc",
+  "bucket_key": "spi_i2c_02_5504e50ffb|qcom_spi_set_read_loc|11|integer_overflow|df9959d6b36d3884",
+  "source_line": 11,
+  "sanitizer_kind": "integer_overflow",
+  "branch_path_hash": "df9959d6b36d3884",
+  "reproduced_seed": 66671,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_02_5504e50ffb",
+    "function": "qcom_spi_set_read_loc",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "qcom_nand_controller.qspi",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "qcom_nand_controller": [
+        "num_cw",
+        "qspi"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "num_cw"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "num_cw",
+      "qspi"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "integer_overflow",
+    "source_line": 11,
+    "source_excerpt": "reg_base += reg * 4;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

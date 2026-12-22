@@ -1,0 +1,50 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_03_0967074f68",
+  "function": "nvme_wait_ready",
+  "bucket_key": "nvme_03_0967074f68|nvme_wait_ready|None|asan_memory_error|28b95dc992f7cc8d",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "28b95dc992f7cc8d",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_03_0967074f68",
+    "function": "nvme_wait_ready",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "nvme_ctrl.ops",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "nvme_ctrl": [
+        "device",
+        "ops"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "device",
+      "ops",
+      "reg_read32"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

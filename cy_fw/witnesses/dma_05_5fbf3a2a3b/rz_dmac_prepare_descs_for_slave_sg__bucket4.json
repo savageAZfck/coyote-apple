@@ -1,0 +1,99 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "function": "rz_dmac_prepare_descs_for_slave_sg",
+  "bucket_key": "dma_05_5fbf3a2a3b|rz_dmac_prepare_descs_for_slave_sg|27|bad_pointer_or_null|4e9c0b73fbc22cdf",
+  "source_line": 27,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "4e9c0b73fbc22cdf",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_05_5fbf3a2a3b",
+    "function": "rz_dmac_prepare_descs_for_slave_sg",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "rz_dmac_chan": [
+        "base",
+        "chan",
+        "chcfg",
+        "chctrl",
+        "chext",
+        "chitvl",
+        "da",
+        "desc",
+        "device",
+        "direction",
+        "dst_per_address",
+        "header",
+        "index",
+        "lmdesc",
+        "mid_rid",
+        "sa",
+        "sg",
+        "sgcount",
+        "src_per_address",
+        "tail",
+        "tb",
+        "vc"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "chan",
+        "tail",
+        "base"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "chcfg",
+      "chctrl",
+      "chext",
+      "chitvl",
+      "da",
+      "desc",
+      "device",
+      "direction",
+      "dst_per_address",
+      "header",
+      "index",
+      "lmdesc",
+      "mid_rid",
+      "sa",
+      "sg",
+      "sgcount",
+      "src_per_address",
+      "tb",
+      "vc"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 27,
+    "source_excerpt": "lmdesc->sa = sg_dma_address(sg);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

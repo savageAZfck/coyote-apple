@@ -1,0 +1,4 @@
+f9ba47fce5932c15891c89c60e76dfaca919cb8d
+a75d99f46bf21b45965ce39c5cfb3b8bb5ffb1aa
+2026-06-26T18:51:03-07:00
+qede: fix out-of-bounds check for cqe->len_list[]

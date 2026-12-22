@@ -1,0 +1,71 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "dw_axi_dma_of_xlate",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "of_phandle_args.hdata",
+    "cyfw_any.self",
+    "of_dma.hdata"
+  ],
+  "valid_struct_shapes": {
+    "of_phandle_args": [
+      "args",
+      "chan",
+      "dma",
+      "hdata",
+      "hw_handshake_num",
+      "nr_channels",
+      "of_dma_data",
+      "use_handshake_as_channel_number",
+      "vc"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "use_handshake_as_channel_number",
+      "nr_channels"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "of_dma": [
+      "args",
+      "chan",
+      "dma",
+      "hdata",
+      "hw_handshake_num",
+      "nr_channels",
+      "of_dma_data",
+      "use_handshake_as_channel_number",
+      "vc"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "args",
+    "chan",
+    "dma",
+    "hdata",
+    "hw_handshake_num",
+    "nr_channels",
+    "of_dma_data",
+    "use_handshake_as_channel_number",
+    "vc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

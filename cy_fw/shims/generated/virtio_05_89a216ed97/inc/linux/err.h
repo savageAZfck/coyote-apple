@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_ERR_H
+#define CYFW_STUB_LINUX_ERR_H
+#endif

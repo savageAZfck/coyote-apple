@@ -1,0 +1,40 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_02_6fe0687245",
+  "function": "apple_nvme_unmap_data",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "request.end_io"
+  ],
+  "valid_struct_shapes": {
+    "apple_nvme": [
+      "dev",
+      "dma_len",
+      "first_dma",
+      "iod_mempool",
+      "nents",
+      "npages",
+      "prp_small_pool",
+      "sg"
+    ],
+    "request": [
+      "tag",
+      "end_io",
+      "bio"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dev",
+    "dma_len",
+    "first_dma",
+    "iod_mempool",
+    "nents",
+    "npages",
+    "prp_small_pool",
+    "sg"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

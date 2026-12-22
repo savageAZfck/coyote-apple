@@ -1,0 +1,34 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_02_8d4ae34e99",
+  "function": "sg2042_init",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node"
+  ],
+  "valid_struct_shapes": {
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ],
+    "sdhci_host": [
+      "mmc"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "mmc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

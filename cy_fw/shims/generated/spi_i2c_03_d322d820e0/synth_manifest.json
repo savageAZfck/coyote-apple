@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "spi_i2c_03_d322d820e0",
+  "target": "frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 2,
+  "synthesized_functions": 25,
+  "unresolved_member_diagnostics": 4,
+  "remaining_error_count": 114,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw.h:176:11: error: expected expression", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw.h:176:11: error: use of undeclared identifier 'cmd'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw.h:176:11: error: expected expression", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw.h:176:11: error: use of undeclared identifier 'addr'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:30:7: error: incomplete definition of type 'struct dw_dma_slave'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:30:26: error: no member named 'device' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:33:8: error: no member named 'private' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:39:24: error: variable has incomplete type 'struct dma_slave_caps'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:77:24: error: variable has incomplete type 'struct dma_slave_caps'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:77:28: error: variable has incomplete type 'struct dma_slave_caps'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:88:28: error: use of undeclared identifier 'DMA_MEM_TO_DEV'", "/Users/adamclark/cy-fw/frozen/spi_i2c_03_d322d820e0/spi-dw-dma.c:89:28: error: use of undeclared identifier 'DMA_DEV_TO_MEM'"],
+  "wall_seconds": 0.172
+}

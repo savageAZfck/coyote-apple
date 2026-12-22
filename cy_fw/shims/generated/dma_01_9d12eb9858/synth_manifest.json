@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "dma_01_9d12eb9858",
+  "target": "frozen/dma_01_9d12eb9858/switchtec_dma.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 1,
+  "synthesized_types": 3,
+  "synthesized_functions": 4,
+  "unresolved_member_diagnostics": 8,
+  "remaining_error_count": 55,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:18:8: error: no member named 'cookie' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:18:17: error: use of undeclared identifier 'DMA_MIN_COOKIE'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:19:8: error: no member named 'completed_cookie' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:19:27: error: use of undeclared identifier 'DMA_MIN_COOKIE'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:31:30: error: no member named 'chan' in 'struct dma_async_tx_descriptor'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:34:17: error: no member named 'cookie' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:35:15: error: use of undeclared identifier 'DMA_MIN_COOKIE'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:36:12: error: use of undeclared identifier 'DMA_MIN_COOKIE'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:37:6: error: no member named 'cookie' in 'struct dma_async_tx_descriptor'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:37:21: error: no member named 'cookie' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:54:13: error: no member named 'cookie' in 'struct dma_async_tx_descriptor'", "/Users/adamclark/cy-fw/frozen/dma_01_9d12eb9858/dmaengine.h:54:22: error: use of undeclared identifier 'DMA_MIN_COOKIE'"],
+  "wall_seconds": 0.124
+}

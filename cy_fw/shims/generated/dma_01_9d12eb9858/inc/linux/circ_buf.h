@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_CIRC_BUF_H
+#define CYFW_STUB_LINUX_CIRC_BUF_H
+#endif

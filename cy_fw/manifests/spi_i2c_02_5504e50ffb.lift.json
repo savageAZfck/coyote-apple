@@ -1,0 +1,590 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/spi_i2c_02_5504e50ffb.slice.json",
+  "slices_selected": 37,
+  "slices_compiled": 36,
+  "lifted_functions": [
+    "qcom_spi_read_page",
+    "qcom_spi_program_execute",
+    "qcom_spi_remove",
+    "qcom_spi_config_cw_write",
+    "qcom_spi_config_page_write"
+  ],
+  "lifted_details": [
+    {
+      "function": "qcom_spi_read_page",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_02_5504e50ffb/qcom_spi_read_page.cy",
+      "slice_sha256": "b36519d56658db07499808ba10e462cddcdbac3c4cc682cacb4b52db3b92a437",
+      "preport_sha256": "6457a5dae8b41e7cbfff0182583e86b2294d1379e65972b26bec52d4dc12c44f",
+      "cy_sha256": "ab9e166f2245daef71764a9f96ddafaa0a7d64dd524f8441a0e6dd25722b6355",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "snandc__qspi__page_rw",
+        "snandc__qspi__raw_rw",
+        "snandc",
+        "op",
+        "snandc__qspi__oob_rw",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_spi_read_page_raw return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "qcom_spi_read_page_ecc return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "qcom_spi_read_last_cw return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "qcom_spi_read_page_oob return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qcom_spi_read_page \u2194 qcom_spi_read_page_inv"
+    },
+    {
+      "function": "qcom_spi_program_execute",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_02_5504e50ffb/qcom_spi_program_execute.cy",
+      "slice_sha256": "615c41b30a6a3a5b5b5e235ad7b1f89c8c41f466bccc31ad3c6b6feb588dda51",
+      "preport_sha256": "e4def184576cd3115994697572e09cf8ceac257dedcb0b4b419b50aed93a42ad",
+      "cy_sha256": "86b748b992c7cffea16fdaaf7167b1823131e7b39b0c72faccdfcaa4455b4bf4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "snandc__qspi__page_rw",
+        "snandc__qspi__raw_rw",
+        "snandc",
+        "op",
+        "snandc__qspi__oob_rw",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "qcom_spi_program_raw return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "qcom_spi_program_ecc return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "qcom_spi_program_oob return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qcom_spi_program_execute \u2194 qcom_spi_program_execute_inv"
+    },
+    {
+      "function": "qcom_spi_remove",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_02_5504e50ffb/qcom_spi_remove.cy",
+      "slice_sha256": "3db92d4944c3865c1f46948b8b11d24aecd53f6d17d8bc9d27afc06136c6ccee",
+      "preport_sha256": "939db1139168df97bfc183552ae9ddbd41d9cb51e1a48ee3b8ecbd07149abffe",
+      "cy_sha256": "fc22f3c2cd14fd7e014bf1312259414535e83ec8687906cb3415d3c8073af8ea",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev",
+        "pdev__qspi__ecc_eng",
+        "pdev__dev",
+        "pdev__base_dma",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spi_unregister_controller stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "resource_size return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qcom_spi_remove \u2194 qcom_spi_remove_inv"
+    },
+    {
+      "function": "qcom_spi_config_cw_write",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_02_5504e50ffb/qcom_spi_config_cw_write.cy",
+      "slice_sha256": "6985db092288e1b6dc9daa140276768233321cae0ac2580276eb6610355399b8",
+      "preport_sha256": "814d4a5739bd4b31101023516bf9ea02b47f885ace5f10a8d778749025152702",
+      "cy_sha256": "5614b13d338582cfe38b14443fe8d167b700f949d5014cc33540d1d7dca670f4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "snandc",
+        "snandc__regs__cmd",
+        "snandc__regs__exec",
+        "snandc__regs__clrflashstatus",
+        "snandc__regs__clrreadstatus"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "qcom_write_reg_dma stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qcom_spi_config_cw_write \u2194 qcom_spi_config_cw_write_inv"
+    },
+    {
+      "function": "qcom_spi_config_page_write",
+      "status": "lifted",
+      "cy_file": "src/spi_i2c_02_5504e50ffb/qcom_spi_config_page_write.cy",
+      "slice_sha256": "cf09ad92b3ee3954a94ef5b89a151313f4128cfe17b3c788b07c208f769ebc61",
+      "preport_sha256": "9257c2dbfc804cb4125b4834772aa88ebcfb2183beed86682e95e26e6bd21456",
+      "cy_sha256": "cd38cdb53688ce8adc4e2cfd2c5e391b3b0ddbc42574138c7d6ea453f9c6340f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "snandc",
+        "snandc__regs__addr0",
+        "snandc__regs__cfg0",
+        "snandc__regs__ecc_buf_cfg"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "qcom_write_reg_dma stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "qcom_spi_config_page_write \u2194 qcom_spi_config_page_write_inv"
+    }
+  ],
+  "lift_attempted": 36,
+  "revcheck_attempted": 5,
+  "revcheck_passed": 5,
+  "passing": 5,
+  "partial": 3,
+  "blocked": 29,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "qcom_spi_ecc_init_ctx_pipelined",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_ecc_init_ctx_pipelined.c",
+      "error_line": 248,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "qcom_spi_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_probe.c",
+      "error_line": 1500,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "qcom_spi_read_cw_raw",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_read_cw_raw/qcom_spi_read_cw_raw.c:49:423: error: use of undeclared identifier 'lv_data_size2_v2_19'; did you mean 'lv_data_size2_v0_1'?",
+      "error_file": "./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_read_cw_raw/qcom_spi_read_cw_raw.c",
+      "error_line": 49,
+      "error_token": "use of undeclared identifier 'lv_data_size2_v2_19'; did you mean 'lv_data_size2_v0_1'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_read_page_ecc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:NULL, *oob_buf = NULL",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_read_page_ecc.c",
+      "error_line": 825,
+      "error_token": "unresolved_pointer_initializer:NULL,",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_program_raw",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:NULL, *oob_buf = NULL",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_program_raw.c",
+      "error_line": 1026,
+      "error_token": "unresolved_pointer_initializer:NULL,",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_send_cmdaddr",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/spi_i2c_02_5504e50ffb/qcom_spi_send_cmdaddr.c:20:21: error: assigning to 'struct cyfw_v3' from incompatible type '__le32' (aka 'unsigned int')",
+      "error_file": "./slices/spi_i2c_02_5504e50ffb/qcom_spi_send_cmdaddr.c",
+      "error_line": 20,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_program_ecc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:NULL, *oob_buf = NULL",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_program_ecc.c",
+      "error_line": 1108,
+      "error_token": "unresolved_pointer_initializer:NULL,",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_read_page_oob",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_read_page_oob/qcom_spi_read_page_oob.c:42:183: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_read_page_oob/qcom_spi_read_page_oob.c",
+      "error_line": 42,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_program_oob",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 42: expected `;`, found Punct(\",\")",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_program_oob.c",
+      "error_line": 1185,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_read_last_cw",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_read_last_cw/qcom_spi_read_last_cw.c:36:1207: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_read_last_cw/qcom_spi_read_last_cw.c",
+      "error_line": 36,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_check_error",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.failed",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_check_error.c",
+      "error_line": 640,
+      "error_token": "non_reversible_state_read_remaining:s.failed",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_io_op",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "residual_pointer_type_after_lowering",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_io_op.c",
+      "error_line": 1371,
+      "error_token": "residual_pointer_type_after_lowering",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_is_page_op",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_is_page_op.c",
+      "error_line": 1433,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_block_erase",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: qcom_spi_block_erase \u2014 line 29: every reversible local needs an initializer",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_block_erase.c",
+      "error_line": 504,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "qcom_spi_ooblayout_ecc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_ooblayout_ecc.c",
+      "error_line": 203,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_init",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: qcom_spi_init \u2014 line 26: every reversible local needs an initializer",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_init.c",
+      "error_line": 169,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "qcom_spi_ecc_prepare_io_req_pipelined",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_ecc_prepare_io_req_pipelined.c",
+      "error_line": 408,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_read_page_raw",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:NULL, *oob_buf = NULL",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_read_page_raw.c",
+      "error_line": 797,
+      "error_token": "unresolved_pointer_initializer:NULL,",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_ooblayout_free",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_ooblayout_free.c",
+      "error_line": 227,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_ecc_finish_io_req_pipelined",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.failed",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_ecc_finish_io_req_pipelined.c",
+      "error_line": 431,
+      "error_token": "non_reversible_state_read_remaining:s.failed",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_set_read_loc_first",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_set_read_loc_first.c",
+      "error_line": 119,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_set_read_loc_last",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_set_read_loc_last.c",
+      "error_line": 140,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_supports_op",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_supports_op/qcom_spi_supports_op.c:20:72: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_supports_op/qcom_spi_supports_op.c",
+      "error_line": 20,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_exec_op",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_exec_op/qcom_spi_exec_op.c:24:86: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_exec_op/qcom_spi_exec_op.c",
+      "error_line": 24,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_config_single_cw_page_read",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_config_single_cw_page_read.c",
+      "error_line": 535,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_set_read_loc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_set_read_loc/qcom_spi_set_read_loc.c:18:266: error: use of undeclared identifier 'lv_reg_base_v1_2'",
+      "error_file": "./build/preport/spi_i2c_02_5504e50ffb/qcom_spi_set_read_loc/qcom_spi_set_read_loc.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'lv_reg_base_v1_2'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_write_page",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "residual_pointer_type_after_lowering",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_write_page.c",
+      "error_line": 1301,
+      "error_token": "residual_pointer_type_after_lowering",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_config_cw_read",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_config_cw_read.c",
+      "error_line": 478,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_cmd_mapping",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_cmd_mapping.c",
+      "error_line": 1253,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "qcom_spi_check_raw_flash_errors",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_check_raw_flash_errors.c",
+      "error_line": 559,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "qcom_spi_ecc_cleanup_ctx_pipelined",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/qcom_spi_ecc_cleanup_ctx_pipelined.c",
+      "error_line": 401,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "nand_to_qcom_snand",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/spi_i2c_02_5504e50ffb/nand_to_qcom_snand.c",
+      "error_line": 161,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 6.784
+}

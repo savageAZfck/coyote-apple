@@ -1,0 +1,37 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "vub300_usb_bulk_msg",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "vub300_mmc_host.urb",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "actual_length",
+      "context",
+      "status",
+      "udev",
+      "urb"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "context",
+      "actual_length",
+      "status"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "actual_length",
+    "context",
+    "status",
+    "udev",
+    "urb"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

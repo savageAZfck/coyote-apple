@@ -80,6 +80,7 @@ mod rev_emit;
 mod revcheck;
 mod revscale;
 mod revtrain;
+mod quantum;
 mod debugger;
 mod run;
 
@@ -224,6 +225,7 @@ fn main() {
         "revcheck" => revcheck::run(&args[2..]),
         "prove" | "gateproof" => gateproof::run(&args[2..]),
         "rev_emit" | "rev-emit" => rev_emit::run(&args[2..]),
+        "quantum" => quantum::run(&args[2..]),
         "adiabatic" => adiabatic::run(&args[2..]),
         "revtrain" | "rev-train" => revtrain::run(&args[2..]),
         "debug" => debugger::run(&args[2..]),

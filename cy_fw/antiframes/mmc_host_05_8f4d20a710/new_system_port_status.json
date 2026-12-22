@@ -1,0 +1,59 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "new_system_port_status",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "vub300_mmc_host.udev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "bus_width",
+      "card_present",
+      "dev",
+      "mmc",
+      "port_flags",
+      "read_only",
+      "system_port_status",
+      "udev",
+      "vub_name"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "port_flags"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "vub300_mmc_host.udev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bus_width",
+    "card_present",
+    "dev",
+    "mmc",
+    "read_only",
+    "system_port_status",
+    "udev",
+    "vub_name"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

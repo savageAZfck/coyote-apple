@@ -1,0 +1,552 @@
+{
+  "schema": "cyfw.corpus_selection/1",
+  "staging_clone": "/tmp/cy_fw_linux_staging",
+  "clone_filter": "blob:none + --no-checkout + --shallow-since=2020-01-01",
+  "window": {
+    "since": "2023-01-01T00:00:00Z",
+    "until": "2026-07-01T00:00:00Z"
+  },
+  "per_subsystem": 5,
+  "fix_subject_regex": "(?i)(?:\\bfix(?:es|ing|ed)?\\b|\\bbug(?:fix)?\\b|\\boverflow\\b|\\bunderflow\\b|\\bleak\\b|use-after-free|\\buaf\\b|double[- ]free|out[- ]of[- ]bounds|\\boob\\b|\\brace\\b|\\bhang\\b|\\bstall\\b|\\bcorrupt(?:ion|ed)?\\b|\\bwrap\\b|\\bbroken\\b|\\bwrong\\b|bounds check|\\bprevent\\b|\\bavoid\\b)",
+  "fix_subject_exclude_regex": "(?i)(?:kernel-doc|\\btypo\\b|\\bcomment\\b|\\bdocumentation\\b|const qualifier|\\brename\\b.*\\bto\\b|spelling|whitespace|checkpatch|maintainers)",
+  "non_merge": true,
+  "subsystems": [
+    {
+      "id": "virtio",
+      "label": "virtio",
+      "paths": [
+        "drivers/virtio/"
+      ],
+      "candidates_after_subject_filter": 22,
+      "examined": 5,
+      "selected": [
+        "virtio_01_c687bc3569",
+        "virtio_02_f7d380fb52",
+        "virtio_03_95c7b0ad6c",
+        "virtio_04_e40b6abe0b",
+        "virtio_05_89a216ed97"
+      ]
+    },
+    {
+      "id": "nvme",
+      "label": "nvme",
+      "paths": [
+        "drivers/nvme/host/"
+      ],
+      "candidates_after_subject_filter": 129,
+      "examined": 5,
+      "selected": [
+        "nvme_01_26acdaa357",
+        "nvme_02_6fe0687245",
+        "nvme_03_0967074f68",
+        "nvme_04_a192b8cfa4",
+        "nvme_05_001e57554d"
+      ]
+    },
+    {
+      "id": "net_ethernet",
+      "label": "net/ethernet",
+      "paths": [
+        "drivers/net/ethernet/"
+      ],
+      "candidates_after_subject_filter": 2138,
+      "examined": 5,
+      "selected": [
+        "net_ethernet_01_6ab752e0b5",
+        "net_ethernet_02_a7c6debfec",
+        "net_ethernet_03_de74d8fd10",
+        "net_ethernet_04_f9ba47fce5",
+        "net_ethernet_05_c63ee62a3c"
+      ]
+    },
+    {
+      "id": "usb_host",
+      "label": "usb/host",
+      "paths": [
+        "drivers/usb/host/"
+      ],
+      "candidates_after_subject_filter": 100,
+      "examined": 5,
+      "selected": [
+        "usb_host_01_82b70c7992",
+        "usb_host_02_cff06b03b5",
+        "usb_host_03_5a4c828b8b",
+        "usb_host_04_452af0f9ff",
+        "usb_host_05_679b771ea0"
+      ]
+    },
+    {
+      "id": "spi_i2c",
+      "label": "spi + i2c/busses",
+      "paths": [
+        "drivers/spi/",
+        "drivers/i2c/busses/"
+      ],
+      "candidates_after_subject_filter": 473,
+      "examined": 5,
+      "selected": [
+        "spi_i2c_01_7fc2c3dcae",
+        "spi_i2c_02_5504e50ffb",
+        "spi_i2c_03_d322d820e0",
+        "spi_i2c_04_10dd1a736d",
+        "spi_i2c_05_2e9a7f6832"
+      ]
+    },
+    {
+      "id": "mmc_host",
+      "label": "mmc/host",
+      "paths": [
+        "drivers/mmc/host/"
+      ],
+      "candidates_after_subject_filter": 114,
+      "examined": 5,
+      "selected": [
+        "mmc_host_01_d04e0151d3",
+        "mmc_host_02_8d4ae34e99",
+        "mmc_host_03_4f28846aaf",
+        "mmc_host_04_52957cdad3",
+        "mmc_host_05_8f4d20a710"
+      ]
+    },
+    {
+      "id": "dma",
+      "label": "dma",
+      "paths": [
+        "drivers/dma/"
+      ],
+      "candidates_after_subject_filter": 169,
+      "examined": 5,
+      "selected": [
+        "dma_01_9d12eb9858",
+        "dma_02_df0c2dc687",
+        "dma_03_4651df83b6",
+        "dma_04_92f853f064",
+        "dma_05_5fbf3a2a3b"
+      ]
+    },
+    {
+      "id": "firmware",
+      "label": "firmware",
+      "paths": [
+        "drivers/firmware/"
+      ],
+      "candidates_after_subject_filter": 200,
+      "examined": 5,
+      "selected": [
+        "firmware_01_8ae5f8e483",
+        "firmware_02_30b1f763bf",
+        "firmware_03_7fe40c32a3",
+        "firmware_04_c889b14647",
+        "firmware_05_bf296f83a3"
+      ]
+    }
+  ],
+  "disk_free_gib_before": 26.364,
+  "cases": [
+    {
+      "case_id": "virtio_01_c687bc3569",
+      "subsystem": "virtio",
+      "index": 1,
+      "sha": "c687bc35694698ec4c7f92bf929c3d659f0cecb8",
+      "parent": "929e4f044621c8cc30b612fb74e1410bef09e41b",
+      "date": "2026-06-10T02:14:02-04:00",
+      "subject": "virtio-mmio: fix device release warning on module unload",
+      "target": "drivers/virtio/virtio_mmio.c"
+    },
+    {
+      "case_id": "virtio_02_f7d380fb52",
+      "subsystem": "virtio",
+      "index": 2,
+      "sha": "f7d380fb525c13bdd114369a1979c80c346e6abc",
+      "parent": "09861858a68342f851f71c669ac0f69865c32151",
+      "date": "2026-06-04T01:18:12-04:00",
+      "subject": "virtio_pci: fix vq info pointer lookup via wrong index",
+      "target": "drivers/virtio/virtio_pci_common.c"
+    },
+    {
+      "case_id": "virtio_03_95c7b0ad6c",
+      "subsystem": "virtio",
+      "index": 3,
+      "sha": "95c7b0ad6c69d1c0608ff0bbd358a546856beaf3",
+      "parent": "db191ba0c8564ff84877e5b1c9553e991feca239",
+      "date": "2026-01-08T09:54:26-05:00",
+      "subject": "virtio_input: fix DMA alignment for evts",
+      "target": "drivers/virtio/virtio_input.c"
+    },
+    {
+      "case_id": "virtio_04_e40b6abe0b",
+      "subsystem": "virtio",
+      "index": 4,
+      "sha": "e40b6abe0b1247d43bc61942aa7534fca7209e44",
+      "parent": "ac3fd01e4c1efce8f2c054cdeb2ddd2fc0fb150d",
+      "date": "2025-11-27T02:03:05-05:00",
+      "subject": "virtio_vdpa: fix misleading return in void function",
+      "target": "drivers/virtio/virtio_vdpa.c"
+    },
+    {
+      "case_id": "virtio_05_89a216ed97",
+      "subsystem": "virtio",
+      "index": 5,
+      "sha": "89a216ed973e49d6f39a6976bcead3b631171b64",
+      "parent": "347e9f5043c89695b01e66b3ed111755afcf1911",
+      "date": "2025-08-01T09:11:07-04:00",
+      "subject": "virtio: fix comments, readability",
+      "target": "drivers/virtio/virtio.c"
+    },
+    {
+      "case_id": "nvme_01_26acdaa357",
+      "subsystem": "nvme",
+      "index": 1,
+      "sha": "26acdaa357cded33a37f575cd5f6bae1033b3a5d",
+      "parent": "34b9a83c50660148bde01cde16451dbe78369749",
+      "date": "2026-06-09T10:27:27-07:00",
+      "subject": "nvme: fix crash and memory leak during invalid cdev teardown",
+      "target": "drivers/nvme/host/core.c"
+    },
+    {
+      "case_id": "nvme_02_6fe0687245",
+      "subsystem": "nvme",
+      "index": 2,
+      "sha": "6fe0687245e8406bf26143bd45eb16441bbe5280",
+      "parent": "7ed4aab1381f3439f45032eb860f89d9da5e45c2",
+      "date": "2026-06-08T12:44:23-07:00",
+      "subject": "nvme-apple: Prevent shared tags across queues on Apple A11",
+      "target": "drivers/nvme/host/apple.c"
+    },
+    {
+      "case_id": "nvme_03_0967074f68",
+      "subsystem": "nvme",
+      "index": 3,
+      "sha": "0967074f6830718fd2597404ef119bddd0dbfd00",
+      "parent": "8757fd9500cf2fd9b27451cb6eb7e28003c3d202",
+      "date": "2026-06-02T05:20:57-07:00",
+      "subject": "nvme: fix FDP fdpcidx bounds check",
+      "target": "drivers/nvme/host/core.c"
+    },
+    {
+      "case_id": "nvme_04_a192b8cfa4",
+      "subsystem": "nvme",
+      "index": 4,
+      "sha": "a192b8cfa447e1b3701a13434a31c392b2e7ed29",
+      "parent": "badc53620fe813b3a9f727ef9526f98567c2c898",
+      "date": "2026-05-27T09:28:20-07:00",
+      "subject": "nvme-pci: fix out-of-bounds access in nvme_setup_descriptor_pools",
+      "target": "drivers/nvme/host/pci.c"
+    },
+    {
+      "case_id": "nvme_05_001e57554d",
+      "subsystem": "nvme",
+      "index": 5,
+      "sha": "001e57554de81aa79c25c18fd53911d8a415c304",
+      "parent": "5ab7c84f218b08908bf7768e5669d15e89595a02",
+      "date": "2026-05-27T08:16:46-07:00",
+      "subject": "nvme-multipath: fix flex array size in struct nvme_ns_head",
+      "target": "drivers/nvme/host/core.c"
+    },
+    {
+      "case_id": "net_ethernet_01_6ab752e0b5",
+      "subsystem": "net_ethernet",
+      "index": 1,
+      "sha": "6ab752e0b59b825c127d5c86438bee1e8b1641ea",
+      "parent": "a7c6debfec17381329b094bd75560a1e57a5533a",
+      "date": "2026-06-30T11:27:18+02:00",
+      "subject": "net: libwx: fix VMDQ mask for 1-queue mode",
+      "target": "drivers/net/ethernet/wangxun/libwx/wx_lib.c"
+    },
+    {
+      "case_id": "net_ethernet_02_a7c6debfec",
+      "subsystem": "net_ethernet",
+      "index": 2,
+      "sha": "a7c6debfec17381329b094bd75560a1e57a5533a",
+      "parent": "d288efa2b94abc2e45a061fceb156b4f4e5b37be",
+      "date": "2026-06-30T11:10:10+02:00",
+      "subject": "net: airoha: fix max receive size configuration",
+      "target": "drivers/net/ethernet/airoha/airoha_eth.c"
+    },
+    {
+      "case_id": "net_ethernet_03_de74d8fd10",
+      "subsystem": "net_ethernet",
+      "index": 3,
+      "sha": "de74d8fd10291763d97b218f09adcc7513c975e4",
+      "parent": "2e996ca81f9512c2d39d826a5146e5fe4ab28277",
+      "date": "2026-06-29T18:48:54-07:00",
+      "subject": "net/mlx5e: macsec: fix use-after-free of metadata_dst on RX SC delete",
+      "target": "drivers/net/ethernet/mellanox/mlx5/core/en_accel/macsec.c"
+    },
+    {
+      "case_id": "net_ethernet_04_f9ba47fce5",
+      "subsystem": "net_ethernet",
+      "index": 4,
+      "sha": "f9ba47fce5932c15891c89c60e76dfaca919cb8d",
+      "parent": "a75d99f46bf21b45965ce39c5cfb3b8bb5ffb1aa",
+      "date": "2026-06-26T18:51:03-07:00",
+      "subject": "qede: fix out-of-bounds check for cqe->len_list[]",
+      "target": "drivers/net/ethernet/qlogic/qede/qede_fp.c"
+    },
+    {
+      "case_id": "net_ethernet_05_c63ee62a3c",
+      "subsystem": "net_ethernet",
+      "index": 5,
+      "sha": "c63ee62a3c4ac1a1542f4c1a4b87e2f41df5a496",
+      "parent": "96ca1e658ae459276292bd6d971ab5d8c7e0379a",
+      "date": "2026-06-26T18:40:52-07:00",
+      "subject": "net: liquidio: fix BAR resource leak on PF number failure",
+      "target": "drivers/net/ethernet/cavium/liquidio/cn23xx_pf_device.c"
+    },
+    {
+      "case_id": "usb_host_01_82b70c7992",
+      "subsystem": "usb_host",
+      "index": 1,
+      "sha": "82b70c799281cc24506085be978b829149ba0ca4",
+      "parent": "a3d34e5525cef4a53b755b94807dbe8c2976d7e7",
+      "date": "2026-06-03T19:23:29+02:00",
+      "subject": "xhci: Prevent queuing new commands if xhci is inaccessible",
+      "target": "drivers/usb/host/xhci-ring.c"
+    },
+    {
+      "case_id": "usb_host_02_cff06b03b5",
+      "subsystem": "usb_host",
+      "index": 2,
+      "sha": "cff06b03b530ae1fe8a13e93a7848f2130e00fb4",
+      "parent": "8c22256bbafad3dc5fdbe9f684d045b67ff06a68",
+      "date": "2026-05-22T11:35:18+02:00",
+      "subject": "usb: host: max3421: Fix shift-out-of-bounds in max3421_hub_control()",
+      "target": "drivers/usb/host/max3421-hcd.c"
+    },
+    {
+      "case_id": "usb_host_03_5a4c828b8b",
+      "subsystem": "usb_host",
+      "index": 3,
+      "sha": "5a4c828b8b29b47534814ade26d9aee09d5101fc",
+      "parent": "68aa70648b625fa684bc0b71bbfd905f4943ca20",
+      "date": "2026-05-22T10:35:50+02:00",
+      "subject": "xhci: tegra: Fix ghost USB device on dual-role port unplug",
+      "target": "drivers/usb/host/xhci-tegra.c"
+    },
+    {
+      "case_id": "usb_host_04_452af0f9ff",
+      "subsystem": "usb_host",
+      "index": 4,
+      "sha": "452af0f9ffe1b25cb63698aac24e2fc782c928a8",
+      "parent": "88a985cf9533c6585ee3a784cb8320df409be389",
+      "date": "2026-04-02T15:55:36+02:00",
+      "subject": "usb: xhci: Fix debugfs bandwidth reporting",
+      "target": "drivers/usb/host/xhci-debugfs.c"
+    },
+    {
+      "case_id": "usb_host_05_679b771ea0",
+      "subsystem": "usb_host",
+      "index": 5,
+      "sha": "679b771ea05ad0f8eeae83e14a91b8f4f39510c4",
+      "parent": "f50200dd44125e445a6164e88c217472fa79cdbc",
+      "date": "2026-03-30T17:04:13+02:00",
+      "subject": "usb: ehci-brcm: fix sleep during atomic",
+      "target": "drivers/usb/host/ehci-brcm.c"
+    },
+    {
+      "case_id": "spi_i2c_01_7fc2c3dcae",
+      "subsystem": "spi_i2c",
+      "index": 1,
+      "sha": "7fc2c3dcae28347a30ccd76c8817e5719005f1c3",
+      "parent": "eeda4e1e6d7e178f9638b039f93a01ba2066bbfa",
+      "date": "2026-06-30T19:58:20+01:00",
+      "subject": "spi: rzv2h-rspi: Fix DMA transfer error handling for signal interruption",
+      "target": "drivers/spi/spi-rzv2h-rspi.c"
+    },
+    {
+      "case_id": "spi_i2c_02_5504e50ffb",
+      "subsystem": "spi_i2c",
+      "index": 2,
+      "sha": "5504e50ffbcf97b3b6ed3740532497922c96a1f1",
+      "parent": "cb8c374a632b8bfeb8aa2a4977eeeb293f3566a5",
+      "date": "2026-06-29T18:34:18+01:00",
+      "subject": "spi: qpic-snand: free OOB buffer with ECC context",
+      "target": "drivers/spi/spi-qpic-snand.c"
+    },
+    {
+      "case_id": "spi_i2c_03_d322d820e0",
+      "subsystem": "spi_i2c",
+      "index": 3,
+      "sha": "d322d820e0b0f16260e929de3f4e6b33b242c91c",
+      "parent": "c1bab046d4786c5b17aab7c5225bf0d4a2a2d19b",
+      "date": "2026-06-29T18:27:48+01:00",
+      "subject": "spi: dw: fix first spi transfer with dma always fallback to PIO",
+      "target": "drivers/spi/spi-dw-dma.c"
+    },
+    {
+      "case_id": "spi_i2c_04_10dd1a736d",
+      "subsystem": "spi_i2c",
+      "index": 4,
+      "sha": "10dd1a736d557e310a77117832874729a0175d57",
+      "parent": "2e9a7f68329be41792c0b123c28e6c53c2fa2249",
+      "date": "2026-06-23T17:53:08+02:00",
+      "subject": "i2c: i801: fix hardware state machine corruption in error path",
+      "target": "drivers/i2c/busses/i2c-i801.c"
+    },
+    {
+      "case_id": "spi_i2c_05_2e9a7f6832",
+      "subsystem": "spi_i2c",
+      "index": 5,
+      "sha": "2e9a7f68329be41792c0b123c28e6c53c2fa2249",
+      "parent": "1dc18801be29bc54709aa355b8acd80e183b03cd",
+      "date": "2026-06-23T17:28:25+02:00",
+      "subject": "i2c: mpc: Fix timeout calculations",
+      "target": "drivers/i2c/busses/i2c-mpc.c"
+    },
+    {
+      "case_id": "mmc_host_01_d04e0151d3",
+      "subsystem": "mmc_host",
+      "index": 1,
+      "sha": "d04e0151d316edbdb4f0397a9b92a1936e4a1421",
+      "parent": "4401e07263896cf992c5cd080315f46d4621aec4",
+      "date": "2026-05-29T14:15:58+02:00",
+      "subject": "mmc: davinci: fix mmc_add_host order in probe",
+      "target": "drivers/mmc/host/davinci_mmc.c"
+    },
+    {
+      "case_id": "mmc_host_02_8d4ae34e99",
+      "subsystem": "mmc_host",
+      "index": 2,
+      "sha": "8d4ae34e997062076a9098602eaca43353665bd9",
+      "parent": "5a52c5701a67d5176eb1afbf1bdaf7d6dfeec597",
+      "date": "2026-05-29T14:13:58+02:00",
+      "subject": "mmc: sdhci-of-dwcmshc: Fix reset, clk, and SDIO support for Eswin EIC7700",
+      "target": "drivers/mmc/host/sdhci-of-dwcmshc.c"
+    },
+    {
+      "case_id": "mmc_host_03_4f28846aaf",
+      "subsystem": "mmc_host",
+      "index": 3,
+      "sha": "4f28846aaf8db9668e338b8987973f8935edff34",
+      "parent": "5808ef063b5e9342cb223bb9d07a6d5f6ac8711d",
+      "date": "2026-05-11T17:13:42+02:00",
+      "subject": "mmc: davinci: avoid NULL deref of host->data in IRQ handler",
+      "target": "drivers/mmc/host/davinci_mmc.c"
+    },
+    {
+      "case_id": "mmc_host_04_52957cdad3",
+      "subsystem": "mmc_host",
+      "index": 4,
+      "sha": "52957cdad30f8011da1f4ef1338ba0339ca4c158",
+      "parent": "6546a49bbe656981d99a389195560999058c89c4",
+      "date": "2026-04-10T10:29:58+02:00",
+      "subject": "mmc: sdhci-msm: Fix the wrapped key handling",
+      "target": "drivers/mmc/host/sdhci-msm.c"
+    },
+    {
+      "case_id": "mmc_host_05_8f4d20a710",
+      "subsystem": "mmc_host",
+      "index": 5,
+      "sha": "8f4d20a710225ec7a565f6a0459862d3b1f32330",
+      "parent": "dff34ef879c5e73298443956a8b391311ba78d57",
+      "date": "2026-03-31T13:11:20+02:00",
+      "subject": "mmc: vub300: fix use-after-free on disconnect",
+      "target": "drivers/mmc/host/vub300.c"
+    },
+    {
+      "case_id": "dma_01_9d12eb9858",
+      "subsystem": "dma",
+      "index": 1,
+      "sha": "9d12eb98582fec2578d17e025b13740dcfb57d8e",
+      "parent": "dc59e4fea9d83f03bad6bddf3fa2e52491777482",
+      "date": "2026-06-30T16:52:11+05:30",
+      "subject": "dmaengine: switchtec-dma: fix FIELD_GET misuse when programming SE threshold",
+      "target": "drivers/dma/switchtec_dma.c"
+    },
+    {
+      "case_id": "dma_02_df0c2dc687",
+      "subsystem": "dma",
+      "index": 2,
+      "sha": "df0c2dc68770cf43f15df40b184df030b850ea05",
+      "parent": "dc6d681e1571c89cd38145926fb2513d70a633e1",
+      "date": "2026-06-11T10:58:42+05:30",
+      "subject": "dmaengine: dw-axi-dmac: fix PM for system sleep and channel alloc",
+      "target": "drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c"
+    },
+    {
+      "case_id": "dma_03_4651df83b6",
+      "subsystem": "dma",
+      "index": 3,
+      "sha": "4651df83b6c796daead3447e8fd874322918ee4f",
+      "parent": "b2d44b3ea95e10315559d8deedd8af2977c7f534",
+      "date": "2026-06-08T17:43:48+05:30",
+      "subject": "dmaengine: tegra: Fix burst size calculation",
+      "target": "drivers/dma/tegra186-gpc-dma.c"
+    },
+    {
+      "case_id": "dma_04_92f853f064",
+      "subsystem": "dma",
+      "index": 4,
+      "sha": "92f853f0645aebf1d05d333e97ab7c342ace1892",
+      "parent": "8ffba0171c6bbce5f093c6dba5a02c0805b31203",
+      "date": "2026-06-08T17:37:06+05:30",
+      "subject": "dmaengine: Fix possible use after free",
+      "target": "drivers/dma/dmaengine.c"
+    },
+    {
+      "case_id": "dma_05_5fbf3a2a3b",
+      "subsystem": "dma",
+      "index": 5,
+      "sha": "5fbf3a2a3b96ef5810e6e0fbc601f82067629bc5",
+      "parent": "731712403ddb39d1a76a11abf339a0615bc85de7",
+      "date": "2026-06-04T20:58:30+05:30",
+      "subject": "dmaengine: sh: rz-dmac: Fix incorrect NULL check for list_first_entry()",
+      "target": "drivers/dma/sh/rz-dmac.c"
+    },
+    {
+      "case_id": "firmware_01_8ae5f8e483",
+      "subsystem": "firmware",
+      "index": 1,
+      "sha": "8ae5f8e4836667fcaffdf2e3c6068b0a8b364dd8",
+      "parent": "53716a4d745f1dac7aff33f3d1494b701eb2f888",
+      "date": "2026-06-30T10:18:24+01:00",
+      "subject": "firmware: arm_ffa: Fix NULL dereference in ffa_partition_info_get()",
+      "target": "drivers/firmware/arm_ffa/driver.c"
+    },
+    {
+      "case_id": "firmware_02_30b1f763bf",
+      "subsystem": "firmware",
+      "index": 2,
+      "sha": "30b1f763bfc1b0db42f58904ec378066cc886c44",
+      "parent": "4b0a32016347bfd6ae9849f21b1b767905f68d14",
+      "date": "2026-06-08T22:37:35+09:00",
+      "subject": "firmware: stratix10-rsu: avoid blocking reboot_image sysfs when busy",
+      "target": "drivers/firmware/stratix10-rsu.c"
+    },
+    {
+      "case_id": "firmware_03_7fe40c32a3",
+      "subsystem": "firmware",
+      "index": 3,
+      "sha": "7fe40c32a33905302341797b5d12c541729dd08d",
+      "parent": "bf296f83a3ddab1ab875edc4e8862cb10553064f",
+      "date": "2026-05-29T14:11:23+02:00",
+      "subject": "firmware: samsung: acpm: Fix infinite loop on sequence number exhaustion",
+      "target": "drivers/firmware/samsung/exynos-acpm.c"
+    },
+    {
+      "case_id": "firmware_04_c889b14647",
+      "subsystem": "firmware",
+      "index": 4,
+      "sha": "c889b146478885344a220dd468e5a08de088cbc5",
+      "parent": "b66829b17f6385cc9ffbcbe2476d532d2e3121ad",
+      "date": "2026-05-29T14:11:22+02:00",
+      "subject": "firmware: samsung: acpm: Fix false timeouts and Use-After-Free in polling",
+      "target": "drivers/firmware/samsung/exynos-acpm.c"
+    },
+    {
+      "case_id": "firmware_05_bf296f83a3",
+      "subsystem": "firmware",
+      "index": 5,
+      "sha": "bf296f83a3ddab1ab875edc4e8862cb10553064f",
+      "parent": "c889b146478885344a220dd468e5a08de088cbc5",
+      "date": "2026-05-29T14:11:22+02:00",
+      "subject": "firmware: samsung: acpm: Fix missing LKMM barriers in sequence allocator",
+      "target": "drivers/firmware/samsung/exynos-acpm.c"
+    }
+  ],
+  "case_count": 40,
+  "ground_truth_mode": "0o0",
+  "staging_deleted": true,
+  "disk_free_gib_after": 26.937,
+  "disk_guard_min_gib": 10
+}

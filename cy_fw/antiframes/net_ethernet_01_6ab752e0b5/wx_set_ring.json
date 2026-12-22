@@ -1,0 +1,39 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_set_ring",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "wx": [
+      "count",
+      "num_rx_queues",
+      "num_tx_queues",
+      "rx_ring",
+      "rx_ring_count",
+      "tx_ring",
+      "tx_ring_count"
+    ],
+    "wx_ring": [
+      "count",
+      "num_rx_queues",
+      "num_tx_queues",
+      "rx_ring",
+      "rx_ring_count",
+      "tx_ring",
+      "tx_ring_count"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "num_rx_queues",
+    "num_tx_queues",
+    "rx_ring",
+    "rx_ring_count",
+    "tx_ring",
+    "tx_ring_count"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

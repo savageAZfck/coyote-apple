@@ -1,0 +1,56 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_01_26acdaa357",
+  "function": "nvme_enable_ctrl",
+  "bucket_key": "nvme_01_26acdaa357|nvme_enable_ctrl|None|asan_memory_error|05afb542d2e985ea",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "05afb542d2e985ea",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_01_26acdaa357",
+    "function": "nvme_enable_ctrl",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "nvme_ctrl.ops",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "nvme_ctrl": [
+        "cap",
+        "ctrl_config",
+        "device",
+        "ops"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cap",
+      "ctrl_config",
+      "device",
+      "ops",
+      "reg_read32",
+      "reg_read64",
+      "reg_write32"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

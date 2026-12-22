@@ -1,0 +1,31 @@
+{
+  "case_id": "virtio_01_c687bc3569",
+  "commit": "c687bc35694698ec4c7f92bf929c3d659f0cecb8",
+  "commit_date": "2026-06-10T02:14:02-04:00",
+  "commit_subject": "virtio-mmio: fix device release warning on module unload",
+  "frozen_files": {
+    "virtio_mmio.c": "0d9cd38d3e90c54d3a72389b830c6e8cf5e71ffc5e7d8a4491a94f265dd517c5",
+    "virtio_pci_common.h": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+    "virtio_rtc_internal.h": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386"
+  },
+  "frozen_tree_sha256": "6f7387fb4af66e659fb9af48a5f1da48e3dd8d45b33011f4c551c9bab09fbce6",
+  "local_headers": [
+    {
+      "bytes": 6411,
+      "frozen_file": "virtio_pci_common.h",
+      "sha256": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+      "upstream_path": "drivers/virtio/virtio_pci_common.h"
+    },
+    {
+      "bytes": 3265,
+      "frozen_file": "virtio_rtc_internal.h",
+      "sha256": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386",
+      "upstream_path": "drivers/virtio/virtio_rtc_internal.h"
+    }
+  ],
+  "parent": "929e4f044621c8cc30b612fb74e1410bef09e41b",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892182,
+  "subsystem": "virtio",
+  "target_upstream_path": "drivers/virtio/virtio_mmio.c"
+}

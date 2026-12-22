@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 13,
+  "proofs_attempted": 13,
+  "proofs_emitted": 13,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 12.760,
+  "max_proof_wall_seconds": 5.120,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "virtio_01_c687bc3569", "function": "virtio_mmio_freeze", "proof": "proofs/virtio_01_c687bc3569__virtio_mmio_freeze.proof.json", "wall_seconds": 0.379, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "virtio_mmio_remove", "proof": "proofs/virtio_01_c687bc3569__virtio_mmio_remove.proof.json", "wall_seconds": 0.432, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "virtio_mmio_restore", "proof": "proofs/virtio_01_c687bc3569__virtio_mmio_restore.proof.json", "wall_seconds": 1.287, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_cmdline_get_device", "proof": "proofs/virtio_01_c687bc3569__vm_cmdline_get_device.proof.json", "wall_seconds": 0.502, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_del_vq", "proof": "proofs/virtio_01_c687bc3569__vm_del_vq.proof.json", "wall_seconds": 5.120, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_generation", "proof": "proofs/virtio_01_c687bc3569__vm_generation.proof.json", "wall_seconds": 0.824, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_get_features", "proof": "proofs/virtio_01_c687bc3569__vm_get_features.proof.json", "wall_seconds": 1.069, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_get_status", "proof": "proofs/virtio_01_c687bc3569__vm_get_status.proof.json", "wall_seconds": 0.327, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_notify", "proof": "proofs/virtio_01_c687bc3569__vm_notify.proof.json", "wall_seconds": 0.649, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_notify_with_data", "proof": "proofs/virtio_01_c687bc3569__vm_notify_with_data.proof.json", "wall_seconds": 0.627, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_reset", "proof": "proofs/virtio_01_c687bc3569__vm_reset.proof.json", "wall_seconds": 0.537, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_set_status", "proof": "proofs/virtio_01_c687bc3569__vm_set_status.proof.json", "wall_seconds": 0.673, "verify_proof_pass": true}, {"case_id": "virtio_01_c687bc3569", "function": "vm_synchronize_cbs", "proof": "proofs/virtio_01_c687bc3569__vm_synchronize_cbs.proof.json", "wall_seconds": 0.334, "verify_proof_pass": true}]
+}

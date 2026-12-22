@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 7,
+  "proofs_attempted": 7,
+  "proofs_emitted": 6,
+  "proofs_over_budget": 1,
+  "proof_wall_seconds": 8.999,
+  "max_proof_wall_seconds": 3.672,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "spi_i2c_01_7fc2c3dcae", "function": "rzv2h_rspi_send", "wall_seconds": 14.014}],
+  "proofs": [{"case_id": "spi_i2c_01_7fc2c3dcae", "function": "rzv2h_rspi_clear_all_irqs", "proof": "proofs/spi_i2c_01_7fc2c3dcae__rzv2h_rspi_clear_all_irqs.proof.json", "wall_seconds": 3.672, "verify_proof_pass": true}, {"case_id": "spi_i2c_01_7fc2c3dcae", "function": "rzv2h_rspi_clear_fifos", "proof": "proofs/spi_i2c_01_7fc2c3dcae__rzv2h_rspi_clear_fifos.proof.json", "wall_seconds": 1.491, "verify_proof_pass": true}, {"case_id": "spi_i2c_01_7fc2c3dcae", "function": "rzv2h_rspi_dma_complete", "proof": "proofs/spi_i2c_01_7fc2c3dcae__rzv2h_rspi_dma_complete.proof.json", "wall_seconds": 1.525, "verify_proof_pass": true}, {"case_id": "spi_i2c_01_7fc2c3dcae", "function": "rzv2h_rspi_resume", "proof": "proofs/spi_i2c_01_7fc2c3dcae__rzv2h_rspi_resume.proof.json", "wall_seconds": 0.383, "verify_proof_pass": true}, {"case_id": "spi_i2c_01_7fc2c3dcae", "function": "rzv2h_rspi_suspend", "proof": "proofs/spi_i2c_01_7fc2c3dcae__rzv2h_rspi_suspend.proof.json", "wall_seconds": 0.769, "verify_proof_pass": true}, {"case_id": "spi_i2c_01_7fc2c3dcae", "function": "rzv2h_rx_irq_handler", "proof": "proofs/spi_i2c_01_7fc2c3dcae__rzv2h_rx_irq_handler.proof.json", "wall_seconds": 1.159, "verify_proof_pass": true}]
+}

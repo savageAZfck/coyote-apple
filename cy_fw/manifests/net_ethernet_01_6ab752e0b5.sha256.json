@@ -1,0 +1,94 @@
+{
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "commit": "6ab752e0b59b825c127d5c86438bee1e8b1641ea",
+  "commit_date": "2026-06-30T11:27:18+02:00",
+  "commit_subject": "net: libwx: fix VMDQ mask for 1-queue mode",
+  "frozen_files": {
+    "jme.h": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+    "wx_ethtool.h": "af6560eb7bdeb301cf95215691e71990cb8f8b2035d9364953145da752522d8e",
+    "wx_hw.h": "1cf95fd0501f50d9d6f5dbb94e9f305abf2b31ae5190c0c899c3bf63258306f8",
+    "wx_lib.c": "7a5a5dd4321be40ba16ef4018558b20f4635ec3b4d1452e3d2f8c2439a905f90",
+    "wx_lib.h": "13d4fbc2e7d31dc9272fd6037f8679d10c8a316e01b525f5ddfb2b288aca875a",
+    "wx_mbx.h": "0b13ccdf7949edae01d0eb5e1e6eb8fdc547f98c89fe20d6b42a728f7169efc8",
+    "wx_ptp.h": "f7aed7a1c7af64fd5ed48d83055ffc390ea9d36b8d70b3ef36399bba68b1d998",
+    "wx_sriov.h": "3a87fe89e463ecde9721b99a95f0bd93dde4cd2b20643835a659efc8214466fa",
+    "wx_type.h": "dc08cadc1e825a48fedd0f45c142b4d21bf58ddbf8acdafe0bd05d10677c38bd",
+    "wx_vf.h": "ef61706920a41e459cda82a9a9d8b933179b1159bff452c051c75acb1e0e3404",
+    "wx_vf_common.h": "7b4c5cdbfa2355dfc174ca64080557da1764e1ea58917b46a298cd8fbf2e719c",
+    "wx_vf_lib.h": "45326e06edcca6acd5526665ce77eb2a3fab6a18bcb24cb0ccaf99471a1a7062"
+  },
+  "frozen_tree_sha256": "e14442b1cfbc464c5f30f4664dabfd2942ba58e8eb238bef0a732c4be9bff16c",
+  "local_headers": [
+    {
+      "bytes": 30678,
+      "frozen_file": "jme.h",
+      "sha256": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+      "upstream_path": "drivers/net/ethernet/jme.h"
+    },
+    {
+      "bytes": 2816,
+      "frozen_file": "wx_ethtool.h",
+      "sha256": "af6560eb7bdeb301cf95215691e71990cb8f8b2035d9364953145da752522d8e",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_ethtool.h"
+    },
+    {
+      "bytes": 2894,
+      "frozen_file": "wx_hw.h",
+      "sha256": "1cf95fd0501f50d9d6f5dbb94e9f305abf2b31ae5190c0c899c3bf63258306f8",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_hw.h"
+    },
+    {
+      "bytes": 1814,
+      "frozen_file": "wx_lib.h",
+      "sha256": "13d4fbc2e7d31dc9272fd6037f8679d10c8a316e01b525f5ddfb2b288aca875a",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_lib.h"
+    },
+    {
+      "bytes": 4221,
+      "frozen_file": "wx_mbx.h",
+      "sha256": "0b13ccdf7949edae01d0eb5e1e6eb8fdc547f98c89fe20d6b42a728f7169efc8",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_mbx.h"
+    },
+    {
+      "bytes": 673,
+      "frozen_file": "wx_ptp.h",
+      "sha256": "f7aed7a1c7af64fd5ed48d83055ffc390ea9d36b8d70b3ef36399bba68b1d998",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_ptp.h"
+    },
+    {
+      "bytes": 643,
+      "frozen_file": "wx_sriov.h",
+      "sha256": "3a87fe89e463ecde9721b99a95f0bd93dde4cd2b20643835a659efc8214466fa",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_sriov.h"
+    },
+    {
+      "bytes": 48688,
+      "frozen_file": "wx_type.h",
+      "sha256": "dc08cadc1e825a48fedd0f45c142b4d21bf58ddbf8acdafe0bd05d10677c38bd",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_type.h"
+    },
+    {
+      "bytes": 5120,
+      "frozen_file": "wx_vf.h",
+      "sha256": "ef61706920a41e459cda82a9a9d8b933179b1159bff452c051c75acb1e0e3404",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_vf.h"
+    },
+    {
+      "bytes": 784,
+      "frozen_file": "wx_vf_common.h",
+      "sha256": "7b4c5cdbfa2355dfc174ca64080557da1764e1ea58917b46a298cd8fbf2e719c",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_vf_common.h"
+    },
+    {
+      "bytes": 522,
+      "frozen_file": "wx_vf_lib.h",
+      "sha256": "45326e06edcca6acd5526665ce77eb2a3fab6a18bcb24cb0ccaf99471a1a7062",
+      "upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_vf_lib.h"
+    }
+  ],
+  "parent": "a7c6debfec17381329b094bd75560a1e57a5533a",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892197,
+  "subsystem": "net_ethernet",
+  "target_upstream_path": "drivers/net/ethernet/wangxun/libwx/wx_lib.c"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "virtio_03_95c7b0ad6c",
+  "function": "virtinput_cfg_bits",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "virtio_input.idev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "virtio_input": [
+      "bitmap",
+      "evbit",
+      "idev",
+      "vdev"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "virtio_input.idev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "evbit",
+    "idev",
+    "vdev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

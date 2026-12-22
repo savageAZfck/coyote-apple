@@ -1,0 +1,185 @@
+{
+  "case_id": "mmc_host_03_4f28846aaf",
+  "commit": "4f28846aaf8db9668e338b8987973f8935edff34",
+  "commit_date": "2026-05-11T17:13:42+02:00",
+  "commit_subject": "mmc: davinci: avoid NULL deref of host->data in IRQ handler",
+  "frozen_files": {
+    "cavium.h": "bac5638de6712ca152158cc6faf994cafbd6b70759383758f5f6fb91ebd15721",
+    "cb710-mmc.h": "17fee544e5cdf17aaec19c4a88f7486cc130d0d05df60d33a4ebe1332bba9aee",
+    "cqhci-crypto.h": "4f51f9e4ecfe73182a66ea7cc793657cb7d461319fbeabe3b5afa2a607fe22be",
+    "cqhci.h": "9efe261cd8c1336f3be62c8f9ec7abf24920bc757958aa7beddf0a4456b85c7e",
+    "davinci_mmc.c": "3672838e3b0b7dbbb0ce1803ded8403feb85df890ac2dbfff8d5e0c3a4905807",
+    "dw_mmc-exynos.h": "8c55c82e7604f636942cad3f70f58671899fe23bcf47f0ab580f736b8309d110",
+    "dw_mmc-pltfm.h": "1504c8df99c3f4df3085f5853dd845fdbe838cfea1c753ea760820d13e2ed0ae",
+    "dw_mmc.h": "3e94c9e9d81ec9a48bc2da920ca7cf5abff00d221d0eaee49238b10681505e45",
+    "meson-mx-sdhc.h": "fce3899b5ff7df0d9462c2e28b7dbee1f46bddc8e0fb883d97a634c5b529c594",
+    "mmc_hsq.h": "6c64ca617d94f35b4e50601b0af30a4c995cb1946a14821e56a2e7b67c91d4a9",
+    "mmci.h": "e0771909c4fe972e5a059e6e6bd2a9622f8c04a542c6473ed309a8fb1a1e3ee2",
+    "mvsdio.h": "7d8d5f7fe1f7e422677960eb9ceda85d19b2bace65372881c3cf17cbd6979d41",
+    "pxamci.h": "65f5096fca5e3857ab1f6f49d78539b34f9a0ca8da92a98870084d84df825da5",
+    "renesas_sdhi.h": "b18519c14ea85c49dfec26bb0615d1c4b0258da0e31bf79cbe82e0330fadd14f",
+    "sdhci-cqhci.h": "f6fd45be226640adb257d3a2ab8230bc9cf8c40a88ba13f4a720a42239d9e54c",
+    "sdhci-esdhc.h": "0389ace59c053794e6a608fde4bdd6dcc4d46d5267325c573b158fb0b83a9071",
+    "sdhci-pci.h": "7f7ee158fca706aeb28c348d9d86a91aa0b220621122a5219ea414bfcaa4122f",
+    "sdhci-pltfm.h": "9f6da355738657965b9957b99aa197ab7f83f9084af013f647728b525c50fa98",
+    "sdhci-uhs2.h": "828ac888b5abaa5cbef581a2f11b187d6443380efc35c1e5ca7a093b631d9c27",
+    "sdhci-xenon.h": "68d46abaf876677ca70cf918e21ba46cd0f02228a62683bf2c3670cf9abcd470",
+    "sdhci.h": "09a4e8e970f2ef79477ac5cfff4df8d2f39112489572af9990f6a3b8a619dffc",
+    "sdhci_f_sdh30.h": "8bd81aa3030fc8d4048f22511ce1fd74cdc627da203acc2cb5e16a82d9f4e5f1",
+    "tmio_mmc.h": "e7dfdf4f814e7ca8e8690f9a741fcd9ae2f2764b943b1a538653185e8ca5d303",
+    "toshsd.h": "70430aadd0e230cd81fba52669b0affaa350b7ddded502f9a250fb54e6de7ca5",
+    "wbsd.h": "cee649e3786f501744b462f1e08198e983268270fb185c9ed1143cb720393cbe"
+  },
+  "frozen_tree_sha256": "63d6f4b1fcb6af6b4fb7b96b79a59dd4f83c90884146f73870e724c1f0204ea5",
+  "local_headers": [
+    {
+      "bytes": 7283,
+      "frozen_file": "cavium.h",
+      "sha256": "bac5638de6712ca152158cc6faf994cafbd6b70759383758f5f6fb91ebd15721",
+      "upstream_path": "drivers/mmc/host/cavium.h"
+    },
+    {
+      "bytes": 3193,
+      "frozen_file": "cb710-mmc.h",
+      "sha256": "17fee544e5cdf17aaec19c4a88f7486cc130d0d05df60d33a4ebe1332bba9aee",
+      "upstream_path": "drivers/mmc/host/cb710-mmc.h"
+    },
+    {
+      "bytes": 1047,
+      "frozen_file": "cqhci-crypto.h",
+      "sha256": "4f51f9e4ecfe73182a66ea7cc793657cb7d461319fbeabe3b5afa2a607fe22be",
+      "upstream_path": "drivers/mmc/host/cqhci-crypto.h"
+    },
+    {
+      "bytes": 8462,
+      "frozen_file": "cqhci.h",
+      "sha256": "9efe261cd8c1336f3be62c8f9ec7abf24920bc757958aa7beddf0a4456b85c7e",
+      "upstream_path": "drivers/mmc/host/cqhci.h"
+    },
+    {
+      "bytes": 2366,
+      "frozen_file": "dw_mmc-exynos.h",
+      "sha256": "8c55c82e7604f636942cad3f70f58671899fe23bcf47f0ab580f736b8309d110",
+      "upstream_path": "drivers/mmc/host/dw_mmc-exynos.h"
+    },
+    {
+      "bytes": 475,
+      "frozen_file": "dw_mmc-pltfm.h",
+      "sha256": "1504c8df99c3f4df3085f5853dd845fdbe838cfea1c753ea760820d13e2ed0ae",
+      "upstream_path": "drivers/mmc/host/dw_mmc-pltfm.h"
+    },
+    {
+      "bytes": 17892,
+      "frozen_file": "dw_mmc.h",
+      "sha256": "3e94c9e9d81ec9a48bc2da920ca7cf5abff00d221d0eaee49238b10681505e45",
+      "upstream_path": "drivers/mmc/host/dw_mmc.h"
+    },
+    {
+      "bytes": 5544,
+      "frozen_file": "meson-mx-sdhc.h",
+      "sha256": "fce3899b5ff7df0d9462c2e28b7dbee1f46bddc8e0fb883d97a634c5b529c594",
+      "upstream_path": "drivers/mmc/host/meson-mx-sdhc.h"
+    },
+    {
+      "bytes": 1014,
+      "frozen_file": "mmc_hsq.h",
+      "sha256": "6c64ca617d94f35b4e50601b0af30a4c995cb1946a14821e56a2e7b67c91d4a9",
+      "upstream_path": "drivers/mmc/host/mmc_hsq.h"
+    },
+    {
+      "bytes": 17203,
+      "frozen_file": "mmci.h",
+      "sha256": "e0771909c4fe972e5a059e6e6bd2a9622f8c04a542c6473ed309a8fb1a1e3ee2",
+      "upstream_path": "drivers/mmc/host/mmci.h"
+    },
+    {
+      "bytes": 4913,
+      "frozen_file": "mvsdio.h",
+      "sha256": "7d8d5f7fe1f7e422677960eb9ceda85d19b2bace65372881c3cf17cbd6979d41",
+      "upstream_path": "drivers/mmc/host/mvsdio.h"
+    },
+    {
+      "bytes": 2359,
+      "frozen_file": "pxamci.h",
+      "sha256": "65f5096fca5e3857ab1f6f49d78539b34f9a0ca8da92a98870084d84df825da5",
+      "upstream_path": "drivers/mmc/host/pxamci.h"
+    },
+    {
+      "bytes": 3071,
+      "frozen_file": "renesas_sdhi.h",
+      "sha256": "b18519c14ea85c49dfec26bb0615d1c4b0258da0e31bf79cbe82e0330fadd14f",
+      "upstream_path": "drivers/mmc/host/renesas_sdhi.h"
+    },
+    {
+      "bytes": 609,
+      "frozen_file": "sdhci-cqhci.h",
+      "sha256": "f6fd45be226640adb257d3a2ab8230bc9cf8c40a88ba13f4a720a42239d9e54c",
+      "upstream_path": "drivers/mmc/host/sdhci-cqhci.h"
+    },
+    {
+      "bytes": 3069,
+      "frozen_file": "sdhci-esdhc.h",
+      "sha256": "0389ace59c053794e6a608fde4bdd6dcc4d46d5267325c573b158fb0b83a9071",
+      "upstream_path": "drivers/mmc/host/sdhci-esdhc.h"
+    },
+    {
+      "bytes": 6486,
+      "frozen_file": "sdhci-pci.h",
+      "sha256": "7f7ee158fca706aeb28c348d9d86a91aa0b220621122a5219ea414bfcaa4122f",
+      "upstream_path": "drivers/mmc/host/sdhci-pci.h"
+    },
+    {
+      "bytes": 3205,
+      "frozen_file": "sdhci-pltfm.h",
+      "sha256": "9f6da355738657965b9957b99aa197ab7f83f9084af013f647728b525c50fa98",
+      "upstream_path": "drivers/mmc/host/sdhci-pltfm.h"
+    },
+    {
+      "bytes": 7005,
+      "frozen_file": "sdhci-uhs2.h",
+      "sha256": "828ac888b5abaa5cbef581a2f11b187d6443380efc35c1e5ca7a093b631d9c27",
+      "upstream_path": "drivers/mmc/host/sdhci-uhs2.h"
+    },
+    {
+      "bytes": 2917,
+      "frozen_file": "sdhci-xenon.h",
+      "sha256": "68d46abaf876677ca70cf918e21ba46cd0f02228a62683bf2c3670cf9abcd470",
+      "upstream_path": "drivers/mmc/host/sdhci-xenon.h"
+    },
+    {
+      "bytes": 32948,
+      "frozen_file": "sdhci.h",
+      "sha256": "09a4e8e970f2ef79477ac5cfff4df8d2f39112489572af9990f6a3b8a619dffc",
+      "upstream_path": "drivers/mmc/host/sdhci.h"
+    },
+    {
+      "bytes": 1077,
+      "frozen_file": "sdhci_f_sdh30.h",
+      "sha256": "8bd81aa3030fc8d4048f22511ce1fd74cdc627da203acc2cb5e16a82d9f4e5f1",
+      "upstream_path": "drivers/mmc/host/sdhci_f_sdh30.h"
+    },
+    {
+      "bytes": 9724,
+      "frozen_file": "tmio_mmc.h",
+      "sha256": "e7dfdf4f814e7ca8e8690f9a741fcd9ae2f2764b943b1a538653185e8ca5d303",
+      "upstream_path": "drivers/mmc/host/tmio_mmc.h"
+    },
+    {
+      "bytes": 6060,
+      "frozen_file": "toshsd.h",
+      "sha256": "70430aadd0e230cd81fba52669b0affaa350b7ddded502f9a250fb54e6de7ca5",
+      "upstream_path": "drivers/mmc/host/toshsd.h"
+    },
+    {
+      "bytes": 4594,
+      "frozen_file": "wbsd.h",
+      "sha256": "cee649e3786f501744b462f1e08198e983268270fb185c9ed1143cb720393cbe",
+      "upstream_path": "drivers/mmc/host/wbsd.h"
+    }
+  ],
+  "parent": "5808ef063b5e9342cb223bb9d07a6d5f6ac8711d",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892265,
+  "subsystem": "mmc_host",
+  "target_upstream_path": "drivers/mmc/host/davinci_mmc.c"
+}

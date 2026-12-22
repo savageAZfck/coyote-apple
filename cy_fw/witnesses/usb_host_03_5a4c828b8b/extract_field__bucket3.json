@@ -1,0 +1,34 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "function": "extract_field",
+  "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|295d7a7d336fc4d8",
+  "source_line": 5,
+  "sanitizer_kind": "shift_out_of_bounds",
+  "branch_path_hash": "295d7a7d336fc4d8",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_03_5a4c828b8b",
+    "function": "extract_field",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {},
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "shift_out_of_bounds",
+    "source_line": 5,
+    "source_excerpt": "return (value >> start) & ((1 << count) - 1);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

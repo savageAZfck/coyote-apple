@@ -1,0 +1,68 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "axi_chan_block_xfer_complete",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "axi_dma_chan.lli",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "axi_dma_chan": [
+      "chan_regs",
+      "completed_blocks",
+      "ctl_hi",
+      "cyclic",
+      "descs_allocated",
+      "hw_desc",
+      "len",
+      "lli",
+      "llp",
+      "lock",
+      "node",
+      "period_len",
+      "status_lo",
+      "vc"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "ctl_hi"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "lock"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "chan_regs",
+    "completed_blocks",
+    "ctl_hi",
+    "cyclic",
+    "descs_allocated",
+    "hw_desc",
+    "len",
+    "lli",
+    "llp",
+    "node",
+    "period_len",
+    "status_lo",
+    "vc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

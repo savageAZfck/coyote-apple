@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_DEBUGFS_H
+#define CYFW_STUB_LINUX_DEBUGFS_H
+#endif

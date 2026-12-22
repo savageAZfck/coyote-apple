@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_RESET_H
+#define CYFW_STUB_LINUX_RESET_H
+#endif

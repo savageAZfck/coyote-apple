@@ -1,0 +1,33 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_04_452af0f9ff",
+  "function": "xhci_debugfs_extcap_regset",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "xhci_hcd.cap_regs",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "xhci_hcd": [
+      "cap_regs",
+      "debugfs_root",
+      "hc_capbase"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "hc_capbase"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "xhci_hcd.cap_regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cap_regs",
+    "debugfs_root",
+    "hc_capbase"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

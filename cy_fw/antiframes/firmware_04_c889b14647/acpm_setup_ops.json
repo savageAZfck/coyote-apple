@@ -1,0 +1,54 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_04_c889b14647",
+  "function": "acpm_setup_ops",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "acpm_info": [
+      "bulk_read",
+      "bulk_write",
+      "dvfs_ops",
+      "get_rate",
+      "handle",
+      "ops",
+      "pmic_ops",
+      "read_reg",
+      "set_rate",
+      "update_reg",
+      "write_reg"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "ops"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "dvfs_ops",
+      "pmic_ops"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bulk_read",
+    "bulk_write",
+    "get_rate",
+    "handle",
+    "read_reg",
+    "set_rate",
+    "update_reg",
+    "write_reg"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

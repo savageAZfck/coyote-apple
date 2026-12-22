@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 9,
+  "proofs_attempted": 9,
+  "proofs_emitted": 9,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 7.150,
+  "max_proof_wall_seconds": 2.138,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "usb_host_04_452af0f9ff", "function": "xhci_context_open", "proof": "proofs/usb_host_04_452af0f9ff__xhci_context_open.proof.json", "wall_seconds": 0.403, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_debugfs_free_regset", "proof": "proofs/usb_host_04_452af0f9ff__xhci_debugfs_free_regset.proof.json", "wall_seconds": 2.138, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_device_name_show", "proof": "proofs/usb_host_04_452af0f9ff__xhci_device_name_show.proof.json", "wall_seconds": 0.483, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_port_open", "proof": "proofs/usb_host_04_452af0f9ff__xhci_port_open.proof.json", "wall_seconds": 0.420, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_portli_open", "proof": "proofs/usb_host_04_452af0f9ff__xhci_portli_open.proof.json", "wall_seconds": 0.412, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_ring_cycle_show", "proof": "proofs/usb_host_04_452af0f9ff__xhci_ring_cycle_show.proof.json", "wall_seconds": 0.520, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_ring_open", "proof": "proofs/usb_host_04_452af0f9ff__xhci_ring_open.proof.json", "wall_seconds": 0.382, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_stream_id_open", "proof": "proofs/usb_host_04_452af0f9ff__xhci_stream_id_open.proof.json", "wall_seconds": 0.357, "verify_proof_pass": true}, {"case_id": "usb_host_04_452af0f9ff", "function": "xhci_stream_id_show", "proof": "proofs/usb_host_04_452af0f9ff__xhci_stream_id_show.proof.json", "wall_seconds": 2.035, "verify_proof_pass": true}]
+}

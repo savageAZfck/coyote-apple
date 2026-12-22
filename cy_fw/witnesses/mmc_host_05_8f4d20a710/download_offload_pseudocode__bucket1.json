@@ -1,0 +1,87 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "download_offload_pseudocode",
+  "bucket_key": "mmc_host_05_8f4d20a710|download_offload_pseudocode|12|out_of_bounds|de50ac23f2ccafe6",
+  "source_line": 12,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "de50ac23f2ccafe6",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "mmc_host_05_8f4d20a710",
+    "function": "download_offload_pseudocode",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "vub300_mmc_host.mmc",
+      "vub300_mmc_host.udev",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "vub300_mmc_host": [
+        "card",
+        "cis",
+        "dev",
+        "device",
+        "mmc",
+        "sdio_func",
+        "sdio_funcs",
+        "udev",
+        "vendor",
+        "vub_name"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "card"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "vub300_mmc_host.udev"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "card",
+      "cis",
+      "dev",
+      "device",
+      "mmc",
+      "sdio_func",
+      "sdio_funcs",
+      "udev",
+      "vendor",
+      "vub_name"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 12,
+    "source_excerpt": "struct sdio_func *sf = card->sdio_func[n];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

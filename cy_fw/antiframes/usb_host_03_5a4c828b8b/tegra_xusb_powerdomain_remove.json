@@ -1,0 +1,38 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "function": "tegra_xusb_powerdomain_remove",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node"
+  ],
+  "valid_struct_shapes": {
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ],
+    "tegra_xusb": [
+      "genpd_dev_host",
+      "genpd_dev_ss",
+      "use_genpd"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "genpd_dev_host",
+    "genpd_dev_ss",
+    "use_genpd"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

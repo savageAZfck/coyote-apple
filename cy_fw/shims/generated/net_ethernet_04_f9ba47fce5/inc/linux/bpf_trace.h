@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_BPF_TRACE_H
+#define CYFW_STUB_LINUX_BPF_TRACE_H
+#endif

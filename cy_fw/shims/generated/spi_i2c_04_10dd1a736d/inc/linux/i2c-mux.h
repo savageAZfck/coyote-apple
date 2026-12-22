@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_I2C_MUX_H
+#define CYFW_STUB_LINUX_I2C_MUX_H
+#endif

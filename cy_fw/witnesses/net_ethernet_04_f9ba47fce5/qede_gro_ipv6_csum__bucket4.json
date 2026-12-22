@@ -1,0 +1,50 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "function": "qede_gro_ipv6_csum",
+  "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|cb2bec4625c2b386",
+  "source_line": 10,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "cb2bec4625c2b386",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_04_f9ba47fce5",
+    "function": "qede_gro_ipv6_csum",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "sk_buff.data",
+      "sk_buff.next"
+    ],
+    "valid_struct_shapes": {
+      "sk_buff": [
+        "len",
+        "data",
+        "next"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "check",
+      "daddr",
+      "len",
+      "saddr"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 10,
+    "source_excerpt": "th->check = ~tcp_v6_check(skb->len - skb_transport_offset(skb),"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

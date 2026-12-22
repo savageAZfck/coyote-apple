@@ -1,0 +1,82 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "firmware_04_c889b14647",
+  "function": "acpm_chan_shmem_get_params",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "acpm_chan.acpm",
+    "cyfw_any.self",
+    "acpm_chan_shmem.acpm"
+  ],
+  "valid_struct_shapes": {
+    "acpm_chan": [
+      "acpm",
+      "base",
+      "dev",
+      "front",
+      "id",
+      "mlen",
+      "poll_completion",
+      "qlen",
+      "rear",
+      "rx",
+      "rx_base",
+      "rx_front",
+      "rx_rear",
+      "sram_base",
+      "tx",
+      "tx_base",
+      "tx_front",
+      "tx_rear"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "sram_base"
+    ],
+    "acpm_chan_shmem": [
+      "acpm",
+      "base",
+      "dev",
+      "front",
+      "id",
+      "mlen",
+      "poll_completion",
+      "qlen",
+      "rear",
+      "rx",
+      "rx_base",
+      "rx_front",
+      "rx_rear",
+      "sram_base",
+      "tx",
+      "tx_base",
+      "tx_front",
+      "tx_rear"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "acpm",
+    "base",
+    "dev",
+    "front",
+    "id",
+    "mlen",
+    "poll_completion",
+    "qlen",
+    "rear",
+    "rx",
+    "rx_base",
+    "rx_front",
+    "rx_rear",
+    "sram_base",
+    "tx",
+    "tx_base",
+    "tx_front",
+    "tx_rear"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

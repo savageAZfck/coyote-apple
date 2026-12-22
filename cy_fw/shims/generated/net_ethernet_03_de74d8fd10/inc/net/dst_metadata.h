@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_NET_DST_METADATA_H
+#define CYFW_STUB_NET_DST_METADATA_H
+#endif

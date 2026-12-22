@@ -1,0 +1,57 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_free_descriptors",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_free_descriptors|None|asan_memory_error|9d20b955a0dc02b6",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "9d20b955a0dc02b6",
+  "reproduced_seed": 0,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_04_a192b8cfa4",
+    "function": "nvme_free_descriptors",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "request.end_io",
+      "request.mq_hctx",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "request": [
+        "tag",
+        "end_io",
+        "bio",
+        "mq_hctx"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "driver_data"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cmd",
+      "descriptor_pools",
+      "descriptors",
+      "driver_data",
+      "mq_hctx",
+      "nr_descriptors"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -1,0 +1,45 @@
+{
+  "case_id": "nvme_02_6fe0687245",
+  "commit": "6fe0687245e8406bf26143bd45eb16441bbe5280",
+  "commit_date": "2026-06-08T12:44:23-07:00",
+  "commit_subject": "nvme-apple: Prevent shared tags across queues on Apple A11",
+  "frozen_files": {
+    "apple.c": "c043464cc5443ccf4bb3cc3503d86d0d056fbbbbc68458cd5f122e4d64752d55",
+    "fabrics.h": "004faadb57e8ad9f639da8d163c00c060ed253e5292d2822b1b8dbf97ec06b0f",
+    "fc.h": "a4f1aff6059259e2d56aa48eb79caef8ba476073f3a181828370e0197e4e0195",
+    "nvme.h": "1efbbaf50e79f3628e20efb3e423d8e3bc5a2066331a38d7ef58e2e849be6b8e",
+    "trace.h": "54468fe437c50c40c9a7009cfeaf64ae5848dcd66e1d8a82b7e4b193801607fa"
+  },
+  "frozen_tree_sha256": "4e44768a375fd0665a6f364d07ae389947b93ce121aae542b8949afca198529f",
+  "local_headers": [
+    {
+      "bytes": 8736,
+      "frozen_file": "fabrics.h",
+      "sha256": "004faadb57e8ad9f639da8d163c00c060ed253e5292d2822b1b8dbf97ec06b0f",
+      "upstream_path": "drivers/nvme/host/fabrics.h"
+    },
+    {
+      "bytes": 6129,
+      "frozen_file": "fc.h",
+      "sha256": "a4f1aff6059259e2d56aa48eb79caef8ba476073f3a181828370e0197e4e0195",
+      "upstream_path": "drivers/nvme/host/fc.h"
+    },
+    {
+      "bytes": 36555,
+      "frozen_file": "nvme.h",
+      "sha256": "1efbbaf50e79f3628e20efb3e423d8e3bc5a2066331a38d7ef58e2e849be6b8e",
+      "upstream_path": "drivers/nvme/host/nvme.h"
+    },
+    {
+      "bytes": 5003,
+      "frozen_file": "trace.h",
+      "sha256": "54468fe437c50c40c9a7009cfeaf64ae5848dcd66e1d8a82b7e4b193801607fa",
+      "upstream_path": "drivers/nvme/host/trace.h"
+    }
+  ],
+  "parent": "7ed4aab1381f3439f45032eb860f89d9da5e45c2",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892188,
+  "subsystem": "nvme",
+  "target_upstream_path": "drivers/nvme/host/apple.c"
+}

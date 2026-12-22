@@ -1,0 +1,101 @@
+{
+  "case_id": "spi_i2c_04_10dd1a736d",
+  "commit": "10dd1a736d557e310a77117832874729a0175d57",
+  "commit_date": "2026-06-23T17:53:08+02:00",
+  "commit_subject": "i2c: i801: fix hardware state machine corruption in error path",
+  "frozen_files": {
+    "i2c-amd-mp2.h": "efc4be4f6e91543551727289afe589737a9c082ab296bc3db7255722e9906ab0",
+    "i2c-at91.h": "d9edcb4e7076289335f904885ff2cafcfc25ee9fa4cc37a2a88212784351ac3b",
+    "i2c-ccgx-ucsi.h": "34dfa3adf9ee3344e011dac85b9d3592676bbf5d82bcf25685303f6d31f4803a",
+    "i2c-core.h": "48ff1ac2a466447b68ef1d7ecfd2f65065657060bdd76003a9bf6d8df1c1ff65",
+    "i2c-designware-core.h": "fd5f6a6583ddeeb6a662c4de4d020769c6430791b501b716d05c5e27d1368e5d",
+    "i2c-i801.c": "9bf337d51082d48f1a12de9bc72c4960ec19d542ca5381f61153c64f6930a956",
+    "i2c-ibm_iic.h": "ee5dc333da7142f2c448f6ef194efd372cfb6f8bf5b2cf9c2174001dffcb4663",
+    "i2c-iop3xx.h": "0f8f198042c61f4127bf7bdb4d4adb901c8e3cc719f98f19efe1d60438ff06b5",
+    "i2c-octeon-core.h": "340fcf13334775ab5cc44041c3a29cb9c03c29cf8d234eea817af73846458aa2",
+    "i2c-pasemi-core.h": "32b28fdab60a3ea4dff9a9e5458e9b114f503bbf7fc6be3098efe98ddebbe426",
+    "i2c-piix4.h": "2e41c2f6f385f45e20a5f51f6d65fe16785b9c65fa4a312c1e5354366ccf8788",
+    "i2c-stm32.h": "4df0a1b5239f32b39b0aa776357212656b543a7492589abccef4d3dad525751b",
+    "i2c-viai2c-common.h": "c29c7dd056940a7f3030493c0f90289616e5a00f7aec6c9b2adf5ec80f4c7b11"
+  },
+  "frozen_tree_sha256": "b5f0da4723c66b9a4db823882f8df95ed8d3fc3cdae6ae25cd11b5f88b4600b6",
+  "local_headers": [
+    {
+      "bytes": 5564,
+      "frozen_file": "i2c-amd-mp2.h",
+      "sha256": "efc4be4f6e91543551727289afe589737a9c082ab296bc3db7255722e9906ab0",
+      "upstream_path": "drivers/i2c/busses/i2c-amd-mp2.h"
+    },
+    {
+      "bytes": 6823,
+      "frozen_file": "i2c-at91.h",
+      "sha256": "d9edcb4e7076289335f904885ff2cafcfc25ee9fa4cc37a2a88212784351ac3b",
+      "upstream_path": "drivers/i2c/busses/i2c-at91.h"
+    },
+    {
+      "bytes": 318,
+      "frozen_file": "i2c-ccgx-ucsi.h",
+      "sha256": "34dfa3adf9ee3344e011dac85b9d3592676bbf5d82bcf25685303f6d31f4803a",
+      "upstream_path": "drivers/i2c/busses/i2c-ccgx-ucsi.h"
+    },
+    {
+      "bytes": 14129,
+      "frozen_file": "i2c-designware-core.h",
+      "sha256": "fd5f6a6583ddeeb6a662c4de4d020769c6430791b501b716d05c5e27d1368e5d",
+      "upstream_path": "drivers/i2c/busses/i2c-designware-core.h"
+    },
+    {
+      "bytes": 2487,
+      "frozen_file": "i2c-ibm_iic.h",
+      "sha256": "ee5dc333da7142f2c448f6ef194efd372cfb6f8bf5b2cf9c2174001dffcb4663",
+      "upstream_path": "drivers/i2c/busses/i2c-ibm_iic.h"
+    },
+    {
+      "bytes": 3693,
+      "frozen_file": "i2c-iop3xx.h",
+      "sha256": "0f8f198042c61f4127bf7bdb4d4adb901c8e3cc719f98f19efe1d60438ff06b5",
+      "upstream_path": "drivers/i2c/busses/i2c-iop3xx.h"
+    },
+    {
+      "bytes": 8083,
+      "frozen_file": "i2c-octeon-core.h",
+      "sha256": "340fcf13334775ab5cc44041c3a29cb9c03c29cf8d234eea817af73846458aa2",
+      "upstream_path": "drivers/i2c/busses/i2c-octeon-core.h"
+    },
+    {
+      "bytes": 609,
+      "frozen_file": "i2c-pasemi-core.h",
+      "sha256": "32b28fdab60a3ea4dff9a9e5458e9b114f503bbf7fc6be3098efe98ddebbe426",
+      "upstream_path": "drivers/i2c/busses/i2c-pasemi-core.h"
+    },
+    {
+      "bytes": 1303,
+      "frozen_file": "i2c-piix4.h",
+      "sha256": "2e41c2f6f385f45e20a5f51f6d65fe16785b9c65fa4a312c1e5354366ccf8788",
+      "upstream_path": "drivers/i2c/busses/i2c-piix4.h"
+    },
+    {
+      "bytes": 1597,
+      "frozen_file": "i2c-stm32.h",
+      "sha256": "4df0a1b5239f32b39b0aa776357212656b543a7492589abccef4d3dad525751b",
+      "upstream_path": "drivers/i2c/busses/i2c-stm32.h"
+    },
+    {
+      "bytes": 2055,
+      "frozen_file": "i2c-viai2c-common.h",
+      "sha256": "c29c7dd056940a7f3030493c0f90289616e5a00f7aec6c9b2adf5ec80f4c7b11",
+      "upstream_path": "drivers/i2c/busses/i2c-viai2c-common.h"
+    },
+    {
+      "bytes": 3227,
+      "frozen_file": "i2c-core.h",
+      "sha256": "48ff1ac2a466447b68ef1d7ecfd2f65065657060bdd76003a9bf6d8df1c1ff65",
+      "upstream_path": "drivers/i2c/i2c-core.h"
+    }
+  ],
+  "parent": "2e9a7f68329be41792c0b123c28e6c53c2fa2249",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892252,
+  "subsystem": "spi_i2c",
+  "target_upstream_path": "drivers/i2c/busses/i2c-i801.c"
+}

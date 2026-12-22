@@ -1,0 +1,45 @@
+{
+  "case_id": "nvme_04_a192b8cfa4",
+  "commit": "a192b8cfa447e1b3701a13434a31c392b2e7ed29",
+  "commit_date": "2026-05-27T09:28:20-07:00",
+  "commit_subject": "nvme-pci: fix out-of-bounds access in nvme_setup_descriptor_pools",
+  "frozen_files": {
+    "fabrics.h": "004faadb57e8ad9f639da8d163c00c060ed253e5292d2822b1b8dbf97ec06b0f",
+    "fc.h": "a4f1aff6059259e2d56aa48eb79caef8ba476073f3a181828370e0197e4e0195",
+    "nvme.h": "79ce70116e0130699c34484a0595ecb6639849e27afdb1539cd0120e60039237",
+    "pci.c": "2382a0a6aa4acf19f7df4d6444027f8a94cf9dd788693905d9c78446d0be5826",
+    "trace.h": "54468fe437c50c40c9a7009cfeaf64ae5848dcd66e1d8a82b7e4b193801607fa"
+  },
+  "frozen_tree_sha256": "463223e4e458d89674e8b7776b43c4597fade08d265bbab613f37d78c2e1474f",
+  "local_headers": [
+    {
+      "bytes": 8736,
+      "frozen_file": "fabrics.h",
+      "sha256": "004faadb57e8ad9f639da8d163c00c060ed253e5292d2822b1b8dbf97ec06b0f",
+      "upstream_path": "drivers/nvme/host/fabrics.h"
+    },
+    {
+      "bytes": 6129,
+      "frozen_file": "fc.h",
+      "sha256": "a4f1aff6059259e2d56aa48eb79caef8ba476073f3a181828370e0197e4e0195",
+      "upstream_path": "drivers/nvme/host/fc.h"
+    },
+    {
+      "bytes": 35944,
+      "frozen_file": "nvme.h",
+      "sha256": "79ce70116e0130699c34484a0595ecb6639849e27afdb1539cd0120e60039237",
+      "upstream_path": "drivers/nvme/host/nvme.h"
+    },
+    {
+      "bytes": 5003,
+      "frozen_file": "trace.h",
+      "sha256": "54468fe437c50c40c9a7009cfeaf64ae5848dcd66e1d8a82b7e4b193801607fa",
+      "upstream_path": "drivers/nvme/host/trace.h"
+    }
+  ],
+  "parent": "badc53620fe813b3a9f727ef9526f98567c2c898",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892191,
+  "subsystem": "nvme",
+  "target_upstream_path": "drivers/nvme/host/pci.c"
+}

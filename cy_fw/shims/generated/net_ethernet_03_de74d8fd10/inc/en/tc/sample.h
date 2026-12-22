@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_EN_TC_SAMPLE_H
+#define CYFW_STUB_EN_TC_SAMPLE_H
+#endif

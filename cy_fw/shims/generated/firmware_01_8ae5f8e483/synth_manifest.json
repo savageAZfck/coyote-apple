@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "firmware_01_8ae5f8e483",
+  "target": "frozen/firmware_01_8ae5f8e483/driver.c",
+  "iterations": 7,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 4,
+  "synthesized_functions": 26,
+  "unresolved_member_diagnostics": 0,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:81:3: error: use of undeclared identifier 'ECANCELED'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:90:32: error: invalid application of 'sizeof' to an incomplete type 'const int[]'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:120:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:120:35: error: expected identifier", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:138:36: error: use of undeclared identifier 'FFA_VERSION_1_2'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:139:36: error: use of undeclared identifier 'FFA_VERSION_1_2'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:145:9: error: use of undeclared identifier 'FFA_VERSION_1_2'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:150:14: error: variable has incomplete type 'ffa_value_t' (aka 'struct arm_smccc_1_2_regs')", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:153:15: error: use of undeclared identifier 'FFA_VERSION'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:153:34: error: use of undeclared identifier 'FFA_VERSION_1_2'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:156:21: error: use of undeclared identifier 'FFA_RET_NOT_SUPPORTED'", "/Users/adamclark/cy-fw/frozen/firmware_01_8ae5f8e483/driver.c:161:52: error: use of undeclared identifier 'FFA_VERSION_1_2'"],
+  "wall_seconds": 0.620
+}

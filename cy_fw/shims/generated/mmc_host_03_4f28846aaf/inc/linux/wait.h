@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_WAIT_H
+#define CYFW_STUB_LINUX_WAIT_H
+#endif

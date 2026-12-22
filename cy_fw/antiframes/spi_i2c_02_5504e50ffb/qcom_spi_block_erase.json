@@ -1,0 +1,65 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_block_erase",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "qcom_nand_controller.qspi",
+    "qcom_nand_controller.regs",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "qcom_nand_controller": [
+      "addr0",
+      "addr1",
+      "addr2",
+      "buf_count",
+      "buf_start",
+      "cfg0",
+      "cfg0_raw",
+      "cfg1",
+      "cfg1_raw",
+      "cmd",
+      "dev",
+      "ecc",
+      "exec",
+      "qspi",
+      "regs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "ecc",
+      "cmd",
+      "addr0",
+      "addr1",
+      "addr2",
+      "cfg0",
+      "cfg1",
+      "exec"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "qcom_nand_controller.regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "addr0",
+    "addr1",
+    "addr2",
+    "buf_count",
+    "buf_start",
+    "cfg0",
+    "cfg0_raw",
+    "cfg1",
+    "cfg1_raw",
+    "cmd",
+    "dev",
+    "ecc",
+    "exec",
+    "qspi",
+    "regs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

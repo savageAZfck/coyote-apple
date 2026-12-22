@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 2,
+  "proofs_attempted": 2,
+  "proofs_emitted": 1,
+  "proofs_over_budget": 1,
+  "proof_wall_seconds": 0.889,
+  "max_proof_wall_seconds": 0.889,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "firmware_03_7fe40c32a3", "function": "acpm_chan_shmem_get_params", "wall_seconds": 14.011}],
+  "proofs": [{"case_id": "firmware_03_7fe40c32a3", "function": "acpm_handle_put", "proof": "proofs/firmware_03_7fe40c32a3__acpm_handle_put.proof.json", "wall_seconds": 0.889, "verify_proof_pass": true}]
+}

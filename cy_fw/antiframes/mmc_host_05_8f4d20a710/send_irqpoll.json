@@ -1,0 +1,58 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "send_irqpoll",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "cmnd",
+      "cmnd_out_ep",
+      "command_out_urb",
+      "command_type",
+      "header_size",
+      "header_type",
+      "irqpoll_complete",
+      "poll",
+      "poll_timeout_lsb",
+      "poll_timeout_msb",
+      "port_number",
+      "udev",
+      "usb_transport_fail"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "poll"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "header_size",
+      "header_type",
+      "port_number",
+      "command_type",
+      "poll_timeout_lsb",
+      "poll_timeout_msb"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmnd",
+    "cmnd_out_ep",
+    "command_out_urb",
+    "irqpoll_complete",
+    "udev",
+    "usb_transport_fail"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

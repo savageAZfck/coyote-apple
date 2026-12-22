@@ -1,0 +1,58 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "virtio_03_95c7b0ad6c",
+  "function": "virtinput_remove",
+  "bucket_key": "virtio_03_95c7b0ad6c|virtinput_remove|None|asan_memory_error|126e03a3ba225533",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "126e03a3ba225533",
+  "reproduced_seed": 0,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "virtio_03_95c7b0ad6c",
+    "function": "virtinput_remove",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "virtio_device.config",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "virtio_device": [
+        "config",
+        "idev",
+        "lock",
+        "priv",
+        "ready",
+        "sts"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "config",
+      "del_vqs",
+      "idev",
+      "lock",
+      "priv",
+      "ready",
+      "sts"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_invalidate_cancelled_tds",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "xhci_virt_ep.urb",
+    "xhci_virt_ep.vdev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "xhci_virt_ep": [
+      "cancel_status",
+      "cancelled_td_list",
+      "ep_index",
+      "ep_state",
+      "slot_id",
+      "start_seg",
+      "start_trb",
+      "stream_id",
+      "td_list",
+      "urb",
+      "vdev",
+      "xhci"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "slot_id",
+      "stream_id"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "xhci_virt_ep.vdev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cancel_status",
+    "cancelled_td_list",
+    "ep_index",
+    "ep_state",
+    "slot_id",
+    "start_seg",
+    "start_trb",
+    "stream_id",
+    "td_list",
+    "urb",
+    "vdev",
+    "xhci"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

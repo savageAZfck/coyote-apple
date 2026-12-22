@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_ASM_TXX9_DMAC_H
+#define CYFW_STUB_ASM_TXX9_DMAC_H
+#endif

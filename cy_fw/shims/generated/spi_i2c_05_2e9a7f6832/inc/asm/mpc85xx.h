@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_ASM_MPC85XX_H
+#define CYFW_STUB_ASM_MPC85XX_H
+#endif

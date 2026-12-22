@@ -1,0 +1,73 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_03_4651df83b6",
+  "function": "tegra_dma_configure_next_sg",
+  "bucket_key": "dma_03_4651df83b6|tegra_dma_configure_next_sg|24|out_of_bounds|5484fb79cc2f4a97",
+  "source_line": 24,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "5484fb79cc2f4a97",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_03_4651df83b6",
+    "function": "tegra_dma_configure_next_sg",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "tegra_dma_channel.regs",
+      "tegra_dma_channel.tdma",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "tegra_dma_channel": [
+        "base_addr",
+        "chan_base_offset",
+        "csr",
+        "dma_desc",
+        "regs",
+        "sg_count",
+        "sg_idx",
+        "sg_req",
+        "status",
+        "tdma",
+        "wcount"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "tegra_dma_channel.regs"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "base_addr",
+      "chan_base_offset",
+      "csr",
+      "dma_desc",
+      "regs",
+      "sg_count",
+      "sg_idx",
+      "sg_req",
+      "status",
+      "tdma",
+      "wcount"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 24,
+    "source_excerpt": "sg_req = &dma_desc->sg_req[dma_desc->sg_idx];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

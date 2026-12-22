@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_ASM_BITFIELD_H
+#define CYFW_STUB_ASM_BITFIELD_H
+#endif

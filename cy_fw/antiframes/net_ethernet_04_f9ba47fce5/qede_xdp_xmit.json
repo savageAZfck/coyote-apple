@@ -1,0 +1,62 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "function": "qede_xdp_xmit",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "qede_tx_queue": [
+      "bd_flags",
+      "bitfields",
+      "data",
+      "mapping",
+      "nbds",
+      "num_tx_buffers",
+      "page",
+      "stopped_cnt",
+      "sw_tx_prod",
+      "sw_tx_ring",
+      "tx_pbl",
+      "xdp",
+      "xdpf"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "nbds",
+      "bd_flags",
+      "bitfields",
+      "xdp"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "bitfields"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "page": [
+      "flags"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "data",
+    "mapping",
+    "num_tx_buffers",
+    "page",
+    "stopped_cnt",
+    "sw_tx_prod",
+    "sw_tx_ring",
+    "tx_pbl",
+    "xdpf"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

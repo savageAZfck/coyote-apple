@@ -1,0 +1,1373 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/net_ethernet_02_a7c6debfec.slice.json",
+  "slices_selected": 106,
+  "slices_compiled": 85,
+  "lifted_functions": [
+    "airoha_tc_remove_htb_queue",
+    "airoha_rr",
+    "airoha_wr",
+    "airoha_dev_setup_tc_block_cb",
+    "airoha_qdma_get_tx_ets_stats",
+    "airoha_ethtool_get_drvinfo",
+    "airoha_dev_set_macaddr"
+  ],
+  "lifted_details": [
+    {
+      "function": "airoha_tc_remove_htb_queue",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_02_a7c6debfec/airoha_tc_remove_htb_queue.cy",
+      "slice_sha256": "a6accb12ac5119ffe8582ed80343bbc2a81a949e8ae3322f70ed3bdf23e6653c",
+      "preport_sha256": "5f71668232e532e4f8d41cbf0735b63c7292ad86b22d597d2463cc406cccc039",
+      "cy_sha256": "77ecba451bdd37b6b653b712b3e112db4bd07ee8fcff525647ad53148ed4564b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "netdev",
+        "netdev__qos_channel_map",
+        "netdev__qos_sq_bmap",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "airoha_qdma_set_tx_rate_limit stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "bitmap_empty return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "find_last_bit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "airoha_tc_remove_htb_queue \u2194 airoha_tc_remove_htb_queue_inv"
+    },
+    {
+      "function": "airoha_rr",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_02_a7c6debfec/airoha_rr.cy",
+      "slice_sha256": "170bed4995043183154feb05a4fe9943a31ec5e4126daa08a7a3c1f9ea8a0405",
+      "preport_sha256": "605a26bdf57fb831524fc7edf287240bb7186e314dddfa91fd9c1f96bfdb9fa4",
+      "cy_sha256": "7035cd923c06bcb31225ff86ea5d588b881006acd42068cea15ce21c92bae5d5",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "base",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "airoha_rr \u2194 airoha_rr_inv"
+    },
+    {
+      "function": "airoha_wr",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_02_a7c6debfec/airoha_wr.cy",
+      "slice_sha256": "118dfa1639e8c0b01c6cc0fbdabe68835fb9b863d4f6967ea0af63ddf951d922",
+      "preport_sha256": "ed7cf32547b36c60039eea0efc9b7e093090ce84b5038517b1acfdfacd23f50e",
+      "cy_sha256": "65c6f5557b5e089b54a34e8ccb3997140062d9027155c8d7def2b1b59b51cb18",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "base",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.base + offset"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "airoha_wr \u2194 airoha_wr_inv"
+    },
+    {
+      "function": "airoha_dev_setup_tc_block_cb",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_02_a7c6debfec/airoha_dev_setup_tc_block_cb.cy",
+      "slice_sha256": "d21b4f2875077e9043ebe6dce8774e1e117b9ad433cb2e4cb2253ef5929d84fb",
+      "preport_sha256": "5dbb448cc3111f0a2b31830f4c0bf71b8c1fb99f59b7fe7a1d582acb1fdaa5e0",
+      "cy_sha256": "420e92f515a3e40c76adfcce48fd2ba3b1e8e16755a313e075599208424eae63",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "cb_priv",
+        "cb_priv__ppe__dev",
+        "type_data",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "tc_can_offload return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "airoha_ppe_setup_tc_block_cb return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "airoha_dev_tc_matchall return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "airoha_dev_tc_matchall return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "airoha_dev_setup_tc_block_cb \u2194 airoha_dev_setup_tc_block_cb_inv"
+    },
+    {
+      "function": "airoha_qdma_get_tx_ets_stats",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_02_a7c6debfec/airoha_qdma_get_tx_ets_stats.cy",
+      "slice_sha256": "a481f1014ae842f145791f42744c8388a7fdc62ce3a19af18af55b0cf44b01de",
+      "preport_sha256": "236a9f5a9a192968d46cb73ac1a97bebadf927657cf86ba3253326d82c277545",
+      "cy_sha256": "e1c4c5fa2def00fe2f2d09f49f80c4e224fee74a49f09ea72ca02b4c71c188a9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 7,
+      "op_evidence": 7,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "netdev",
+        "netdev__cpu_tx_packets",
+        "netdev__fwd_tx_packets",
+        "opt__stats",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "netdev__cpu_tx_packets",
+          "detail": "s.netdev__cpu_tx_packets ="
+        },
+        {
+          "kind": "field_store",
+          "field": "netdev__fwd_tx_packets",
+          "detail": "s.netdev__fwd_tx_packets ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "REG_CNTR_VAL return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "airoha_qdma_rr return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "REG_CNTR_VAL return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "airoha_qdma_rr return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "_bstats_update stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "airoha_qdma_get_tx_ets_stats \u2194 airoha_qdma_get_tx_ets_stats_inv"
+    },
+    {
+      "function": "airoha_ethtool_get_drvinfo",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_02_a7c6debfec/airoha_ethtool_get_drvinfo.cy",
+      "slice_sha256": "491b5ef0000ec7704bb73180ad6a9b14043b69ec627a926bb4dfbee979106106",
+      "preport_sha256": "80fad507adfd86bab6796794f9321dfb6ba8404de0e9d00323a5cf995b427a18",
+      "cy_sha256": "845c95ab43f3a771489a50682f168d2c268701f66eda457e3961b847b229154c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "info__driver",
+        "netdev__dev__driver__name",
+        "info__bus_info",
+        "netdev__dev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "strscpy stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "dev_name return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "airoha_ethtool_get_drvinfo \u2194 airoha_ethtool_get_drvinfo_inv"
+    },
+    {
+      "function": "airoha_dev_set_macaddr",
+      "status": "lifted",
+      "cy_file": "src/net_ethernet_02_a7c6debfec/airoha_dev_set_macaddr.cy",
+      "slice_sha256": "148afe6fbf7312a0f65e2a4be247529f108c7cea4a293663b43ef3c81dc6ba0d",
+      "preport_sha256": "5b4d4a7268128ce5a9776b47ca232c4087f1384d173e61203199e2cc7579ab57",
+      "cy_sha256": "ff2af53bfcbfb37bbb9df49f1d165025f68517acc14a3339a5838d19dcb6b091",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "netdev",
+        "p",
+        "p__sa_data",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "eth_prepare_mac_addr_change return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "airoha_set_macaddr return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "eth_commit_mac_addr_change stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "airoha_dev_set_macaddr \u2194 airoha_dev_set_macaddr_inv"
+    }
+  ],
+  "lift_attempted": 85,
+  "revcheck_attempted": 7,
+  "revcheck_passed": 7,
+  "passing": 7,
+  "partial": 10,
+  "blocked": 89,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "airoha_qdma_tx_napi_poll",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_tx_napi_poll.c:10:10: error: no member named 'napi' in 'airoha_tx_irq_queue'",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_tx_napi_poll.c",
+      "error_line": 10,
+      "error_token": "napi",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "airoha_dev_xmit",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_dev_xmit.c:35:24: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_dev_xmit.c",
+      "error_line": 35,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_rx_process",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_rx_process.c:7:14: error: 'struct airoha_queue *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_rx_process.c",
+      "error_line": 7,
+      "error_token": "struct airoha_queue *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_get_hw_stats",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.tx_ok_pkts",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_get_hw_stats.c",
+      "error_line": 1684,
+      "error_token": "non_reversible_state_read_remaining:s.tx_ok_pkts",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_probe.c:17:11: error: assigning to 'struct cyfw_v3' from incompatible type 'struct device *'",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_probe.c",
+      "error_line": 17,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_irq_handler",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_irq_handler/airoha_irq_handler.c:34:46: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_irq_handler/airoha_irq_handler.c",
+      "error_line": 34,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_tx_cleanup",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_tx_cleanup.c:61:14: error: 'struct airoha_queue_entry *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_tx_cleanup.c",
+      "error_line": 61,
+      "error_token": "struct airoha_queue_entry *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_init_hfwd_queues",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_hfwd_queues.c:6:16: error: 'struct airoha_qdma *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_hfwd_queues.c",
+      "error_line": 6,
+      "error_token": "struct airoha_qdma *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_cleanup_rx_queue",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_cleanup_rx_queue.c:6:14: error: 'struct airoha_queue *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_cleanup_rx_queue.c",
+      "error_line": 6,
+      "error_token": "struct airoha_queue *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_fill_rx_queue",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_fill_rx_queue.c:5:14: error: 'struct airoha_queue *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_fill_rx_queue.c",
+      "error_line": 5,
+      "error_token": "struct airoha_queue *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_set_irqmask",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_irqmask.c:6:22: error: 'struct airoha_irq_bank *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_irqmask.c",
+      "error_line": 6,
+      "error_token": "struct airoha_irq_bank *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_init_irq_banks",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_irq_banks.c:6:19: error: 'struct airoha_qdma *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_irq_banks.c",
+      "error_line": 6,
+      "error_token": "struct airoha_qdma *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_init_rx_queue",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_rx_queue.c:16:14: error: 'struct airoha_queue *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_rx_queue.c",
+      "error_line": 16,
+      "error_token": "struct airoha_queue *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_alloc_gdm_device",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_alloc_gdm_device/airoha_alloc_gdm_device.c:51:57: error: use of undeclared identifier 'netdev'",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_alloc_gdm_device/airoha_alloc_gdm_device.c",
+      "error_line": 51,
+      "error_token": "use of undeclared identifier 'netdev'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_hw_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_hw_init/airoha_qdma_hw_init.c:42:20: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_hw_init/airoha_qdma_hw_init.c",
+      "error_line": 42,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_alloc_gdm_port",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_alloc_gdm_port.c:44:34: error: expected ';' after expression",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_alloc_gdm_port.c",
+      "error_line": 44,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "airoha_qdma_init_tx_queue",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_tx_queue.c:6:17: error: 'struct airoha_queue *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_tx_queue.c",
+      "error_line": 6,
+      "error_token": "struct airoha_queue *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_pse_ports_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_pse_ports_init.c",
+      "error_line": 319,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_tx_irq_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_tx_irq_init.c:5:17: error: 'struct airoha_tx_irq_queue *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_tx_irq_init.c",
+      "error_line": 5,
+      "error_token": "struct airoha_tx_irq_queue *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_set_macaddr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_set_macaddr.c",
+      "error_line": 74,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_tc_htb_alloc_leaf_queue",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_tc_htb_alloc_leaf_queue.c",
+      "error_line": 2813,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "airoha_qdma_set_tx_ets_sched",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_tx_ets_sched.c",
+      "error_line": 2459,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_tc_matchall_act_validate",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_tc_matchall_act_validate.c",
+      "error_line": 2881,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_set_rl_token_bucket",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_rl_token_bucket.c",
+      "error_line": 2606,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_cleanup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_cleanup/airoha_qdma_cleanup.c:22:20: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_cleanup/airoha_qdma_cleanup.c",
+      "error_line": 22,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_crsn_qsel_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_crsn_qsel_init.c",
+      "error_line": 443,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_select_queue",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: airoha_dev_select_queue \u2014 line 21: unsupported expression in reversible RHS",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_select_queue.c",
+      "error_line": 2121,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "airoha_qdma_set_trtcm_token_bucket",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_trtcm_token_bucket.c",
+      "error_line": 2727,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_rx_napi_poll",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_rx_napi_poll.c:4:27: error: no member named 'napi' in 'airoha_queue'",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_rx_napi_poll.c",
+      "error_line": 4,
+      "error_token": "napi",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "airoha_get_dsa_tag",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_get_dsa_tag/airoha_get_dsa_tag.c:25:2: error: unterminated conditional directive",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_get_dsa_tag/airoha_get_dsa_tag.c",
+      "error_line": 25,
+      "error_token": "unterminated conditional directive",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_enable_gdm2_loopback",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_enable_gdm2_loopback.c",
+      "error_line": 1954,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_hw_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_hw_init.c",
+      "error_line": 1601,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "airoha_dev_open",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: airoha_dev_open \u2014 line 32: expression statements are not reversible",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_open.c",
+      "error_line": 1849,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "airoha_qdma_irq_enable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_irq_enable.c",
+      "error_line": 62,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_irq_disable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_irq_disable.c",
+      "error_line": 68,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_setup_tc_block",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_dev_setup_tc_block.c:5:22: error: expression is not assignable",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_dev_setup_tc_block.c",
+      "error_line": 5,
+      "error_token": "expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_unmap_xmit_buf",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_unmap_page",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_unmap_xmit_buf.c",
+      "error_line": 947,
+      "error_token": "dma_unmap_without_map:dma_unmap_page",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_tc_htb_modify_queue",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: airoha_tc_htb_modify_queue \u2014 line 24: reversible RHS does not support `%` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_tc_htb_modify_queue.c",
+      "error_line": 2793,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "airoha_qdma_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init.c:6:21: error: 'struct airoha_qdma *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_init.c",
+      "error_line": 6,
+      "error_token": "struct airoha_qdma *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_tc_matchall",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_tc_matchall.c",
+      "error_line": 2933,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_wake_netdev_txqs",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_wake_netdev_txqs.c:6:17: error: 'struct airoha_queue *' and 'unsigned long *' are not pointers to compatible types",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_qdma_wake_netdev_txqs.c",
+      "error_line": 6,
+      "error_token": "struct airoha_queue *",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_tc_htb_delete_leaf_queue",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: airoha_tc_htb_delete_leaf_queue \u2014 line 20: reversible RHS does not support `%` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_tc_htb_delete_leaf_queue.c",
+      "error_line": 3047,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "airoha_tc_setup_qdisc_ets",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: airoha_tc_setup_qdisc_ets \u2014 line 31: reversible RHS does not support `>>` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_tc_setup_qdisc_ets.c",
+      "error_line": 2523,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "airoha_tc_get_htb_get_leaf_queue",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: airoha_tc_get_htb_get_leaf_queue \u2014 line 21: reversible RHS does not support `%` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_tc_get_htb_get_leaf_queue.c",
+      "error_line": 3074,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "airoha_qdma_get_rl_param",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_get_rl_param.c",
+      "error_line": 2547,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_set_chan_tx_sched",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_chan_tx_sched.c",
+      "error_line": 2416,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_qdma_set_rl_config",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_rl_config.c",
+      "error_line": 2589,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_get_gdm_dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_get_gdm_dev.c",
+      "error_line": 633,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_init_qos_stats",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_qos_stats.c",
+      "error_line": 1358,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_get_stats64",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_get_stats64.c",
+      "error_line": 2087,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_qdma_init_tx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_tx.c",
+      "error_line": 1147,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_qdma_set_trtcm_config",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_trtcm_config.c",
+      "error_line": 2711,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_an7583_get_dev_from_sport",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_an7583_get_dev_from_sport.c",
+      "error_line": 3682,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_tc_setup_qdisc_htb",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "coyote_subprocess_timeout_15s",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_tc_setup_qdisc_htb.c",
+      "error_line": 3090,
+      "error_token": "coyote_subprocess_timeout_15s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_en7581_get_dev_from_sport",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_en7581_get_dev_from_sport.c",
+      "error_line": 3600,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_init_rl_config",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_rl_config.c",
+      "error_line": 2649,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_ethtool_get_rmon_stats",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_ethtool_get_rmon_stats.c:11:15: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_ethtool_get_rmon_stats.c",
+      "error_line": 11,
+      "error_token": "subscripted",
+      "ast_node_kind": "ArraySubscriptExpr"
+    },
+    {
+      "function": "airoha_fe_set_pse_oq_rsv",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_set_pse_oq_rsv.c",
+      "error_line": 286,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_init_rx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_rx.c",
+      "error_line": 890,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_en7581_get_sport",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_en7581_get_sport.c",
+      "error_line": 3554,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_set_rl_param",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_rl_param.c",
+      "error_line": 2570,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_start_napi",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_start_napi/airoha_qdma_start_napi.c:18:20: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_start_napi/airoha_qdma_start_napi.c",
+      "error_line": 18,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_stop_napi",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_stop_napi/airoha_qdma_stop_napi.c:18:20: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_qdma_stop_napi/airoha_qdma_stop_napi.c",
+      "error_line": 18,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_an7583_get_sport",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_an7583_get_sport.c",
+      "error_line": 3640,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_set_qdma",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_dev_set_qdma.c:9:12: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_dev_set_qdma.c",
+      "error_line": 9,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_remove",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_remove.c",
+      "error_line": 3510,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_set_port_mtu",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_set_port_mtu.c",
+      "error_line": 1893,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_ethtool_get_mac_stats",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_ethtool_get_mac_stats.c",
+      "error_line": 2356,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_qdma_get_trtcm_param",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_get_trtcm_param.c",
+      "error_line": 2666,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_rmw",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_rmw.c",
+      "error_line": 30,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_metadata_dst_alloc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_metadata_dst_alloc.c",
+      "error_line": 3151,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_qdma_set_rx_meter",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_rx_meter.c",
+      "error_line": 2855,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_dev_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_dev_init/airoha_dev_init.c:25:71: error: use of undeclared identifier 'fallthrough'",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_dev_init/airoha_dev_init.c",
+      "error_line": 25,
+      "error_token": "use of undeclared identifier 'fallthrough'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_get_wan_gdm_dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_get_wan_gdm_dev.c",
+      "error_line": 2016,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_mc_vlan_clear",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_mc_vlan_clear.c",
+      "error_line": 403,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_get_fe_port",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_get_fe_port.c",
+      "error_line": 2185,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_en7581_get_vip_port",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_en7581_get_vip_port.c",
+      "error_line": 3578,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_update_hw_stats",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_update_hw_stats/airoha_update_hw_stats.c:19:18: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_update_hw_stats/airoha_update_hw_stats.c",
+      "error_line": 19,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_register_gdm_devices",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_register_gdm_devices.c",
+      "error_line": 3349,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_init.c",
+      "error_line": 489,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_an7583_get_vip_port",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_an7583_get_vip_port.c",
+      "error_line": 3662,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_is_valid_gdm_dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_is_valid_gdm_dev.c",
+      "error_line": 3182,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_get_pse_queue_rsv_pages",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_get_pse_queue_rsv_pages.c",
+      "error_line": 256,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_set_pse_queue_rsv_pages",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_set_pse_queue_rsv_pages.c",
+      "error_line": 268,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_set_trtcm_param",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_trtcm_param.c",
+      "error_line": 2691,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_metadata_dst_free",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_metadata_dst_free.c",
+      "error_line": 3170,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_tc_setup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_tc_setup.c",
+      "error_line": 3115,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_set_tx_rate_limit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "return_inside_loop_requires_cfg_desugar",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_tx_rate_limit.c",
+      "error_line": 2769,
+      "error_token": "return_inside_loop_requires_cfg_desugar",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_tc_htb_destroy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/net_ethernet_02_a7c6debfec/airoha_tc_htb_destroy/airoha_tc_htb_destroy.c:15:38: error: expected ';' after expression",
+      "error_file": "./build/preport/net_ethernet_02_a7c6debfec/airoha_tc_htb_destroy/airoha_tc_htb_destroy.c",
+      "error_line": 15,
+      "error_token": "expected ';' after expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_stop",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 18: expected an expression, found Punct(\"--\")",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_stop.c",
+      "error_line": 1917,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_dev_change_mtu",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: airoha_dev_change_mtu \u2014 line 16: reversible updates may only target the state argument \u2014 `Set` on a local is not invertible",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_dev_change_mtu.c",
+      "error_line": 2109,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "airoha_set_vip_for_gdm_port",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_set_vip_for_gdm_port.c",
+      "error_line": 159,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_hw_cleanup",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 15: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_hw_cleanup.c",
+      "error_line": 1645,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "airoha_fe_get_pse_all_rsv",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_get_pse_all_rsv.c",
+      "error_line": 281,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_set_tx_prio_sched",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_set_tx_prio_sched.c",
+      "error_line": 2451,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_maccr_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/net_ethernet_02_a7c6debfec/airoha_fe_maccr_init.c:6:19: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./slices/net_ethernet_02_a7c6debfec/airoha_fe_maccr_init.c",
+      "error_line": 6,
+      "error_token": "subscripted",
+      "ast_node_kind": "ArraySubscriptExpr"
+    },
+    {
+      "function": "airoha_set_gdm_port_fwd_cfg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_set_gdm_port_fwd_cfg.c",
+      "error_line": 146,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_qdma_init_qos",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_qdma_init_qos.c",
+      "error_line": 1308,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "airoha_fe_vip_setup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/net_ethernet_02_a7c6debfec/airoha_fe_vip_setup.c",
+      "error_line": 192,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 24.457
+}

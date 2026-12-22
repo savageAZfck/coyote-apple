@@ -1,0 +1,103 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "axi_chan_block_xfer_start",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "axi_dma_chan.chip",
+    "axi_dma_chan.dw",
+    "axi_dma_chan.hdata",
+    "cyfw_any.self",
+    "cyfw_any.dw",
+    "cyfw_any.hdata",
+    "axi_dma_desc.chip",
+    "axi_dma_desc.dw",
+    "axi_dma_desc.hdata"
+  ],
+  "valid_struct_shapes": {
+    "axi_dma_chan": [
+      "apb_regs",
+      "chip",
+      "config",
+      "device_fc",
+      "direction",
+      "dst_multblk_type",
+      "dst_per",
+      "dw",
+      "hdata",
+      "hs_sel_dst",
+      "hs_sel_src",
+      "hw_desc",
+      "hw_handshake_num",
+      "id",
+      "llp",
+      "prior",
+      "priority",
+      "src_multblk_type",
+      "src_per",
+      "tt_fc"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "dw",
+      "apb_regs",
+      "hdata",
+      "priority"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "device_fc"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "axi_dma_desc": [
+      "apb_regs",
+      "chip",
+      "config",
+      "device_fc",
+      "direction",
+      "dst_multblk_type",
+      "dst_per",
+      "dw",
+      "hdata",
+      "hs_sel_dst",
+      "hs_sel_src",
+      "hw_desc",
+      "hw_handshake_num",
+      "id",
+      "llp",
+      "prior",
+      "priority",
+      "src_multblk_type",
+      "src_per",
+      "tt_fc"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "apb_regs",
+    "chip",
+    "config",
+    "direction",
+    "dw",
+    "hdata",
+    "hw_desc",
+    "hw_handshake_num",
+    "id",
+    "priority"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "queue_request_irq",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "nvme_queue.dev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "nvme_queue": [
+      "cq_vector",
+      "ctrl",
+      "dev",
+      "instance",
+      "qid"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "instance"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "ctrl"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "nvme_queue.dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cq_vector",
+    "ctrl",
+    "dev",
+    "qid"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

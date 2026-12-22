@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "target": "frozen/net_ethernet_05_c63ee62a3c/cn23xx_pf_device.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 4,
+  "synthesized_functions": 16,
+  "unresolved_member_diagnostics": 0,
+  "remaining_error_count": 8,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/octeon_device.h:608:28: error: field has incomplete type 'enum devlink_eswitch_mode'", "/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/octeon_main.h:132:28: error: incompatible integer to pointer conversion assigning to 'u8 *' (aka 'unsigned char *') from 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/octeon_main.h:195:18: error: use of undeclared identifier 'MAX_SCHEDULE_TIMEOUT'", "/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/octeon_main.h:205:30: error: use of undeclared identifier 'ERESTARTSYS'", "/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/cn23xx_pf_device.c:1143:38: error: use of undeclared identifier 'PCI_BASE_ADDRESS_0'", "/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/cn23xx_pf_device.c:1145:38: error: use of undeclared identifier 'PCI_BASE_ADDRESS_1'", "/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/cn23xx_pf_device.c:1147:38: error: use of undeclared identifier 'PCI_BASE_ADDRESS_2'", "/Users/adamclark/cy-fw/frozen/net_ethernet_05_c63ee62a3c/cn23xx_pf_device.c:1149:38: error: use of undeclared identifier 'PCI_BASE_ADDRESS_3'"],
+  "wall_seconds": 0.113
+}

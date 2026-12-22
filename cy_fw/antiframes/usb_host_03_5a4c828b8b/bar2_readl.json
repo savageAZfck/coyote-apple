@@ -1,0 +1,19 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "function": "bar2_readl",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "tegra_xusb": [
+      "bar2_base"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bar2_base"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_DMA_QCOM_ADM_H
+#define CYFW_STUB_LINUX_DMA_QCOM_ADM_H
+#endif

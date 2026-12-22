@@ -1,0 +1,10 @@
+{
+  "schema": "cyfw.uncall_summary/1",
+  "lifted_functions": 424,
+  "functions_with_solved_targets": 424,
+  "solved_targets": 457,
+  "total_targets": 457,
+  "revcheck_tol0_pass": 424,
+  "max_diff": "0.000000",
+  "ground_truth_denied": true
+}

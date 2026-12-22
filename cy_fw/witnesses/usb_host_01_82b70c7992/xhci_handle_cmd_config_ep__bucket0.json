@@ -1,0 +1,49 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_handle_cmd_config_ep",
+  "bucket_key": "usb_host_01_82b70c7992|xhci_handle_cmd_config_ep|15|out_of_bounds|65f986ec9a52fcf0",
+  "source_line": 15,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "65f986ec9a52fcf0",
+  "reproduced_seed": 0,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_01_82b70c7992",
+    "function": "xhci_handle_cmd_config_ep",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "xhci_hcd": [
+        "add_flags",
+        "devs",
+        "in_ctx",
+        "out_ctx"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "add_flags",
+      "devs",
+      "in_ctx",
+      "out_ctx"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 15,
+    "source_excerpt": "virt_dev = xhci->devs[slot_id];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

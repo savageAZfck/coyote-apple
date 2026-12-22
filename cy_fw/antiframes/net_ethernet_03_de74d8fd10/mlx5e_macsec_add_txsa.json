@@ -1,0 +1,86 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "function": "mlx5e_macsec_add_txsa",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "macsec_context.macsec",
+    "macsec_context.secy",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "macsec_context": [
+      "active",
+      "assoc_num",
+      "enc_key_id",
+      "encrypt",
+      "key",
+      "key_len",
+      "lock",
+      "lower",
+      "macsec",
+      "mdev",
+      "netdev",
+      "next_pn",
+      "next_pn_halves",
+      "operational",
+      "sa",
+      "sci",
+      "secy",
+      "ssci",
+      "tx_sa",
+      "tx_sc",
+      "xpn"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "tx_sc",
+      "lock"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "tx_sa",
+      "assoc_num",
+      "lower"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "active",
+    "assoc_num",
+    "enc_key_id",
+    "encrypt",
+    "key",
+    "key_len",
+    "lock",
+    "macsec",
+    "mdev",
+    "netdev",
+    "next_pn",
+    "next_pn_halves",
+    "operational",
+    "sa",
+    "sci",
+    "secy",
+    "ssci",
+    "tx_sa",
+    "tx_sc",
+    "xpn"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

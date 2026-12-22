@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "target": "frozen/net_ethernet_02_a7c6debfec/airoha_eth.c",
+  "iterations": 4,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 10,
+  "synthesized_functions": 79,
+  "unresolved_member_diagnostics": 5,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.h:428:5: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.h:428:29: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.h:542:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.h:542:34: error: expected identifier", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.h:554:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.h:554:30: error: expected identifier", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.h:623:37: error: array has incomplete element type 'struct reset_control_bulk_data'", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.c:76:14: error: use of undeclared identifier 'ETH_ALEN'", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.c:104:11: error: incompatible integer to pointer conversion assigning to 'struct net_device *' from 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.c:105:14: error: incomplete definition of type 'struct net_device'", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.c:105:29: error: use of undeclared identifier 'NETREG_REGISTERED'", "/Users/adamclark/cy-fw/frozen/net_ethernet_02_a7c6debfec/airoha_eth.c:108:36: error: incomplete definition of type 'struct net_device'"],
+  "wall_seconds": 0.280
+}

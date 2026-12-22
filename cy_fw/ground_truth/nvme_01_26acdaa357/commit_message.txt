@@ -1,0 +1,34 @@
+nvme: fix crash and memory leak during invalid cdev teardown
+
+In the NVMe multipath code, if nvme_add_ns_head_cdev() fails during
+nvme_mpath_set_live(), the error is ignored. However, during teardown,
+nvme_remove_head() unconditionally calls nvme_cdev_del(). This teardown
+asymmetry leads to a kernel panic if the character device was never
+successfully initialized.
+
+BUG: kernel NULL pointer dereference, address: 00000000000000d0
+ device_del+0x39/0x3c0
+ cdev_device_del+0x15/0x50
+ nvme_cdev_del+0xe/0x20 [nvme_core]
+ nvme_mpath_shutdown_disk+0x38/0x60 [nvme_core]
+ nvme_ns_remove+0x177/0x1f0 [nvme_core]
+ nvme_remove_namespaces+0xdc/0x130 [nvme_core]
+ nvme_do_delete_ctrl+0x71/0xd0 [nvme_core]
+
+Additionally, a memory leak exists in the nvme_cdev_add() failure path.
+Previously, dev_set_name() was called before ida_alloc(). If ida_alloc()
+subsequently failed, device_initialize() was never called, meaning
+put_device() could not be used to clean up the kobject, leaking the
+memory allocated by dev_set_name().
+
+*  Introduces the NVME_NSHEAD_CDEV_LIVE and NVME_NS_CDEV_LIVE bits to track
+   the successful creation of the character devices. Teardown routines now
+   check these bits before attempting deletion.
+*  Refactor nvme_cdev_add() to accept the formatted device name as a
+   parameter, moving dev_set_name() after the IDA allocation and
+   immediately before device_initialize(). This ensures any internally
+   allocated strings are safely cleaned up by put_device() upon failure.
+
+Signed-off-by: Maurizio Lombardi <mlombard@redhat.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+

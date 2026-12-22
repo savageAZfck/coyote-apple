@@ -1,0 +1,46 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_02_cff06b03b5",
+  "function": "max3421_remove",
+  "bucket_key": "usb_host_02_cff06b03b5|max3421_remove|14|bad_pointer_or_null|4e5a73fc90ab2e03",
+  "source_line": 14,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "4e5a73fc90ab2e03",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_02_cff06b03b5",
+    "function": "max3421_remove",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "spi_device": [
+        "irq",
+        "lock",
+        "spi_thread"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "irq",
+      "lock",
+      "spi_thread"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 14,
+    "source_excerpt": "spin_lock_irqsave(&max3421_hcd->lock, flags);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

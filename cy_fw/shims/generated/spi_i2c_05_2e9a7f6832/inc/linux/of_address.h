@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_OF_ADDRESS_H
+#define CYFW_STUB_LINUX_OF_ADDRESS_H
+#endif

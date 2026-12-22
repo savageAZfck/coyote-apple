@@ -1,0 +1,45 @@
+{
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "commit": "a7c6debfec17381329b094bd75560a1e57a5533a",
+  "commit_date": "2026-06-30T11:10:10+02:00",
+  "commit_subject": "net: airoha: fix max receive size configuration",
+  "frozen_files": {
+    "airoha_eth.c": "c1b9ee44cd2105aac970e8dc707ec96a06a02e7b250cbf8710ad1ae2eec0e72d",
+    "airoha_eth.h": "b9cd623a4d49b0a05bd32fc963d655bc36ca3f644df3f8bc360e3ca87b3e3597",
+    "airoha_regs.h": "43192053d44040b2e4935a51c02bcbaef2bb7798178d41f3e384bca56d0e6c48",
+    "jme.h": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+    "tun_vnet.h": "cda01747533df1cea31a4c708037b11b5732da64fd20ecc048ab410e40d8783e"
+  },
+  "frozen_tree_sha256": "8560d3cc09993b492086050d832ab787e46233d46b8b08a49caf3d67bfc31e33",
+  "local_headers": [
+    {
+      "bytes": 15178,
+      "frozen_file": "airoha_eth.h",
+      "sha256": "b9cd623a4d49b0a05bd32fc963d655bc36ca3f644df3f8bc360e3ca87b3e3597",
+      "upstream_path": "drivers/net/ethernet/airoha/airoha_eth.h"
+    },
+    {
+      "bytes": 34535,
+      "frozen_file": "airoha_regs.h",
+      "sha256": "43192053d44040b2e4935a51c02bcbaef2bb7798178d41f3e384bca56d0e6c48",
+      "upstream_path": "drivers/net/ethernet/airoha/airoha_regs.h"
+    },
+    {
+      "bytes": 30678,
+      "frozen_file": "jme.h",
+      "sha256": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+      "upstream_path": "drivers/net/ethernet/jme.h"
+    },
+    {
+      "bytes": 6666,
+      "frozen_file": "tun_vnet.h",
+      "sha256": "cda01747533df1cea31a4c708037b11b5732da64fd20ecc048ab410e40d8783e",
+      "upstream_path": "drivers/net/tun_vnet.h"
+    }
+  ],
+  "parent": "d288efa2b94abc2e45a061fceb156b4f4e5b37be",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892199,
+  "subsystem": "net_ethernet",
+  "target_upstream_path": "drivers/net/ethernet/airoha/airoha_eth.c"
+}

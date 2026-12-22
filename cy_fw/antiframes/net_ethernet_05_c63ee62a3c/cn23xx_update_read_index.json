@@ -1,0 +1,26 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_update_read_index",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "octeon_instr_queue": [
+      "inst_cnt_reg",
+      "max_count",
+      "octeon_read_index",
+      "pkt_in_done"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "inst_cnt_reg",
+    "max_count",
+    "octeon_read_index",
+    "pkt_in_done",
+    "reset_instr_cnt"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

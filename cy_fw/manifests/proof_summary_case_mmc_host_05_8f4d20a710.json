@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 6,
+  "proofs_attempted": 6,
+  "proofs_emitted": 5,
+  "proofs_over_budget": 1,
+  "proof_wall_seconds": 24.300,
+  "max_proof_wall_seconds": 7.611,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "mmc_host_05_8f4d20a710", "function": "__do_poll", "wall_seconds": 14.050}],
+  "proofs": [{"case_id": "mmc_host_05_8f4d20a710", "function": "vub300_queue_cmnd_work", "proof": "proofs/mmc_host_05_8f4d20a710__vub300_queue_cmnd_work.proof.json", "wall_seconds": 4.226, "verify_proof_pass": true}, {"case_id": "mmc_host_05_8f4d20a710", "function": "vub300_queue_dead_work", "proof": "proofs/mmc_host_05_8f4d20a710__vub300_queue_dead_work.proof.json", "wall_seconds": 7.611, "verify_proof_pass": true}, {"case_id": "mmc_host_05_8f4d20a710", "function": "vub300_queue_poll_work", "proof": "proofs/mmc_host_05_8f4d20a710__vub300_queue_poll_work.proof.json", "wall_seconds": 6.535, "verify_proof_pass": true}, {"case_id": "mmc_host_05_8f4d20a710", "function": "vub300_sg_timed_out", "proof": "proofs/mmc_host_05_8f4d20a710__vub300_sg_timed_out.proof.json", "wall_seconds": 4.176, "verify_proof_pass": true}, {"case_id": "mmc_host_05_8f4d20a710", "function": "vub300_usb_bulk_msg_completion", "proof": "proofs/mmc_host_05_8f4d20a710__vub300_usb_bulk_msg_completion.proof.json", "wall_seconds": 1.752, "verify_proof_pass": true}]
+}

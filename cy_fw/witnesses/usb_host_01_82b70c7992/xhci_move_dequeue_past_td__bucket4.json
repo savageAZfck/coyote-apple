@@ -1,0 +1,103 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_move_dequeue_past_td",
+  "bucket_key": "usb_host_01_82b70c7992|xhci_move_dequeue_past_td|7|bad_pointer_or_null|c49cfddd893b4ef9",
+  "source_line": 7,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "c49cfddd893b4ef9",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_01_82b70c7992",
+    "function": "xhci_move_dequeue_past_td",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "xhci_hcd.end_trb",
+      "xhci_hcd.ring",
+      "cyfw_any.self",
+      "xhci_td.end_trb",
+      "xhci_td.ring"
+    ],
+    "valid_struct_shapes": {
+      "xhci_hcd": [
+        "deq_seg",
+        "dequeue",
+        "devs",
+        "end_trb",
+        "ep_state",
+        "eps",
+        "field",
+        "generic",
+        "queued_deq_ptr",
+        "queued_deq_seg",
+        "ring"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "generic",
+        "dequeue"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "field"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "xhci_td": [
+        "deq_seg",
+        "dequeue",
+        "devs",
+        "end_trb",
+        "ep_state",
+        "eps",
+        "field",
+        "generic",
+        "queued_deq_ptr",
+        "queued_deq_seg",
+        "ring"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "deq_seg",
+      "dequeue",
+      "devs",
+      "end_trb",
+      "ep_state",
+      "eps",
+      "generic",
+      "queued_deq_ptr",
+      "queued_deq_seg",
+      "ring"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 7,
+    "source_excerpt": "struct xhci_virt_ep *ep = &dev->eps[ep_index];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

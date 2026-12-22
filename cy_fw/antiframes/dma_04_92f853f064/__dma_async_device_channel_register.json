@@ -1,0 +1,69 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_04_92f853f064",
+  "function": "__dma_async_device_channel_register",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "dma_device.dev",
+    "cyfw_any.self",
+    "dma_chan.dev"
+  ],
+  "valid_struct_shapes": {
+    "dma_device": [
+      "dummy",
+      "chan_ida",
+      "dev",
+      "dev_id",
+      "chancnt"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "device",
+      "chan",
+      "dev_id"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "class",
+      "parent"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "dma_chan": [
+      "dummy",
+      "local",
+      "dev",
+      "chan_id",
+      "client_count"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "dma_device.dev",
+    "dma_chan.dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "chan",
+    "chan_id",
+    "chan_ida",
+    "chancnt",
+    "client_count",
+    "dev",
+    "dev_id",
+    "device",
+    "local"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

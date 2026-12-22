@@ -1,0 +1,66 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "function": "mlx5e_macsec_offload_handle_rx_skb",
+  "bucket_key": "net_ethernet_03_de74d8fd10|mlx5e_macsec_offload_handle_rx_skb|21|bad_pointer_or_null|0619ded295054f68",
+  "source_line": 21,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "0619ded295054f68",
+  "reproduced_seed": 22222,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_03_de74d8fd10",
+    "function": "mlx5e_macsec_offload_handle_rx_skb",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "sk_buff.data",
+      "sk_buff.next",
+      "mlx5_cqe64.md_dst",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "sk_buff": [
+        "len",
+        "data",
+        "next"
+      ],
+      "mlx5_cqe64": [
+        "dst",
+        "ft_metadata",
+        "macsec",
+        "md_dst",
+        "rx_sc",
+        "sc_xarray"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "dst",
+      "ft_metadata",
+      "macsec",
+      "md_dst",
+      "rx_sc",
+      "sc_xarray"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 21,
+    "source_excerpt": "rx_sc = sc_xarray_element->rx_sc;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

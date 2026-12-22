@@ -1,0 +1,376 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "virtio_04_e40b6abe0b",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/virtio_04_e40b6abe0b.slice.json",
+  "slices_selected": 26,
+  "slices_compiled": 21,
+  "lifted_functions": [
+    "virtio_vdpa_finalize_features",
+    "virtio_vdpa_config_cb",
+    "virtio_vdpa_remove"
+  ],
+  "lifted_details": [
+    {
+      "function": "virtio_vdpa_finalize_features",
+      "status": "lifted",
+      "cy_file": "src/virtio_04_e40b6abe0b/virtio_vdpa_finalize_features.cy",
+      "slice_sha256": "422135d6d28ae9b6b852a0cd8d562ec3e07cd1b4958b2bd3906cd6549436c797",
+      "preport_sha256": "abdd156a026865dd0aae6c4476cc6c2919bb1ddac57e626def7a6b4828d57eeb",
+      "cy_sha256": "e0264cc23d79af81312b0f3ccd9caa104bb6bc90d5244c5d5f2dc8f17e98c79a",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdev",
+        "vdev__features",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "vring_transport_features stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "vdpa_set_features return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "virtio_vdpa_finalize_features \u2194 virtio_vdpa_finalize_features_inv"
+    },
+    {
+      "function": "virtio_vdpa_config_cb",
+      "status": "lifted",
+      "cy_file": "src/virtio_04_e40b6abe0b/virtio_vdpa_config_cb.cy",
+      "slice_sha256": "5302a5712d012fb5a889f0acce039b8316dd98913ffff37963e15938a9dfc695",
+      "preport_sha256": "01c3ce58c9c9895e7d1fbb39cc418aeab1b0ca46e2c493f566422747167b2bed",
+      "cy_sha256": "2fcda43bff10ed1eb6670be431bbfb36e17e657ed5749715b92fb96ae6d1680b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "private__vdev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "virtio_config_changed stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "virtio_vdpa_config_cb \u2194 virtio_vdpa_config_cb_inv"
+    },
+    {
+      "function": "virtio_vdpa_remove",
+      "status": "lifted",
+      "cy_file": "src/virtio_04_e40b6abe0b/virtio_vdpa_remove.cy",
+      "slice_sha256": "28bc273db2001411b604b7f9c095b5ebd459ffa190b2df67dc1c04d56cf04e00",
+      "preport_sha256": "761b912b7d2431b9965a3347746367c970c0881c97170274b224144afd4583e3",
+      "cy_sha256": "275ed98a65e1cb81a1a39ec96e05107129af8142afc23a2fbbf2da5f91847143",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vdpa__vdev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "unregister_virtio_device stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "virtio_vdpa_remove \u2194 virtio_vdpa_remove_inv"
+    }
+  ],
+  "lift_attempted": 21,
+  "revcheck_attempted": 3,
+  "revcheck_passed": 3,
+  "passing": 3,
+  "partial": 0,
+  "blocked": 23,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "virtio_vdpa_setup_vq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_setup_vq.c:13:2: error: use of 'virtio_map' with tag type that does not match previous declaration",
+      "error_file": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_setup_vq.c",
+      "error_line": 13,
+      "error_token": "virtio_map",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_find_vqs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_find_vqs.c",
+      "error_line": 328,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "create_affinity_masks",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_address_of_pointer:nr_masks)",
+      "error_file": "slices/virtio_04_e40b6abe0b/create_affinity_masks.c",
+      "error_line": 273,
+      "error_token": "unresolved_address_of_pointer:nr_masks)",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_probe.c:13:25: error: member reference base type 'unsigned long' is not a structure or union",
+      "error_file": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_probe.c",
+      "error_line": 13,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_set_vq_affinity",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_set_vq_affinity.c",
+      "error_line": 407,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_del_vq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_del_vq.c",
+      "error_line": 246,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_virtqueue_cb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_virtqueue_cb.c",
+      "error_line": 123,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_set_status",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_set_status.c",
+      "error_line": 79,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_get_vq_affinity",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get_vq_affinity.c",
+      "error_line": 421,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_notify",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_notify.c",
+      "error_line": 93,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_get_status",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get_status.c",
+      "error_line": 71,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_notify_with_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_notify_with_data.c",
+      "error_line": 103,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "default_calc_sets",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_04_e40b6abe0b/default_calc_sets.c",
+      "error_line": 267,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get.c",
+      "error_line": 44,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_set.c",
+      "error_line": 52,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_del_vqs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_del_vqs.c",
+      "error_line": 259,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_generation",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_generation.c",
+      "error_line": 60,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_release_dev",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_release_dev.c:5:9: error: no member named 'dev' in 'virtio_device'",
+      "error_file": "./slices/virtio_04_e40b6abe0b/virtio_vdpa_release_dev.c",
+      "error_line": 5,
+      "error_token": "dev",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "virtio_vdpa_get_features",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_get_features.c",
+      "error_line": 381,
+      "error_token": "non_reversible_state_read_remaining:s.in_ext_ret_0",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_bus_name",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/virtio_04_e40b6abe0b/virtio_vdpa_bus_name/virtio_vdpa_bus_name.c:10:2: error: expected ';' after struct",
+      "error_file": "./build/preport/virtio_04_e40b6abe0b/virtio_vdpa_bus_name/virtio_vdpa_bus_name.c",
+      "error_line": 10,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vd_get_vdpa",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/vd_get_vdpa.c:4:38: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/virtio_04_e40b6abe0b/vd_get_vdpa.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_vdpa_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_04_e40b6abe0b/virtio_vdpa_reset.c",
+      "error_line": 86,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "to_virtio_vdpa_device",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_04_e40b6abe0b/to_virtio_vdpa_device.c:5:9: error: no member named 'vdev' in 'virtio_vdpa_device'",
+      "error_file": "./slices/virtio_04_e40b6abe0b/to_virtio_vdpa_device.c",
+      "error_line": 5,
+      "error_token": "vdev",
+      "ast_node_kind": "MemberExpr"
+    }
+  ],
+  "wall_seconds": 0.911
+}

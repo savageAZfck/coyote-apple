@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 8,
+  "proofs_attempted": 8,
+  "proofs_emitted": 8,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 26.267,
+  "max_proof_wall_seconds": 11.963,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "usb_host_02_cff06b03b5", "function": "hub_descriptor", "proof": "proofs/usb_host_02_cff06b03b5__hub_descriptor.proof.json", "wall_seconds": 3.691, "verify_proof_pass": true}, {"case_id": "usb_host_02_cff06b03b5", "function": "max3421_ctrl_setup", "proof": "proofs/usb_host_02_cff06b03b5__max3421_ctrl_setup.proof.json", "wall_seconds": 0.489, "verify_proof_pass": true}, {"case_id": "usb_host_02_cff06b03b5", "function": "max3421_endpoint_disable", "proof": "proofs/usb_host_02_cff06b03b5__max3421_endpoint_disable.proof.json", "wall_seconds": 11.963, "verify_proof_pass": true}, {"case_id": "usb_host_02_cff06b03b5", "function": "max3421_irq_handler", "proof": "proofs/usb_host_02_cff06b03b5__max3421_irq_handler.proof.json", "wall_seconds": 3.239, "verify_proof_pass": true}, {"case_id": "usb_host_02_cff06b03b5", "function": "max3421_reset_port", "proof": "proofs/usb_host_02_cff06b03b5__max3421_reset_port.proof.json", "wall_seconds": 0.666, "verify_proof_pass": true}, {"case_id": "usb_host_02_cff06b03b5", "function": "max3421_start", "proof": "proofs/usb_host_02_cff06b03b5__max3421_start.proof.json", "wall_seconds": 3.650, "verify_proof_pass": true}, {"case_id": "usb_host_02_cff06b03b5", "function": "max3421_transfer_in", "proof": "proofs/usb_host_02_cff06b03b5__max3421_transfer_in.proof.json", "wall_seconds": 0.803, "verify_proof_pass": true}, {"case_id": "usb_host_02_cff06b03b5", "function": "max3421_transfer_out_done", "proof": "proofs/usb_host_02_cff06b03b5__max3421_transfer_out_done.proof.json", "wall_seconds": 1.766, "verify_proof_pass": true}]
+}

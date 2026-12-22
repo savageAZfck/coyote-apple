@@ -1,0 +1,63 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_ethtool_get_mac_stats",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "ethtool_eth_mac_stats": [
+      "BroadcastFramesReceivedOK",
+      "BroadcastFramesXmittedOK",
+      "FramesReceivedOK",
+      "FramesTransmittedOK",
+      "MulticastFramesXmittedOK",
+      "OctetsReceivedOK",
+      "OctetsTransmittedOK",
+      "rx_broadcast",
+      "rx_ok_bytes",
+      "rx_ok_pkts",
+      "stats",
+      "syncp",
+      "tx_broadcast",
+      "tx_multicast",
+      "tx_ok_bytes",
+      "tx_ok_pkts"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "tx_ok_pkts",
+      "tx_ok_bytes",
+      "tx_multicast",
+      "tx_broadcast",
+      "rx_ok_pkts",
+      "rx_ok_bytes",
+      "rx_broadcast"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "BroadcastFramesReceivedOK",
+    "BroadcastFramesXmittedOK",
+    "FramesReceivedOK",
+    "FramesTransmittedOK",
+    "MulticastFramesXmittedOK",
+    "OctetsReceivedOK",
+    "OctetsTransmittedOK",
+    "stats"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

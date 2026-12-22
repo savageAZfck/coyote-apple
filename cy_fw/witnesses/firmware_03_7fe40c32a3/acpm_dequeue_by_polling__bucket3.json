@@ -1,0 +1,88 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "firmware_03_7fe40c32a3",
+  "function": "acpm_dequeue_by_polling",
+  "bucket_key": "firmware_03_7fe40c32a3|acpm_dequeue_by_polling|25|out_of_bounds|c01bcd8736d7785c",
+  "source_line": 25,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "c01bcd8736d7785c",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "firmware_03_7fe40c32a3",
+    "function": "acpm_dequeue_by_polling",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "acpm_chan.acpm",
+      "cyfw_any.self",
+      "acpm_xfer.acpm"
+    ],
+    "valid_struct_shapes": {
+      "acpm_chan": [
+        "acpm",
+        "bitmap_seqnum",
+        "completed",
+        "dev",
+        "id",
+        "rx_data",
+        "txd"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "dev"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "completed"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "acpm_xfer": [
+        "acpm",
+        "bitmap_seqnum",
+        "completed",
+        "dev",
+        "id",
+        "rx_data",
+        "txd"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "acpm",
+      "bitmap_seqnum",
+      "dev",
+      "id",
+      "rx_data",
+      "txd"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 25,
+    "source_excerpt": "if (smp_load_acquire(&achan->rx_data[seqnum - 1].completed)) {"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

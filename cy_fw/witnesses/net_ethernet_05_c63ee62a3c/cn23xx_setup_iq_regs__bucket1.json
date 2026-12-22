@@ -1,0 +1,92 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_setup_iq_regs",
+  "bucket_key": "net_ethernet_05_c63ee62a3c|cn23xx_setup_iq_regs|4|out_of_bounds|243359f436bc7d88",
+  "source_line": 4,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "243359f436bc7d88",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_05_c63ee62a3c",
+    "function": "cn23xx_setup_iq_regs",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "octeon_device.pci_dev",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "octeon_device": [
+        "base_addr_dma",
+        "dev",
+        "doorbell_reg",
+        "hw_addr",
+        "inst_cnt_reg",
+        "instr_queue",
+        "max_count",
+        "mmio",
+        "msix_on",
+        "pci_dev",
+        "pf_srn",
+        "reset_instr_cnt",
+        "sriov_info"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "pf_srn",
+        "hw_addr"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "dev"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "octeon_device.pci_dev"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "base_addr_dma",
+      "dev",
+      "doorbell_reg",
+      "inst_cnt_reg",
+      "instr_queue",
+      "max_count",
+      "mmio",
+      "msix_on",
+      "pci_dev",
+      "reset_instr_cnt",
+      "sriov_info"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 4,
+    "source_excerpt": "struct octeon_instr_queue *iq = oct->instr_queue[iq_no];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

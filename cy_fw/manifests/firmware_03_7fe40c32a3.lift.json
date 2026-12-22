@@ -1,0 +1,343 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "firmware_03_7fe40c32a3",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/firmware_03_7fe40c32a3.slice.json",
+  "slices_selected": 18,
+  "slices_compiled": 12,
+  "lifted_functions": [
+    "acpm_chan_shmem_get_params",
+    "acpm_handle_put"
+  ],
+  "lifted_details": [
+    {
+      "function": "acpm_chan_shmem_get_params",
+      "status": "lifted",
+      "cy_file": "src/firmware_03_7fe40c32a3/acpm_chan_shmem_get_params.cy",
+      "slice_sha256": "c0da504f18186ba621e33e90c1780bbca5460005e26d8396c9b0671844d639db",
+      "preport_sha256": "a519e165e31143d1611cf1c00f91880974a8e5f6fb7d9f449eae258260ca49ed",
+      "cy_sha256": "a6f31356ddc1789aebd529b6bc67597ab071a9e76d12a08d6a1c2e0e2737be35",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 10,
+      "op_evidence": 11,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "achan__mlen",
+        "chan_shmem__mlen",
+        "achan__poll_completion",
+        "chan_shmem__poll_completion",
+        "achan__id",
+        "chan_shmem__id",
+        "achan__qlen",
+        "chan_shmem__qlen",
+        "achan__tx__base",
+        "achan",
+        "chan_shmem__rx_base",
+        "achan__tx__rear",
+        "chan_shmem__rx_rear",
+        "achan__tx__front",
+        "chan_shmem__rx_front",
+        "achan__rx__base",
+        "chan_shmem__tx_base",
+        "achan__rx__rear",
+        "chan_shmem__tx_rear",
+        "achan__rx__front",
+        "chan_shmem__tx_front",
+        "achan__acpm__dev",
+        "mmio_in_0",
+        "mmio_in_1",
+        "mmio_in_2",
+        "mmio_in_3",
+        "mmio_in_4",
+        "mmio_in_5",
+        "mmio_in_6",
+        "mmio_in_7",
+        "mmio_in_8",
+        "mmio_in_9"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_1",
+          "detail": "readl#1"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_2",
+          "detail": "readl#2"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_3",
+          "detail": "readl#3"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_4",
+          "detail": "readl#4"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_5",
+          "detail": "readl#5"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_6",
+          "detail": "readl#6"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_7",
+          "detail": "readl#7"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_8",
+          "detail": "readl#8"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_9",
+          "detail": "readl#9"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_vdbg"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "acpm_chan_shmem_get_params \u2194 acpm_chan_shmem_get_params_inv"
+    },
+    {
+      "function": "acpm_handle_put",
+      "status": "lifted",
+      "cy_file": "src/firmware_03_7fe40c32a3/acpm_handle_put.cy",
+      "slice_sha256": "8f25990db0fd11d72e4368b0a8bd09034590f8728fab5bce9ce265660480424e",
+      "preport_sha256": "7e2f6d7f77ad8f16052efd80443ec86c4204bd9b7aeb1b2d074a9c04e3651b2f",
+      "cy_sha256": "9a2664e0df496c9dc5186106ea876e3778bc240bbf4b2c3db2888be0bda392ba",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "handle__driver__owner",
+        "handle"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "module_put stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "acpm_handle_put \u2194 acpm_handle_put_inv"
+    }
+  ],
+  "lift_attempted": 12,
+  "revcheck_attempted": 2,
+  "revcheck_passed": 2,
+  "passing": 2,
+  "partial": 2,
+  "blocked": 14,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "acpm_get_rx",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_03_7fe40c32a3/acpm_get_rx.c:12:14: error: called object type 'unsigned long' is not a function or function pointer",
+      "error_file": "./slices/firmware_03_7fe40c32a3/acpm_get_rx.c",
+      "error_line": 12,
+      "error_token": "unsigned long",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "acpm_do_xfer",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_03_7fe40c32a3/acpm_do_xfer.c:16:28: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/firmware_03_7fe40c32a3/acpm_do_xfer.c",
+      "error_line": 16,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/firmware_03_7fe40c32a3/acpm_probe/acpm_probe.c:31:53: error: variable has incomplete type 'struct resource'",
+      "error_file": "./build/preport/firmware_03_7fe40c32a3/acpm_probe/acpm_probe.c",
+      "error_line": 31,
+      "error_token": "variable has incomplete type 'struct resource'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_channels_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_03_7fe40c32a3/acpm_channels_init.c:10:14: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/firmware_03_7fe40c32a3/acpm_channels_init.c",
+      "error_line": 10,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_achan_alloc_cmds",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_03_7fe40c32a3/acpm_achan_alloc_cmds.c:12:20: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/firmware_03_7fe40c32a3/acpm_achan_alloc_cmds.c",
+      "error_line": 12,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_dequeue_by_polling",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/firmware_03_7fe40c32a3/acpm_dequeue_by_polling.c",
+      "error_line": 314,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "acpm_wait_for_queue_slots",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 17: expected `;`, found Punct(\",\")",
+      "error_file": "slices/firmware_03_7fe40c32a3/acpm_wait_for_queue_slots.c",
+      "error_line": 365,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_prepare_xfer",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_03_7fe40c32a3/acpm_prepare_xfer.c:26:33: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/firmware_03_7fe40c32a3/acpm_prepare_xfer.c",
+      "error_line": 26,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_get_by_node",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/firmware_03_7fe40c32a3/acpm_get_by_node.c",
+      "error_line": 742,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "devm_acpm_get_by_node",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/firmware_03_7fe40c32a3/devm_acpm_get_by_node.c",
+      "error_line": 784,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_get_saved_rx",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_03_7fe40c32a3/acpm_get_saved_rx.c:14:56: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/firmware_03_7fe40c32a3/acpm_get_saved_rx.c",
+      "error_line": 14,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_free_mbox_chans",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 15: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/firmware_03_7fe40c32a3/acpm_free_mbox_chans.c",
+      "error_line": 564,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "acpm_setup_ops",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_03_7fe40c32a3/acpm_setup_ops.c",
+      "error_line": 630,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_wait_for_message_response",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_03_7fe40c32a3/acpm_wait_for_message_response.c",
+      "error_line": 432,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "acpm_clk_pdev_unregister",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_03_7fe40c32a3/acpm_clk_pdev_unregister.c",
+      "error_line": 645,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "devm_acpm_release",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_03_7fe40c32a3/devm_acpm_release.c",
+      "error_line": 728,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 1.679
+}

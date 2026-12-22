@@ -1,0 +1,1486 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "usb_host_01_82b70c7992",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/usb_host_01_82b70c7992.slice.json",
+  "slices_selected": 114,
+  "slices_compiled": 86,
+  "lifted_functions": [
+    "xhci_update_erst_dequeue",
+    "xhci_handle_halted_endpoint",
+    "xhci_dequeue_td",
+    "count_trbs_needed",
+    "trb_in_td",
+    "xhci_complete_del_and_free_cmd",
+    "xhci_handle_cmd_nec_get_fw",
+    "xhci_mod_cmd_timer"
+  ],
+  "lifted_details": [
+    {
+      "function": "xhci_update_erst_dequeue",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/xhci_update_erst_dequeue.cy",
+      "slice_sha256": "0653ed95b9b1477f9c8290b242c9cb4b8d9f92a40cb41e73f98e4ac958ba6cd3",
+      "preport_sha256": "c2e965f0f41fb070e81ac380e783da3becaa68a33239734d204ce870d91eb41d",
+      "cy_sha256": "3b44742b675f9c63e1d73a65ba81e736469bf788b85643af2b6675ad079949f9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "xhci",
+        "ir__ir_set__erst_dequeue",
+        "ir__event_ring__deq_seg",
+        "ir__event_ring__dequeue",
+        "ir__event_ring__deq_seg__num",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "xhci_read_64 return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "xhci_trb_virt_to_dma return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "xhci_warn stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_update_erst_dequeue \u2194 xhci_update_erst_dequeue_inv"
+    },
+    {
+      "function": "xhci_handle_halted_endpoint",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/xhci_handle_halted_endpoint.cy",
+      "slice_sha256": "c6be08f3e66be40f9e537daa52475272dac5048e554f66c75e58a7a062874bbc",
+      "preport_sha256": "f34618ea308bca998786726f4b728efadb84a237816060aef5526cadc5598f8a",
+      "cy_sha256": "2f203b6a438119c37faa4a30639b65cc55154ea4d872e6ee86e7bcf6c9d2be9d",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ep__vdev__slot_id",
+        "ep__vdev__flags",
+        "ep__ep_state",
+        "td",
+        "td__cancelled_td_list",
+        "ep__cancelled_td_list",
+        "td__cancel_status",
+        "xhci",
+        "ep__ep_index",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "td__cancel_status",
+          "detail": "s.td__cancel_status ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "list_empty return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "list_add_tail stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "xhci_reset_halted_ep return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_handle_halted_endpoint \u2194 xhci_handle_halted_endpoint_inv"
+    },
+    {
+      "function": "xhci_dequeue_td",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/xhci_dequeue_td.cy",
+      "slice_sha256": "44855208fe4c4ef8ade8cc8b303ba349831ca8d2dfe26b05e29c3832a89dab73",
+      "preport_sha256": "c8b93ba799297e926004eae9f8f02904166b24982291b81db4973f4974a4c09b",
+      "cy_sha256": "c32ad70ffc132b2ed12fe1479b51bbb6eff4025a65a85bc56ad90e2fdd77614f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ring__dequeue",
+        "td__end_trb",
+        "ring__deq_seg",
+        "td__end_seg",
+        "xhci",
+        "ring",
+        "td"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "ring__dequeue",
+          "detail": "s.ring__dequeue ="
+        },
+        {
+          "kind": "field_store",
+          "field": "ring__deq_seg",
+          "detail": "s.ring__deq_seg ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "inc_deq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_dequeue_td \u2194 xhci_dequeue_td_inv"
+    },
+    {
+      "function": "count_trbs_needed",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/count_trbs_needed.cy",
+      "slice_sha256": "5e5662a8237c4ae7bf6e1f8aa5faba2119aad19ebcc3d587aa37b42f477ad8e2",
+      "preport_sha256": "9ed97e7658a62d4c43f892b30dfbf3fef83d36a65dc503e4df40780c774a7783",
+      "cy_sha256": "658e14a2b54a7d86d93a33dc0bceacc011125e2c62712ef6d8ff77feef534924",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "urb__transfer_dma",
+        "urb__transfer_buffer_length",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "count_trbs return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "count_trbs_needed \u2194 count_trbs_needed_inv"
+    },
+    {
+      "function": "trb_in_td",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/trb_in_td.cy",
+      "slice_sha256": "b72d6fde6167b208d68578d92fc62a2433064a3d19dab822ad69bf57a2581d93",
+      "preport_sha256": "0a1368235b170903367bcf723da6e09f7ca147db2a5505668c485839b96e2e41",
+      "cy_sha256": "24cfdc1d07f1647a1dec067cdf850c9eacb733df8684f93c00373cd9e660bfad",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "td__start_seg",
+        "td__start_trb",
+        "td__end_seg",
+        "td__end_trb",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "dma_in_range return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "trb_in_td \u2194 trb_in_td_inv"
+    },
+    {
+      "function": "xhci_complete_del_and_free_cmd",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/xhci_complete_del_and_free_cmd.cy",
+      "slice_sha256": "6a473e90216519035bcbc1f85cfa0753f6626d2d20caf3c2c71db840d5742e27",
+      "preport_sha256": "c97044e5470ab5957446a5df298baf89fbe46e96cd973e79ef2664c2c5533dcc",
+      "cy_sha256": "07df328d8f62080cc21e1861954f3a5c53a3b5f28291f74e523ee2e3aabe3bd5",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "cmd__cmd_list",
+        "cmd__completion",
+        "cmd__status",
+        "cmd__comp_param",
+        "cmd"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "cmd__status",
+          "detail": "s.cmd__status ="
+        },
+        {
+          "kind": "field_store",
+          "field": "cmd__comp_param",
+          "detail": "s.cmd__comp_param ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "list_del stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_complete_del_and_free_cmd \u2194 xhci_complete_del_and_free_cmd_inv"
+    },
+    {
+      "function": "xhci_handle_cmd_nec_get_fw",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/xhci_handle_cmd_nec_get_fw.cy",
+      "slice_sha256": "568bbcb40962bae23348f688475fec2beabda30aaf2c845d8d6dd151c2890ab7",
+      "preport_sha256": "72e1eb43e187a619887a63c568f4a3ac43ee0749380328512be288b2a8136bcd",
+      "cy_sha256": "f8fcf38ad26b34a7fa1276f5b6433ae0f4c874a710b36b8281962312644d3cb5",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "xhci__quirks",
+        "xhci",
+        "event__status",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "xhci_warn stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "NEC_FW_MAJOR return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "NEC_FW_MINOR return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_handle_cmd_nec_get_fw \u2194 xhci_handle_cmd_nec_get_fw_inv"
+    },
+    {
+      "function": "xhci_mod_cmd_timer",
+      "status": "lifted",
+      "cy_file": "src/usb_host_01_82b70c7992/xhci_mod_cmd_timer.cy",
+      "slice_sha256": "2055db766b9869603ecd48146dac726548309c6636ec516ada602cab3307710d",
+      "preport_sha256": "72cf503f8e427fd9dc701d4a87468eba25952c226c84e00e285f1be3fdacca53",
+      "cy_sha256": "77a73ea51271965c03f0e43ce6e64c226909f2507ecd9945da7d4a3851830630",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "xhci__cmd_timer",
+        "xhci__current_cmd__timeout_ms",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "msecs_to_jiffies return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "mod_delayed_work return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "xhci_mod_cmd_timer \u2194 xhci_mod_cmd_timer_inv"
+    }
+  ],
+  "lift_attempted": 86,
+  "revcheck_attempted": 8,
+  "revcheck_passed": 8,
+  "passing": 8,
+  "partial": 6,
+  "blocked": 100,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "handle_tx_event",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/handle_tx_event.c",
+      "error_line": 2608,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "xhci_queue_isoc_tx",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_queue_isoc_tx.c:156:25: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_queue_isoc_tx.c",
+      "error_line": 156,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_bulk_tx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_bulk_tx.c",
+      "error_line": 3589,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "xhci_queue_ctrl_tx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_ctrl_tx.c",
+      "error_line": 3748,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_move_dequeue_past_td",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_move_dequeue_past_td.c",
+      "error_line": 689,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "process_isoc_td",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/process_isoc_td.c:4:8: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/process_isoc_td.c",
+      "error_line": 4,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "handle_port_status",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/handle_port_status.c:2:55: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/handle_port_status.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_set_deq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_handle_cmd_set_deq.c:3:3: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_handle_cmd_set_deq.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "process_ctrl_td",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/process_ctrl_td.c:4:8: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/process_ctrl_td.c",
+      "error_line": 4,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "handle_cmd_completion",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/handle_cmd_completion.c:10:2: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/handle_cmd_completion.c",
+      "error_line": 10,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "inc_deq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_01_82b70c7992/inc_deq.c",
+      "error_line": 186,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "process_bulk_intr_td",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/process_bulk_intr_td.c:4:6: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/process_bulk_intr_td.c",
+      "error_line": 4,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_align_td",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_align_td.c:5:42: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_align_td.c",
+      "error_line": 5,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "prepare_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/prepare_ring.c",
+      "error_line": 3241,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "xhci_ring_expansion_needed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_ring_expansion_needed.c",
+      "error_line": 379,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "xhci_invalidate_cancelled_tds",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_invalidate_cancelled_tds.c",
+      "error_line": 1034,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_stop_ep",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_handle_cmd_stop_ep.c:3:9: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_handle_cmd_stop_ep.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "inc_enq_past_link",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_01_82b70c7992/inc_enq_past_link.c",
+      "error_line": 232,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "xhci_queue_isoc_tx_prepare",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_isoc_tx_prepare.c",
+      "error_line": 4248,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "xhci_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_irq.c",
+      "error_line": 3156,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "xhci_get_isoc_frame_id",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_get_isoc_frame_id/xhci_get_isoc_frame_id.c:24:433: error: use of undeclared identifier 'lv_start_frame_v2_6'; did you mean 'lv_start_frame_v0_0'?",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_get_isoc_frame_id/xhci_get_isoc_frame_id.c",
+      "error_line": 24,
+      "error_token": "use of undeclared identifier 'lv_start_frame_v2_6'; did you mean 'lv_start_frame_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_events",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_handle_events.c",
+      "error_line": 3065,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "xhci_handle_command_timeout",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_handle_command_timeout.c",
+      "error_line": 1717,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "prepare_transfer",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/prepare_transfer.c",
+      "error_line": 3303,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_num_trbs_free",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_num_trbs_free.c:5:2: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_num_trbs_free.c",
+      "error_line": 5,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_abort_cmd_ring",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: xhci_abort_cmd_ring \u2014 line 22: every reversible local needs an initializer",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_abort_cmd_ring.c",
+      "error_line": 490,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "queue_command",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: queue_command \u2014 line 28: every reversible local needs an initializer",
+      "error_file": "slices/usb_host_01_82b70c7992/queue_command.c",
+      "error_line": 4330,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "queue_trb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/queue_trb.c",
+      "error_line": 3217,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_td_cleanup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_td_cleanup.c",
+      "error_line": 879,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "inc_enq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/inc_enq/inc_enq.c:20:79: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/inc_enq/inc_enq.c",
+      "error_line": 20,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_event_trb",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_handle_event_trb.c:3:6: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_handle_event_trb.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_kill_endpoint_urbs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_kill_endpoint_urbs.c",
+      "error_line": 1325,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_td_remainder",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: xhci_td_remainder \u2014 line 18: reversible RHS does not support `>>` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_td_remainder.c",
+      "error_line": 3492,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "td_to_noop",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/td_to_noop.c:7:2: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/td_to_noop.c",
+      "error_line": 7,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_ring_ep_doorbell",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_ring_ep_doorbell.c",
+      "error_line": 549,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_skip_sec_intr_events",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_skip_sec_intr_events.c:5:2: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_skip_sec_intr_events.c",
+      "error_line": 5,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_unmap_td_bounce_buffer",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_unmap_td_bounce_buffer.c:5:42: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_unmap_td_bounce_buffer.c",
+      "error_line": 5,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "dma_in_range",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_address_of_pointer:pos_seg)",
+      "error_file": "slices/usb_host_01_82b70c7992/dma_in_range.c",
+      "error_line": 307,
+      "error_token": "unresolved_address_of_pointer:pos_seg)",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_stopped_cmd_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_handle_stopped_cmd_ring.c",
+      "error_line": 453,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_clear_interrupt_pending",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: xhci_clear_interrupt_pending \u2014 line 19: expression statements are not reversible",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_clear_interrupt_pending.c",
+      "error_line": 3047,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "ring_doorbell_for_active_rings",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:ep->stream_info",
+      "error_file": "slices/usb_host_01_82b70c7992/ring_doorbell_for_active_rings.c",
+      "error_line": 576,
+      "error_token": "unresolved_pointer_initializer:ep->stream_info",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "sum_trb_lengths",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/sum_trb_lengths.c:2:48: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/sum_trb_lengths.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "finish_td",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/finish_td/finish_td.c:25:3: error: use of undeclared identifier 'ep_ctx'",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/finish_td/finish_td.c",
+      "error_line": 25,
+      "error_token": "use of undeclared identifier 'ep_ctx'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "giveback_first_trb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/giveback_first_trb/giveback_first_trb.c:15:99: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/giveback_first_trb/giveback_first_trb.c",
+      "error_line": 15,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_reset_ep",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_handle_cmd_reset_ep.c:3:3: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_handle_cmd_reset_ep.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_cavium_reset_phy_quirk",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_cavium_reset_phy_quirk.c",
+      "error_line": 1975,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "xhci_trb_virt_to_dma",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_trb_virt_to_dma.c:3:3: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_trb_virt_to_dma.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "trb_to_noop",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/trb_to_noop.c:2:25: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/trb_to_noop.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_ring_cmd_db",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: xhci_ring_cmd_db \u2014 line 20: expression statements are not reversible",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_ring_cmd_db.c",
+      "error_line": 422,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "xhci_reset_halted_ep",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_reset_halted_ep.c",
+      "error_line": 960,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "xhci_giveback_invalidated_tds",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_giveback_invalidated_tds.c",
+      "error_line": 937,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "count_sg_trbs_needed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/usb_host_01_82b70c7992/count_sg_trbs_needed.c",
+      "error_line": 3369,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_stop_endpoint",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_stop_endpoint.c",
+      "error_line": 4441,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "trb_block_event_intr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/trb_block_event_intr.c",
+      "error_line": 4036,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "handle_transferless_tx_event",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/handle_transferless_tx_event.c",
+      "error_line": 2561,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "xhci_virt_ep_to_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_virt_ep_to_ring/xhci_virt_ep_to_ring.c:17:2: error: expected ';' after struct",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_virt_ep_to_ring/xhci_virt_ep_to_ring.c",
+      "error_line": 17,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "next_trb",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/next_trb.c:3:4: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/next_trb.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "last_trb_on_ring",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: last_trb_on_ring \u2014 line 17: reversible RHS does not support `&&` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/usb_host_01_82b70c7992/last_trb_on_ring.c",
+      "error_line": 117,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "xhci_queue_reset_ep",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_reset_ep.c",
+      "error_line": 4453,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_spurious_success_tx_event",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_spurious_success_tx_event.c",
+      "error_line": 2587,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "count_trbs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/count_trbs.c",
+      "error_line": 3352,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "unhandled_event_trb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/unhandled_event_trb.c",
+      "error_line": 135,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "count_isoc_trbs_needed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/count_isoc_trbs_needed/count_isoc_trbs_needed.c:15:132: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/count_isoc_trbs_needed/count_isoc_trbs_needed.c",
+      "error_line": 15,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_kill_ring_urbs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_kill_ring_urbs.c",
+      "error_line": 1306,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_get_virt_ep",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_get_virt_ep.c",
+      "error_line": 608,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_giveback_urb_in_irq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_giveback_urb_in_irq.c:10:22: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_giveback_urb_in_irq.c",
+      "error_line": 10,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_clear_hub_tt_buffer",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_clear_hub_tt_buffer.c:10:51: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_clear_hub_tt_buffer.c",
+      "error_line": 10,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_get_last_burst_packet_count",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_get_last_burst_packet_count.c",
+      "error_line": 3923,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "handle_vendor_event",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/handle_vendor_event.c:3:5: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/handle_vendor_event.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "check_trb_math",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/check_trb_math.c",
+      "error_line": 3398,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_dma_to_trb",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/xhci_dma_to_trb.c:2:8: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/xhci_dma_to_trb.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_get_hw_deq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_get_hw_deq.c",
+      "error_line": 672,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "find_halted_td",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/find_halted_td/find_halted_td.c:17:2: error: expected ';' after struct",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/find_halted_td/find_halted_td.c",
+      "error_line": 17,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_hc_died",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_hc_died/xhci_hc_died.c:20:20: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_hc_died/xhci_hc_died.c",
+      "error_line": 20,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "link_trb_toggles_cycle",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/link_trb_toggles_cycle.c:2:36: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/link_trb_toggles_cycle.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_ring_doorbell_for_active_rings",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_ring_doorbell_for_active_rings.c",
+      "error_line": 601,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_is_vendor_info_code",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_is_vendor_info_code.c",
+      "error_line": 2220,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_config_ep",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_config_ep/xhci_handle_cmd_config_ep.c:20:68: error: use of undeclared identifier 'virt_dev'",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_config_ep/xhci_handle_cmd_config_ep.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'virt_dev'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "trb_to_pos",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/trb_to_pos.c:2:58: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/trb_to_pos.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_triad_to_transfer_ring",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_triad_to_transfer_ring.c",
+      "error_line": 652,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_intr_tx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_intr_tx.c",
+      "error_line": 3461,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "last_trb_on_seg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/last_trb_on_seg.c",
+      "error_line": 112,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "check_interval",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/check_interval/check_interval.c:22:178: error: use of undeclared identifier 'lv_ep_interval_v2_4'",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/check_interval/check_interval.c",
+      "error_line": 22,
+      "error_token": "use of undeclared identifier 'lv_ep_interval_v2_4'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "handle_device_notification",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/handle_device_notification.c:3:3: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/handle_device_notification.c",
+      "error_line": 3,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_disable_slot",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_disable_slot/xhci_handle_cmd_disable_slot.c:20:5: error: use of undeclared identifier 'virt_dev'",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_disable_slot/xhci_handle_cmd_disable_slot.c",
+      "error_line": 20,
+      "error_token": "use of undeclared identifier 'virt_dev'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_msi_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_msi_irq.c",
+      "error_line": 3202,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "trb_is_link",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/trb_is_link.c:2:25: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/trb_is_link.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "trb_is_noop",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/usb_host_01_82b70c7992/trb_is_noop.c:2:25: error: use of 'xhci_trb' with tag type that does not match previous declaration",
+      "error_file": "./slices/usb_host_01_82b70c7992/trb_is_noop.c",
+      "error_line": 2,
+      "error_token": "xhci_trb",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_slot_control",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_slot_control.c",
+      "error_line": 4373,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_get_burst_count",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_get_burst_count.c",
+      "error_line": 3903,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_halted_host_endpoint",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_halted_host_endpoint/xhci_halted_host_endpoint.c:26:306: error: use of undeclared identifier 'fallthrough'",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_halted_host_endpoint/xhci_halted_host_endpoint.c",
+      "error_line": 26,
+      "error_token": "use of undeclared identifier 'fallthrough'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_ist_microframes",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_ist_microframes/xhci_ist_microframes.c:15:182: error: use of undeclared identifier 'lv_ist_v1_1'; did you mean 'lv_ist_v0_0'?",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_ist_microframes/xhci_ist_microframes.c",
+      "error_line": 15,
+      "error_token": "use of undeclared identifier 'lv_ist_v1_1'; did you mean 'lv_ist_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_reset_device",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_reset_device.c",
+      "error_line": 4397,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_vendor_command",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_vendor_command.c",
+      "error_line": 4390,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_cleanup_command_queue",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_cleanup_command_queue.c",
+      "error_line": 1709,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_get_port_bw",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_get_port_bw.c",
+      "error_line": 4417,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_evaluate_context",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_evaluate_context.c",
+      "error_line": 4428,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_configure_endpoint",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_configure_endpoint.c",
+      "error_line": 4406,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_queue_address_device",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_queue_address_device.c",
+      "error_line": 4381,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "last_td_in_urb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/last_td_in_urb.c",
+      "error_line": 128,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_next_queued_cmd",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_next_queued_cmd/xhci_next_queued_cmd.c:10:2: error: expected ';' after struct",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_next_queued_cmd/xhci_next_queued_cmd.c",
+      "error_line": 10,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_enable_slot",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_handle_cmd_enable_slot.c",
+      "error_line": 1590,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_addr_dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_addr_dev/xhci_handle_cmd_addr_dev.c:16:5: error: use of undeclared identifier 'vdev'",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_addr_dev/xhci_handle_cmd_addr_dev.c",
+      "error_line": 16,
+      "error_token": "use of undeclared identifier 'vdev'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_handle_cmd_reset_dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_reset_dev/xhci_handle_cmd_reset_dev.c:16:5: error: use of undeclared identifier 'vdev'",
+      "error_file": "./build/preport/usb_host_01_82b70c7992/xhci_handle_cmd_reset_dev/xhci_handle_cmd_reset_dev.c",
+      "error_line": 16,
+      "error_token": "use of undeclared identifier 'vdev'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "inc_td_cnt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/inc_td_cnt.c",
+      "error_line": 141,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "xhci_process_cancelled_tds",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/usb_host_01_82b70c7992/xhci_process_cancelled_tds.c",
+      "error_line": 1148,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 10.954
+}

@@ -1,0 +1,962 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "nvme_02_6fe0687245",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/nvme_02_6fe0687245.slice.json",
+  "slices_selected": 58,
+  "slices_compiled": 43,
+  "lifted_functions": [
+    "apple_nvme_update_cq_head",
+    "apple_nvmmu_inval",
+    "apple_nvme_remove",
+    "apple_nvme_shutdown",
+    "apple_nvme_poll",
+    "apple_nvme_handle_cq",
+    "apple_nvme_rtkit_crashed",
+    "apple_nvme_free_ctrl",
+    "apple_nvme_async_probe",
+    "apple_nvme_resume"
+  ],
+  "lifted_details": [
+    {
+      "function": "apple_nvme_update_cq_head",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_update_cq_head.cy",
+      "slice_sha256": "426cae2c2ef724c14e497d26cb3f78e0dc55c7a9325196148025b6536e0408c0",
+      "preport_sha256": "fedf914b28a534334f84e65f62892dca1fb1b890cb13bd87516fc658af3473cf",
+      "cy_sha256": "ba9a13e162046c8e6b9858c397d69f24ef39da0332f6be230f2858d209e4db1e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "q__cq_head",
+        "q",
+        "q__cq_phase",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "q__cq_head",
+          "detail": "s.q__cq_head ="
+        },
+        {
+          "kind": "field_store",
+          "field": "q__cq_head",
+          "detail": "s.q__cq_head ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "apple_nvme_queue_depth return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_update_cq_head \u2194 apple_nvme_update_cq_head_inv"
+    },
+    {
+      "function": "apple_nvmmu_inval",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvmmu_inval.cy",
+      "slice_sha256": "79ff1e8e70354bbc1609bfa31ed91b855221c6cadae636a032c0b17eb20370a6",
+      "preport_sha256": "cce2f60e5261d50606bba48c50f61303476a37aadb5ec31b30b35274ca288aca",
+      "cy_sha256": "6adac4779e8e2c23a6241a480ab08522170bb87002bd80fe39fcc9cf447fa040",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "q__mmio_nvme",
+        "q__dev",
+        "mmio_out_0",
+        "mmio_addr_0",
+        "mmio_in_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.q__mmio_nvme + APPLE_NVMMU_TCB_INVAL"
+        },
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "readl#0"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "dev_warn_ratelimited stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvmmu_inval \u2194 apple_nvmmu_inval_inv"
+    },
+    {
+      "function": "apple_nvme_remove",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_remove.cy",
+      "slice_sha256": "a76888875de0e104643b08732aaac18b5c0ca7fe4496bd465547cca6025db2fb",
+      "preport_sha256": "758f6767940bc82866d7f20463d147802a60c2ed1f3b3eff53e353101947bb4a",
+      "cy_sha256": "b1577808795415880e9578aec7f8407b5398d08401bdcaf56c5c46ea0be354b9",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev__ctrl",
+        "pdev",
+        "pdev__rtk",
+        "pdev__mmio_coproc",
+        "ext_ret_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.pdev__mmio_coproc + APPLE_ANS_COPROC_CPU_CONTROL"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_change_ctrl_state stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "apple_rtkit_is_running return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_remove \u2194 apple_nvme_remove_inv"
+    },
+    {
+      "function": "apple_nvme_shutdown",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_shutdown.cy",
+      "slice_sha256": "a56be620aa139c9a4daa13c2aa5fbb1734d9cdbb4a775c6177f39c58e9ae6b56",
+      "preport_sha256": "03667efaad63702ea29203f6528ec2b8f53f2fc3edd27f50571cbe86e5da6c95",
+      "cy_sha256": "ae94802b1a3a6767368eaa7b593594eba580caa63dda3348e2b7d2025b87c5c5",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev",
+        "pdev__rtk",
+        "pdev__mmio_coproc",
+        "ext_ret_0",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "writel#0 addr_arg=s.pdev__mmio_coproc + APPLE_ANS_COPROC_CPU_CONTROL"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "apple_nvme_disable stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "apple_rtkit_is_running return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_shutdown \u2194 apple_nvme_shutdown_inv"
+    },
+    {
+      "function": "apple_nvme_poll",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_poll.cy",
+      "slice_sha256": "d2ecfd8760a37a9202b6ff8013389c3fd26d1f0a2d20f98efff016df402fefa9",
+      "preport_sha256": "6b72b664a30389a060b3bf27c6758d2e51bb9a47049922697c208048988a2472",
+      "cy_sha256": "a743878a375266c10cf28e8d9d818bc7cbb527f02280d7145a75d824cd732ccc",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "hctx__lock",
+        "hctx",
+        "iob",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "apple_nvme_poll_cq return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_poll \u2194 apple_nvme_poll_inv"
+    },
+    {
+      "function": "apple_nvme_handle_cq",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_handle_cq.cy",
+      "slice_sha256": "3c65cb06681f8275889f4d2062c1aa99248918535fee26c6c869fc6e6e6f1091",
+      "preport_sha256": "bbab5f06185445011a03588f9c2f76f0f7877f13731a1b9f3271f6d25daac659",
+      "cy_sha256": "93126833d78fb315224d676518f66dfce2c4bb50c61816dab0a302b9b55f0aab",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "q__enabled",
+        "q",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "DEFINE_IO_COMP_BATCH stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "apple_nvme_poll_cq return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "rq_list_empty return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_handle_cq \u2194 apple_nvme_handle_cq_inv"
+    },
+    {
+      "function": "apple_nvme_rtkit_crashed",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_rtkit_crashed.cy",
+      "slice_sha256": "0a1532d6ec286feaf036d1da6d698c3ed906bfd4dcd74acd87a58f0add239f94",
+      "preport_sha256": "cfea13da526439808b21559f11712dc90328276ac61eabc642c2cf613c590cfa",
+      "cy_sha256": "a526d34646647ac2327fac54e20dafd431b2ab2dc538eae5428af6e2263a957c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "cookie__dev",
+        "cookie__ctrl"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_warn"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "nvme_reset_ctrl stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_rtkit_crashed \u2194 apple_nvme_rtkit_crashed_inv"
+    },
+    {
+      "function": "apple_nvme_free_ctrl",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_free_ctrl.cy",
+      "slice_sha256": "28248c576cbc5a2b331b9f478b1d07f95c1285f558d339612b1cac32a61ebd57",
+      "preport_sha256": "506f8e6be57df303de11f2c8396a49135a93942514e0e4dfa55d49f15746184d",
+      "cy_sha256": "4308ad40e4e5ac6ed94f15fb2c90bf02713c9b0e8d71ff4cf7f9fa84f49e9185",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "ctrl__dev"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "put_device stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_free_ctrl \u2194 apple_nvme_free_ctrl_inv"
+    },
+    {
+      "function": "apple_nvme_async_probe",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_async_probe.cy",
+      "slice_sha256": "e606b213e76347ce7b43969f6bdb5fcb7224697bdc7a3b61771024e7b91249e8",
+      "preport_sha256": "9628fa9e1eb167e2ccd077d36b980fae5a2fded04775182a3fa8945f981465de",
+      "cy_sha256": "f7dccb09f2196768078b6ad5dc5c4fa196fcd131050d792154a41ce756e047ba",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "data__ctrl"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "flush_work stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_async_probe \u2194 apple_nvme_async_probe_inv"
+    },
+    {
+      "function": "apple_nvme_resume",
+      "status": "lifted",
+      "cy_file": "src/nvme_02_6fe0687245/apple_nvme_resume.cy",
+      "slice_sha256": "298dd6bd8986552d8b137397bac5b9c4ccf270d05f1365c4ee53875792c4621d",
+      "preport_sha256": "8002da30516fb553a111ef59e482f2d099c8fa4fd7d554f9a4a7663cc2c15222",
+      "cy_sha256": "440a2b12592af720b4b78deb2a7fa2ffff7014a370eff26d5f7b470cb010126f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__ctrl",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "nvme_reset_ctrl return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "apple_nvme_resume \u2194 apple_nvme_resume_inv"
+    }
+  ],
+  "lift_attempted": 43,
+  "revcheck_attempted": 10,
+  "revcheck_passed": 10,
+  "passing": 10,
+  "partial": 4,
+  "blocked": 44,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "apple_nvme_reset_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_reset_work.c:8:3: error: no member named 'reset_work' in 'cyfw_v3'",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_reset_work.c",
+      "error_line": 8,
+      "error_token": "reset_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "apple_nvme_alloc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_alloc.c",
+      "error_line": 1452,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "apple_nvme_queue_alloc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_02_6fe0687245/apple_nvme_queue_alloc/apple_nvme_queue_alloc.c:29:306: error: invalid application of 'sizeof' to an incomplete type 'struct nvme_command'",
+      "error_file": "./build/preport/nvme_02_6fe0687245/apple_nvme_queue_alloc/apple_nvme_queue_alloc.c",
+      "error_line": 29,
+      "error_token": "invalid application of 'sizeof' to an incomplete type 'struct nvme_command'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_setup_prps",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_setup_prps.c:83:32: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_setup_prps.c",
+      "error_line": 83,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_disable",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_disable.c",
+      "error_line": 836,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "apple_nvme_alloc_tagsets",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_alloc_tagsets.c:46:25: error: assigning to 'struct cyfw_v2' from incompatible type 'struct cyfw_v3 *'",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_alloc_tagsets.c",
+      "error_line": 46,
+      "error_token": "struct cyfw_v2",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_submit_cmd_t8015",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 22: expected an expression, found Punct(\"++\")",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_submit_cmd_t8015.c",
+      "error_line": 293,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_map_data",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/nvme_02_6fe0687245/apple_nvme_map_data_shim.h:778:22: error: redefinition of 'blk_status_t' as different kind of symbol",
+      "error_file": "./shims/slices/nvme_02_6fe0687245/apple_nvme_map_data_shim.h",
+      "error_line": 778,
+      "error_token": "blk_status_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_sart_dma_setup",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 21: assignment inside an expression is not in the deterministic subset \u2014 hoist it to a statement",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_sart_dma_setup.c",
+      "error_line": 242,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_queue_rq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/nvme_02_6fe0687245/apple_nvme_queue_rq_shim.h:812:22: error: redefinition of 'blk_status_t' as different kind of symbol",
+      "error_file": "./shims/slices/nvme_02_6fe0687245/apple_nvme_queue_rq_shim.h",
+      "error_line": 812,
+      "error_token": "blk_status_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_init_queue",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: apple_nvme_init_queue \u2014 line 21: reversible updates may only target the state argument \u2014 `Set` on a local is not invertible",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_init_queue.c",
+      "error_line": 1007,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "apple_nvme_poll_cq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_poll_cq.c",
+      "error_line": 652,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "apple_nvme_attach_genpd",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_attach_genpd.c:12:14: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_attach_genpd.c",
+      "error_line": 12,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_submit_cmd_t8103",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_submit_cmd_t8103.c",
+      "error_line": 314,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "apple_nvme_timeout",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_timeout.c:30:19: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_timeout.c",
+      "error_line": 30,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_setup_prp_simple",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_02_6fe0687245/apple_nvme_setup_prp_simple/apple_nvme_setup_prp_simple.c:26:447: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/nvme_02_6fe0687245/apple_nvme_setup_prp_simple/apple_nvme_setup_prp_simple.c",
+      "error_line": 26,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_probe.c",
+      "error_line": 1600,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "apple_nvme_unmap_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_unmap_page",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_unmap_data.c",
+      "error_line": 389,
+      "error_token": "dma_unmap_without_map:dma_unmap_page",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_handle_cqe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_handle_cqe.c",
+      "error_line": 616,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_queue_depth",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_queue_depth.c",
+      "error_line": 224,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_reg_write32",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_reg_write32.c:4:40: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_reg_write32.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_reg_read32",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_reg_read32.c:4:41: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_reg_read32.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_reg_read64",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_reg_read64.c:4:41: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_reg_read64.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_cqe_pending",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_cqe_pending.c",
+      "error_line": 600,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_02_6fe0687245/apple_nvme_irq/apple_nvme_irq.c:19:349: error: use of undeclared identifier 'lv_handled_v2_3'; did you mean 'lv_handled_v0_0'?",
+      "error_file": "./build/preport/nvme_02_6fe0687245/apple_nvme_irq/apple_nvme_irq.c",
+      "error_line": 19,
+      "error_token": "use of undeclared identifier 'lv_handled_v2_3'; did you mean 'lv_handled_v0_0'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_suspend",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: apple_nvme_suspend \u2014 line 19: reversible updates may only target the state argument \u2014 `Set` on a local is not invertible",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_suspend.c",
+      "error_line": 1672,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "apple_nvme_create_cq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_create_cq.c",
+      "error_line": 709,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_create_sq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_create_sq.c",
+      "error_line": 737,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_sart_dma_destroy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "dma_unmap_without_map:dma_free_coherent",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_sart_dma_destroy.c",
+      "error_line": 268,
+      "error_token": "dma_unmap_without_map:dma_free_coherent",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_iod_alloc_size",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "residual_pointer_type_after_lowering",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_iod_alloc_size.c",
+      "error_line": 355,
+      "error_token": "residual_pointer_type_after_lowering",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_detach_genpd",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/nvme_02_6fe0687245/apple_nvme_detach_genpd/apple_nvme_detach_genpd.c:17:21: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/nvme_02_6fe0687245/apple_nvme_detach_genpd/apple_nvme_detach_genpd.c",
+      "error_line": 17,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_init_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_init_request.c",
+      "error_line": 820,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_free_prps",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_free_prps.c:10:46: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_free_prps.c",
+      "error_line": 10,
+      "error_token": "subscripted",
+      "ast_node_kind": "ArraySubscriptExpr"
+    },
+    {
+      "function": "apple_nvme_print_sgl",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_print_sgl.c",
+      "error_line": 410,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_queue_tagset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_queue_tagset.c",
+      "error_line": 607,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "queue_to_apple_nvme",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/queue_to_apple_nvme.c:5:10: error: no member named 'adminq' in 'apple_nvme'",
+      "error_file": "./slices/nvme_02_6fe0687245/queue_to_apple_nvme.c",
+      "error_line": 5,
+      "error_token": "adminq",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "apple_nvme_remove_cq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_remove_cq.c",
+      "error_line": 727,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_remove_sq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_remove_sq.c",
+      "error_line": 755,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_unmap_rq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_unmap_rq.c",
+      "error_line": 580,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_init_hctx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_init_hctx.c",
+      "error_line": 813,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_get_address",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_get_address.c:4:49: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_get_address.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "devm_apple_nvme_put_tag_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/devm_apple_nvme_put_tag_set.c",
+      "error_line": 1294,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_remove_dead_ctrl_work",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/apple_nvme_remove_dead_ctrl_work.c:5:3: error: no member named 'remove_work' in 'apple_nvme'",
+      "error_file": "./slices/nvme_02_6fe0687245/apple_nvme_remove_dead_ctrl_work.c",
+      "error_line": 5,
+      "error_token": "remove_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "devm_apple_nvme_mempool_destroy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/devm_apple_nvme_mempool_destroy.c",
+      "error_line": 1447,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_complete_rq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_complete_rq.c",
+      "error_line": 589,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "apple_nvme_complete_batch",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_complete_batch.c",
+      "error_line": 595,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ctrl_to_apple_nvme",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/nvme_02_6fe0687245/ctrl_to_apple_nvme.c:4:9: error: no member named 'ctrl' in 'apple_nvme'",
+      "error_file": "./slices/nvme_02_6fe0687245/ctrl_to_apple_nvme.c",
+      "error_line": 4,
+      "error_token": "ctrl",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "apple_nvme_iod_list",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "residual_pointer_type_after_lowering",
+      "error_file": "slices/nvme_02_6fe0687245/apple_nvme_iod_list.c",
+      "error_line": 366,
+      "error_token": "residual_pointer_type_after_lowering",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 4.623
+}

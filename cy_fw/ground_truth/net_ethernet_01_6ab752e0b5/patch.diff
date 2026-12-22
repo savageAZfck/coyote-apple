@@ -1,0 +1,12 @@
+diff --git a/drivers/net/ethernet/wangxun/libwx/wx_lib.c b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
+index d042567b812..814d88d2aee 100644
+--- a/drivers/net/ethernet/wangxun/libwx/wx_lib.c
++++ b/drivers/net/ethernet/wangxun/libwx/wx_lib.c
+@@ -1802,6 +1802,7 @@ static bool wx_set_vmdq_queues(struct wx *wx)
+ 			rss_i = 4;
+ 		}
+ 	} else {
++		vmdq_m = WX_VMDQ_1Q_MASK;
+ 		/* double check we are limited to maximum pools */
+ 		vmdq_i = min_t(u16, 8, vmdq_i);
+ 

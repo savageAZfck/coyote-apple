@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_SOC_FSL_QE_IMMAP_QE_H
+#define CYFW_STUB_SOC_FSL_QE_IMMAP_QE_H
+#endif

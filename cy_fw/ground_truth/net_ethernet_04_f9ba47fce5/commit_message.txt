@@ -1,0 +1,9 @@
+qede: fix out-of-bounds check for cqe->len_list[]
+
+Move index check before element access.
+
+Fixes: 896f1a2493b5 ("net: qlogic/qede: fix potential out-of-bounds read in qede_tpa_cont() and qede_tpa_end()")
+Signed-off-by: Matvey Kovalev <matvey.kovalev@ispras.ru>
+Link: https://patch.msgid.link/20260623144602.3521-1-matvey.kovalev@ispras.ru
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+

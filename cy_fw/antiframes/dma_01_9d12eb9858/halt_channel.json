@@ -1,0 +1,36 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_01_9d12eb9858",
+  "function": "halt_channel",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "switchtec_dma_chan.swdma_dev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "switchtec_dma_chan": [
+      "ctrl",
+      "hw_ctrl_lock",
+      "mmio_chan_hw",
+      "pdev",
+      "swdma_dev"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "switchtec_dma_chan.swdma_dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "ctrl",
+    "hw_ctrl_lock",
+    "mmio_chan_hw",
+    "pdev",
+    "swdma_dev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

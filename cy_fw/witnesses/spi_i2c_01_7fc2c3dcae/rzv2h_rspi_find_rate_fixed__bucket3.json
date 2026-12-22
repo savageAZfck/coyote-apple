@@ -1,0 +1,48 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_01_7fc2c3dcae",
+  "function": "rzv2h_rspi_find_rate_fixed",
+  "bucket_key": "spi_i2c_01_7fc2c3dcae|rzv2h_rspi_find_rate_fixed|22|undefined_behavior|8e4d12061df421c4",
+  "source_line": 22,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "8e4d12061df421c4",
+  "reproduced_seed": 33337,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_01_7fc2c3dcae",
+    "function": "rzv2h_rspi_find_rate_fixed",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "clk": [
+        "dummy"
+      ],
+      "rzv2h_rspi_best_clock": [
+        "actual_hz",
+        "brdv",
+        "clk",
+        "clk_rate",
+        "error",
+        "spr"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "error"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 22,
+    "source_excerpt": "spr = DIV_ROUND_UP(clk_rate, hz * (1 << (brdv + 1)));"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

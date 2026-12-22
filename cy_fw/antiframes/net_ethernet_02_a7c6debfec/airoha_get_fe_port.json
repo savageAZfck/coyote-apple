@@ -1,0 +1,35 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_get_fe_port",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "airoha_gdm_dev.soc",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "airoha_gdm_dev": [
+      "eth",
+      "id",
+      "port",
+      "soc",
+      "version"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "version"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "eth",
+    "id",
+    "port",
+    "soc",
+    "version"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

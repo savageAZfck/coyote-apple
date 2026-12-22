@@ -1,0 +1,70 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_03_4f28846aaf",
+  "function": "mmc_davinci_set_ios",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "mmc_host": [
+      "base",
+      "bus_mode",
+      "bus_width",
+      "clock",
+      "dev",
+      "id",
+      "mmc",
+      "parent",
+      "platform_data",
+      "power_mode",
+      "vdd",
+      "version"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "mmc_ios": [
+      "base",
+      "bus_mode",
+      "bus_width",
+      "clock",
+      "dev",
+      "id",
+      "mmc",
+      "parent",
+      "platform_data",
+      "power_mode",
+      "vdd",
+      "version"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "base",
+    "bus_mode",
+    "bus_width",
+    "clock",
+    "dev",
+    "id",
+    "mmc",
+    "parent",
+    "power_mode",
+    "set_power",
+    "vdd",
+    "version"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_05_001e57554d",
+  "function": "nvme_configure_atomic_write",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "nvme_ns.ctrl",
+    "cyfw_any.self",
+    "nvme_id_ns.ctrl",
+    "queue_limits.ctrl"
+  ],
+  "valid_struct_shapes": {
+    "nvme_ns": [
+      "atomic_write_hw_boundary",
+      "atomic_write_hw_max",
+      "atomic_write_hw_unit_max",
+      "atomic_write_hw_unit_min",
+      "awupf",
+      "ctrl",
+      "device",
+      "features",
+      "nabo",
+      "nabspf",
+      "nawupf",
+      "nsfeat"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "awupf"
+    ],
+    "nvme_id_ns": [
+      "atomic_write_hw_boundary",
+      "atomic_write_hw_max",
+      "atomic_write_hw_unit_max",
+      "atomic_write_hw_unit_min",
+      "awupf",
+      "ctrl",
+      "device",
+      "features",
+      "nabo",
+      "nabspf",
+      "nawupf",
+      "nsfeat"
+    ],
+    "queue_limits": [
+      "atomic_write_hw_boundary",
+      "atomic_write_hw_max",
+      "atomic_write_hw_unit_max",
+      "atomic_write_hw_unit_min",
+      "awupf",
+      "ctrl",
+      "device",
+      "features",
+      "nabo",
+      "nabspf",
+      "nawupf",
+      "nsfeat"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "nvme_ns.ctrl",
+    "nvme_id_ns.ctrl",
+    "queue_limits.ctrl"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "atomic_write_hw_boundary",
+    "atomic_write_hw_max",
+    "atomic_write_hw_unit_max",
+    "atomic_write_hw_unit_min",
+    "awupf",
+    "ctrl",
+    "device",
+    "features",
+    "nabo",
+    "nabspf",
+    "nawupf",
+    "nsfeat"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

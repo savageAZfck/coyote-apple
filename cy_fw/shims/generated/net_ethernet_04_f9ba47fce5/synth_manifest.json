@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "target": "frozen/net_ethernet_04_f9ba47fce5/qede_fp.c",
+  "iterations": 4,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 11,
+  "synthesized_functions": 63,
+  "unresolved_member_diagnostics": 7,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede.h:263:24: error: field has incomplete type 'enum qed_hw_err_type'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede.h:355:31: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede.h:358:32: error: use of undeclared identifier 'ETH_TPA_MAX_AGGS_NUM'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede.h:474:15: error: use of undeclared identifier 'IFNAMSIZ'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_ptp.h:31:30: error: incomplete definition of type 'union eth_rx_cqe'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_ptp.h:32:14: error: use of undeclared identifier 'PARSING_AND_ERR_FLAGS_TIMESTAMPRECORDED_SHIFT'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_ptp.h:33:29: error: incomplete definition of type 'union eth_rx_cqe'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_ptp.h:34:15: error: use of undeclared identifier 'PARSING_AND_ERR_FLAGS_TIMESYNCPKT_SHIFT'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_fp.c:44:7: error: incompatible integer to pointer conversion assigning to 'struct page *' from 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_fp.c:66:7: error: incomplete definition of type 'struct eth_rx_bd'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_fp.c:67:7: error: incomplete definition of type 'struct eth_rx_bd'", "/Users/adamclark/cy-fw/frozen/net_ethernet_04_f9ba47fce5/qede_fp.c:101:17: error: incomplete definition of type 'struct eth_tx_1st_bd'"],
+  "wall_seconds": 0.898
+}

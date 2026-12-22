@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "virtio_05_89a216ed97",
+  "target": "frozen/virtio_05_89a216ed97/virtio.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 0,
+  "synthesized_functions": 28,
+  "unresolved_member_diagnostics": 1,
+  "remaining_error_count": 178,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:12:8: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:12:19: error: a parameter list without types is only allowed in a function definition", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:17:24: error: incompatible integer to pointer conversion initializing 'struct virtio_device *' with an expression of type 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:20:8: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:20:23: error: a parameter list without types is only allowed in a function definition", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:25:24: error: incompatible integer to pointer conversion initializing 'struct virtio_device *' with an expression of type 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:28:8: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:28:23: error: a parameter list without types is only allowed in a function definition", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:33:24: error: incompatible integer to pointer conversion initializing 'struct virtio_device *' with an expression of type 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:36:8: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:36:23: error: a parameter list without types is only allowed in a function definition", "/Users/adamclark/cy-fw/frozen/virtio_05_89a216ed97/virtio.c:41:24: error: incompatible integer to pointer conversion initializing 'struct virtio_device *' with an expression of type 'unsigned long' [-Wint-conversion]"],
+  "wall_seconds": 0.370
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_05_2e9a7f6832",
+  "function": "mpc_i2c_get_fdr_8xxx",
+  "bucket_key": "spi_i2c_05_2e9a7f6832|mpc_i2c_get_fdr_8xxx|16|undefined_behavior|2cf50d022011ef79",
+  "source_line": 16,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "2cf50d022011ef79",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_05_2e9a7f6832",
+    "function": "mpc_i2c_get_fdr_8xxx",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "device_node": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "div",
+      "divider",
+      "fdr"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 16,
+    "source_excerpt": "divider = fsl_get_sys_freq() / clock / prescaler;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

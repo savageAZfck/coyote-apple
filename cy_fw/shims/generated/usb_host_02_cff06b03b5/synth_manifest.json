@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "usb_host_02_cff06b03b5",
+  "target": "frozen/usb_host_02_cff06b03b5/max3421-hcd.c",
+  "iterations": 4,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 0,
+  "synthesized_functions": 34,
+  "unresolved_member_diagnostics": 0,
+  "remaining_error_count": 197,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:297:27: error: use of undeclared identifier 'EREMOTEIO'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:331:35: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:337:9: error: offsetof of incomplete type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:344:44: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:345:22: error: variable has incomplete type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:346:21: error: variable has incomplete type 'struct spi_message'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:369:44: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:371:22: error: variable has incomplete type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:372:21: error: variable has incomplete type 'struct spi_message'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:393:44: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:395:30: error: array has incomplete element type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/usb_host_02_cff06b03b5/max3421-hcd.c:396:21: error: variable has incomplete type 'struct spi_message'"],
+  "wall_seconds": 0.577
+}

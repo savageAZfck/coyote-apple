@@ -1,0 +1,40 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "firmware_01_8ae5f8e483",
+  "function": "ffa_notify_send",
+  "bucket_key": "firmware_01_8ae5f8e483|ffa_notify_send|11|undefined_behavior|6ec78071ccc6d5d3",
+  "source_line": 11,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "6ec78071ccc6d5d3",
+  "reproduced_seed": 0,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "firmware_01_8ae5f8e483",
+    "function": "ffa_notify_send",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "ffa_device": [
+        "vm_id"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "vm_id"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 11,
+    "source_excerpt": "flags |= (PER_VCPU_NOTIFICATION_FLAG | vcpu << 16);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

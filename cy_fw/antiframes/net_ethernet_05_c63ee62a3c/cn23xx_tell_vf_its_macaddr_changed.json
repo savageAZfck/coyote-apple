@@ -1,0 +1,57 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_tell_vf_its_macaddr_changed",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "octeon_device": [
+      "cmd",
+      "fn",
+      "fn_arg",
+      "len",
+      "msg",
+      "params",
+      "q_no",
+      "recv_len",
+      "recv_status",
+      "resp_needed",
+      "rings_per_vf",
+      "s",
+      "sriov_info",
+      "type",
+      "u64",
+      "vf_drv_loaded_mask"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "vf_drv_loaded_mask",
+      "u64",
+      "s",
+      "rings_per_vf"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "type",
+      "resp_needed",
+      "cmd",
+      "len"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "sriov_info"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

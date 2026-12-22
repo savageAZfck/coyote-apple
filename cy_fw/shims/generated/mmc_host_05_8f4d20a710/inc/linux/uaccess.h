@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_UACCESS_H
+#define CYFW_STUB_LINUX_UACCESS_H
+#endif

@@ -1,0 +1,4 @@
+5fbf3a2a3b96ef5810e6e0fbc601f82067629bc5
+731712403ddb39d1a76a11abf339a0615bc85de7
+2026-06-04T20:58:30+05:30
+dmaengine: sh: rz-dmac: Fix incorrect NULL check for list_first_entry()

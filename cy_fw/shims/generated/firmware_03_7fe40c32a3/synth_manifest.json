@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "firmware_03_7fe40c32a3",
+  "target": "frozen/firmware_03_7fe40c32a3/exynos-acpm.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 3,
+  "synthesized_functions": 34,
+  "unresolved_member_diagnostics": 4,
+  "remaining_error_count": 44,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.h:11:16: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.h:12:10: error: expected ';' at end of declaration list", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:158:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:158:32: error: expected identifier", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:233:8: error: use of undeclared identifier 'mutex'", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:270:5: error: expression is not assignable", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:286:5: error: expression is not assignable", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:293:4: error: expression is not assignable", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:325:38: error: use of undeclared identifier 'USEC_PER_MSEC'", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:343:40: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:411:59: error: no member named 'bitmap_seqnum' in 'struct acpm_chan'", "/Users/adamclark/cy-fw/frozen/firmware_03_7fe40c32a3/exynos-acpm.c:449:25: error: variable has incomplete type 'struct exynos_mbox_msg'"],
+  "wall_seconds": 0.136
+}

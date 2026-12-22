@@ -1,0 +1,27 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_dbbuf_dma_free",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "nvme_dev": [
+      "dbbuf_dbs",
+      "dbbuf_dbs_dma_addr",
+      "dbbuf_eis",
+      "dbbuf_eis_dma_addr",
+      "dev"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dbbuf_dbs",
+    "dbbuf_dbs_dma_addr",
+    "dbbuf_eis",
+    "dbbuf_eis_dma_addr",
+    "dev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

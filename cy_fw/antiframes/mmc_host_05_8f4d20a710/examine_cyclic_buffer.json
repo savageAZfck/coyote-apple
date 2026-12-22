@@ -1,0 +1,61 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "function": "examine_cyclic_buffer",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "vub300_mmc_host": [
+      "Respond_Byte",
+      "arg",
+      "command_byte",
+      "fn",
+      "offload_count",
+      "offload_point",
+      "reg",
+      "resp",
+      "total_offload_count"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "offload_point",
+      "reg",
+      "offload_count"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "mmc_command": [
+      "Respond_Byte",
+      "arg",
+      "command_byte",
+      "fn",
+      "offload_count",
+      "offload_point",
+      "reg",
+      "resp",
+      "total_offload_count"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "Respond_Byte",
+    "arg",
+    "command_byte",
+    "fn",
+    "resp",
+    "total_offload_count"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

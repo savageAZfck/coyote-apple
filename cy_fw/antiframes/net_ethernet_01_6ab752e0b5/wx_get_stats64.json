@@ -1,0 +1,70 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_get_stats64",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "rtnl_link_stats64": [
+      "bytes",
+      "crcerrs",
+      "multicast",
+      "num_rx_queues",
+      "num_tx_queues",
+      "packets",
+      "qmprc",
+      "rlec",
+      "rx_bytes",
+      "rx_crc_errors",
+      "rx_errors",
+      "rx_length_errors",
+      "rx_packets",
+      "rx_ring",
+      "stats",
+      "syncp",
+      "tx_bytes",
+      "tx_packets",
+      "tx_ring"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "packets",
+      "bytes"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "crcerrs",
+    "multicast",
+    "num_rx_queues",
+    "num_tx_queues",
+    "qmprc",
+    "rlec",
+    "rx_bytes",
+    "rx_crc_errors",
+    "rx_errors",
+    "rx_length_errors",
+    "rx_packets",
+    "rx_ring",
+    "stats",
+    "syncp",
+    "tx_bytes",
+    "tx_packets",
+    "tx_ring"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,10 @@
+mmc: sdhci-msm: Fix the wrapped key handling
+
+Inline Crypto Engine (ICE) supports wrapped key generation. While
+registering crypto profile the supported key types are queried from ICE
+driver. So the explicit check for RAW key is not needed.
+
+Fixes: fd78e2b582a0 ("mmc: sdhci-msm: Add support for wrapped keys")
+Signed-off-by: Neeraj Soni <neeraj.soni@oss.qualcomm.com>
+Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+

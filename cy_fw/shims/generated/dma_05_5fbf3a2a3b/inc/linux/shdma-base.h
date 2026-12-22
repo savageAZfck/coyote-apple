@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_SHDMA_BASE_H
+#define CYFW_STUB_LINUX_SHDMA_BASE_H
+#endif

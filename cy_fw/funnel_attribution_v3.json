@@ -1,0 +1,45 @@
+{
+  "schema": "cyfw.funnel_attribution/3",
+  "scope": "aggregate_counts_only_inside_score_cy_fw.py",
+  "ground_truth_unlocked_inside_scorer_only": true,
+  "v3_baseline": {
+    "cases": 40,
+    "slices_selected": 893,
+    "slices_compiled": 696,
+    "lifted_functions": 122,
+    "fuzz_sequences_executed": 57600185
+  },
+  "patched_functions_total": 71,
+  "cases_with_detected_patched_function": 37,
+  "cases_without_detected_patched_function": 3,
+  "patched_fn_not_selected": 28,
+  "patched_fn_failed_compile": 14,
+  "patched_fn_fuzzed_without_trigger": 21,
+  "patched_fn_fuzz_fail_reproduced": 6,
+  "patched_fn_fuzz_timeout": 1,
+  "patched_fn_lifted": 1,
+  "patched_fn_compiled_other": 0,
+  "lifted_vs_blocked": {
+    "patched_lifted": 1,
+    "patched_compiled_not_lifted": 28,
+    "patched_blocked_before_compile_or_select": 42,
+    "v3_lifted_functions_total": 122,
+    "v3_blocked_functions_total": 771,
+    "v3_partial_functions_total": 55
+  },
+  "diagnostic_class_counts": {
+    "called_object": 1,
+    "compile_error_token": 1,
+    "member_reference": 1,
+    "other": 10,
+    "parse_expected": 1
+  },
+  "top_15_missing_tokens": [
+    {
+      "kind": "member",
+      "token": "reset_work",
+      "count": 1
+    }
+  ],
+  "api_cost_usd": 0.0
+}

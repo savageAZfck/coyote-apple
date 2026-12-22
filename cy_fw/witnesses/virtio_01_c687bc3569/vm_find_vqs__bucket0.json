@@ -1,0 +1,73 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "virtio_01_c687bc3569",
+  "function": "vm_find_vqs",
+  "bucket_key": "virtio_01_c687bc3569|vm_find_vqs|None|asan_memory_error|d8f12e3ec37dcc16",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "d8f12e3ec37dcc16",
+  "reproduced_seed": 0,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "virtio_01_c687bc3569",
+    "function": "vm_find_vqs",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "virtqueue_info.pdev",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "virtqueue_info": [
+        "callback",
+        "ctx",
+        "dev",
+        "name",
+        "of_node",
+        "pdev"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "virtqueue_info.pdev"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "callback",
+      "ctx",
+      "dev",
+      "name",
+      "pdev"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

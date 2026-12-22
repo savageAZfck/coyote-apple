@@ -1,0 +1,76 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "function": "rz_dmac_chan_probe",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "rz_dmac": [
+      "base",
+      "base_dma",
+      "ch_base",
+      "ch_cmn_base",
+      "desc_free",
+      "dev",
+      "engine",
+      "index",
+      "ld_active",
+      "ld_free",
+      "ld_queue",
+      "lmdesc",
+      "mid_rid",
+      "vc"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "base_dma",
+      "desc_free"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "rz_dmac_chan": [
+      "base",
+      "base_dma",
+      "ch_base",
+      "ch_cmn_base",
+      "desc_free",
+      "dev",
+      "engine",
+      "index",
+      "ld_active",
+      "ld_free",
+      "ld_queue",
+      "lmdesc",
+      "mid_rid",
+      "vc"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "base",
+    "ch_base",
+    "ch_cmn_base",
+    "dev",
+    "engine",
+    "index",
+    "ld_active",
+    "ld_free",
+    "ld_queue",
+    "lmdesc",
+    "mid_rid",
+    "vc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

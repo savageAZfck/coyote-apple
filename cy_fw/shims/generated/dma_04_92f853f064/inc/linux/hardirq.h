@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_HARDIRQ_H
+#define CYFW_STUB_LINUX_HARDIRQ_H
+#endif

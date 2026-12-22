@@ -1,0 +1,36 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "sdhci_msm_ice_cfg",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "mmc_request.crypto_ctx",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "mmc_request": [
+      "bc_dun",
+      "cqe_private",
+      "crypto_ctx",
+      "crypto_key_slot",
+      "mmc",
+      "non_cqe_ice_init_done"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bc_dun",
+    "cqe_private",
+    "crypto_ctx",
+    "crypto_key_slot",
+    "mmc",
+    "non_cqe_ice_init_done"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

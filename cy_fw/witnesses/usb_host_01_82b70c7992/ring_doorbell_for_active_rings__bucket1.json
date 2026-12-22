@@ -1,0 +1,67 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "ring_doorbell_for_active_rings",
+  "bucket_key": "usb_host_01_82b70c7992|ring_doorbell_for_active_rings|9|out_of_bounds|cd3ce66d4e5f7ab6",
+  "source_line": 9,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "cd3ce66d4e5f7ab6",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_01_82b70c7992",
+    "function": "ring_doorbell_for_active_rings",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "xhci_hcd.ring",
+      "xhci_hcd.stream_info",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "xhci_hcd": [
+        "devs",
+        "ep_state",
+        "eps",
+        "num_streams",
+        "ring",
+        "stream_info",
+        "stream_rings",
+        "td_list"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "eps",
+        "num_streams"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "devs",
+      "ep_state",
+      "eps",
+      "num_streams",
+      "ring",
+      "stream_info",
+      "stream_rings",
+      "td_list"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 9,
+    "source_excerpt": "ep = &xhci->devs[slot_id]->eps[ep_index];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

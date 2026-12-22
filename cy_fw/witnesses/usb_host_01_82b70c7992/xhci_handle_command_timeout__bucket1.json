@@ -1,0 +1,48 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_handle_command_timeout",
+  "bucket_key": "usb_host_01_82b70c7992|xhci_handle_command_timeout|11|bad_pointer_or_null|ca3961c1019be1cb",
+  "source_line": 11,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "ca3961c1019be1cb",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_01_82b70c7992",
+    "function": "xhci_handle_command_timeout",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "work_struct": []
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cmd_ring",
+      "cmd_ring_state",
+      "cmd_timer",
+      "command_trb",
+      "current_cmd",
+      "ep_state",
+      "generic",
+      "lock",
+      "op_regs",
+      "status",
+      "xhc_state"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 11,
+    "source_excerpt": "xhci = container_of(to_delayed_work(work), struct xhci_hcd, cmd_timer);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

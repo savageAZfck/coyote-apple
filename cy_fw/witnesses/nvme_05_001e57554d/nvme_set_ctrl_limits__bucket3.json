@@ -1,0 +1,70 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_05_001e57554d",
+  "function": "nvme_set_ctrl_limits",
+  "bucket_key": "nvme_05_001e57554d|nvme_set_ctrl_limits|None|asan_memory_error|3239695610e12d10",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "3239695610e12d10",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_05_001e57554d",
+    "function": "nvme_set_ctrl_limits",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "nvme_ctrl.ops",
+      "cyfw_any.self",
+      "queue_limits.ops"
+    ],
+    "valid_struct_shapes": {
+      "nvme_ctrl": [
+        "dma_alignment",
+        "max_hw_sectors",
+        "max_integrity_segments",
+        "max_segment_size",
+        "max_segments",
+        "ops",
+        "virt_boundary_mask"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ],
+      "queue_limits": [
+        "dma_alignment",
+        "max_hw_sectors",
+        "max_integrity_segments",
+        "max_segment_size",
+        "max_segments",
+        "ops",
+        "virt_boundary_mask"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "dma_alignment",
+      "get_virt_boundary",
+      "max_hw_sectors",
+      "max_integrity_segments",
+      "max_segment_size",
+      "max_segments",
+      "ops",
+      "virt_boundary_mask"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

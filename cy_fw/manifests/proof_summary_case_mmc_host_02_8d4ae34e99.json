@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 5,
+  "proofs_attempted": 5,
+  "proofs_emitted": 5,
+  "proofs_over_budget": 0,
+  "proof_wall_seconds": 10.483,
+  "max_proof_wall_seconds": 5.482,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [],
+  "proofs": [{"case_id": "mmc_host_02_8d4ae34e99", "function": "dwcmshc_remove", "proof": "proofs/mmc_host_02_8d4ae34e99__dwcmshc_remove.proof.json", "wall_seconds": 5.482, "verify_proof_pass": true}, {"case_id": "mmc_host_02_8d4ae34e99", "function": "rk35xx_get_max_clock", "proof": "proofs/mmc_host_02_8d4ae34e99__rk35xx_get_max_clock.proof.json", "wall_seconds": 0.942, "verify_proof_pass": true}, {"case_id": "mmc_host_02_8d4ae34e99", "function": "rk35xx_sdhci_cqe_disable", "proof": "proofs/mmc_host_02_8d4ae34e99__rk35xx_sdhci_cqe_disable.proof.json", "wall_seconds": 1.891, "verify_proof_pass": true}, {"case_id": "mmc_host_02_8d4ae34e99", "function": "rk35xx_sdhci_cqe_post_disable", "proof": "proofs/mmc_host_02_8d4ae34e99__rk35xx_sdhci_cqe_post_disable.proof.json", "wall_seconds": 1.252, "verify_proof_pass": true}, {"case_id": "mmc_host_02_8d4ae34e99", "function": "rk35xx_sdhci_cqe_pre_enable", "proof": "proofs/mmc_host_02_8d4ae34e99__rk35xx_sdhci_cqe_pre_enable.proof.json", "wall_seconds": 0.917, "verify_proof_pass": true}]
+}

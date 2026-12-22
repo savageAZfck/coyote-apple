@@ -1,0 +1,71 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_03_de74d8fd10",
+  "function": "mlx5e_macsec_add_rxsc",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "macsec_context.macsec",
+    "macsec_context.md_dst",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "macsec_context": [
+      "active",
+      "fs_id",
+      "lock",
+      "macsec",
+      "macsec_info",
+      "macsec_rx_sc_list_head",
+      "md_dst",
+      "netdev",
+      "rx_sc",
+      "rx_sc_list_element",
+      "sc_xarray",
+      "sc_xarray_element",
+      "sci",
+      "u"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "lock",
+      "u"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "macsec_info"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "sci"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "active",
+    "fs_id",
+    "lock",
+    "macsec",
+    "macsec_rx_sc_list_head",
+    "md_dst",
+    "netdev",
+    "rx_sc",
+    "rx_sc_list_element",
+    "sc_xarray",
+    "sc_xarray_element",
+    "sci",
+    "u"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

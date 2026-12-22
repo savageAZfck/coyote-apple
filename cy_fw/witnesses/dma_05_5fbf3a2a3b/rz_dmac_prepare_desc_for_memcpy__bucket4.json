@@ -1,0 +1,102 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "function": "rz_dmac_prepare_desc_for_memcpy",
+  "bucket_key": "dma_05_5fbf3a2a3b|rz_dmac_prepare_desc_for_memcpy|11|bad_pointer_or_null|a5575718be5eeb2a",
+  "source_line": 11,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "a5575718be5eeb2a",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_05_5fbf3a2a3b",
+    "function": "rz_dmac_prepare_desc_for_memcpy",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "rz_dmac_chan.info",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "rz_dmac_chan": [
+        "chan",
+        "chcfg",
+        "chctrl",
+        "chext",
+        "chitvl",
+        "da",
+        "default_dma_req_no",
+        "desc",
+        "dest",
+        "device",
+        "header",
+        "index",
+        "info",
+        "len",
+        "lmdesc",
+        "sa",
+        "src",
+        "tail",
+        "tb",
+        "vc"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "chan",
+        "tail"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "chcfg",
+      "chctrl",
+      "chext",
+      "chitvl",
+      "da",
+      "default_dma_req_no",
+      "desc",
+      "dest",
+      "device",
+      "header",
+      "index",
+      "info",
+      "len",
+      "lmdesc",
+      "sa",
+      "src",
+      "tb",
+      "vc"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 11,
+    "source_excerpt": "lmdesc->sa = d->src;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

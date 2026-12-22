@@ -1,0 +1,37 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "virtio_03_95c7b0ad6c",
+  "function": "virtinput_remove",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "virtio_device.config",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "virtio_device": [
+      "config",
+      "idev",
+      "lock",
+      "priv",
+      "ready",
+      "sts"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "config",
+    "del_vqs",
+    "idev",
+    "lock",
+    "priv",
+    "ready",
+    "sts"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

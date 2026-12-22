@@ -1,0 +1,42 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_pci_first_desc_dma_addr",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "nvme_command": [
+      "addr",
+      "common",
+      "dptr",
+      "prp2",
+      "sgl"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "dptr"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2",
+      "sgl",
+      "prp2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2",
+      "addr"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "common"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

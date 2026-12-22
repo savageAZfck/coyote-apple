@@ -1,0 +1,67 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "virtio_05_89a216ed97",
+  "function": "virtio_check_driver_offered_feature",
+  "bucket_key": "virtio_05_89a216ed97|virtio_check_driver_offered_feature|9|out_of_bounds|56c37d538da50d45",
+  "source_line": 9,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "56c37d538da50d45",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "virtio_05_89a216ed97",
+    "function": "virtio_check_driver_offered_feature",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "virtio_device": [
+        "dev",
+        "driver",
+        "feature_table",
+        "feature_table_legacy",
+        "feature_table_size",
+        "feature_table_size_legacy"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "dev",
+      "feature_table",
+      "feature_table_legacy",
+      "feature_table_size",
+      "feature_table_size_legacy"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 9,
+    "source_excerpt": "if (drv->feature_table[i] == fbit)"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_setup_reg_address",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "octeon_device": [
+      "chip",
+      "hw_addr",
+      "intr_enb_reg64",
+      "intr_mask64",
+      "intr_sum_reg64",
+      "mmio",
+      "msix_on",
+      "pci_win_rd_addr",
+      "pci_win_rd_addr_hi",
+      "pci_win_rd_addr_lo",
+      "pci_win_rd_data",
+      "pci_win_rd_data_hi",
+      "pci_win_rd_data_lo",
+      "pci_win_wr_addr",
+      "pci_win_wr_addr_hi",
+      "pci_win_wr_addr_lo",
+      "pci_win_wr_data",
+      "pci_win_wr_data_hi",
+      "pci_win_wr_data_lo",
+      "pcie_port",
+      "pf_num",
+      "reg_list",
+      "rev_id"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "hw_addr",
+      "pci_win_wr_addr_hi",
+      "pci_win_wr_addr_lo",
+      "pci_win_wr_addr",
+      "pci_win_rd_addr_hi",
+      "pci_win_rd_addr_lo",
+      "pci_win_rd_addr",
+      "pci_win_wr_data_hi",
+      "pci_win_wr_data_lo",
+      "pci_win_wr_data",
+      "pci_win_rd_data_hi",
+      "pci_win_rd_data_lo",
+      "pci_win_rd_data"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "chip",
+    "intr_enb_reg64",
+    "intr_mask64",
+    "intr_sum_reg64",
+    "mmio",
+    "msix_on",
+    "pcie_port",
+    "pf_num",
+    "reg_list",
+    "rev_id"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

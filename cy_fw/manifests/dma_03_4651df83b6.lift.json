@@ -1,0 +1,1044 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "dma_03_4651df83b6",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/dma_03_4651df83b6.slice.json",
+  "slices_selected": 42,
+  "slices_compiled": 39,
+  "lifted_functions": [
+    "tegra_dma_disable",
+    "tegra_dma_chan_decode_error",
+    "tdc_read",
+    "tegra_dma_free_chan_resources",
+    "tegra_dma_sid_reserve",
+    "tdc_write",
+    "tegra_dma_issue_pending",
+    "tegra_dma_xfer_complete",
+    "tegra_dma_device_resume",
+    "tegra_dma_sid_free",
+    "tegra_dma_chan_synchronize",
+    "tegra_dma_resume",
+    "tegra_dma_slave_config",
+    "tegra_dma_program_sid"
+  ],
+  "lifted_details": [
+    {
+      "function": "tegra_dma_disable",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_disable.cy",
+      "slice_sha256": "15c228fd8747e4f27def1190fa6a6c7a1258a90b23939f350f169e238504fb94",
+      "preport_sha256": "3353b80de97b372c7aac7915b17f6dd9b6586fe20d13fb560e28f4cd454d210e",
+      "cy_sha256": "241ac88da1dbf28112c3cd1e84f6c81f3fea2b8c32e1482249ad2d20dd4b6324",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc",
+        "tdc__regs__csr",
+        "tdc__regs__status",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "tdc_read return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "tdc_write stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "tdc_read return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_disable \u2194 tegra_dma_disable_inv"
+    },
+    {
+      "function": "tegra_dma_chan_decode_error",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_chan_decode_error.cy",
+      "slice_sha256": "cc896d42b475be0cebdaaf0c6b1633b62f31b261cbf0c23ebec09409d0b6dd5c",
+      "preport_sha256": "3d52f3f56d49ee3aa974e0393b199c87d152e99daf7ad8303cfb4e57e2de5107",
+      "cy_sha256": "1e9a2e18b52a922753ed93a889dccadf59fad6c6cdbf9eb61fd80a650b63c03a",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 6,
+      "op_evidence": 13,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc__tdma__dev",
+        "tdc__id",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2",
+        "ext_ret_3",
+        "ext_ret_4",
+        "ext_ret_5"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "TEGRA_GPCDMA_CHAN_ERR_TYPE return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "TEGRA_GPCDMA_CHAN_ERR_TYPE return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "TEGRA_GPCDMA_CHAN_ERR_TYPE return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_3",
+          "detail": "TEGRA_GPCDMA_CHAN_ERR_TYPE return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_4",
+          "detail": "TEGRA_GPCDMA_CHAN_ERR_TYPE return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_5",
+          "detail": "TEGRA_GPCDMA_CHAN_ERR_TYPE return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_chan_decode_error \u2194 tegra_dma_chan_decode_error_inv"
+    },
+    {
+      "function": "tdc_read",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tdc_read.cy",
+      "slice_sha256": "7040ff4934be7af1f05bdd380b17d17708e33776ce0c8463415699a50fb5a5b8",
+      "preport_sha256": "bbe0df844ee53b6bd84babbb1f5e6dbc7a98c51a0e4d16347f6013bf03adcb0a",
+      "cy_sha256": "beb64860cd3ad3e6f01be9ce9b64b814bbbb87432b76b89ba812f0de93347eb4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc__tdma__base_addr",
+        "tdc__chan_base_offset",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "readl_relaxed return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tdc_read \u2194 tdc_read_inv"
+    },
+    {
+      "function": "tegra_dma_free_chan_resources",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_free_chan_resources.cy",
+      "slice_sha256": "0d36de3bfae671ff85ab9ef1a38df8805315ebb275973fb6bb71b47b36335a59",
+      "preport_sha256": "e763ece075130b6c52bf54345cd68dc833c9a92fb704dd53e3951c751aea337e",
+      "cy_sha256": "d955fda16a5eb32062f2b105c29de021be77afc22ba9d1aaca50319970b52fb5",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 5,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dc",
+        "dc__id",
+        "dc__irq",
+        "dc__vc",
+        "dc__config_init",
+        "dc__slave_id",
+        "dc__sid_dir"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_dbg"
+        },
+        {
+          "kind": "field_store",
+          "field": "dc__config_init",
+          "detail": "s.dc__config_init ="
+        },
+        {
+          "kind": "field_store",
+          "field": "dc__slave_id",
+          "detail": "s.dc__slave_id ="
+        },
+        {
+          "kind": "field_store",
+          "field": "dc__sid_dir",
+          "detail": "s.dc__sid_dir ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "tegra_dma_terminate_all stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_free_chan_resources \u2194 tegra_dma_free_chan_resources_inv"
+    },
+    {
+      "function": "tegra_dma_sid_reserve",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_sid_reserve.cy",
+      "slice_sha256": "766f2e5db79b983094ded2ef2f6df8871de93d12616bf829450bdea32f15b3dc",
+      "preport_sha256": "1a2a597ad68743bf0b9a9504c2f2cc83e4bbe7bbe5a951907d74bd9b3aff16e9",
+      "cy_sha256": "d2f16c51d240f1c02e0712c96407c37bab5bc9231b89d68cb9fd1a3d57e43de3",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 6,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc__slave_id",
+        "tdc__sid_m2d_reserved",
+        "tdc__dev",
+        "tdc__sid_d2m_reserved",
+        "tdc__sid_dir",
+        "ext_ret_0",
+        "ext_ret_1",
+        "ext_ret_2"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "field_store",
+          "field": "tdc__sid_dir",
+          "detail": "s.tdc__sid_dir ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "is_slave_direction return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "test_and_set_bit return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_2",
+          "detail": "test_and_set_bit return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_sid_reserve \u2194 tegra_dma_sid_reserve_inv"
+    },
+    {
+      "function": "tdc_write",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tdc_write.cy",
+      "slice_sha256": "fd320a7aa99f83ffebbb9f9098a511ebec45d2733c5447341b3da5b36e121d9a",
+      "preport_sha256": "12456af2fc66ae222c23987f9260fc9fc435a6ee07c0e67ec597a06799006d98",
+      "cy_sha256": "6789abf723afef179a535e18cb0eea50296c667f59b9a0360439a30029b1e766",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc__tdma__base_addr",
+        "tdc__chan_base_offset"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "writel_relaxed stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tdc_write \u2194 tdc_write_inv"
+    },
+    {
+      "function": "tegra_dma_issue_pending",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_issue_pending.cy",
+      "slice_sha256": "0e7823b34b43f9cb7f6e31801ab43e065b5b463bdf95d94fe790cb6ecce206c0",
+      "preport_sha256": "f988048d76737015423d5e030569dbd45eafb994b112602792d338c1293d2f22",
+      "cy_sha256": "7038aa82a68ff2c1883934f215764c663054eb64957e413ead546bd43b84212b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dc__dma_desc",
+        "dc__vc",
+        "dc",
+        "dc__dma_desc__cyclic",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "vchan_issue_pending return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_issue_pending \u2194 tegra_dma_issue_pending_inv"
+    },
+    {
+      "function": "tegra_dma_xfer_complete",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_xfer_complete.cy",
+      "slice_sha256": "38840415c002a2f25943bb2762eed6df4863d068ac4fc1581b6e4617ddcf401f",
+      "preport_sha256": "cfba889c6cf0590902f2ba5acffa8d9637ca7da4800069005b67eb277c0c0146",
+      "cy_sha256": "43459d2a3d0fd3313212403c992e4435ef0a5d8a7c640ea1a790453c32b6c136",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc__dma_desc__vd",
+        "tdc",
+        "tdc__dma_desc",
+        "tdc__status"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "tdc__dma_desc",
+          "detail": "s.tdc__dma_desc ="
+        },
+        {
+          "kind": "field_store",
+          "field": "tdc__status",
+          "detail": "s.tdc__status ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "vchan_cookie_complete stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_xfer_complete \u2194 tegra_dma_xfer_complete_inv"
+    },
+    {
+      "function": "tegra_dma_device_resume",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_device_resume.cy",
+      "slice_sha256": "7023dda0acfbb64369f5724b4e2364fa09b3b8cb7a11cf8aab5be56538bcceba",
+      "preport_sha256": "63c516028b371680a106244a9d9aa5b839221aee19aa3ad2a987ddfcce8fe64d",
+      "cy_sha256": "0c77b697e6c9404fee83e0e1efb3911c77fc0d7f192370ac5cdd48f9c22c123e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dc__tdma__chip_data__hw_support_pause",
+        "dc__vc",
+        "dc"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_irqsave stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_device_resume \u2194 tegra_dma_device_resume_inv"
+    },
+    {
+      "function": "tegra_dma_sid_free",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_sid_free.cy",
+      "slice_sha256": "2b3f81a73e042bf60c4cc5216dcd981a7165710af121636333562bf729329224",
+      "preport_sha256": "fe6f4fb40190eb30a099e356af937abd3884783398a96d0fe9c5b87ca195b72a",
+      "cy_sha256": "650f6c7c8aae94b7c4713cba7131e1113e121e491590018113b3136779022c1e",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc__slave_id",
+        "tdc__sid_dir",
+        "tdc__sid_m2d_reserved",
+        "tdc__sid_d2m_reserved"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "tdc__sid_dir",
+          "detail": "s.tdc__sid_dir ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "clear_bit stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_sid_free \u2194 tegra_dma_sid_free_inv"
+    },
+    {
+      "function": "tegra_dma_chan_synchronize",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_chan_synchronize.cy",
+      "slice_sha256": "773fd6c8545e0bdd10670921b1e1e7346144859b8ccafeda8866c1c0128ca032",
+      "preport_sha256": "5a6da91060b2619e57b9469c57628160a1f654dffd63108f7bf6d7ea740e1405",
+      "cy_sha256": "534bf9dc8d78b70006a4cbefa43e56382b2e87fab4e9bd762f189a876a4cfc33",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dc__irq",
+        "dc__vc"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "synchronize_irq stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_chan_synchronize \u2194 tegra_dma_chan_synchronize_inv"
+    },
+    {
+      "function": "tegra_dma_resume",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_resume.cy",
+      "slice_sha256": "17969a0664c4db551882b0fe52e50037258573e6178ea3cb942be017e4982a45",
+      "preport_sha256": "58335d9d2e7f96f5f6d774e1957d87c697d354412cf44c03caf39afe2ac05a65",
+      "cy_sha256": "15e1126acdf4b09a53a787ac64c0aac1abd8a7bda539d6d0d46323f7df74ef3c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc",
+        "tdc__regs__csre",
+        "tdc__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "tdc__status",
+          "detail": "s.tdc__status ="
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "tdc_read return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "tdc_write stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_resume \u2194 tegra_dma_resume_inv"
+    },
+    {
+      "function": "tegra_dma_slave_config",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_slave_config.cy",
+      "slice_sha256": "5682787ddb3c39cd9202697eda7471c1541a74f565f12283a0a7204d019f7248",
+      "preport_sha256": "cf9e35504494951b720295af04f17540b4768eaf5a8df0b4e2cab9ad9cb0e1b5",
+      "cy_sha256": "055c4e84fe90f2f8655f2f9fcf9fe15273de28c0b8bd86cf10312226a4c14a70",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dc__dma_sconfig",
+        "sconfig",
+        "dc__config_init"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "dc__config_init",
+          "detail": "s.dc__config_init ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "memcpy stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_slave_config \u2194 tegra_dma_slave_config_inv"
+    },
+    {
+      "function": "tegra_dma_program_sid",
+      "status": "lifted",
+      "cy_file": "src/dma_03_4651df83b6/tegra_dma_program_sid.cy",
+      "slice_sha256": "65779aff730e48666995e0cb08bb5a10a560e4f0887dd587165700bd2c15601b",
+      "preport_sha256": "e6ffcf130d81728f8f6d4b4b4b6fde4ab3802ff0efd0a88b34a77506f22f881c",
+      "cy_sha256": "41842936a1ca3411183288cef14e840afad35b5eba26e505bcf0eef334e38f29",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "tdc",
+        "tdc__regs__mc_seq",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "tdc_read return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "tdc_write stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "tegra_dma_program_sid \u2194 tegra_dma_program_sid_inv"
+    }
+  ],
+  "lift_attempted": 39,
+  "revcheck_attempted": 14,
+  "revcheck_passed": 14,
+  "passing": 14,
+  "partial": 5,
+  "blocked": 23,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "tegra_dma_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_probe.c",
+      "error_line": 1411,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_prep_dma_cyclic",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_03_4651df83b6/tegra_dma_prep_dma_cyclic/tegra_dma_prep_dma_cyclic.c:46:25: error: variable has incomplete type 'enum dma_slave_buswidth'",
+      "error_file": "./build/preport/dma_03_4651df83b6/tegra_dma_prep_dma_cyclic/tegra_dma_prep_dma_cyclic.c",
+      "error_line": 46,
+      "error_token": "variable has incomplete type 'enum dma_slave_buswidth'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_prep_slave_sg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_prep_slave_sg.c",
+      "error_line": 1010,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_isr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_isr.c",
+      "error_line": 606,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "tegra_dma_prep_dma_memcpy",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_03_4651df83b6/tegra_dma_prep_dma_memcpy/tegra_dma_prep_dma_memcpy.c:37:683: error: use of undeclared identifier 'lv_csr_v4_7'",
+      "error_file": "./build/preport/dma_03_4651df83b6/tegra_dma_prep_dma_memcpy/tegra_dma_prep_dma_memcpy.c",
+      "error_line": 37,
+      "error_token": "use of undeclared identifier 'lv_csr_v4_7'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_prep_dma_memset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_03_4651df83b6/tegra_dma_prep_dma_memset/tegra_dma_prep_dma_memset.c:36:635: error: use of undeclared identifier 'lv_csr_v4_6'",
+      "error_file": "./build/preport/dma_03_4651df83b6/tegra_dma_prep_dma_memset/tegra_dma_prep_dma_memset.c",
+      "error_line": 36,
+      "error_token": "use of undeclared identifier 'lv_csr_v4_6'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_configure_next_sg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_configure_next_sg.c",
+      "error_line": 490,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_start",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_start.c",
+      "error_line": 522,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_get_residual",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_03_4651df83b6/tegra_dma_get_residual/tegra_dma_get_residual.c:22:14: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/dma_03_4651df83b6/tegra_dma_get_residual/tegra_dma_get_residual.c",
+      "error_line": 22,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_tx_status",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_03_4651df83b6/tegra_dma_tx_status/tegra_dma_tx_status.c:25:80: error: variable has incomplete type 'enum dma_status'",
+      "error_file": "./build/preport/dma_03_4651df83b6/tegra_dma_tx_status/tegra_dma_tx_status.c",
+      "error_line": 25,
+      "error_token": "variable has incomplete type 'enum dma_status'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_terminate_all",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_terminate_all.c",
+      "error_line": 714,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_dump_chan_regs",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_dump_chan_regs.c",
+      "error_line": 291,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_stop_client",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: tegra_dma_stop_client \u2014 line 21: every reversible local needs an initializer",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_stop_client.c",
+      "error_line": 676,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "tegra_dma_pause",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: tegra_dma_pause \u2014 line 22: every reversible local needs an initializer",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_pause.c",
+      "error_line": 389,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "tegra_dma_alloc_chan_resources",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: tegra_dma_alloc_chan_resources \u2014 line 18: every reversible local needs an initializer",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_alloc_chan_resources.c",
+      "error_line": 1247,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "get_transfer_param",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_03_4651df83b6/get_transfer_param/get_transfer_param.c:27:42: error: indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "error_file": "./build/preport/dma_03_4651df83b6/get_transfer_param/get_transfer_param.c",
+      "error_line": 27,
+      "error_token": "indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "tegra_dma_pm_suspend",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_pm_suspend.c",
+      "error_line": 1572,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "get_burst_size",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_03_4651df83b6/get_burst_size.c",
+      "error_line": 825,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_device_pause",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: tegra_dma_device_pause \u2014 line 17: every reversible local needs an initializer",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_device_pause.c",
+      "error_line": 416,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "tegra_dma_program_addr",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: tegra_dma_program_addr \u2014 line 23: reversible RHS does not support `>>` \u2014 only + - & | ^ << and rotations",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_program_addr.c",
+      "error_line": 272,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "tegra_dma_desc_free",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_03_4651df83b6/tegra_dma_desc_free.c:4:8: error: no member named 'vd' in 'tegra_dma_desc'",
+      "error_file": "./slices/dma_03_4651df83b6/tegra_dma_desc_free.c",
+      "error_line": 4,
+      "error_token": "vd",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "tegra_dma_pm_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_pm_resume.c",
+      "error_line": 1592,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vd_to_tegra_dma_desc",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_03_4651df83b6/vd_to_tegra_dma_desc.c:4:9: error: no member named 'vd' in 'tegra_dma_desc'",
+      "error_file": "./slices/dma_03_4651df83b6/vd_to_tegra_dma_desc.c",
+      "error_line": 4,
+      "error_token": "vd",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "get_bus_width",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_03_4651df83b6/get_bus_width.c",
+      "error_line": 809,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_of_xlate",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/dma_03_4651df83b6/tegra_dma_of_xlate/tegra_dma_of_xlate.c:13:2: error: expected ';' after struct",
+      "error_file": "./build/preport/dma_03_4651df83b6/tegra_dma_of_xlate/tegra_dma_of_xlate.c",
+      "error_line": 13,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tegra_dma_pause_noerr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_03_4651df83b6/tegra_dma_pause_noerr.c",
+      "error_line": 458,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "tdc2dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_03_4651df83b6/tdc2dev.c",
+      "error_line": 267,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "to_tegra_dma_chan",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_03_4651df83b6/to_tegra_dma_chan.c:4:9: error: no member named 'vc' in 'tegra_dma_channel'",
+      "error_file": "./slices/dma_03_4651df83b6/to_tegra_dma_chan.c",
+      "error_line": 4,
+      "error_token": "vc",
+      "ast_node_kind": "MemberExpr"
+    }
+  ],
+  "wall_seconds": 124.834
+}

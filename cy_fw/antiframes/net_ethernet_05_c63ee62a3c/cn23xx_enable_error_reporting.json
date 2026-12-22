@@ -1,0 +1,33 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_05_c63ee62a3c",
+  "function": "cn23xx_enable_error_reporting",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "octeon_device.pci_dev",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "octeon_device": [
+      "dev",
+      "octeon_id",
+      "pci_dev"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "dev"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "octeon_device.pci_dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dev",
+    "octeon_id",
+    "pci_dev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_02_6fe0687245",
+  "function": "apple_nvme_unmap_data",
+  "bucket_key": "nvme_02_6fe0687245|apple_nvme_unmap_data|None|invariant_violation|9fa33cd63c4609aa",
+  "source_line": null,
+  "sanitizer_kind": "invariant_violation",
+  "branch_path_hash": "9fa33cd63c4609aa",
+  "reproduced_seed": 33333,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_02_6fe0687245",
+    "function": "apple_nvme_unmap_data",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "request.end_io"
+    ],
+    "valid_struct_shapes": {
+      "apple_nvme": [
+        "dev",
+        "dma_len",
+        "first_dma",
+        "iod_mempool",
+        "nents",
+        "npages",
+        "prp_small_pool",
+        "sg"
+      ],
+      "request": [
+        "tag",
+        "end_io",
+        "bio"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "dev",
+      "dma_len",
+      "first_dma",
+      "iod_mempool",
+      "nents",
+      "npages",
+      "prp_small_pool",
+      "sg"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "invariant_violation",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

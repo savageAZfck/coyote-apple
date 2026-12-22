@@ -1,0 +1,47 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_set_rss_queues",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "wx": [
+      "flags",
+      "indices",
+      "limit",
+      "mask",
+      "num_rx_queues",
+      "num_tx_queues",
+      "ring_feature"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "indices"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "flags",
+    "indices",
+    "limit",
+    "mask",
+    "num_rx_queues",
+    "num_tx_queues",
+    "ring_feature"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

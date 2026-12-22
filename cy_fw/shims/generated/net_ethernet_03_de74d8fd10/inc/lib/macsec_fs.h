@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LIB_MACSEC_FS_H
+#define CYFW_STUB_LIB_MACSEC_FS_H
+#endif

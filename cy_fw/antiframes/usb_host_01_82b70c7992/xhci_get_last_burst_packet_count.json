@@ -1,0 +1,67 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_get_last_burst_packet_count",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "xhci_hcd.dev",
+    "xhci_hcd.ep",
+    "cyfw_any.self",
+    "urb.dev",
+    "urb.ep"
+  ],
+  "valid_struct_shapes": {
+    "xhci_hcd": [
+      "bMaxBurst",
+      "dev",
+      "ep",
+      "hci_version",
+      "speed",
+      "ss_ep_comp"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "speed",
+      "ss_ep_comp"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "bMaxBurst"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "urb": [
+      "bMaxBurst",
+      "dev",
+      "ep",
+      "hci_version",
+      "speed",
+      "ss_ep_comp"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "xhci_hcd.dev",
+    "urb.dev"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dev",
+    "ep",
+    "hci_version",
+    "speed",
+    "ss_ep_comp"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

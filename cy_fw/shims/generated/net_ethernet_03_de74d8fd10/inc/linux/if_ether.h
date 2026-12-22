@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_IF_ETHER_H
+#define CYFW_STUB_LINUX_IF_ETHER_H
+#endif

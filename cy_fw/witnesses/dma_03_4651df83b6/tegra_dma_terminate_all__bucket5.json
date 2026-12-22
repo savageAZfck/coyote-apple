@@ -1,0 +1,46 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_03_4651df83b6",
+  "function": "tegra_dma_terminate_all",
+  "bucket_key": "dma_03_4651df83b6|tegra_dma_terminate_all|None|asan_memory_error|7998fee50837d269",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "7998fee50837d269",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_03_4651df83b6",
+    "function": "tegra_dma_terminate_all",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "dma_chan": [
+        "dummy"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "chip_data",
+      "dma_desc",
+      "status",
+      "tdma",
+      "terminate",
+      "vc",
+      "vd"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

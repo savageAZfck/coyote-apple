@@ -1,0 +1,38 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "function": "qede_update_tx_producer",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "qede_tx_queue": [
+      "doorbell_addr",
+      "raw",
+      "tx_db"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "raw"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "doorbell_addr",
+    "tx_db"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

@@ -1,0 +1,146 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_02_5504e50ffb",
+  "function": "qcom_spi_ecc_init_ctx_pipelined",
+  "bucket_key": "spi_i2c_02_5504e50ffb|qcom_spi_ecc_init_ctx_pipelined|12|undefined_behavior|011725c3b84d9603",
+  "source_line": 12,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "011725c3b84d9603",
+  "reproduced_seed": 22222,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_02_5504e50ffb",
+    "function": "qcom_spi_ecc_init_ctx_pipelined",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "nand_device.qspi",
+      "nand_device.regs",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "nand_device": [
+        "bam_txn",
+        "bbm_size",
+        "bch_enabled",
+        "bytes",
+        "cfg0",
+        "cfg0_raw",
+        "cfg1",
+        "cfg1_raw",
+        "clrflashstatus",
+        "clrreadstatus",
+        "conf",
+        "ctx",
+        "cw_data",
+        "cw_size",
+        "dev",
+        "ecc",
+        "ecc_bch_cfg",
+        "ecc_buf_cfg",
+        "ecc_bytes_hw",
+        "ecc_mode",
+        "erased_cw_detect_cfg_clr",
+        "erased_cw_detect_cfg_set",
+        "max_cwperpage",
+        "mtd",
+        "num_cw",
+        "oob_buf",
+        "oobsize",
+        "priv",
+        "qspi",
+        "regs",
+        "requirements",
+        "spare_bytes",
+        "step_size",
+        "steps",
+        "strength",
+        "user_conf",
+        "writesize"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "requirements",
+        "user_conf",
+        "ctx"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2",
+        "conf",
+        "priv"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "num_cw",
+        "oob_buf",
+        "mtd",
+        "clrflashstatus",
+        "clrreadstatus",
+        "erased_cw_detect_cfg_clr",
+        "erased_cw_detect_cfg_set"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "nand_device.regs"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "bam_txn",
+      "bbm_size",
+      "bch_enabled",
+      "bytes",
+      "cfg0",
+      "cfg0_raw",
+      "cfg1",
+      "cfg1_raw",
+      "clrflashstatus",
+      "clrreadstatus",
+      "cw_data",
+      "cw_size",
+      "dev",
+      "ecc",
+      "ecc_bch_cfg",
+      "ecc_buf_cfg",
+      "ecc_bytes_hw",
+      "ecc_mode",
+      "erased_cw_detect_cfg_clr",
+      "erased_cw_detect_cfg_set",
+      "max_cwperpage",
+      "mtd",
+      "num_cw",
+      "oob_buf",
+      "oobsize",
+      "qspi",
+      "regs",
+      "spare_bytes",
+      "step_size",
+      "steps",
+      "strength",
+      "writesize"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 12,
+    "source_excerpt": "cwperpage = mtd->writesize / NANDC_STEP_SIZE;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

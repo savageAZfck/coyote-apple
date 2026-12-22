@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 6,
+  "proofs_attempted": 6,
+  "proofs_emitted": 5,
+  "proofs_over_budget": 1,
+  "proof_wall_seconds": 26.660,
+  "max_proof_wall_seconds": 10.851,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "dma_04_92f853f064", "function": "desc_check_and_set_metadata_mode", "wall_seconds": 14.019}],
+  "proofs": [{"case_id": "dma_04_92f853f064", "function": "dma_device_put", "proof": "proofs/dma_04_92f853f064__dma_device_put.proof.json", "wall_seconds": 1.504, "verify_proof_pass": true}, {"case_id": "dma_04_92f853f064", "function": "dmaengine_debug_register", "proof": "proofs/dma_04_92f853f064__dmaengine_debug_register.proof.json", "wall_seconds": 5.263, "verify_proof_pass": true}, {"case_id": "dma_04_92f853f064", "function": "dmaengine_debug_unregister", "proof": "proofs/dma_04_92f853f064__dmaengine_debug_unregister.proof.json", "wall_seconds": 3.859, "verify_proof_pass": true}, {"case_id": "dma_04_92f853f064", "function": "dmaengine_unmap_put", "proof": "proofs/dma_04_92f853f064__dmaengine_unmap_put.proof.json", "wall_seconds": 5.182, "verify_proof_pass": true}, {"case_id": "dma_04_92f853f064", "function": "get_dma_id", "proof": "proofs/dma_04_92f853f064__get_dma_id.proof.json", "wall_seconds": 10.851, "verify_proof_pass": true}]
+}

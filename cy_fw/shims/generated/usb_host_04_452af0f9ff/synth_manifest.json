@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "usb_host_04_452af0f9ff",
+  "target": "frozen/usb_host_04_452af0f9ff/xhci-debugfs.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 4,
+  "synthesized_functions": 21,
+  "unresolved_member_diagnostics": 4,
+  "remaining_error_count": 168,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:1706:20: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:1708:41: error: incomplete definition of type 'struct usb_hcd'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2006:46: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2007:34: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2008:9: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2018:34: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2019:28: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2020:9: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2021:11: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2021:30: error: use of undeclared identifier 'URB_NO_TRANSFER_DMA_MAP'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci.h:2022:10: error: incomplete definition of type 'struct urb'", "/Users/adamclark/cy-fw/frozen/usb_host_04_452af0f9ff/xhci-debugfs.c:16:48: error: array has incomplete element type 'const struct debugfs_reg32'"],
+  "wall_seconds": 0.226
+}

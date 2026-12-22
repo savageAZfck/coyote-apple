@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_OF_NET_H
+#define CYFW_STUB_LINUX_OF_NET_H
+#endif

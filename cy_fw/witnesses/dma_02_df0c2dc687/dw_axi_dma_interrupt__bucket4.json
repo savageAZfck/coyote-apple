@@ -1,0 +1,42 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "dma_02_df0c2dc687",
+  "function": "dw_axi_dma_interrupt",
+  "bucket_key": "dma_02_df0c2dc687|dw_axi_dma_interrupt|14|bad_pointer_or_null|0985f8f85e64bd2c",
+  "source_line": 14,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "0985f8f85e64bd2c",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "dma_02_df0c2dc687",
+    "function": "dw_axi_dma_interrupt",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {},
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "chan",
+      "dev",
+      "dw",
+      "hdata",
+      "nr_channels"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 14,
+    "source_excerpt": "for (i = 0; i < dw->hdata->nr_channels; i++) {"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

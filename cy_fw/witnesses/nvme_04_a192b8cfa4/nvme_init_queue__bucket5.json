@@ -1,0 +1,61 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_init_queue",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_init_queue|10|out_of_bounds|be76440bec4d7110",
+  "source_line": 10,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "be76440bec4d7110",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_04_a192b8cfa4",
+    "function": "nvme_init_queue",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "nvme_queue": [
+        "cq_head",
+        "cq_phase",
+        "cqes",
+        "db_stride",
+        "dbs",
+        "dev",
+        "last_sq_tail",
+        "online_queues",
+        "q_db",
+        "sq_tail"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cq_head",
+      "cq_phase",
+      "cqes",
+      "db_stride",
+      "dbs",
+      "dev",
+      "last_sq_tail",
+      "online_queues",
+      "q_db",
+      "sq_tail"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "out_of_bounds",
+    "source_line": 10,
+    "source_excerpt": "nvmeq->q_db = &dev->dbs[qid * 2 * dev->db_stride];"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

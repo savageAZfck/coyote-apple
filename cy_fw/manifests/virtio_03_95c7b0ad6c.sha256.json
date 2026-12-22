@@ -1,0 +1,31 @@
+{
+  "case_id": "virtio_03_95c7b0ad6c",
+  "commit": "95c7b0ad6c69d1c0608ff0bbd358a546856beaf3",
+  "commit_date": "2026-01-08T09:54:26-05:00",
+  "commit_subject": "virtio_input: fix DMA alignment for evts",
+  "frozen_files": {
+    "virtio_input.c": "8a7433829b45f7e0bd130fb31e3071604aa1a3a3d235546378e5151d4886f734",
+    "virtio_pci_common.h": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+    "virtio_rtc_internal.h": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386"
+  },
+  "frozen_tree_sha256": "0fcb647bde7fd21c340e4018b9ec0d767e8fe9a56cf5720210268d3228db7a91",
+  "local_headers": [
+    {
+      "bytes": 6411,
+      "frozen_file": "virtio_pci_common.h",
+      "sha256": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+      "upstream_path": "drivers/virtio/virtio_pci_common.h"
+    },
+    {
+      "bytes": 3265,
+      "frozen_file": "virtio_rtc_internal.h",
+      "sha256": "ab9820c89369c9820b5675af5dd7a30be08028137ade887d813bb0e6b9386386",
+      "upstream_path": "drivers/virtio/virtio_rtc_internal.h"
+    }
+  ],
+  "parent": "db191ba0c8564ff84877e5b1c9553e991feca239",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892183,
+  "subsystem": "virtio",
+  "target_upstream_path": "drivers/virtio/virtio_input.c"
+}

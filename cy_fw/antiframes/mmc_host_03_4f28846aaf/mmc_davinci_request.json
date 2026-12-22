@@ -1,0 +1,35 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "mmc_host_03_4f28846aaf",
+  "function": "mmc_davinci_request",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "mmc_request.cmd",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "mmc_request": [
+      "base",
+      "cmd",
+      "do_dma",
+      "error",
+      "mmc"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "error"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "base",
+    "cmd",
+    "do_dma",
+    "error",
+    "mmc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

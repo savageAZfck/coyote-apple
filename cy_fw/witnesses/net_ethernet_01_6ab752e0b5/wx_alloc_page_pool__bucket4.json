@@ -1,0 +1,55 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "net_ethernet_01_6ab752e0b5",
+  "function": "wx_alloc_page_pool",
+  "bucket_key": "net_ethernet_01_6ab752e0b5|wx_alloc_page_pool|9|undefined_behavior|74f5436612080b35",
+  "source_line": 9,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "74f5436612080b35",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "net_ethernet_01_6ab752e0b5",
+    "function": "wx_alloc_page_pool",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "wx_ring": [
+        "count",
+        "dev",
+        "dma_dir",
+        "flags",
+        "max_len",
+        "nid",
+        "offset",
+        "order",
+        "page_pool",
+        "pool_size",
+        "rx_buf_len"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "count",
+      "dev",
+      "page_pool",
+      "rx_buf_len"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 9,
+    "source_excerpt": ".pool_size = rx_ring->count * rx_ring->rx_buf_len /"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_03_d322d820e0",
+  "function": "dw_spi_dma_transfer_all",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "dw_spi": [
+      "effective_speed_hz",
+      "len",
+      "nents",
+      "rx_buf",
+      "rx_sg",
+      "rxchan",
+      "sgl",
+      "tx_sg",
+      "txchan"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "spi_transfer": [
+      "effective_speed_hz",
+      "len",
+      "nents",
+      "rx_buf",
+      "rx_sg",
+      "rxchan",
+      "sgl",
+      "tx_sg",
+      "txchan"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "effective_speed_hz",
+    "len",
+    "rx_buf",
+    "rx_sg",
+    "rxchan",
+    "tx_sg",
+    "txchan"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

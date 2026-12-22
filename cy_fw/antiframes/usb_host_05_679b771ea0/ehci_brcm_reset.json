@@ -1,0 +1,39 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_05_679b771ea0",
+  "function": "ehci_brcm_reset",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "usb_hcd.caps",
+    "usb_hcd.regs",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "usb_hcd": [
+      "big_endian_mmio",
+      "brcm_insnreg",
+      "caps",
+      "command",
+      "hc_capbase",
+      "regs"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "usb_hcd.regs"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "big_endian_mmio",
+    "brcm_insnreg",
+    "caps",
+    "command",
+    "hc_capbase",
+    "regs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

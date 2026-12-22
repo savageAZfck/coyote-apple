@@ -1,0 +1,37 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_03_0967074f68",
+  "function": "nvme_remove_invalid_namespaces",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "nvme_ctrl.head",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "nvme_ctrl": [
+      "head",
+      "list",
+      "namespaces",
+      "namespaces_lock",
+      "ns_id",
+      "srcu"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "ns_id"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "head",
+    "list",
+    "namespaces",
+    "namespaces_lock",
+    "ns_id",
+    "srcu"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

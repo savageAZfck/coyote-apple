@@ -1,0 +1,34 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "spi_i2c_01_7fc2c3dcae",
+  "function": "rzv2h_rspi_calc_bitrate",
+  "bucket_key": "spi_i2c_01_7fc2c3dcae|rzv2h_rspi_calc_bitrate|5|shift_out_of_bounds|18b536a8d4dc104e",
+  "source_line": 5,
+  "sanitizer_kind": "shift_out_of_bounds",
+  "branch_path_hash": "18b536a8d4dc104e",
+  "reproduced_seed": 11111,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "spi_i2c_01_7fc2c3dcae",
+    "function": "rzv2h_rspi_calc_bitrate",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {},
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "shift_out_of_bounds",
+    "source_line": 5,
+    "source_excerpt": "return DIV_ROUND_UP(tclk_rate, (2 * (spr + 1) * (1 << brdv)));"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

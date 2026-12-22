@@ -1,0 +1,31 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_01_82b70c7992",
+  "function": "xhci_ring_cmd_db",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "xhci_hcd.dba",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "xhci_hcd": [
+      "cmd_ring_state",
+      "dba",
+      "doorbell"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "doorbell"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmd_ring_state",
+    "dba",
+    "doorbell"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

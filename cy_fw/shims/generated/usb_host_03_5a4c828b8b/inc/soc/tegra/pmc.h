@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_SOC_TEGRA_PMC_H
+#define CYFW_STUB_SOC_TEGRA_PMC_H
+#endif

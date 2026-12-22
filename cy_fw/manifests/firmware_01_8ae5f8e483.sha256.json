@@ -1,0 +1,31 @@
+{
+  "case_id": "firmware_01_8ae5f8e483",
+  "commit": "8ae5f8e4836667fcaffdf2e3c6068b0a8b364dd8",
+  "commit_date": "2026-06-30T10:18:24+01:00",
+  "commit_subject": "firmware: arm_ffa: Fix NULL dereference in ffa_partition_info_get()",
+  "frozen_files": {
+    "common.h": "c39c1a8bae2c6e2f12ae8e49395ec9cbe484d448485103be939d7f3a1d317a71",
+    "driver.c": "10aef8713931e08ef31777411c74ab7ee6c7a032f6e240fd9c0d806a683a246d",
+    "ti_sci.h": "6f31ffc42316da9063f32ecc141dcdb642f25e1054da3fb157ebcf0a61d6ce26"
+  },
+  "frozen_tree_sha256": "d51852e57d6ffbdd7a7c8405116c2bf14a56a7508aba67dce20175b50e661158",
+  "local_headers": [
+    {
+      "bytes": 637,
+      "frozen_file": "common.h",
+      "sha256": "c39c1a8bae2c6e2f12ae8e49395ec9cbe484d448485103be939d7f3a1d317a71",
+      "upstream_path": "drivers/firmware/arm_ffa/common.h"
+    },
+    {
+      "bytes": 60823,
+      "frozen_file": "ti_sci.h",
+      "sha256": "6f31ffc42316da9063f32ecc141dcdb642f25e1054da3fb157ebcf0a61d6ce26",
+      "upstream_path": "drivers/firmware/ti_sci.h"
+    }
+  ],
+  "parent": "53716a4d745f1dac7aff33f3d1494b701eb2f888",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892279,
+  "subsystem": "firmware",
+  "target_upstream_path": "drivers/firmware/arm_ffa/driver.c"
+}

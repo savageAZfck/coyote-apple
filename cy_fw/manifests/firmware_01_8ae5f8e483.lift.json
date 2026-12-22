@@ -1,0 +1,1125 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "firmware_01_8ae5f8e483",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/firmware_01_8ae5f8e483.slice.json",
+  "slices_selected": 87,
+  "slices_compiled": 40,
+  "lifted_functions": [
+    "ffa_sched_recv_irq_handler",
+    "notif_pend_irq_handler",
+    "ffa_notify_send",
+    "ffa_bus_notifier",
+    "ffa_emad_impdef_value_init",
+    "ffa_indirect_msg_send",
+    "ffa_sync_send_receive"
+  ],
+  "lifted_details": [
+    {
+      "function": "ffa_sched_recv_irq_handler",
+      "status": "lifted",
+      "cy_file": "src/firmware_01_8ae5f8e483/ffa_sched_recv_irq_handler.cy",
+      "slice_sha256": "00d7f08a72384f05b4430ad7c7633214f721f0775061518cb4957084b13da43f",
+      "preport_sha256": "5ddd0a88447f2b8f7b7edbf946b2294033a0f853038f8750d37041b4b32f8b3e",
+      "cy_sha256": "bb59a265a6037f91c1654fcf473efb5d48926341eb59179dc3f8aef26782cca6",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "irq_data__notif_pcpu_wq",
+        "irq_data__sched_recv_irq_work"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "queue_work stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ffa_sched_recv_irq_handler \u2194 ffa_sched_recv_irq_handler_inv"
+    },
+    {
+      "function": "notif_pend_irq_handler",
+      "status": "lifted",
+      "cy_file": "src/firmware_01_8ae5f8e483/notif_pend_irq_handler.cy",
+      "slice_sha256": "acfc5ca2812e68e16e8761a6666e6db69db35e5262d0004f1bf67a1d4573c220",
+      "preport_sha256": "7d7568a94958b704a7bf56537a5760c422a71a9fb23bfc6fdd672bf74a1dd12b",
+      "cy_sha256": "40b4d0ee8c1d6c6044c944d2186e3e814b663cb6f3c5655839d55c34b47072ed",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "irq_data__notif_pcpu_wq",
+        "irq_data__notif_pcpu_work",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "smp_processor_id return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "queue_work_on stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "notif_pend_irq_handler \u2194 notif_pend_irq_handler_inv"
+    },
+    {
+      "function": "ffa_notify_send",
+      "status": "lifted",
+      "cy_file": "src/firmware_01_8ae5f8e483/ffa_notify_send.cy",
+      "slice_sha256": "ec0e1129b9e50e22a754e6bd1541988f741fbb56eab607e12007f88bc04ff924",
+      "preport_sha256": "caa44ee6c0f061d0a2c24bb983d12d3130b67ff263908b1d89032a0c720a6d96",
+      "cy_sha256": "9d9b154c56c4aa57c7f1d88ab2027fcac140bd8a10fb9560a561a0c70d8addc7",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__vm_id",
+        "drv_info__vm_id",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "ffa_notifications_disabled return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "ffa_notification_set return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ffa_notify_send \u2194 ffa_notify_send_inv"
+    },
+    {
+      "function": "ffa_bus_notifier",
+      "status": "lifted",
+      "cy_file": "src/firmware_01_8ae5f8e483/ffa_bus_notifier.cy",
+      "slice_sha256": "5b953a3ec271591dc7ccaf1394dd9ea38bb855c9e629384f6da121551e8efaa4",
+      "preport_sha256": "d4da9f096f736350481983060acf0f647a658b8581a5b2a81b45351269150b6a",
+      "cy_sha256": "516608d9ee288c06e6bba055a24d39851bf588148a1e4475bf8e8ed767cf0b9f",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "data__uuid",
+        "data",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "uuid_is_null return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "ffa_device_match_uuid stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ffa_bus_notifier \u2194 ffa_bus_notifier_inv"
+    },
+    {
+      "function": "ffa_emad_impdef_value_init",
+      "status": "lifted",
+      "cy_file": "src/firmware_01_8ae5f8e483/ffa_emad_impdef_value_init.cy",
+      "slice_sha256": "059febf7e4cda337b46353efc050b815b0a1ceddeb2386422153e651feb221c6",
+      "preport_sha256": "74f81830f494b111c91799c831ea9b4c9fe923aa0cc9cd10915b56b8bc55e6be",
+      "cy_sha256": "fa42c321728f797e1e45485850e30007a024f4aa59af4b0b93550e521f9ac3e5",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dst",
+        "src",
+        "ep_mem_access__impdef_val",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "FFA_EMAD_HAS_IMPDEF_FIELD return"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "memcpy stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ffa_emad_impdef_value_init \u2194 ffa_emad_impdef_value_init_inv"
+    },
+    {
+      "function": "ffa_indirect_msg_send",
+      "status": "lifted",
+      "cy_file": "src/firmware_01_8ae5f8e483/ffa_indirect_msg_send.cy",
+      "slice_sha256": "ca5d7d0a7b321c05fa55d4168c6e93030841e0d2cf4d693b5c2be488368c76d1",
+      "preport_sha256": "67b9b4ab553ad16c3cfe51397f44581f8f616344650d3acf4ed8e00c4b76a717",
+      "cy_sha256": "9f66eed581303c48d7116273c63d2f8d6c3b016dbd4fe8ef29ffe5ad5eb5e66b",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev",
+        "drv_info__vm_id",
+        "buf",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "ffa_msg_send2 return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ffa_indirect_msg_send \u2194 ffa_indirect_msg_send_inv"
+    },
+    {
+      "function": "ffa_sync_send_receive",
+      "status": "lifted",
+      "cy_file": "src/firmware_01_8ae5f8e483/ffa_sync_send_receive.cy",
+      "slice_sha256": "b6d98a3310f5b81b4ea353542d54f84ce8d9c4a1de7f6935289dc28c3aab4840",
+      "preport_sha256": "aec1ed88603d70465dd79a72f103269d7b20dfcf0f5aa8c540bcc382d75f4b68",
+      "cy_sha256": "fab39dc6265a4ac68a39e444b4650ef4017d08add59ea0167122b1a299a10f52",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "drv_info__vm_id",
+        "dev__vm_id",
+        "dev__mode_32bit",
+        "data",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "ffa_msg_send_direct_req return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "ffa_sync_send_receive \u2194 ffa_sync_send_receive_inv"
+    }
+  ],
+  "lift_attempted": 40,
+  "revcheck_attempted": 7,
+  "revcheck_passed": 7,
+  "passing": 7,
+  "partial": 0,
+  "blocked": 80,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "__ffa_partition_info_get_regs",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/__ffa_partition_info_get_regs.c:8:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/__ffa_partition_info_get_regs.c",
+      "error_line": 8,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_probe",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_probe.c:49:12: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_probe.c",
+      "error_line": 49,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_init_pcpu_irq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_init_pcpu_irq.c:11:27: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_init_pcpu_irq.c",
+      "error_line": 11,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_setup_and_transmit",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_setup_and_transmit.c:18:36: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_setup_and_transmit.c",
+      "error_line": 18,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_xa_add_partition_info",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_xa_add_partition_info.c",
+      "error_line": 1695,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "ffa_notification_info_get",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notification_info_get.c:7:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notification_info_get.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_irq_map",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_irq_map.c",
+      "error_line": 1893,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notifications_setup",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notifications_setup.c:14:13: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notifications_setup.c",
+      "error_line": 14,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_uninit_pcpu_irq",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_uninit_pcpu_irq.c:4:16: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_uninit_pcpu_irq.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "handle_fwk_notif_callbacks",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/handle_fwk_notif_callbacks.c:5:8: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/handle_fwk_notif_callbacks.c",
+      "error_line": 5,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "__ffa_partition_info_get",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/__ffa_partition_info_get.c:7:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/__ffa_partition_info_get.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_sched_recv_cb_update",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_sched_recv_cb_update.c",
+      "error_line": 1219,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_setup_partitions",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_setup_partitions.c:13:14: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_setup_partitions.c",
+      "error_line": 13,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__ffa_notify_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/firmware_01_8ae5f8e483/__ffa_notify_request.c",
+      "error_line": 1396,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "ffa_to_linux_errno",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_to_linux_errno.c",
+      "error_line": 86,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_partition_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_partition_probe.c",
+      "error_line": 421,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_partitions_cleanup",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_partitions_cleanup.c:12:52: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_partitions_cleanup.c",
+      "error_line": 12,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_notification_get",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notification_get.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notification_get.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_cpuhp_pcpu_irq_disable",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_cpuhp_pcpu_irq_disable.c:4:16: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_cpuhp_pcpu_irq_disable.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_cpuhp_pcpu_irq_enable",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_cpuhp_pcpu_irq_enable.c:4:16: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_cpuhp_pcpu_irq_enable.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_device_match_uuid",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "double_pointer_local_unsupported",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_device_match_uuid.c",
+      "error_line": 1642,
+      "error_token": "double_pointer_local_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notifications_cleanup",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notifications_cleanup.c:6:12: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notifications_cleanup.c",
+      "error_line": 6,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_msg_send2",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_msg_send2.c:6:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_msg_send2.c",
+      "error_line": 6,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_version_check",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_version_check.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_version_check.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_memory_ops",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_memory_ops.c:6:32: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_memory_ops.c",
+      "error_line": 6,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "list_idx_to_u16_idx",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/list_idx_to_u16_idx.c",
+      "error_line": 1030,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__ffa_notify_relinquish",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/firmware_01_8ae5f8e483/__ffa_notify_relinquish/__ffa_notify_relinquish.c:21:582: error: use of undeclared identifier 'lv_rc_v2_2'",
+      "error_file": "./build/preport/firmware_01_8ae5f8e483/__ffa_notify_relinquish/__ffa_notify_relinquish.c",
+      "error_line": 21,
+      "error_token": "use of undeclared identifier 'lv_rc_v2_2'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__do_sched_recv_cb",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/__do_sched_recv_cb.c:5:19: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/__do_sched_recv_cb.c",
+      "error_line": 5,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_partition_info_get",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_partition_info_get.c:6:8: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_partition_info_get.c",
+      "error_line": 6,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_setup_host_partition",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_setup_host_partition.c",
+      "error_line": 1744,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "update_notifier_cb",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/firmware_01_8ae5f8e483/update_notifier_cb/update_notifier_cb.c:23:20: error: variable has incomplete type 'enum notify_type'",
+      "error_file": "./build/preport/firmware_01_8ae5f8e483/update_notifier_cb/update_notifier_cb.c",
+      "error_line": 23,
+      "error_token": "variable has incomplete type 'enum notify_type'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_msg_send_direct_req",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_msg_send_direct_req.c:6:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_msg_send_direct_req.c",
+      "error_line": 6,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_mem_first_frag",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_mem_first_frag.c:5:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_mem_first_frag.c",
+      "error_line": 5,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_irq_unmap",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_irq_unmap.c",
+      "error_line": 1942,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_msg_send_direct_req2",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/firmware_01_8ae5f8e483/ffa_msg_send_direct_req2_shim.h:780:23: error: redefinition of 'ffa_value_t' as different kind of symbol",
+      "error_file": "./shims/slices/firmware_01_8ae5f8e483/ffa_msg_send_direct_req2_shim.h",
+      "error_line": 780,
+      "error_token": "ffa_value_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_mem_region_additional_setup",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/firmware_01_8ae5f8e483/ffa_mem_region_additional_setup/ffa_mem_region_additional_setup.c:18:320: error: indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "error_file": "./build/preport/firmware_01_8ae5f8e483/ffa_mem_region_additional_setup/ffa_mem_region_additional_setup.c",
+      "error_line": 18,
+      "error_token": "indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "handle_notif_callbacks",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/handle_notif_callbacks.c:4:17: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/handle_notif_callbacks.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "notifier_hnode_get_by_vmid_uuid",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/notifier_hnode_get_by_vmid_uuid.c:10:73: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/notifier_hnode_get_by_vmid_uuid.c",
+      "error_line": 10,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_notification_set",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notification_set.c:5:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notification_set.c",
+      "error_line": 5,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_notification_bind_common",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notification_bind_common.c:5:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notification_bind_common.c",
+      "error_line": 5,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_mem_next_frag",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_mem_next_frag.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_mem_next_frag.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "notif_pcpu_irq_work_fn",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/notif_pcpu_irq_work_fn.c:4:30: error: no member named 'notif_pcpu_work' in 'ffa_pcpu_irq'",
+      "error_file": "./slices/firmware_01_8ae5f8e483/notif_pcpu_irq_work_fn.c",
+      "error_line": 4,
+      "error_token": "notif_pcpu_work",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "ffa_transmit_fragment",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_transmit_fragment.c",
+      "error_line": 653,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_remove",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/firmware_01_8ae5f8e483/ffa_remove/ffa_remove.c:16:339: error: use of undeclared identifier 'drv_info'",
+      "error_file": "./build/preport/firmware_01_8ae5f8e483/ffa_remove/ffa_remove.c",
+      "error_line": 16,
+      "error_token": "use of undeclared identifier 'drv_info'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_features",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_features.c:5:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_features.c",
+      "error_line": 5,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_sync_send_receive2",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_sync_send_receive2.c:5:17: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_sync_send_receive2.c",
+      "error_line": 5,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "notifier_hnode_get_by_vmid",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/notifier_hnode_get_by_vmid.c:7:73: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/notifier_hnode_get_by_vmid.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "notifier_hnode_get_by_type",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/notifier_hnode_get_by_type.c:7:73: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/notifier_hnode_get_by_type.c",
+      "error_line": 7,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_init.c",
+      "error_line": 2224,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_run",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_run.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_run.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_compatible_version_find",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_compatible_version_find.c",
+      "error_line": 135,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notify_type_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_notify_type_get.c",
+      "error_line": 1281,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_msg_send_wait_for_completion",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./shims/slices/firmware_01_8ae5f8e483/ffa_msg_send_wait_for_completion_shim.h:781:22: error: redefinition of 'ffa_value_t' as different kind of symbol",
+      "error_file": "./shims/slices/firmware_01_8ae5f8e483/ffa_msg_send_wait_for_completion_shim.h",
+      "error_line": 781,
+      "error_token": "ffa_value_t",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notification_bitmap_create",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notification_bitmap_create.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notification_bitmap_create.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_drvinfo_flags_init",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_drvinfo_flags_init.c:6:13: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_drvinfo_flags_init.c",
+      "error_line": 6,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_sched_recv_irq_work_fn",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_sched_recv_irq_work_fn.c",
+      "error_line": 1888,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_bus_notifier_unregister",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_bus_notifier_unregister.c:4:17: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_bus_notifier_unregister.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_memory_attributes_get",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_memory_attributes_get.c",
+      "error_line": 674,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_memory_lend",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_memory_lend.c:11:16: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_memory_lend.c",
+      "error_line": 11,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "notif_get_and_handle",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/firmware_01_8ae5f8e483/notif_get_and_handle.c",
+      "error_line": 1558,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_get_num_pages_sg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_get_num_pages_sg.c",
+      "error_line": 663,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "ffa_memory_share",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_memory_share.c:4:16: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_memory_share.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_rxtx_unmap",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_rxtx_unmap.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_rxtx_unmap.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_self_notif_handle",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_self_notif_handle.c",
+      "error_line": 1582,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_id_get",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_id_get.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_id_get.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_rx_release",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_rx_release.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_rx_release.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_notification_bitmap_destroy",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_notification_bitmap_destroy.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_notification_bitmap_destroy.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_rxtx_map",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_rxtx_map.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_rxtx_map.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_memory_reclaim",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_memory_reclaim.c:4:13: error: expected ';' after expression",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_memory_reclaim.c",
+      "error_line": 4,
+      "error_token": ";",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "ffa_api_version_get",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/firmware_01_8ae5f8e483/ffa_api_version_get.c:4:19: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/firmware_01_8ae5f8e483/ffa_api_version_get.c",
+      "error_line": 4,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_mode_32bit_set",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_mode_32bit_set.c",
+      "error_line": 1159,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_exit.c",
+      "error_line": 2242,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_sched_recv_cb_unregister",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_sched_recv_cb_unregister.c",
+      "error_line": 1266,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notification_unbind",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_notification_unbind.c",
+      "error_line": 1276,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notify_relinquish",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_notify_relinquish.c",
+      "error_line": 1386,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_fwk_notify_relinquish",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_fwk_notify_relinquish.c",
+      "error_line": 1391,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notification_bind",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_notification_bind.c",
+      "error_line": 1271,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_sched_recv_cb_register",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_sched_recv_cb_register.c",
+      "error_line": 1260,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_fwk_notify_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_fwk_notify_request.c",
+      "error_line": 1455,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "ffa_notify_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/firmware_01_8ae5f8e483/ffa_notify_request.c",
+      "error_line": 1448,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 2.281
+}

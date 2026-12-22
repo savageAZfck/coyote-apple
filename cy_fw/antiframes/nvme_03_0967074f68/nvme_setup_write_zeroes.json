@@ -1,0 +1,97 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_03_0967074f68",
+  "function": "nvme_setup_write_zeroes",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "nvme_ns.ctrl",
+    "nvme_ns.head",
+    "cyfw_any.self",
+    "request.end_io",
+    "nvme_command.ctrl",
+    "nvme_command.head"
+  ],
+  "valid_struct_shapes": {
+    "nvme_ns": [
+      "cmd_flags",
+      "control",
+      "ctrl",
+      "features",
+      "head",
+      "lba_shift",
+      "length",
+      "ns_id",
+      "nsid",
+      "opcode",
+      "quirks",
+      "slba",
+      "write_zeroes"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "quirks",
+      "ns_id",
+      "lba_shift",
+      "features"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "opcode",
+      "nsid",
+      "slba",
+      "length",
+      "control"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "request": [
+      "tag",
+      "end_io",
+      "bio",
+      "cmd_flags"
+    ],
+    "nvme_command": [
+      "cmd_flags",
+      "control",
+      "ctrl",
+      "features",
+      "head",
+      "lba_shift",
+      "length",
+      "ns_id",
+      "nsid",
+      "opcode",
+      "quirks",
+      "slba",
+      "write_zeroes"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "nvme_ns.ctrl",
+    "nvme_command.ctrl"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmd_flags",
+    "ctrl",
+    "features",
+    "head",
+    "lba_shift",
+    "ns_id",
+    "quirks",
+    "write_zeroes"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

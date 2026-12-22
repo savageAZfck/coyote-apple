@@ -1,0 +1,99 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_setup_io_queues",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "nvme_dev.tagset",
+    "cyfw_v3.tagset",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "nvme_dev": [
+      "cmb_use_sqes",
+      "ctrl",
+      "dbs",
+      "dev",
+      "device",
+      "flags",
+      "io_queues",
+      "max_qid",
+      "nr_allocated_queues",
+      "nr_maps",
+      "nr_poll_queues",
+      "nr_write_queues",
+      "num_vecs",
+      "online_queues",
+      "q_db",
+      "q_depth",
+      "queues",
+      "shutdown_lock",
+      "sqsize",
+      "tagset"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "tagset",
+      "sqsize"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "nr_maps"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [
+    {
+      "owner": "nvme_dev",
+      "field": "q_depth",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "nvme_dev",
+      "field": "sqsize",
+      "value": 16,
+      "power_of_two": true
+    },
+    {
+      "owner": "cyfw_v3",
+      "field": "sqsize",
+      "value": 16,
+      "power_of_two": true
+    }
+  ],
+  "dereferenced_member_tokens": [
+    "cmb_use_sqes",
+    "ctrl",
+    "dbs",
+    "dev",
+    "flags",
+    "io_queues",
+    "max_qid",
+    "nr_allocated_queues",
+    "nr_maps",
+    "nr_poll_queues",
+    "nr_write_queues",
+    "num_vecs",
+    "online_queues",
+    "q_db",
+    "q_depth",
+    "queues",
+    "shutdown_lock"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

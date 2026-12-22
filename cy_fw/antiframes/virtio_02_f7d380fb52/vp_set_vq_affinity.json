@@ -1,0 +1,33 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "virtio_02_f7d380fb52",
+  "function": "vp_set_vq_affinity",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "virtqueue": [
+      "callback",
+      "index",
+      "msix_affinity_masks",
+      "msix_enabled",
+      "msix_vector",
+      "pci_dev",
+      "vdev",
+      "vqs"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "callback",
+    "index",
+    "msix_affinity_masks",
+    "msix_enabled",
+    "msix_vector",
+    "pci_dev",
+    "vdev",
+    "vqs"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

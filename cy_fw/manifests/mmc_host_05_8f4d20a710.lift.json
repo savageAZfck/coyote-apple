@@ -1,0 +1,723 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "mmc_host_05_8f4d20a710",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/mmc_host_05_8f4d20a710.slice.json",
+  "slices_selected": 48,
+  "slices_compiled": 42,
+  "lifted_functions": [
+    "__do_poll",
+    "vub300_queue_cmnd_work",
+    "vub300_queue_dead_work",
+    "vub300_queue_poll_work",
+    "vub300_usb_bulk_msg_completion",
+    "vub300_sg_timed_out"
+  ],
+  "lifted_details": [
+    {
+      "function": "__do_poll",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_05_8f4d20a710/__do_poll.cy",
+      "slice_sha256": "938a37d2931634cbf48942977ddd3781c34d6a98e8728463b6ba5f5af666d2ba",
+      "preport_sha256": "b77fd309b9c0785c70864c98b6eda896272165afcdeddc89fd5b2ec876e722f9",
+      "cy_sha256": "671c7783a4d6d53d25eb004082223521a146529ac42f207a5b74c94969a111fe",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 4,
+      "op_evidence": 4,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vub300__inactivity_timer",
+        "vub300__irqpoll_complete",
+        "vub300",
+        "vub300__usb_transport_fail",
+        "vub300__usb_timed_out",
+        "vub300__command_out_urb",
+        "vub300__command_res_urb",
+        "ext_ret_0",
+        "ext_ret_1"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "vub300__usb_timed_out",
+          "detail": "s.vub300__usb_timed_out ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "mod_timer stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "msecs_to_jiffies return"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_1",
+          "detail": "wait_for_completion_timeout return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "__do_poll \u2194 __do_poll_inv"
+    },
+    {
+      "function": "vub300_queue_cmnd_work",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_05_8f4d20a710/vub300_queue_cmnd_work.cy",
+      "slice_sha256": "32fb1fba7676f74287f53808f22d61dc555a38fb50154bfbbc6b68e32aebb465",
+      "preport_sha256": "d6f30f624f544717e98ad4394ba8cf734ff96f88da0aaead9032e780db7b90a7",
+      "cy_sha256": "c1fcf67261cf331f567776b62dbe39cf0acfe772b13477e9a060c6ca13a94a8c",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vub300__kref",
+        "vub300__cmndwork",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kref_get stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "queue_work return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vub300_queue_cmnd_work \u2194 vub300_queue_cmnd_work_inv"
+    },
+    {
+      "function": "vub300_queue_dead_work",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_05_8f4d20a710/vub300_queue_dead_work.cy",
+      "slice_sha256": "c139a21bfe597c2e4bd751d8e53c27a99a1507f5472f5b9c759cb470c90089b9",
+      "preport_sha256": "a9820eb93dc9cc52cd7b89fa63323a05265fd9175a5a8dc7bb0f721b93dfd7d9",
+      "cy_sha256": "53d1a323125a0cbeb311a4315868623a2a8d8719bfccd7dfd8d0196fc553f0ba",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vub300__kref",
+        "vub300__deadwork",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kref_get stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "queue_work return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vub300_queue_dead_work \u2194 vub300_queue_dead_work_inv"
+    },
+    {
+      "function": "vub300_queue_poll_work",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_05_8f4d20a710/vub300_queue_poll_work.cy",
+      "slice_sha256": "5079088b7ff777554c8878f1f0b4db70e64f9e629a21b6f9297ccf5ab4b62e42",
+      "preport_sha256": "22c165e10447220742587006f12e55310a2680fd5a1822a3888001f01a5194c6",
+      "cy_sha256": "8f056b1fd8240c9d29da14c19cfb4f638a33e584c35c6f75240351a6a08d5714",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vub300__kref",
+        "vub300__pollwork",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "kref_get stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "queue_delayed_work return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vub300_queue_poll_work \u2194 vub300_queue_poll_work_inv"
+    },
+    {
+      "function": "vub300_usb_bulk_msg_completion",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_05_8f4d20a710/vub300_usb_bulk_msg_completion.cy",
+      "slice_sha256": "80d07d858ba0eeae71c3bb8202af929e4fb5d84af9e9b266b93c4825943e929c",
+      "preport_sha256": "9be197121e604725f9b82ebaab7fd0e1bc0e880514d652e85b02c88261f6873e",
+      "cy_sha256": "f73329d4db0c9bee16ab5129f4ac31f57ea7d6160de5587c54f984c5cfdcd8ec",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "urb__context"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "complete stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vub300_usb_bulk_msg_completion \u2194 vub300_usb_bulk_msg_completion_inv"
+    },
+    {
+      "function": "vub300_sg_timed_out",
+      "status": "lifted",
+      "cy_file": "src/mmc_host_05_8f4d20a710/vub300_sg_timed_out.cy",
+      "slice_sha256": "ce1c9749e52cb31a1bccc74d2f1ac1c4f94e7284c43e2cbf973bfeeeb652b4a8",
+      "preport_sha256": "5caf5c84326a82bca4f2f33573ef61a4c0955a10977d8ebb7839ba1ebaf1c1c8",
+      "cy_sha256": "c5e0364f3f261817707abac1153abd7330b87c548f5445885b1863fea0a84ec6",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 2,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "t__usb_timed_out",
+        "t__sg_request",
+        "t__command_out_urb",
+        "t__command_res_urb"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "t__usb_timed_out",
+          "detail": "s.t__usb_timed_out ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "usb_sg_cancel stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vub300_sg_timed_out \u2194 vub300_sg_timed_out_inv"
+    }
+  ],
+  "lift_attempted": 42,
+  "revcheck_attempted": 6,
+  "revcheck_passed": 6,
+  "passing": 6,
+  "partial": 4,
+  "blocked": 38,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "send_command",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/mmc_host_05_8f4d20a710/send_command.c",
+      "error_line": 887,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "vub300_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_probe.c",
+      "error_line": 2081,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "__vub300_command_response",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_05_8f4d20a710/__vub300_command_response.c:18:14: error: assigning to 'struct cyfw_v3' from incompatible type 'int'",
+      "error_file": "./slices/mmc_host_05_8f4d20a710/__vub300_command_response.c",
+      "error_line": 18,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__download_offload_pseudocode",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_05_8f4d20a710/__download_offload_pseudocode.c",
+      "error_line": 1197,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "snoop_block_size_and_bus_width",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/snoop_block_size_and_bus_width.c",
+      "error_line": 850,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__command_write_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:kmalloc(padded_length, GFP_KERNEL)",
+      "error_file": "slices/mmc_host_05_8f4d20a710/__command_write_data.c",
+      "error_line": 1498,
+      "error_token": "unresolved_pointer_initializer:kmalloc(padded_length,",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__vub300_irqpoll_response",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "switch_desugar_unsupported",
+      "error_file": "slices/mmc_host_05_8f4d20a710/__vub300_irqpoll_response.c",
+      "error_line": 582,
+      "error_token": "switch_desugar_unsupported",
+      "ast_node_kind": "SwitchStmt"
+    },
+    {
+      "function": "construct_request_response",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_05_8f4d20a710/construct_request_response.c:14:12: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./slices/mmc_host_05_8f4d20a710/construct_request_response.c",
+      "error_line": 14,
+      "error_token": "subscripted",
+      "ast_node_kind": "ArraySubscriptExpr"
+    },
+    {
+      "function": "examine_cyclic_buffer",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_05_8f4d20a710/examine_cyclic_buffer.c",
+      "error_line": 1793,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "__command_read_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:kmalloc(padded_length, GFP_KERNEL)",
+      "error_file": "slices/mmc_host_05_8f4d20a710/__command_read_data.c",
+      "error_line": 1426,
+      "error_token": "unresolved_pointer_initializer:kmalloc(padded_length,",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_init.c",
+      "error_line": 2419,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "vub300_enable_sdio_irq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/vub300_enable_sdio_irq/vub300_enable_sdio_irq.c:21:25: error: incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' (aka 'long long') [-Wint-conversion]",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/vub300_enable_sdio_irq/vub300_enable_sdio_irq.c",
+      "error_line": 21,
+      "error_token": "incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' ",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_pollwork_thread",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_05_8f4d20a710/vub300_pollwork_thread.c:4:35: error: no member named 'pollwork' in 'vub300_mmc_host'",
+      "error_file": "./slices/mmc_host_05_8f4d20a710/vub300_pollwork_thread.c",
+      "error_line": 4,
+      "error_token": "pollwork",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "send_irqpoll",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/send_irqpoll/send_irqpoll.c:21:78: error: use of undeclared identifier 'firmware_irqpoll_timeout'",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/send_irqpoll/send_irqpoll.c",
+      "error_line": 21,
+      "error_token": "use of undeclared identifier 'firmware_irqpoll_timeout'",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "add_offloaded_reg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_05_8f4d20a710/add_offloaded_reg.c",
+      "error_line": 538,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "satisfy_request_from_offloaded_data",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/mmc_host_05_8f4d20a710/satisfy_request_from_offloaded_data.c",
+      "error_line": 1850,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "vub300_cmndwork_thread",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_05_8f4d20a710/vub300_cmndwork_thread.c:5:3: error: no member named 'cmndwork' in 'vub300_mmc_host'",
+      "error_file": "./slices/mmc_host_05_8f4d20a710/vub300_cmndwork_thread.c",
+      "error_line": 5,
+      "error_token": "cmndwork",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "irqpoll_out_completed",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 23: unknown struct `vub300_mmc_host`",
+      "error_file": "slices/mmc_host_05_8f4d20a710/irqpoll_out_completed.c",
+      "error_line": 451,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_usb_bulk_msg",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_usb_bulk_msg.c",
+      "error_line": 1393,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "vub300_mmc_request",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/vub300_mmc_request/vub300_mmc_request.c:34:21: error: incompatible integer to pointer conversion initializing 'struct mmc_command *' with an expression of type 'int64_t' (aka 'long long') [-Wint-conversion]",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/vub300_mmc_request/vub300_mmc_request.c",
+      "error_line": 34,
+      "error_token": "incompatible integer to pointer conversion initializing 'struct mmc_command *' with an expression of type 'int64_t' (aka",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "new_system_port_status",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.port_flags",
+      "error_file": "slices/mmc_host_05_8f4d20a710/new_system_port_status.c",
+      "error_line": 501,
+      "error_token": "non_reversible_state_read_remaining:s.port_flags",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_exit",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_exit.c",
+      "error_line": 2459,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "command_out_completed",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 22: unknown struct `vub300_mmc_host`",
+      "error_file": "slices/mmc_host_05_8f4d20a710/command_out_completed.c",
+      "error_line": 818,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_mmc_set_ios",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:kmalloc(8, GFP_KERNEL)",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_mmc_set_ios.c",
+      "error_line": 2003,
+      "error_token": "unresolved_pointer_initializer:kmalloc(8,",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "command_res_completed",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_05_8f4d20a710/command_res_completed.c:20:22: error: assigning to 'struct cyfw_v3' from incompatible type 'unsigned long'",
+      "error_file": "./slices/mmc_host_05_8f4d20a710/command_res_completed.c",
+      "error_line": 20,
+      "error_token": "struct cyfw_v3",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "download_offload_pseudocode",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/mmc_host_05_8f4d20a710/download_offload_pseudocode.c",
+      "error_line": 1351,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__set_clock_speed",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/__set_clock_speed/__set_clock_speed.c:18:573: error: use of undeclared identifier 'lv_kHzClock_v6_8'; did you mean 'lv_kHzClock_v0_2'?",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/__set_clock_speed/__set_clock_speed.c",
+      "error_line": 18,
+      "error_token": "use of undeclared identifier 'lv_kHzClock_v6_8'; did you mean 'lv_kHzClock_v0_2'?",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_response_error",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_response_error.c",
+      "error_line": 753,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_deadwork_thread",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/mmc_host_05_8f4d20a710/vub300_deadwork_thread.c:5:3: error: no member named 'deadwork' in 'vub300_mmc_host'",
+      "error_file": "./slices/mmc_host_05_8f4d20a710/vub300_deadwork_thread.c",
+      "error_line": 5,
+      "error_token": "deadwork",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "irqpoll_res_completed",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 16: unknown struct `vub300_mmc_host`",
+      "error_file": "slices/mmc_host_05_8f4d20a710/irqpoll_res_completed.c",
+      "error_line": 443,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "check_vub300_port_status",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 17: `sizeof` is not in the deterministic subset",
+      "error_file": "slices/mmc_host_05_8f4d20a710/check_vub300_port_status.c",
+      "error_line": 565,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "interface_to_InterfaceNumber",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/interface_to_InterfaceNumber.c",
+      "error_line": 277,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "__add_offloaded_reg_to_fifo",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/__add_offloaded_reg_to_fifo/__add_offloaded_reg_to_fifo.c:15:26: error: subscripted value is not an array, pointer, or vector",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/__add_offloaded_reg_to_fifo/__add_offloaded_reg_to_fifo.c",
+      "error_line": 15,
+      "error_token": "subscripted value is not an array, pointer, or vector",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_inactivity_timer_expired",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/vub300_inactivity_timer_expired/vub300_inactivity_timer_expired.c:18:25: error: incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' (aka 'long long') [-Wint-conversion]",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/vub300_inactivity_timer_expired/vub300_inactivity_timer_expired.c",
+      "error_line": 18,
+      "error_token": "incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' ",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_delete",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/vub300_delete/vub300_delete.c:17:25: error: incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' (aka 'long long') [-Wint-conversion]",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/vub300_delete/vub300_delete.c",
+      "error_line": 17,
+      "error_token": "incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' ",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_disconnect",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:vub300->mmc",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_disconnect.c",
+      "error_line": 2354,
+      "error_token": "unresolved_pointer_initializer:vub300->mmc",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_post_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/vub300_post_reset/vub300_post_reset.c:17:25: error: incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' (aka 'long long') [-Wint-conversion]",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/vub300_post_reset/vub300_post_reset.c",
+      "error_line": 17,
+      "error_token": "incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' ",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "roundup_to_multiple_of_64",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/roundup_to_multiple_of_64.c",
+      "error_line": 1189,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_pre_reset",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/mmc_host_05_8f4d20a710/vub300_pre_reset/vub300_pre_reset.c:15:25: error: incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' (aka 'long long') [-Wint-conversion]",
+      "error_file": "./build/preport/mmc_host_05_8f4d20a710/vub300_pre_reset/vub300_pre_reset.c",
+      "error_line": 15,
+      "error_token": "incompatible integer to pointer conversion initializing 'struct vub300_mmc_host *' with an expression of type 'int64_t' ",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_resume.c",
+      "error_line": 2383,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_suspend",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_suspend.c",
+      "error_line": 2378,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vub300_mmc_get_ro",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/mmc_host_05_8f4d20a710/vub300_mmc_get_ro.c",
+      "error_line": 2038,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 3.039
+}

@@ -1,0 +1,45 @@
+{
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "commit": "f9ba47fce5932c15891c89c60e76dfaca919cb8d",
+  "commit_date": "2026-06-26T18:51:03-07:00",
+  "commit_subject": "qede: fix out-of-bounds check for cqe->len_list[]",
+  "frozen_files": {
+    "jme.h": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+    "qede.h": "6f4436c2563f06432440a7f354870a49656b80387f5fc34e97b80d150eed627a",
+    "qede_fp.c": "960165307387f8ba254a8b0b73d60fad1da2c789d11ebb81873c0f16918e2d5f",
+    "qede_ptp.h": "4d6ad7920392b73663f80fdcb1881b0dd3f7527b29c305e2b44b33c1759d6f6b",
+    "qla3xxx.h": "6aead864d3236bec3890c39021125ff74fda5f7bdeb0a694842fe8aa20c252f3"
+  },
+  "frozen_tree_sha256": "3d83c5e2f07b696e49e567b7fd7747e9efcba7a0384cf725b9465f6a8469bcc2",
+  "local_headers": [
+    {
+      "bytes": 30678,
+      "frozen_file": "jme.h",
+      "sha256": "0b169bff95e4389b5f5a853b8c264d9af7d637ff177b41ead35d37ae7e357de4",
+      "upstream_path": "drivers/net/ethernet/jme.h"
+    },
+    {
+      "bytes": 16578,
+      "frozen_file": "qede.h",
+      "sha256": "6f4436c2563f06432440a7f354870a49656b80387f5fc34e97b80d150eed627a",
+      "upstream_path": "drivers/net/ethernet/qlogic/qede/qede.h"
+    },
+    {
+      "bytes": 1458,
+      "frozen_file": "qede_ptp.h",
+      "sha256": "4d6ad7920392b73663f80fdcb1881b0dd3f7527b29c305e2b44b33c1759d6f6b",
+      "upstream_path": "drivers/net/ethernet/qlogic/qede/qede_ptp.h"
+    },
+    {
+      "bytes": 31152,
+      "frozen_file": "qla3xxx.h",
+      "sha256": "6aead864d3236bec3890c39021125ff74fda5f7bdeb0a694842fe8aa20c252f3",
+      "upstream_path": "drivers/net/ethernet/qlogic/qla3xxx.h"
+    }
+  ],
+  "parent": "a75d99f46bf21b45965ce39c5cfb3b8bb5ffb1aa",
+  "schema": "cyfw.freeze/1",
+  "sealed_at_unix": 1797892212,
+  "subsystem": "net_ethernet",
+  "target_upstream_path": "drivers/net/ethernet/qlogic/qede/qede_fp.c"
+}

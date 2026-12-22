@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "spi_i2c_01_7fc2c3dcae",
+  "target": "frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 0,
+  "synthesized_functions": 33,
+  "unresolved_member_diagnostics": 3,
+  "remaining_error_count": 112,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/internals.h:47:13: error: incomplete definition of type 'struct spi_controller'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/internals.h:47:30: error: incomplete definition of type 'struct spi_controller'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/internals.h:48:14: error: incomplete definition of type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/internals.h:48:36: error: incomplete definition of type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:231:26: error: incompatible integer to pointer conversion initializing 'struct rzv2h_rspi_priv *' with an expression of type 'unsigned long' [-Wint-conversion]", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:233:10: error: incomplete definition of type 'struct spi_controller'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:236:11: error: incomplete definition of type 'struct spi_controller'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:236:28: error: incomplete definition of type 'struct spi_controller'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:239:13: error: incomplete definition of type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:253:33: error: incomplete definition of type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:255:42: error: incomplete definition of type 'struct spi_transfer'", "/Users/adamclark/cy-fw/frozen/spi_i2c_01_7fc2c3dcae/spi-rzv2h-rspi.c:278:27: error: no member named 'resource' in 'struct platform_device'"],
+  "wall_seconds": 0.207
+}

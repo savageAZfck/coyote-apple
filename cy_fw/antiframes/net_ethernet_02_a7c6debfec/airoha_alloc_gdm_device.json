@@ -1,0 +1,87 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_02_a7c6debfec",
+  "function": "airoha_alloc_gdm_device",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "airoha_eth": [
+      "dev",
+      "dev_addr",
+      "devs",
+      "eth",
+      "ethtool_ops",
+      "features",
+      "hw_features",
+      "id",
+      "max_mtu",
+      "nbq",
+      "netdev_ops",
+      "of_node",
+      "port",
+      "stats",
+      "syncp",
+      "vlan_features",
+      "watchdog_timeo"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "of_node"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "airoha_gdm_port": [
+      "dev",
+      "dev_addr",
+      "devs",
+      "eth",
+      "ethtool_ops",
+      "features",
+      "hw_features",
+      "id",
+      "max_mtu",
+      "nbq",
+      "netdev_ops",
+      "of_node",
+      "port",
+      "stats",
+      "syncp",
+      "vlan_features",
+      "watchdog_timeo"
+    ],
+    "device_node": [
+      "v"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "dev",
+    "dev_addr",
+    "devs",
+    "eth",
+    "ethtool_ops",
+    "features",
+    "hw_features",
+    "id",
+    "max_mtu",
+    "nbq",
+    "netdev_ops",
+    "port",
+    "stats",
+    "vlan_features",
+    "watchdog_timeo"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

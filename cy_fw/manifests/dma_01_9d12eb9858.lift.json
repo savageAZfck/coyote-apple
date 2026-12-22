@@ -1,0 +1,523 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "dma_01_9d12eb9858",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/dma_01_9d12eb9858.slice.json",
+  "slices_selected": 36,
+  "slices_compiled": 20,
+  "lifted_functions": [
+    "wait_for_chan_status",
+    "switchtec_dma_chan_free",
+    "switchtec_dma_remove",
+    "switchtec_dma_isr"
+  ],
+  "lifted_details": [
+    {
+      "function": "wait_for_chan_status",
+      "status": "lifted",
+      "cy_file": "src/dma_01_9d12eb9858/wait_for_chan_status.cy",
+      "slice_sha256": "c7069e0eff99e0b71d3230f2176c132a1a6d8773d77946e5a008fda74df3be8b",
+      "preport_sha256": "aa89e8d199daadff2a114182b9669908a1111d3ae62ac9d51e76c24bdee45a33",
+      "cy_sha256": "f6b81373490f58af920e1e748443e3768f269978d098430e5edd7f086fca303d",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chan_hw__status",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "readl_poll_timeout_atomic return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "wait_for_chan_status \u2194 wait_for_chan_status_inv"
+    },
+    {
+      "function": "switchtec_dma_chan_free",
+      "status": "lifted",
+      "cy_file": "src/dma_01_9d12eb9858/switchtec_dma_chan_free.cy",
+      "slice_sha256": "6e29babd8d9cab18c5b93cea39785e4274ee18dfd57b78e1a53b718f2005ac91",
+      "preport_sha256": "7d1b721405f222601e3b6756e8b654026b434c1ba87c6e8889ede763b8ecfb58",
+      "cy_sha256": "57831c82b879d1331f7ef11146e6160e26b3a2fa079b535fa3908f01ca2750ef",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "swdma_chan__submit_lock",
+        "swdma_chan__ring_active",
+        "swdma_chan__complete_lock",
+        "swdma_chan__comp_ring_active",
+        "pdev",
+        "swdma_chan__irq",
+        "swdma_chan",
+        "swdma_chan__desc_task"
+      ],
+      "ops": [
+        {
+          "kind": "field_store",
+          "field": "swdma_chan__ring_active",
+          "detail": "s.swdma_chan__ring_active ="
+        },
+        {
+          "kind": "field_store",
+          "field": "swdma_chan__comp_ring_active",
+          "detail": "s.swdma_chan__comp_ring_active ="
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "spin_lock_bh stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "switchtec_dma_chan_free \u2194 switchtec_dma_chan_free_inv"
+    },
+    {
+      "function": "switchtec_dma_remove",
+      "status": "lifted",
+      "cy_file": "src/dma_01_9d12eb9858/switchtec_dma_remove.cy",
+      "slice_sha256": "78562171ba3109d50229ece2b3870c4dc970a1a0721317ddd919e1f06f2a3579",
+      "preport_sha256": "f8e0394e521b1e6182a52154fb931a74b739d9ffdaabec9a6e5f5bfce61d95be",
+      "cy_sha256": "4da3cad26b884e57864b3a56e4755fb6eb9ffc5d5388e14c809762787ca70da4",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "pdev",
+        "pdev__pdev",
+        "pdev__chan_status_irq",
+        "pdev__dma_dev",
+        "pdev__bar"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "switchtec_dma_chans_release stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "switchtec_dma_remove \u2194 switchtec_dma_remove_inv"
+    },
+    {
+      "function": "switchtec_dma_isr",
+      "status": "lifted",
+      "cy_file": "src/dma_01_9d12eb9858/switchtec_dma_isr.cy",
+      "slice_sha256": "c4f0b7531711445184fb4a3452bf3abc2961ccfdbc5a737c9269f4e7f5ca70aa",
+      "preport_sha256": "f8df34141732c767bafcbfec269e200778d38d774917ee6aa9c1f2d88dae9b11",
+      "cy_sha256": "4c6477c2377c6ee6b5ea8d8e4533e4a9bf4c872a9e9d9225b599c0a2d9a08338",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "chan__comp_ring_active",
+        "chan__desc_task"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "tasklet_schedule stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "switchtec_dma_isr \u2194 switchtec_dma_isr_inv"
+    }
+  ],
+  "lift_attempted": 20,
+  "revcheck_attempted": 4,
+  "revcheck_passed": 4,
+  "passing": 4,
+  "partial": 2,
+  "blocked": 30,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "switchtec_dma_cleanup_completed",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_cleanup_completed.c:99:4: error: expression is not assignable",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_cleanup_completed.c",
+      "error_line": 99,
+      "error_token": "expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "switchtec_dma_alloc_desc",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_alloc_desc.c:16:20: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_alloc_desc.c",
+      "error_line": 16,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "switchtec_dma_create",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_create.c",
+      "error_line": 1215,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "switchtec_dma_prep_desc",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_prep_desc.c:6:2: error: expected function body after function declarator",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_prep_desc.c",
+      "error_line": 6,
+      "error_token": "function",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "switchtec_dma_chan_init",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_chan_init.c",
+      "error_line": 1050,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "switchtec_dma_abort_desc",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unbounded_while_loop",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_abort_desc.c",
+      "error_line": 514,
+      "error_token": "unbounded_while_loop",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "switchtec_dma_chan_stop",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "rcu_critical_section",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_chan_stop.c",
+      "error_line": 546,
+      "error_token": "rcu_critical_section",
+      "ast_node_kind": "FunctionDecl/CallExpr"
+    },
+    {
+      "function": "switchtec_dma_free_desc",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_free_desc.c:8:40: error: indirection requires pointer operand ('unsigned long' invalid)",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_free_desc.c",
+      "error_line": 8,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "switchtec_dma_chans_enumerate",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_chans_enumerate.c:8:25: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_chans_enumerate.c",
+      "error_line": 8,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "switchtec_dma_alloc_chan_resources",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_alloc_chan_resources.c:5:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_alloc_chan_resources.c",
+      "error_line": 5,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "switchtec_dma_chan_status_isr",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_chan_status_isr.c",
+      "error_line": 840,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "switchtec_dma_tx_submit",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_tx_submit.c:4:2: error: expected function body after function declarator",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_tx_submit.c",
+      "error_line": 4,
+      "error_token": "function",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "switchtec_dma_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_probe.c",
+      "error_line": 1310,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "unhalt_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_01_9d12eb9858/unhalt_channel.c",
+      "error_line": 287,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "switchtec_dma_issue_pending",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_issue_pending.c:5:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_issue_pending.c",
+      "error_line": 5,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "switchtec_dma_tx_status",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_tx_status.c:6:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_tx_status.c",
+      "error_line": 6,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "switchtec_dma_synchronize",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_synchronize.c:5:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_synchronize.c",
+      "error_line": 5,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "flush_pci_write",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: flush_pci_write \u2014 line 14: expression statements are not reversible",
+      "error_file": "slices/dma_01_9d12eb9858/flush_pci_write.c",
+      "error_line": 313,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "halt_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/dma_01_9d12eb9858/halt_channel.c",
+      "error_line": 264,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "switchtec_dma_free_chan_resources",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_free_chan_resources.c:5:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_free_chan_resources.c",
+      "error_line": 5,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "switchtec_dma_resume",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_resume.c:5:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_resume.c",
+      "error_line": 5,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "switchtec_dma_pause",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_pause.c:5:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_pause.c",
+      "error_line": 5,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "channel_op",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "rcu_critical_section",
+      "error_file": "slices/dma_01_9d12eb9858/channel_op.c",
+      "error_line": 371,
+      "error_token": "rcu_critical_section",
+      "ast_node_kind": "FunctionDecl/CallExpr"
+    },
+    {
+      "function": "reset_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "rcu_critical_section",
+      "error_file": "slices/dma_01_9d12eb9858/reset_channel.c",
+      "error_line": 318,
+      "error_token": "rcu_critical_section",
+      "ast_node_kind": "FunctionDecl/CallExpr"
+    },
+    {
+      "function": "switchtec_dma_prep_memcpy",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_prep_memcpy.c:5:2: error: expected function body after function declarator",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_prep_memcpy.c",
+      "error_line": 5,
+      "error_token": "function",
+      "ast_node_kind": "FunctionDecl/Stmt"
+    },
+    {
+      "function": "pause_reset_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "rcu_critical_section",
+      "error_file": "slices/dma_01_9d12eb9858/pause_reset_channel.c",
+      "error_line": 345,
+      "error_token": "rcu_critical_section",
+      "ast_node_kind": "FunctionDecl/CallExpr"
+    },
+    {
+      "function": "switchtec_dma_release",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_release.c:5:3: error: no member named 'dma_dev' in 'switchtec_dma_dev'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_release.c",
+      "error_line": 5,
+      "error_token": "dma_dev",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "switchtec_dma_chans_release",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 15: loop condition is not a literal bound (`i < N`, `i <= N`, \u2026) \u2014 unbounded loops are not in the deterministic subset",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_chans_release.c",
+      "error_line": 1148,
+      "error_token": "\u2717",
+      "ast_node_kind": "WhileStmt"
+    },
+    {
+      "function": "switchtec_dma_terminate_all",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/dma_01_9d12eb9858/switchtec_dma_terminate_all.c:5:3: error: no member named 'dma_chan' in 'switchtec_dma_chan'",
+      "error_file": "./slices/dma_01_9d12eb9858/switchtec_dma_terminate_all.c",
+      "error_line": 5,
+      "error_token": "dma_chan",
+      "ast_node_kind": "MemberExpr"
+    },
+    {
+      "function": "switchtec_dma_desc_task",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_pointer_initializer:(void *)data",
+      "error_file": "slices/dma_01_9d12eb9858/switchtec_dma_desc_task.c",
+      "error_line": 823,
+      "error_token": "unresolved_pointer_initializer:(void",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "enable_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_01_9d12eb9858/enable_channel.c",
+      "error_line": 396,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "disable_channel",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/dma_01_9d12eb9858/disable_channel.c",
+      "error_line": 401,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 1.477
+}

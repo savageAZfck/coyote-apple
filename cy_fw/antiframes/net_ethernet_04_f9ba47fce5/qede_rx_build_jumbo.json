@@ -1,0 +1,57 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "net_ethernet_04_f9ba47fce5",
+  "function": "qede_rx_build_jumbo",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "sk_buff.data",
+    "sk_buff.next"
+  ],
+  "valid_struct_shapes": {
+    "qede_rx_queue": [
+      "bd_num",
+      "data",
+      "dev",
+      "mapping",
+      "nr_frags",
+      "pkt_len",
+      "rx_buf_size",
+      "rx_headroom",
+      "sw_rx_cons",
+      "sw_rx_ring"
+    ],
+    "sk_buff": [
+      "len",
+      "data",
+      "next"
+    ],
+    "eth_fast_path_rx_reg_cqe": [
+      "bd_num",
+      "data",
+      "dev",
+      "mapping",
+      "nr_frags",
+      "pkt_len",
+      "rx_buf_size",
+      "rx_headroom",
+      "sw_rx_cons",
+      "sw_rx_ring"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "bd_num",
+    "data",
+    "dev",
+    "mapping",
+    "nr_frags",
+    "pkt_len",
+    "rx_buf_size",
+    "rx_headroom",
+    "sw_rx_cons",
+    "sw_rx_ring"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

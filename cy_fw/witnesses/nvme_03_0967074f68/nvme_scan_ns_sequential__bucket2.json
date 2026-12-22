@@ -1,0 +1,38 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_03_0967074f68",
+  "function": "nvme_scan_ns_sequential",
+  "bucket_key": "nvme_03_0967074f68|nvme_scan_ns_sequential|9|bad_pointer_or_null|f530b0dc1c324595",
+  "source_line": 9,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "f530b0dc1c324595",
+  "reproduced_seed": 22222,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_03_0967074f68",
+    "function": "nvme_scan_ns_sequential",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {},
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "nn"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 9,
+    "source_excerpt": "nn = le32_to_cpu(id->nn);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

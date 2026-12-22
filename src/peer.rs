@@ -45,6 +45,8 @@ fn vkind(v: &Val) -> &'static str {
         Val::Ane(_) => "ane",
         Val::Tok { .. } => "token",
         Val::Peer(_) => "peer",
+        Val::Qubit(_) => "Qubit",
+        Val::QReg(_, _) => "QReg",
     }
 }
 

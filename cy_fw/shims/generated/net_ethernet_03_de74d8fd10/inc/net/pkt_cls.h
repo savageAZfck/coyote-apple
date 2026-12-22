@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_NET_PKT_CLS_H
+#define CYFW_STUB_NET_PKT_CLS_H
+#endif

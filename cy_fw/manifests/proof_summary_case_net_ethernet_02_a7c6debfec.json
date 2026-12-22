@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 7,
+  "proofs_attempted": 7,
+  "proofs_emitted": 5,
+  "proofs_over_budget": 2,
+  "proof_wall_seconds": 11.204,
+  "max_proof_wall_seconds": 3.873,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "net_ethernet_02_a7c6debfec", "function": "airoha_dev_set_macaddr", "wall_seconds": 14.030}, {"case_id": "net_ethernet_02_a7c6debfec", "function": "airoha_dev_setup_tc_block_cb", "wall_seconds": 14.020}],
+  "proofs": [{"case_id": "net_ethernet_02_a7c6debfec", "function": "airoha_ethtool_get_drvinfo", "proof": "proofs/net_ethernet_02_a7c6debfec__airoha_ethtool_get_drvinfo.proof.json", "wall_seconds": 0.611, "verify_proof_pass": true}, {"case_id": "net_ethernet_02_a7c6debfec", "function": "airoha_qdma_get_tx_ets_stats", "proof": "proofs/net_ethernet_02_a7c6debfec__airoha_qdma_get_tx_ets_stats.proof.json", "wall_seconds": 3.873, "verify_proof_pass": true}, {"case_id": "net_ethernet_02_a7c6debfec", "function": "airoha_rr", "proof": "proofs/net_ethernet_02_a7c6debfec__airoha_rr.proof.json", "wall_seconds": 1.321, "verify_proof_pass": true}, {"case_id": "net_ethernet_02_a7c6debfec", "function": "airoha_tc_remove_htb_queue", "proof": "proofs/net_ethernet_02_a7c6debfec__airoha_tc_remove_htb_queue.proof.json", "wall_seconds": 3.231, "verify_proof_pass": true}, {"case_id": "net_ethernet_02_a7c6debfec", "function": "airoha_wr", "proof": "proofs/net_ethernet_02_a7c6debfec__airoha_wr.proof.json", "wall_seconds": 2.168, "verify_proof_pass": true}]
+}

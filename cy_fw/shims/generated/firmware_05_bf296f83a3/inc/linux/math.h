@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_MATH_H
+#define CYFW_STUB_LINUX_MATH_H
+#endif

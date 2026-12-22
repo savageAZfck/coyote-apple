@@ -1,0 +1,86 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "mmc_host_04_52957cdad3",
+  "function": "sdhci_msm_probe",
+  "bucket_key": "mmc_host_04_52957cdad3|sdhci_msm_probe|20|bad_pointer_or_null|27a0074a28415816",
+  "source_line": 20,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "27a0074a28415816",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "mmc_host_04_52957cdad3",
+    "function": "sdhci_msm_probe",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "platform_device.name",
+      "device.parent",
+      "device.init_name",
+      "device.driver_data",
+      "device.dma_mask",
+      "device.of_node"
+    ],
+    "valid_struct_shapes": {
+      "platform_device": [
+        "name",
+        "id",
+        "dev"
+      ],
+      "device": [
+        "parent",
+        "init_name",
+        "driver_data",
+        "dma_mask",
+        "coherent_dma_mask",
+        "id",
+        "of_node"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "bulk_clks",
+      "bus_clk",
+      "caps",
+      "core_hc_mode",
+      "core_mci_version",
+      "core_mem",
+      "core_pwrctl_mask",
+      "core_vendor_spec",
+      "core_vendor_spec_capabilities0",
+      "dev",
+      "ioaddr",
+      "max_timeout_count",
+      "mci_removed",
+      "mmc",
+      "mmc_host_ops",
+      "offset",
+      "pdev",
+      "pwr_irq",
+      "restore_dll_config",
+      "saved_tuning_phase",
+      "sdma_boundary",
+      "updated_ddr_cfg",
+      "use_14lpp_dll_reset",
+      "use_cdclp533",
+      "uses_tassadar_dll",
+      "var_ops",
+      "xo_clk"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 20,
+    "source_excerpt": "host->sdma_boundary = 0;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

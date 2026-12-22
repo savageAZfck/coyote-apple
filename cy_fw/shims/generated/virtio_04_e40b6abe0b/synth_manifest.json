@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "virtio_04_e40b6abe0b",
+  "target": "frozen/virtio_04_e40b6abe0b/virtio_vdpa.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 1,
+  "synthesized_functions": 26,
+  "unresolved_member_diagnostics": 6,
+  "remaining_error_count": 116,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:63:42: error: incomplete definition of type 'struct vdpa_device'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:65:9: error: incomplete definition of type 'const struct vdpa_config_ops'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:66:13: error: incomplete definition of type 'const struct vdpa_config_ops'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:74:42: error: incomplete definition of type 'struct vdpa_device'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:76:12: error: incomplete definition of type 'const struct vdpa_config_ops'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:83:2: error: void function 'virtio_vdpa_set_status' should not return a value [-Wreturn-mismatch]", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:95:43: error: incomplete definition of type 'struct virtqueue'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:96:42: error: incomplete definition of type 'struct vdpa_device'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:98:5: error: incomplete definition of type 'const struct vdpa_config_ops'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:98:23: error: incomplete definition of type 'struct virtqueue'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:105:43: error: incomplete definition of type 'struct virtqueue'", "/Users/adamclark/cy-fw/frozen/virtio_04_e40b6abe0b/virtio_vdpa.c:106:42: error: incomplete definition of type 'struct vdpa_device'"],
+  "wall_seconds": 0.133
+}

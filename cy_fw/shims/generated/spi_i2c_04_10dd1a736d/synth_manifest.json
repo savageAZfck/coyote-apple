@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "spi_i2c_04_10dd1a736d",
+  "target": "frozen/spi_i2c_04_10dd1a736d/i2c-i801.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 3,
+  "synthesized_functions": 13,
+  "unresolved_member_diagnostics": 1,
+  "remaining_error_count": 201,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:351:50: error: no member named 'timeout' in 'struct i2c_adapter'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:369:50: error: no member named 'timeout' in 'struct i2c_adapter'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:386:23: error: use of undeclared identifier 'I2C_SMBUS_BLOCK_MAX'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:506:59: error: no member named 'timeout' in 'struct i2c_adapter'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:522:7: error: use of undeclared identifier 'I2C_SMBUS_BLOCK_PROC_CALL'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:525:7: error: use of undeclared identifier 'I2C_SMBUS_BLOCK_DATA'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:535:20: error: use of undeclared identifier 'I2C_SMBUS_WRITE'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:536:13: error: incomplete definition of type 'union i2c_smbus_data'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:539:37: error: incomplete definition of type 'union i2c_smbus_data'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:546:20: error: use of undeclared identifier 'I2C_SMBUS_READ'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:547:17: error: use of undeclared identifier 'I2C_SMBUS_BLOCK_PROC_CALL'", "/Users/adamclark/cy-fw/frozen/spi_i2c_04_10dd1a736d/i2c-i801.c:554:7: error: incomplete definition of type 'union i2c_smbus_data'"],
+  "wall_seconds": 0.223
+}

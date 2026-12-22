@@ -1,0 +1,480 @@
+{
+  "schema": "cyfw.lift/4",
+  "case_id": "virtio_02_f7d380fb52",
+  "generic_desugar_extensions": [
+    "nested_struct_field_ptr_flattening",
+    "bitfield_mask_macros",
+    "container_of_pointer_arg",
+    "simple_switch_fallthrough_desugar",
+    "reversible_xor_uncall_ready"
+  ],
+  "source_manifest": "manifests/virtio_02_f7d380fb52.slice.json",
+  "slices_selected": 31,
+  "slices_compiled": 26,
+  "lifted_functions": [
+    "vp_interrupt",
+    "vp_notify",
+    "vp_config_changed",
+    "vp_supports_pm_no_reset"
+  ],
+  "lifted_details": [
+    {
+      "function": "vp_interrupt",
+      "status": "lifted",
+      "cy_file": "src/virtio_02_f7d380fb52/vp_interrupt.cy",
+      "slice_sha256": "95bf3c4e0c2bbadf235c20cb6ce997e215c06a8a977e58da9ecb5c0d784038a7",
+      "preport_sha256": "5548c5195bca5a1f35f5d971381373e50341fdb18176e80f66d9cf0658a1544c",
+      "cy_sha256": "0e85346691407ae1d33d169816b477125358d8c5c355177bca9cc35ed08aefd1",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 3,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "opaque__isr",
+        "opaque",
+        "mmio_in_0",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_read",
+          "field": "mmio_in_0",
+          "detail": "ioread8#0"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "vp_config_changed stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "vp_vring_interrupt return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vp_interrupt \u2194 vp_interrupt_inv"
+    },
+    {
+      "function": "vp_notify",
+      "status": "lifted",
+      "cy_file": "src/virtio_02_f7d380fb52/vp_notify.cy",
+      "slice_sha256": "81ad763af12fc63b177bea9014165e8443393c0561035765eacd2f10d8a52dc0",
+      "preport_sha256": "7ac2d0603f6bc09839d5d6edeccf4f4f4c4014a472230845d82dc88802c259b3",
+      "cy_sha256": "40e0a98e61cc4d913b3d59c5a5f249230b2df74f5d41cfc7df86e9d6f5c3b162",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "vq__index",
+        "vq__priv",
+        "mmio_out_0",
+        "mmio_addr_0"
+      ],
+      "ops": [
+        {
+          "kind": "mmio_write",
+          "field": "mmio_out_0",
+          "detail": "iowrite16#0 addr_arg=(void __iomem *)s.vq__priv"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vp_notify \u2194 vp_notify_inv"
+    },
+    {
+      "function": "vp_config_changed",
+      "status": "lifted",
+      "cy_file": "src/virtio_02_f7d380fb52/vp_config_changed.cy",
+      "slice_sha256": "954058a5d9ba0a17aa426270e05a4242aa4053ca808b612830048d21d39e247a",
+      "preport_sha256": "1e49a81bcf8856f14efa730eb5268b90138b8ff55b950ed108f19670cac7bac7",
+      "cy_sha256": "c7b89b281a02a522e644fc807c35a145920e7c88457c4da195b26b89cb5dd0f8",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 1,
+      "op_evidence": 1,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "irq_mask",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "opaque__vdev",
+        "opaque"
+      ],
+      "ops": [
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "virtio_config_changed stmt"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vp_config_changed \u2194 vp_config_changed_inv"
+    },
+    {
+      "function": "vp_supports_pm_no_reset",
+      "status": "lifted",
+      "cy_file": "src/virtio_02_f7d380fb52/vp_supports_pm_no_reset.cy",
+      "slice_sha256": "fe41deae18c5311f87738233d0b9e166aff876e96806e9e7dc3f7a3600ccbb0b",
+      "preport_sha256": "df10909750cb546b148abb40f31ddaf9e0b8f66eb3275bf184eda4c5adbd810b",
+      "cy_sha256": "bc22a7e74b8fd53ffb1d8e3d7932917b090bc6d495d4df27e5bb92e4cd577717",
+      "reversible": true,
+      "port_cases": 167,
+      "real_ops": 2,
+      "op_evidence": 3,
+      "properties": [
+        "weak_memory",
+        "bounds",
+        "error_rollback"
+      ],
+      "state_fields": [
+        "barrier_seq",
+        "doorbell_seq",
+        "desc_seq",
+        "log_seq",
+        "ret",
+        "dev__pm_cap",
+        "dev",
+        "ext_ret_0"
+      ],
+      "ops": [
+        {
+          "kind": "log",
+          "field": "log_seq",
+          "detail": "dev_err"
+        },
+        {
+          "kind": "external_call",
+          "field": "log_seq",
+          "detail": "pci_read_config_word stmt"
+        },
+        {
+          "kind": "external_call",
+          "field": "ext_ret_0",
+          "detail": "PCI_POSSIBLE_ERROR return"
+        }
+      ],
+      "check_ok": true,
+      "caps_ok": true,
+      "revcheck_ok": true,
+      "revcheck_pairs": 1,
+      "revcheck_pair": "vp_supports_pm_no_reset \u2194 vp_supports_pm_no_reset_inv"
+    }
+  ],
+  "lift_attempted": 26,
+  "revcheck_attempted": 4,
+  "revcheck_passed": 4,
+  "passing": 4,
+  "partial": 6,
+  "blocked": 21,
+  "skeleton_files_emitted": false,
+  "blocked_rows": [
+    {
+      "function": "vp_request_msix_vectors",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_02_f7d380fb52/vp_request_msix_vectors.c:13:21: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/virtio_02_f7d380fb52/vp_request_msix_vectors.c",
+      "error_line": 13,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_find_vqs_msix",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_02_f7d380fb52/vp_find_vqs_msix.c:16:14: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/virtio_02_f7d380fb52/vp_find_vqs_msix.c",
+      "error_line": 16,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_del_vqs",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_02_f7d380fb52/vp_del_vqs.c:53:30: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/virtio_02_f7d380fb52/vp_del_vqs.c",
+      "error_line": 53,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_find_vqs_intx",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_02_f7d380fb52/vp_find_vqs_intx.c:12:14: error: array type 'unsigned long[64]' is not assignable",
+      "error_file": "./slices/virtio_02_f7d380fb52/vp_find_vqs_intx.c",
+      "error_line": 12,
+      "error_token": "unsigned long[64]",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_pci_probe",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "goto_forward_desugar_unsupported",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_probe.c",
+      "error_line": 679,
+      "error_token": "goto_forward_desugar_unsupported",
+      "ast_node_kind": "GotoStmt"
+    },
+    {
+      "function": "vp_set_vq_affinity",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "local_array_unsupported",
+      "error_file": "slices/virtio_02_f7d380fb52/vp_set_vq_affinity.c",
+      "error_line": 557,
+      "error_token": "local_array_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_setup_vq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "function_pointer_param:void (*callback)(struct virtqueue *vq)",
+      "error_file": "slices/virtio_02_f7d380fb52/vp_setup_vq.c",
+      "error_line": 203,
+      "error_token": "function_pointer_param:void",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "vp_find_one_vq_msix",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/virtio_02_f7d380fb52/vp_find_one_vq_msix/vp_find_one_vq_msix.c:33:47: error: indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "error_file": "./build/preport/virtio_02_f7d380fb52/vp_find_one_vq_msix/vp_find_one_vq_msix.c",
+      "error_line": 33,
+      "error_token": "indirection requires pointer operand ('int64_t' (aka 'long long') invalid)",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "vp_find_vqs",
+      "status": "blocked",
+      "stage": "slice_compile",
+      "diagnostic": "./slices/virtio_02_f7d380fb52/vp_find_vqs.c:26:28: error: member reference type 'unsigned long' is not a pointer",
+      "error_file": "./slices/virtio_02_f7d380fb52/vp_find_vqs.c",
+      "error_line": 26,
+      "error_token": "unsigned long",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_vring_interrupt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unexpected_rbrace_in_cfg",
+      "error_file": "slices/virtio_02_f7d380fb52/vp_vring_interrupt.c",
+      "error_line": 83,
+      "error_token": "unexpected_rbrace_in_cfg",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_pci_sriov_configure",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "non_reversible_state_read_remaining:s.s",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_sriov_configure.c",
+      "error_line": 767,
+      "error_token": "non_reversible_state_read_remaining:s.s",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_vring_slow_path_interrupt",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/virtio_02_f7d380fb52/vp_vring_slow_path_interrupt/vp_vring_slow_path_interrupt.c:16:90: error: expected ';' after expression",
+      "error_file": "./build/preport/virtio_02_f7d380fb52/vp_vring_slow_path_interrupt/vp_vring_slow_path_interrupt.c",
+      "error_line": 16,
+      "error_token": "expected ';' after expression",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_del_vq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/virtio_02_f7d380fb52/vp_del_vq.c",
+      "error_line": 244,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_get_vq_affinity",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "unresolved_arrow_member_access",
+      "error_file": "slices/virtio_02_f7d380fb52/vp_get_vq_affinity.c",
+      "error_line": 581,
+      "error_token": "unresolved_arrow_member_access",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_synchronize_vectors",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 line 17: expected an expression, found Punct(\"++\")",
+      "error_file": "slices/virtio_02_f7d380fb52/vp_synchronize_vectors.c",
+      "error_line": 38,
+      "error_token": "\u2717",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_pci_reset_done",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: virtio_pci_reset_done \u2014 line 19: every reversible local needs an initializer",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_reset_done.c",
+      "error_line": 811,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "virtio_pci_reset_prepare",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: virtio_pci_reset_prepare \u2014 line 18: reversible updates may only target the state argument \u2014 `Set` on a local is not invertible",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_reset_prepare.c",
+      "error_line": 794,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "vp_is_avq",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/virtio_02_f7d380fb52/vp_is_avq/vp_is_avq.c:15:98: error: member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "error_file": "./build/preport/virtio_02_f7d380fb52/vp_is_avq/vp_is_avq.c",
+      "error_line": 15,
+      "error_token": "member reference base type 'int64_t' (aka 'long long') is not a structure or union",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_pci_freeze",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: virtio_pci_freeze \u2014 line 15: every reversible local needs an initializer",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_freeze.c",
+      "error_line": 595,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "virtio_pci_release_dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_release_dev.c",
+      "error_line": 668,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_pci_remove",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: virtio_pci_remove \u2014 line 18: expression statements are not reversible",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_remove.c",
+      "error_line": 742,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "virtio_pci_restore",
+      "status": "partial",
+      "stage": "port",
+      "diagnostic": "\u2717 --reversible found no bijective function |   not_reversible: virtio_pci_restore \u2014 line 16: every reversible local needs an initializer",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_restore.c",
+      "error_line": 608,
+      "error_token": "\u2717",
+      "ast_node_kind": "CallExpr"
+    },
+    {
+      "function": "virtio_pci_suspend",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_suspend.c",
+      "error_line": 639,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_pci_vf_get_pf_dev",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "address_of_state_field_unsupported",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_vf_get_pf_dev.c",
+      "error_line": 846,
+      "error_token": "address_of_state_field_unsupported",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_is_slow_path_vector",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_02_f7d380fb52/vp_is_slow_path_vector.c",
+      "error_line": 198,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "virtio_pci_resume",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "no_lowerable_state_transition",
+      "error_file": "slices/virtio_02_f7d380fb52/virtio_pci_resume.c",
+      "error_line": 644,
+      "error_token": "no_lowerable_state_transition",
+      "ast_node_kind": "FunctionDecl"
+    },
+    {
+      "function": "vp_bus_name",
+      "status": "blocked",
+      "stage": "desugar",
+      "diagnostic": "preport_c_error:./build/preport/virtio_02_f7d380fb52/vp_bus_name/vp_bus_name.c:10:2: error: expected ';' after struct",
+      "error_file": "./build/preport/virtio_02_f7d380fb52/vp_bus_name/vp_bus_name.c",
+      "error_line": 10,
+      "error_token": "expected ';' after struct",
+      "ast_node_kind": "FunctionDecl"
+    }
+  ],
+  "wall_seconds": 2.838
+}

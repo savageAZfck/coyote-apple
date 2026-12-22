@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_MFD_SYSCON_H
+#define CYFW_STUB_LINUX_MFD_SYSCON_H
+#endif

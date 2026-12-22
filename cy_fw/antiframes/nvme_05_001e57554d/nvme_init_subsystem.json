@@ -1,0 +1,120 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "nvme_05_001e57554d",
+  "function": "nvme_init_subsystem",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "nvme_ctrl.device",
+    "cyfw_any.self",
+    "nvme_id_ctrl.device"
+  ],
+  "valid_struct_shapes": {
+    "nvme_ctrl": [
+      "class",
+      "cmic",
+      "cntrltype",
+      "ctrls",
+      "dev",
+      "device",
+      "entry",
+      "groups",
+      "instance",
+      "kobj",
+      "lock",
+      "mn",
+      "model",
+      "ns_ida",
+      "nsheads",
+      "ref",
+      "release",
+      "serial",
+      "sn",
+      "subnqn",
+      "subsys",
+      "subsys_entry",
+      "subtype",
+      "vendor_id",
+      "vid"
+    ],
+    "cyfw_v3": [
+      "v",
+      "f2",
+      "class",
+      "release",
+      "groups"
+    ],
+    "cyfw_v2": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v1": [
+      "v",
+      "f2"
+    ],
+    "cyfw_v0": [
+      "v"
+    ],
+    "cyfw_any": [
+      "self",
+      "v"
+    ],
+    "nvme_id_ctrl": [
+      "class",
+      "cmic",
+      "cntrltype",
+      "ctrls",
+      "dev",
+      "device",
+      "entry",
+      "groups",
+      "instance",
+      "kobj",
+      "lock",
+      "mn",
+      "model",
+      "ns_ida",
+      "nsheads",
+      "ref",
+      "release",
+      "serial",
+      "sn",
+      "subnqn",
+      "subsys",
+      "subsys_entry",
+      "subtype",
+      "vendor_id",
+      "vid"
+    ]
+  },
+  "initialized_lock_device_pointers": [
+    "nvme_ctrl.device",
+    "nvme_id_ctrl.device"
+  ],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmic",
+    "cntrltype",
+    "ctrls",
+    "dev",
+    "device",
+    "entry",
+    "instance",
+    "kobj",
+    "lock",
+    "mn",
+    "model",
+    "ns_ida",
+    "nsheads",
+    "ref",
+    "serial",
+    "sn",
+    "subnqn",
+    "subsys",
+    "subsys_entry",
+    "subtype",
+    "vendor_id",
+    "vid"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

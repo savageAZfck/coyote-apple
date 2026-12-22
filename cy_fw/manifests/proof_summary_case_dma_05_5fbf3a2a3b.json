@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 9,
+  "proofs_attempted": 9,
+  "proofs_emitted": 7,
+  "proofs_over_budget": 2,
+  "proof_wall_seconds": 23.619,
+  "max_proof_wall_seconds": 6.601,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_config", "wall_seconds": 14.032}, {"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_prepare_desc_for_memcpy", "wall_seconds": 14.017}],
+  "proofs": [{"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_ch_readl", "proof": "proofs/dma_05_5fbf3a2a3b__rz_dmac_ch_readl.proof.json", "wall_seconds": 5.010, "verify_proof_pass": true}, {"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_disable_hw", "proof": "proofs/dma_05_5fbf3a2a3b__rz_dmac_disable_hw.proof.json", "wall_seconds": 1.845, "verify_proof_pass": true}, {"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_ext_readl", "proof": "proofs/dma_05_5fbf3a2a3b__rz_dmac_ext_readl.proof.json", "wall_seconds": 1.895, "verify_proof_pass": true}, {"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_ext_writel", "proof": "proofs/dma_05_5fbf3a2a3b__rz_dmac_ext_writel.proof.json", "wall_seconds": 2.810, "verify_proof_pass": true}, {"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_remove", "proof": "proofs/dma_05_5fbf3a2a3b__rz_dmac_remove.proof.json", "wall_seconds": 3.821, "verify_proof_pass": true}, {"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_terminate_all", "proof": "proofs/dma_05_5fbf3a2a3b__rz_dmac_terminate_all.proof.json", "wall_seconds": 6.601, "verify_proof_pass": true}, {"case_id": "dma_05_5fbf3a2a3b", "function": "rz_dmac_writel", "proof": "proofs/dma_05_5fbf3a2a3b__rz_dmac_writel.proof.json", "wall_seconds": 1.639, "verify_proof_pass": true}]
+}

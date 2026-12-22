@@ -1,0 +1,13 @@
+{
+  "schema": "cyfw.proof_summary/3",
+  "lifted_functions": 5,
+  "proofs_attempted": 5,
+  "proofs_emitted": 2,
+  "proofs_over_budget": 3,
+  "proof_wall_seconds": 13.641,
+  "max_proof_wall_seconds": 8.230,
+  "per_proof_time_budget_seconds": 15,
+  "all_verify_proof_pass": true,
+  "over_budget": [{"case_id": "net_ethernet_01_6ab752e0b5", "function": "wx_alloc_mapped_page", "wall_seconds": 14.033}, {"case_id": "net_ethernet_01_6ab752e0b5", "function": "wx_cleanup_headers", "wall_seconds": 14.025}, {"case_id": "net_ethernet_01_6ab752e0b5", "function": "wx_reset_interrupt_capability", "wall_seconds": 14.022}],
+  "proofs": [{"case_id": "net_ethernet_01_6ab752e0b5", "function": "wx_service_event_schedule", "proof": "proofs/net_ethernet_01_6ab752e0b5__wx_service_event_schedule.proof.json", "wall_seconds": 5.411, "verify_proof_pass": true}, {"case_id": "net_ethernet_01_6ab752e0b5", "function": "wx_set_num_queues", "proof": "proofs/net_ethernet_01_6ab752e0b5__wx_set_num_queues.proof.json", "wall_seconds": 8.230, "verify_proof_pass": true}]
+}

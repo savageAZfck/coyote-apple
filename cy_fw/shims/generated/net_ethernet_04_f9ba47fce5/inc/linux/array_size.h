@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_ARRAY_SIZE_H
+#define CYFW_STUB_LINUX_ARRAY_SIZE_H
+#endif

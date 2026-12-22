@@ -1,0 +1,45 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "usb_host_03_5a4c828b8b",
+  "function": "tegra_xhci_quirks",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [
+    "device.parent",
+    "device.init_name",
+    "device.driver_data",
+    "device.dma_mask",
+    "device.of_node",
+    "xhci_hcd.soc",
+    "cyfw_any.self"
+  ],
+  "valid_struct_shapes": {
+    "device": [
+      "parent",
+      "init_name",
+      "driver_data",
+      "dma_mask",
+      "coherent_dma_mask",
+      "id",
+      "of_node"
+    ],
+    "xhci_hcd": [
+      "lpm_support",
+      "quirks",
+      "soc"
+    ],
+    "cyfw_any": [
+      "self",
+      "v",
+      "lpm_support"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "lpm_support",
+    "quirks",
+    "soc"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

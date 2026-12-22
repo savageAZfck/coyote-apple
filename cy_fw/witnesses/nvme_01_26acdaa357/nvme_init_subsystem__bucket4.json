@@ -1,0 +1,141 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_01_26acdaa357",
+  "function": "nvme_init_subsystem",
+  "bucket_key": "nvme_01_26acdaa357|nvme_init_subsystem|None|asan_memory_error|3fbb202a26b0d9ea",
+  "source_line": null,
+  "sanitizer_kind": "asan_memory_error",
+  "branch_path_hash": "3fbb202a26b0d9ea",
+  "reproduced_seed": 44444,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_01_26acdaa357",
+    "function": "nvme_init_subsystem",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "nvme_ctrl.device",
+      "cyfw_any.self",
+      "nvme_id_ctrl.device"
+    ],
+    "valid_struct_shapes": {
+      "nvme_ctrl": [
+        "class",
+        "cmic",
+        "cntrltype",
+        "ctrls",
+        "dev",
+        "device",
+        "entry",
+        "groups",
+        "instance",
+        "kobj",
+        "lock",
+        "mn",
+        "model",
+        "ns_ida",
+        "nsheads",
+        "ref",
+        "release",
+        "serial",
+        "sn",
+        "subnqn",
+        "subsys",
+        "subsys_entry",
+        "subtype",
+        "vendor_id",
+        "vid"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "class",
+        "release",
+        "groups"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ],
+      "cyfw_any": [
+        "self",
+        "v"
+      ],
+      "nvme_id_ctrl": [
+        "class",
+        "cmic",
+        "cntrltype",
+        "ctrls",
+        "dev",
+        "device",
+        "entry",
+        "groups",
+        "instance",
+        "kobj",
+        "lock",
+        "mn",
+        "model",
+        "ns_ida",
+        "nsheads",
+        "ref",
+        "release",
+        "serial",
+        "sn",
+        "subnqn",
+        "subsys",
+        "subsys_entry",
+        "subtype",
+        "vendor_id",
+        "vid"
+      ]
+    },
+    "initialized_lock_device_pointers": [
+      "nvme_ctrl.device",
+      "nvme_id_ctrl.device"
+    ],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "cmic",
+      "cntrltype",
+      "ctrls",
+      "dev",
+      "device",
+      "entry",
+      "instance",
+      "kobj",
+      "lock",
+      "mn",
+      "model",
+      "ns_ida",
+      "nsheads",
+      "ref",
+      "serial",
+      "sn",
+      "subnqn",
+      "subsys",
+      "subsys_entry",
+      "subtype",
+      "vendor_id",
+      "vid"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [],
+  "error_state_r": {
+    "crash_kind": "asan_memory_error",
+    "source_line": null,
+    "source_excerpt": ""
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

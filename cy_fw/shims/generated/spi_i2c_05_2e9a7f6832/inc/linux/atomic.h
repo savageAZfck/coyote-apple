@@ -1,0 +1,3 @@
+#ifndef CYFW_STUB_LINUX_ATOMIC_H
+#define CYFW_STUB_LINUX_ATOMIC_H
+#endif

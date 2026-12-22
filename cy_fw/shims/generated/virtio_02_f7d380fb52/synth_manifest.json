@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "virtio_02_f7d380fb52",
+  "target": "frozen/virtio_02_f7d380fb52/virtio_pci_common.c",
+  "iterations": 2,
+  "syntax_only_ok": false,
+  "stub_headers_created": 0,
+  "synthesized_types": 6,
+  "synthesized_functions": 32,
+  "unresolved_member_diagnostics": 3,
+  "remaining_error_count": 62,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.h:136:58: error: array has incomplete element type 'struct virtqueue_info'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:31:32: error: use of undeclared identifier 'VIRTIO_F_ADMIN_VQ'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:55:14: error: incomplete definition of type 'struct virtqueue'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:55:41: error: incomplete definition of type 'struct virtqueue'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:120:12: error: use of undeclared identifier 'VIRTIO_PCI_ISR_CONFIG'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:131:23: error: use of undeclared identifier 'PCI_IRQ_MSIX'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:153:12: error: use of undeclared identifier 'PCI_IRQ_AFFINITY'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:154:7: error: incomplete definition of type 'struct irq_affinity'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:176:11: error: use of undeclared identifier 'VIRTIO_MSI_NO_VECTOR'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:246:52: error: incomplete definition of type 'struct virtqueue'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:253:9: error: incomplete definition of type 'struct virtqueue'", "/Users/adamclark/cy-fw/frozen/virtio_02_f7d380fb52/virtio_pci_common.c:272:28: error: incomplete definition of type 'struct virtqueue'"],
+  "wall_seconds": 0.187
+}

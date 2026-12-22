@@ -1,0 +1,14 @@
+{
+  "schema": "cyfw.header_synth/1",
+  "case_id": "dma_05_5fbf3a2a3b",
+  "target": "frozen/dma_05_5fbf3a2a3b/rz-dmac.c",
+  "iterations": 3,
+  "syntax_only_ok": false,
+  "stub_headers_created": 1,
+  "synthesized_types": 3,
+  "synthesized_functions": 47,
+  "unresolved_member_diagnostics": 23,
+  "remaining_error_count": 143,
+  "remaining_errors_sample": ["/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:117:2: error: type name requires a specifier or qualifier", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:117:26: error: expected identifier", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:277:39: error: no member named 'chan' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:278:42: error: no member named 'device' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:303:39: error: no member named 'chan' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:304:42: error: no member named 'device' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:336:39: error: no member named 'chan' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:337:42: error: no member named 'device' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:359:39: error: no member named 'chan' in 'struct virt_dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:360:42: error: no member named 'device' in 'struct dma_chan'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:368:22: error: use of undeclared identifier 'DMA_DEV_TO_MEM'", "/Users/adamclark/cy-fw/frozen/dma_05_5fbf3a2a3b/rz-dmac.c:377:44: error: incompatible integer to pointer conversion assigning to 'struct scatterlist *' from 'unsigned long' [-Wint-conversion]"],
+  "wall_seconds": 0.248
+}

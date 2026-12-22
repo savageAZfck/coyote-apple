@@ -1,0 +1,29 @@
+{
+  "schema": "cyfw.antiframe/1",
+  "case_id": "spi_i2c_04_10dd1a736d",
+  "function": "i801_isr_byte_done",
+  "depth_limit": 3,
+  "minimum_non_null_pointer_fields": [],
+  "valid_struct_shapes": {
+    "i801_priv": [
+      "cmd",
+      "count",
+      "data",
+      "is_read",
+      "len",
+      "pci_dev"
+    ]
+  },
+  "initialized_lock_device_pointers": [],
+  "ring_sizes": [],
+  "dereferenced_member_tokens": [
+    "cmd",
+    "count",
+    "data",
+    "is_read",
+    "len",
+    "pci_dev"
+  ],
+  "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+  "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+}

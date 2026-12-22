@@ -1,0 +1,75 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "nvme_04_a192b8cfa4",
+  "function": "nvme_alloc_host_mem_multi",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_alloc_host_mem_multi|39|undefined_behavior|be5065b130c94281",
+  "source_line": 39,
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "be5065b130c94281",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "nvme_04_a192b8cfa4",
+    "function": "nvme_alloc_host_mem_multi",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [],
+    "valid_struct_shapes": {
+      "nvme_dev": [
+        "addr",
+        "ctrl",
+        "dev",
+        "hmmaxd",
+        "host_mem_desc_bufs",
+        "host_mem_descs",
+        "host_mem_descs_dma",
+        "host_mem_descs_size",
+        "host_mem_size",
+        "nr_host_mem_descs",
+        "size"
+      ],
+      "cyfw_v3": [
+        "v",
+        "f2",
+        "hmmaxd"
+      ],
+      "cyfw_v2": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v1": [
+        "v",
+        "f2"
+      ],
+      "cyfw_v0": [
+        "v"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "ctrl",
+      "dev",
+      "host_mem_desc_bufs",
+      "host_mem_descs",
+      "host_mem_descs_dma",
+      "host_mem_descs_size",
+      "host_mem_size",
+      "nr_host_mem_descs"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)"
+  ],
+  "error_state_r": {
+    "crash_kind": "undefined_behavior",
+    "source_line": 39,
+    "source_excerpt": "descs[i].size = cpu_to_le32(len / NVME_CTRL_PAGE_SIZE);"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

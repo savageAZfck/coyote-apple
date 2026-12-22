@@ -1,0 +1,4 @@
+82b70c799281cc24506085be978b829149ba0ca4
+a3d34e5525cef4a53b755b94807dbe8c2976d7e7
+2026-06-03T19:23:29+02:00
+xhci: Prevent queuing new commands if xhci is inaccessible

@@ -1,0 +1,23 @@
+[package]
+name = "mil_infer"
+version = "0.6.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Vendored mil_infer: native HWX Mach-O emitter, MIL DAG graph scheduler, and runtime; Apple private-framework and CoreML loaders are disabled by default."
+license = "MIT OR Apache-2.0"
+authors = ["Adam Clark <savagetism@icloud.com>"]
+
+[features]
+default = []
+# Opt-in only: loads Apple private frameworks (Espresso/AppleNeuralEngine/ANECompiler).
+apple-private-frameworks = []
+# Opt-in only: uses Apple's public CoreML framework and coremlc compiler.
+apple-coreml = ["dep:mil_compile"]
+
+[dependencies]
+mil_spec = "0.4.2"
+mil_compile = { version = "0.2.0", optional = true }
+half = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"

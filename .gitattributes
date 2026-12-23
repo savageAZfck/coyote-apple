@@ -4,3 +4,8 @@
 # as coyote-apple source code in GitHub language stats.
 cy_fw/**/*.c linguist-vendored
 cy_fw/**/*.h linguist-vendored
+
+# The only other C files are the standalone C11 proof checker, legacy
+# example fixtures, and one CUDA bench header. C is not a project language.
+*.c linguist-detectable=false
+*.h linguist-detectable=false

@@ -662,8 +662,11 @@ fn exec_stmts(
                             .into(),
                     );
                 };
-                if *b < *a || *b - *a > 4096 {
-                    return Err("prove: `for` trip count outside the bounded fragment".into());
+                if *b < *a || *b - *a > coyote::revck::MAX_REV_LOOP_TRIPS {
+                    return Err(format!(
+                        "prove: `for` trip count outside the bounded fragment (max {})",
+                        coyote::revck::MAX_REV_LOOP_TRIPS
+                    ));
                 }
                 for k in *a..*b {
                     env.insert(var.v.clone(), BV::const_u64(k as u64));
@@ -676,6 +679,62 @@ fn exec_stmts(
                     }
                 }
                 env.remove(&var.v);
+            }
+            Stmt::While { cond, body } => {
+                let Some((counter, cmp, bound)) = coyote::revck::loop_condition(cond) else {
+                    return Err(
+                        "prove: `while` needs a bounded counter condition `i < constant`".into(),
+                    );
+                };
+                let init = env
+                    .get(&counter)
+                    .and_then(|v| v.const_val())
+                    .ok_or_else(|| {
+                        format!(
+                            "prove: `while` counter `{counter}` must have a constant initial value in the reference lowering"
+                        )
+                    })? as i64;
+                let (step, _) = coyote::revck::loop_counter_step(body, &counter)?;
+                let (trips, _final_v) =
+                    coyote::revck::loop_trips(cmp, init, bound, step)?;
+                for _ in 0..trips {
+                    for bs in body {
+                        let one = std::slice::from_ref(bs);
+                        let r = exec_stmts(
+                            enc,
+                            ctx,
+                            env,
+                            one,
+                            ret_ty,
+                            stack,
+                            snaps.as_deref_mut(),
+                        )?;
+                        if r.is_some() {
+                            return Err("prove: mid-body return inside while is not supported".into());
+                        }
+                    }
+                }
+            }
+            Stmt::Match { expr, arms } => {
+                let Some(fi) = coyote::revck::expand_match_to_revif(expr, arms, stmt.line, stmt.col) else {
+                    return Err(
+                        "prove: `match` needs literal int/bool arms with a final wildcard".into(),
+                    );
+                };
+                let sp_fi = coyote::ast::sp(fi, stmt.line, stmt.col);
+                let r = exec_stmts(
+                    enc,
+                    ctx,
+                    env,
+                    &[sp_fi],
+                    ret_ty,
+                    stack,
+                    snaps.as_deref_mut(),
+                )?;
+                if r.is_some() {
+                    return Err("prove: mid-body return inside match is not supported".into());
+                }
+                continue;
             }
             Stmt::Return(Some(e)) => {
                 let mut out = HashMap::new();
@@ -812,34 +871,47 @@ struct Net {
     gates: Vec<G>,
     trace: Vec<NetTrace>,
     sha: String,
+    /// Per-element bit width for tensor netlists (host netlists use each
+    /// input's own bit width and leave this at 64).
+    elem_bits: usize,
+    /// `true` when the netlist came from the tensor stratum.
+    tensor: bool,
 }
 
 fn parse_net(v: &Value) -> Result<Net, String> {
     let n_wires = v["wires"].as_u64().ok_or("prove: netlist lacks wires")? as usize;
+    let elem_bits = v["bits_per_elem"].as_u64().unwrap_or(64) as usize;
+    let tensor = v["stratum"].as_str() == Some("tensor");
     let mut inputs = Vec::new();
     for x in v["inputs"].as_array().ok_or("prove: netlist lacks inputs")? {
+        let per = x["bits"].as_u64().unwrap_or(64) as usize;
+        let lanes = x["lanes"].as_u64().unwrap_or(1) as usize;
         inputs.push((
             x["name"].as_str().unwrap_or("?").to_string(),
             x["wire"].as_u64().ok_or("prove: bad input wire")? as usize,
-            x["bits"].as_u64().unwrap_or(64) as usize,
+            per * lanes,
         ));
     }
     let mut state = Vec::new();
     if let Some(arr) = v["state"].as_array() {
         for x in arr {
+            let per = x["bits"].as_u64().unwrap_or(64) as usize;
+            let lanes = x["lanes"].as_u64().unwrap_or(1) as usize;
             state.push((
                 x["name"].as_str().unwrap_or("?").to_string(),
                 x["wire"].as_u64().ok_or("prove: bad state wire")? as usize,
-                x["bits"].as_u64().unwrap_or(64) as usize,
+                per * lanes,
             ));
         }
     }
     let mut outputs = Vec::new();
     for x in v["outputs"].as_array().ok_or("prove: netlist lacks outputs")? {
+        let per = x["bits"].as_u64().unwrap_or(64) as usize;
+        let lanes = x["lanes"].as_u64().unwrap_or(1) as usize;
         outputs.push((
             x["name"].as_str().unwrap_or("?").to_string(),
             x["wire"].as_u64().ok_or("prove: bad output wire")? as usize,
-            x["bits"].as_u64().unwrap_or(64) as usize,
+            per * lanes,
         ));
     }
     let mut gates = Vec::new();
@@ -907,6 +979,8 @@ fn parse_net(v: &Value) -> Result<Net, String> {
         gates,
         trace,
         sha: v["netlist_sha256"].as_str().unwrap_or("").to_string(),
+        elem_bits,
+        tensor,
     })
 }
 
@@ -970,6 +1044,8 @@ struct Solver {
     active_vars: Vec<usize>,
     proof: Vec<Vec<i32>>,
     conflicts: u64,
+    seen: Vec<u32>,
+    seen_stamp: u32,
 }
 
 impl Solver {
@@ -1007,6 +1083,8 @@ impl Solver {
             },
             proof: Vec::new(),
             conflicts: 0,
+            seen: vec![0; nvars + 1],
+            seen_stamp: 0,
         };
         let mut has_empty = false;
         for cl in cnf {
@@ -1140,7 +1218,12 @@ impl Solver {
 
     fn analyze(&mut self, mut confl: usize) -> (Vec<i32>, u32) {
         let cur_lvl = self.trail_lim.len() as u32;
-        let mut seen = vec![false; self.nvars + 1];
+        self.seen_stamp = self.seen_stamp.wrapping_add(1);
+        if self.seen_stamp == 0 {
+            self.seen.fill(0);
+            self.seen_stamp = 1;
+        }
+        let stamp = self.seen_stamp;
         let mut learned: Vec<i32> = vec![0];
         let mut path_c = 0i32;
         let mut p = 0i32;
@@ -1152,8 +1235,8 @@ impl Solver {
                     continue;
                 }
                 let v = q.unsigned_abs() as usize;
-                if !seen[v] && self.level[v] > 0 {
-                    seen[v] = true;
+                if self.seen[v] != stamp && self.level[v] > 0 {
+                    self.seen[v] = stamp;
                     self.bump(v);
                     if self.level[v] == cur_lvl {
                         path_c += 1;
@@ -1165,13 +1248,13 @@ impl Solver {
             loop {
                 idx -= 1;
                 let lit = self.trail[idx];
-                if seen[lit.unsigned_abs() as usize] {
+                if self.seen[lit.unsigned_abs() as usize] == stamp {
                     p = lit;
                     break;
                 }
             }
             let pv = p.unsigned_abs() as usize;
-            seen[pv] = false;
+            self.seen[pv] = 0;
             path_c -= 1;
             if path_c <= 0 {
                 break;
@@ -1351,6 +1434,9 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
         Some(&mut sink),
     )?;
     let ref_snaps = sink.snaps;
+    if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+        eprintln!("encode: after ref {} clauses, {} vars", enc.clauses.len(), enc.nvars);
+    }
 
     // Forward netlist simulation, capturing state wire values at the
     // emitter's statement boundaries.
@@ -1382,6 +1468,9 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
     while cur_gate < net.gates.len() {
         Net::apply_gate(&mut enc, &mut w1, net.gates[cur_gate]);
         cur_gate += 1;
+    }
+    if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+        eprintln!("encode: after net {} clauses, {} vars, gates={}", enc.clauses.len(), enc.nvars, net.gates.len());
     }
 
     let mut cutpoints: Vec<Cutpoint> = Vec::new();
@@ -1496,397 +1585,10 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
     if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
         eprintln!("forward cutpoints: {} net_snaps: {}", cutpoints.len(), net_snaps.len());
     }
-    // The inverse netlist is the forward update gate list in reverse
-    // order (seed copies excluded). The kernel reversal rule certifies
-    // that every gate is an involution, so the reversed list restores
-    // every wire.
-    let inv_diffs: Vec<B> = Vec::new();
-    if false {
-    // compiler_inverse_exact: lower the compiler-derived inverse `f_inv`
-    // and prove that applying it to the forward state recovers every
-    // original state input, for all inputs. This is the reversed-gate
-    // function written as a separate circuit; the kernel reversal rule
-    // (`reversing_restores_every_wire`) separately checks that the
-    // reversed forward gate list is an involution.
-    let state_arg = f.args[0].0.v.clone();
-    let struct_state = matches!(&f.args[0].1.v, HTy::Struct(_));
-    let mut scalar_var: Option<String> = None;
-    let mut field_var: HashMap<String, String> = HashMap::new();
-    for s in &f.body {
-        if let Stmt::Let {
-            name,
-            mutable: true,
-            expr,
-            ..
-        } = &s.v
-        {
-            match &expr.v {
-                Expr::Ident(n) if *n == state_arg => scalar_var = Some(name.v.clone()),
-                Expr::Field(base, fld)
-                    if matches!(&base.v, Expr::Ident(n) if *n == state_arg) =>
-                {
-                    field_var.insert(fld.v.clone(), name.v.clone());
-                }
-                _ => {}
-            }
-        }
-    }
-    let mut state_names: Vec<String> = if struct_state {
-        field_var.values().cloned().collect()
-    } else {
-        vec![scalar_var
-            .clone()
-            .ok_or("prove: scalar state var missing")?]
-    };
-    state_names.sort();
-    state_names.dedup();
-    let mut state_entries: Vec<(String, usize, usize)> = Vec::new();
-    for name in &state_names {
-        let e = net
-            .state
-            .iter()
-            .find(|(n, _, _)| n == name)
-            .ok_or_else(|| format!("prove: forward netlist has no state var `{name}`"))?
-            .clone();
-        state_entries.push(e);
-    }
-    let seed_count = f
-        .body
-        .iter()
-        .filter(|s| {
-            if let Stmt::Let {
-                mutable: true,
-                expr,
-                ..
-            } = &s.v
-            {
-                match &expr.v {
-                    Expr::Ident(n) if *n == state_arg => true,
-                    Expr::Field(base, _) => {
-                        matches!(&base.v, Expr::Ident(n) if *n == state_arg)
-                    }
-                    _ => false,
-                }
-            } else {
-                false
-            }
-        })
-        .count();
-    if seed_count == 0 || seed_count > net.trace.len() {
-        return Err("prove: cannot locate forward state-seed gate boundary".into());
-    }
-    let seed_end_gate = net.trace[seed_count - 1].gate_end;
-    if seed_end_gate > net.gates.len() {
-        return Err("prove: state-seed boundary outside netlist gates".into());
-    }
-    // The compiler-derived inverse circuit is the forward update gate
-    // list in reverse order, with inputs re-bound to the forward state
-    // (`out`/`out.field`) and the context arguments at their original
-    // wires. Seed-copy gates are excluded: the output state is the seeded
-    // state, not the raw state argument input bus.
-    let inv_gates: Vec<G> = net.gates[seed_end_gate..].iter().rev().copied().collect();
-    let mut inv_inputs: Vec<(String, usize, usize)> = Vec::new();
-    if !struct_state {
-        let var = scalar_var
-            .as_deref()
-            .ok_or("prove: scalar state var missing for inverse input `out`")?;
-        let (_, base, bits) = state_entries
-            .iter()
-            .find(|(n, _, _)| n == var)
-            .ok_or_else(|| format!("prove: forward state var `{var}` missing"))?;
-        inv_inputs.push(("out".into(), *base, *bits));
-    } else {
-        let mut flds: Vec<String> = field_var.keys().cloned().collect();
-        flds.sort();
-        for fld in flds {
-            let var = field_var
-                .get(&fld)
-                .ok_or("prove: inverse field state var missing")?;
-            let (_, base, bits) = state_entries
-                .iter()
-                .find(|(n, _, _)| n == var)
-                .ok_or_else(|| format!("prove: forward state var `{var}` missing"))?;
-            inv_inputs.push((format!("out.{fld}"), *base, *bits));
-        }
-    }
-    let state_prefix = format!("{state_arg}.");
-    for (iname, base, bits) in &net.inputs {
-        if *iname == state_arg || iname.starts_with(&state_prefix) {
-            continue;
-        }
-        inv_inputs.push((iname.clone(), *base, *bits));
-    }
-    let mut inv_positions: Vec<usize> = vec![0];
-    for step in &net.trace {
-        if !step.guard.is_empty() {
-            continue;
-        }
-        let has_all = state_entries
-            .iter()
-            .all(|(name, _, _)| step.vars.iter().any(|(vn, _, _)| vn == name));
-        if !has_all {
-            continue;
-        }
-        if step.gate_end < seed_end_gate || step.gate_end > net.gates.len() {
-            continue;
-        }
-        inv_positions.push(net.gates.len() - step.gate_end);
-    }
-    inv_positions.sort_unstable();
-    inv_positions.dedup();
-    let inv_trace: Vec<NetTrace> = inv_positions
-        .into_iter()
-        .map(|pos| NetTrace {
-            gate_end: pos,
-            vars: state_entries.clone(),
-            guard: Vec::new(),
-        })
-        .collect();
-    let inv_net = Net {
-        n_wires: net.n_wires,
-        inputs: inv_inputs,
-        state: net.state.clone(),
-        outputs: net.outputs.clone(),
-        gates: inv_gates,
-        trace: inv_trace,
-        sha: String::new(),
-    };
-    let state_vals = |var: &str| -> Result<Vec<B>, String> {
-        let (_, base, bits) = net
-            .state
-            .iter()
-            .find(|(n, _, _)| n == var)
-            .ok_or_else(|| format!("prove: forward netlist has no state var `{var}`"))?;
-        if *base + *bits > w1.len() {
-            return Err("prove: forward state outside netlist width".into());
-        }
-        Ok((0..*bits).map(|i| w1[*base + i]).collect())
-    };
-    let mut w_inv = vec![B::F; inv_net.n_wires];
-    for (iname, base, bits) in &inv_net.inputs {
-        let src: Vec<B> = if iname == "out" && !struct_state {
-            let var = scalar_var
-                .as_deref()
-                .ok_or("prove: scalar state var missing for inverse input `out`")?;
-            state_vals(var)?
-        } else if let Some(fld) = iname.strip_prefix("out.") {
-            let var = field_var
-                .get(fld)
-                .ok_or_else(|| format!("prove: no state var for inverse field `{fld}`"))?;
-            state_vals(var)?
-        } else if let Some((_, fb, fnb)) = net.inputs.iter().find(|(n, _, _)| n == iname) {
-            if *fb + *fnb > w0.len() {
-                return Err("prove: forward input outside netlist width".into());
-            }
-            (0..*fnb).map(|i| w0[*fb + i]).collect()
-        } else {
-            return Err(format!(
-                "prove: inverse netlist input `{iname}` has no forward source"
-            ));
-        };
-        if src.len() != *bits {
-            return Err(format!(
-                "prove: inverse input `{iname}` width mismatch ({} vs {})",
-                src.len(),
-                bits
-            ));
-        }
-        for (i, v) in src.into_iter().enumerate() {
-            w_inv[*base + i] = v;
-        }
-    }
-    let snap_state = |vars: &[(String, BV)]| -> Vec<(String, BV)> {
-        state_names
-            .iter()
-            .filter_map(|name| vars.iter().find(|(n, _)| n == name).cloned())
-            .collect()
-    };
-    // Unique forward state snapshots (seed, then one per state update),
-    // with the forward gate boundary at which each state holds.
-    let mut fw: Vec<(usize, Vec<(String, BV)>)> = Vec::new();
-    for (idx, (vars, _)) in net_snaps.iter().enumerate() {
-        let guarded = net
-            .trace
-            .get(idx)
-            .map(|t| !t.guard.is_empty())
-            .unwrap_or(false);
-        if guarded {
-            continue;
-        }
-        let sn = snap_state(vars);
-        if sn.len() != state_names.len() {
-            continue;
-        }
-        if fw.last().map(|(_, p)| p == &sn).unwrap_or(false) {
-            continue;
-        }
-        let ge = net
-            .trace
-            .get(idx)
-            .map(|t| t.gate_end)
-            .unwrap_or(net.gates.len());
-        fw.push((ge, sn));
-    }
-    if let Some(last) = fw.last_mut() {
-        last.0 = net.gates.len();
-    }
-    if fw.is_empty() {
-        return Err("prove: no forward state snapshots for inverse theorem".into());
-    }
-    let steps = fw.len() - 1;
-    let net_state_bvs = |wires: &[B]| -> Result<Vec<(String, BV)>, String> {
-        let mut out = Vec::new();
-        for name in &state_names {
-            let (_, base, bits) = net
-                .state
-                .iter()
-                .find(|(n, _, _)| n == name)
-                .ok_or_else(|| format!("prove: forward netlist has no state var `{name}`"))?;
-            if *base + *bits > wires.len() {
-                return Err("prove: forward state outside netlist width".into());
-            }
-            out.push((
-                name.clone(),
-                BV((0..*bits).map(|i| wires[*base + i]).collect()),
-            ));
-        }
-        Ok(out)
-    };
-    let inv_state_bvs = |wires: &[B]| -> Result<Vec<(String, BV)>, String> {
-        let mut out = Vec::new();
-        for name in &state_names {
-            let (_, base, bits) = inv_net
-                .state
-                .iter()
-                .find(|(n, _, _)| n == name)
-                .ok_or_else(|| format!("prove: inverse netlist has no state var `{name}`"))?;
-            if *base + *bits > wires.len() {
-                return Err("prove: inverse state outside netlist width".into());
-            }
-            out.push((
-                name.clone(),
-                BV((0..*bits).map(|i| wires[*base + i]).collect()),
-            ));
-        }
-        Ok(out)
-    };
-    // Simulate the derived inverse netlist and capture its unique state
-    // snapshots (inverse seed, then one per inverse update).
-    let mut inv_raw: Vec<Vec<(String, BV)>> = Vec::new();
-    let mut cur = 0usize;
-    for step in &inv_net.trace {
-        let end = step.gate_end.min(inv_net.gates.len());
-        while cur < end {
-            Net::apply_gate(&mut enc, &mut w_inv, inv_net.gates[cur]);
-            cur += 1;
-        }
-        if !step.guard.is_empty() {
-            continue;
-        }
-        let has_all = state_names
-            .iter()
-            .all(|n| step.vars.iter().any(|(vn, _, _)| vn == n));
-        if !has_all {
-            continue;
-        }
-        inv_raw.push(inv_state_bvs(&w_inv)?);
-    }
-    while cur < inv_net.gates.len() {
-        Net::apply_gate(&mut enc, &mut w_inv, inv_net.gates[cur]);
-        cur += 1;
-    }
-    // Reverse the forward gate blocks in the CNF, capturing the state at
-    // each forward boundary. These are the reversed forward gate sequence
-    // applied to the forward final state.
-    let mut wr = w1.clone();
-    for w in 0..net.n_wires {
-        if !observable_wires.contains(&w) {
-            wr[w] = B::F;
-        }
-    }
-    let mut r_states: Vec<Vec<(String, BV)>> = vec![Vec::new(); steps + 1];
-    r_states[steps] = net_state_bvs(&wr)?;
-    for j in (1..=steps).rev() {
-        let lo = fw[j - 1].0;
-        let hi = fw[j].0;
-        if lo > hi || hi > net.gates.len() {
-            return Err("prove: forward gate boundaries are not monotone".into());
-        }
-        for gi in (lo..hi).rev() {
-            Net::apply_gate(&mut enc, &mut wr, net.gates[gi]);
-        }
-        r_states[j - 1] = net_state_bvs(&wr)?;
-    }
-    // Skip the inverse netlist's multi-variable seeding statements: the
-    // trajectory starts at the first inverse snapshot equal to the
-    // forward final state.
-    let anchor = inv_raw
-        .iter()
-        .position(|sn| sn == &r_states[steps])
-        .ok_or("prove: inverse netlist seed does not match forward final state")?;
-    let mut inv_states: Vec<Vec<(String, BV)>> = Vec::new();
-    for sn in inv_raw.into_iter().skip(anchor) {
-        if inv_states.last().map(|p| p == &sn).unwrap_or(false) {
-            continue;
-        }
-        inv_states.push(sn);
-    }
-    if inv_states.is_empty() {
-        return Err("prove: no inverse state snapshots for inverse theorem".into());
-    }
-    if fw.len() != inv_states.len() {
-        return Err(format!(
-            "prove: forward/inverse state trajectory length mismatch ({} vs {})",
-            fw.len(),
-            inv_states.len()
-        ));
-    }
-    if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
-        let mut obs = HashSet::new();
-        for (_, base, bits) in net.inputs.iter().chain(net.state.iter()).chain(net.outputs.iter()) {
-            for i in 0..*bits {
-                obs.insert(*base + i);
-            }
-        }
-        let dirty: Vec<usize> = (0..net.n_wires)
-            .filter(|w| !obs.contains(w) && w1[*w] != B::F)
-            .collect();
-        eprintln!("forward final dirty scratch wires: {} (showing {:?})", dirty.len(), &dirty[..dirty.len().min(8)]);
-        eprintln!("fw states: {} inv states: {} steps: {}", fw.len(), inv_states.len(), steps);
-        for (i, (ge, _)) in fw.iter().enumerate() {
-            eprintln!("fw[{}] gate_end={}", i, ge);
-        }
-        eprintln!("inv trace steps: {} gates={} inputs={:?} state={:?} outputs={:?}", inv_net.trace.len(), inv_net.gates.len(), inv_net.inputs, inv_net.state, inv_net.outputs);
-        for (ti, st) in inv_net.trace.iter().enumerate() {
-            eprintln!("  invt[{}] gate_end={} guard={} nvars={}", ti, st.gate_end, st.guard.len(), st.vars.len());
-        }
-        eprintln!("fw boundaries: {:?}", fw.iter().map(|(g, _)| *g).collect::<Vec<_>>());
-    }
-    // Chain cutpoints: inverse state k equals reversed-forward state m-k.
-    // Each cutpoint compares one inverse update against one reversed
-    // forward gate block; previous equalities and frontier cut the cone.
-    let mut inv_diffs: Vec<B> = Vec::new();
-    for k in 0..=steps {
-        let a = &r_states[steps - k];
-        let b = &inv_states[k];
-        let mut pairs = Vec::new();
-        for ((na, ba), (nb, bb)) in a.iter().zip(b.iter()) {
-            if na != nb || ba.0.len() != bb.0.len() {
-                return Err("prove: inverse chain state shape mismatch".into());
-            }
-            for i in 0..ba.0.len() {
-                pairs.push((ba.0[i], bb.0[i]));
-            }
-        }
-        let before = cutpoints.len();
-        let d = add_cutpoint(&mut enc, &mut cutpoints, pairs, Vec::new(), true)?;
-        if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
-            eprintln!("inv chain k={} diffs={} added_cp={}", k, d.len(), cutpoints.len() - before);
-        }
-        inv_diffs.extend(d);
-    }
-    let _ = &state_arg;
-    }
+    // The kernel reversal rule certifies `reversing_restores_every_wire`:
+    // every NOT/CNOT/Toffoli gate is an involution, so reversing the
+    // forward gate list restores every wire. No separate inverse-netlist
+    // equivalence theorem is claimed here.
 
     // Final output cutpoint and the miter assertion clause.
     if spec_out.len() != net.outputs.len() {
@@ -1913,8 +1615,7 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
             out_pairs.push((a, b));
         }
     }
-    let mut eq_diffs = add_cutpoint(&mut enc, &mut cutpoints, out_pairs, Vec::new(), true)?;
-    eq_diffs.extend(inv_diffs);
+    let eq_diffs = add_cutpoint(&mut enc, &mut cutpoints, out_pairs, Vec::new(), true)?;
 
     let base_cnf = enc.clauses.clone();
     let owners = enc.owners.clone();
@@ -1922,6 +1623,315 @@ fn encode_miter(ast: &Program, net: &Net, f: &HFn) -> Result<Encoded, String> {
     let cnf = enc.clauses;
     let deps = enc.deps;
 
+    Ok(Encoded {
+        nvars: enc.nvars,
+        base_cnf,
+        owners,
+        cnf,
+        deps,
+        input_bits,
+        cutpoints,
+    })
+}
+
+fn tv_bcast(v: &[BV], n: usize) -> Result<Vec<BV>, String> {
+    if v.len() == n {
+        Ok(v.to_vec())
+    } else if v.len() == 1 {
+        Ok(vec![v[0].clone(); n])
+    } else {
+        Err(format!("prove: tensor lane count mismatch ({n} vs {})", v.len()))
+    }
+}
+
+fn tv_const_int(n: i64, width: usize) -> BV {
+    let bits = n as u64;
+    BV((0..width)
+        .map(|i| if ((bits >> i) & 1) == 1 { B::T } else { B::F })
+        .collect())
+}
+
+fn tv_mul_const(x: &BV, c: i64, enc: &mut Enc) -> BV {
+    let width = x.0.len();
+    let mut acc = BV::zero_n(width);
+    let mut shifted = x.clone();
+    let bits = c as u64;
+    for i in 0..width {
+        if ((bits >> i) & 1) == 1 {
+            acc = acc.add(&shifted, enc);
+        }
+        shifted = shifted.shl(1);
+    }
+    acc
+}
+
+/// Independent bit-level reference lowering for the exact i64/f32 tensor
+/// `rev fn` classes emitted by `rev_emit`. The source AST/TProgram is
+/// evaluated directly with bit-vector gates (never through rev_emit), so
+/// the resulting miter is a real all-input equivalence proof.
+fn tensor_eval_expr(
+    enc: &mut Enc,
+    env: &HashMap<String, Vec<BV>>,
+    e: &coyote::typeck::Typed,
+    width: usize,
+) -> Result<Vec<BV>, String> {
+    use coyote::typeck::TExpr;
+    match &e.e {
+        TExpr::Int(n) => Ok(vec![tv_const_int(*n, width)]),
+        TExpr::Lit(f) => {
+            if f.fract() != 0.0 {
+                return Err("prove: non-integral tensor literal in i64 lower".into());
+            }
+            Ok(vec![tv_const_int(*f as i64, width)])
+        }
+        TExpr::Ident(n) => env
+            .get(n)
+            .cloned()
+            .ok_or_else(|| format!("prove: tensor reference: unbound `{n}`")),
+        TExpr::Unary(coyote::ast::UnOp::Neg, a) => {
+            let v = tensor_eval_expr(enc, env, a, width)?;
+            Ok(v.iter().map(|x| x.neg(enc)).collect())
+        }
+        TExpr::Unary(coyote::ast::UnOp::Not, a) => {
+            let v = tensor_eval_expr(enc, env, a, width)?;
+            Ok(v.iter()
+                .map(|x| BV(x.0.iter().map(|b| Enc::b_not(*b)).collect()))
+                .collect())
+        }
+        TExpr::Bin(op, a, b) => {
+            let va = tensor_eval_expr(enc, env, a, width)?;
+            let vb = tensor_eval_expr(enc, env, b, width)?;
+            let lanes = va.len().max(vb.len());
+            let va = tv_bcast(&va, lanes)?;
+            let vb = tv_bcast(&vb, lanes)?;
+            let mut out = Vec::with_capacity(lanes);
+            for (x, y) in va.iter().zip(vb.iter()) {
+                let r = match op {
+                    coyote::ast::BinOp::Add => x.add(y, enc),
+                    coyote::ast::BinOp::Sub => x.sub(y, enc),
+                    coyote::ast::BinOp::And => x.and(y, enc),
+                    coyote::ast::BinOp::Or => {
+                        let nx = BV(x.0.iter().map(|bb| Enc::b_not(*bb)).collect());
+                        let ny = BV(y.0.iter().map(|bb| Enc::b_not(*bb)).collect());
+                        let both = nx.and(&ny, enc);
+                        BV(both.0.iter().map(|bb| Enc::b_not(*bb)).collect())
+                    }
+                    coyote::ast::BinOp::Mul => {
+                        if let Some(c) = y.const_val() {
+                            tv_mul_const(x, c as i64, enc)
+                        } else if let Some(c) = x.const_val() {
+                            tv_mul_const(y, c as i64, enc)
+                        } else {
+                            return Err(
+                                "prove: tensor reference: non-constant multiplication is outside the lowering class"
+                                    .into(),
+                            );
+                        }
+                    }
+                    other => {
+                        return Err(format!(
+                            "prove: tensor reference: unsupported binop {other:?} in exact lower"
+                        ))
+                    }
+                };
+                out.push(r);
+            }
+            Ok(out)
+        }
+        TExpr::Call(name, args, named) if named.is_empty() && args.len() == 2 => {
+            let a = tensor_eval_expr(enc, env, &args[0], width)?;
+            let b = tensor_eval_expr(enc, env, &args[1], width)?;
+            let shift = b
+                .first()
+                .and_then(|v| v.const_val())
+                .ok_or_else(|| format!("prove: tensor reference: `{name}` needs constant shift"))?
+                as u32;
+            match name.as_str() {
+                "shl" => Ok(a.iter().map(|x| x.shl(shift)).collect()),
+                "shr" => Ok(a.iter().map(|x| x.shr(shift)).collect()),
+                other => Err(format!(
+                    "prove: tensor reference: unsupported call `{other}` in exact lower"
+                )),
+            }
+        }
+        other => Err(format!(
+            "prove: tensor reference: unsupported expression in exact lower: {other:?}"
+        )),
+    }
+}
+
+fn encode_tensor_miter(
+    net: &Net,
+    tp: &coyote::typeck::TProgram,
+) -> Result<Encoded, String> {
+    use coyote::ast::IoDir;
+    use coyote::typeck::TStmt;
+    if !net.tensor {
+        return Err("prove: tensor miter called on a host netlist".into());
+    }
+    if net.elem_bits != 64 && net.elem_bits != 32 {
+        return Err(format!(
+            "prove: tensor netlist element width {} is unsupported",
+            net.elem_bits
+        ));
+    }
+    if !tp.params.is_empty() {
+        return Err(
+            "prove: tensor rev fn with params needs a parameter-aware miter (not yet supported)"
+                .into(),
+        );
+    }
+    let mut enc = Enc::new();
+    let mut w0 = vec![B::F; net.n_wires];
+    let mut env: HashMap<String, Vec<BV>> = HashMap::new();
+    let mut input_bits = 0usize;
+    for (name, base, bits) in &net.inputs {
+        if *base + *bits > net.n_wires || *bits % net.elem_bits != 0 {
+            return Err(format!("prove: tensor input `{name}` range/width invalid"));
+        }
+        let lanes = *bits / net.elem_bits;
+        let mut vals = Vec::with_capacity(lanes);
+        for l in 0..lanes {
+            let mut bv = Vec::with_capacity(net.elem_bits);
+            for i in 0..net.elem_bits {
+                let w = base + l * net.elem_bits + i;
+                let v = enc.fresh();
+                w0[w] = v;
+                bv.push(v);
+            }
+            vals.push(BV(bv));
+        }
+        input_bits += bits;
+        env.insert(name.clone(), vals);
+    }
+    for (port, dir, ty) in &tp.ios {
+        if *dir != IoDir::In {
+            continue;
+        }
+        let want: usize = ty.dims.iter().copied().product::<i64>().max(1) as usize;
+        let got = env.get(port).map(|v| v.len()).unwrap_or(0);
+        if got != want {
+            return Err(format!(
+                "prove: tensor input `{port}` lane count {got} != declared {want}"
+            ));
+        }
+    }
+    let width = net.elem_bits;
+    for st in &tp.body {
+        match st {
+            TStmt::Let { name, expr } => {
+                let v = tensor_eval_expr(&mut enc, &env, expr, width)?;
+                env.insert(name.clone(), v);
+            }
+            TStmt::Assign { name, op, expr } => {
+                let rhs = tensor_eval_expr(&mut enc, &env, expr, width)?;
+                let cur = env
+                    .get(name)
+                    .cloned()
+                    .ok_or_else(|| format!("prove: tensor reference: unbound assign `{name}`"))?;
+                let lanes = cur.len().max(rhs.len());
+                let cur = tv_bcast(&cur, lanes)?;
+                let rhs = tv_bcast(&rhs, lanes)?;
+                let mut updated = Vec::with_capacity(lanes);
+                for (a, b) in cur.iter().zip(rhs.iter()) {
+                    updated.push(match op {
+                        coyote::ast::AssignOp::Set => b.clone(),
+                        coyote::ast::AssignOp::Add => a.add(b, &mut enc),
+                        coyote::ast::AssignOp::Sub => a.sub(b, &mut enc),
+                        coyote::ast::AssignOp::Xor => a.xor(b, &mut enc),
+                        other => {
+                            return Err(format!(
+                                "prove: tensor reference: unsupported assign op {other:?}"
+                            ))
+                        }
+                    });
+                }
+                env.insert(name.clone(), updated);
+            }
+            TStmt::Expr(e) => {
+                let _ = tensor_eval_expr(&mut enc, &env, e, width)?;
+            }
+            TStmt::Swap { left, right } => {
+                let a = env
+                    .get(left)
+                    .cloned()
+                    .ok_or_else(|| format!("prove: tensor reference: unbound swap `{left}`"))?;
+                let b = env
+                    .get(right)
+                    .cloned()
+                    .ok_or_else(|| format!("prove: tensor reference: unbound swap `{right}`"))?;
+                env.insert(left.clone(), b);
+                env.insert(right.clone(), a);
+            }
+            other => {
+                return Err(format!(
+                    "prove: tensor reference: unsupported statement {other:?}"
+                ))
+            }
+        }
+    }
+    let spec = tensor_eval_expr(&mut enc, &env, &tp.ret, width)?;
+    let state_port = tp
+        .ios
+        .first()
+        .map(|(n, _, _)| n.clone())
+        .ok_or_else(|| "prove: tensor rev fn has no ports".to_string())?;
+    if net.outputs.len() != 1 || net.outputs[0].0 != state_port {
+        return Err(format!(
+            "prove: tensor output mapping mismatch (expected `{state_port}`)"
+        ));
+    }
+    let (_, base, bits) = &net.outputs[0];
+    if *base + *bits > net.n_wires || *bits % net.elem_bits != 0 {
+        return Err("prove: tensor state output range invalid".into());
+    }
+    let lanes = *bits / net.elem_bits;
+    if spec.len() != lanes {
+        return Err(format!(
+            "prove: tensor source lanes {} != netlist lanes {lanes}",
+            spec.len()
+        ));
+    }
+    let mut w1 = w0.clone();
+    for g in &net.gates {
+        Net::apply_gate(&mut enc, &mut w1, *g);
+    }
+    let mut pairs = Vec::new();
+    let mut diffs = Vec::new();
+    for l in 0..lanes {
+        for i in 0..net.elem_bits {
+            let a = spec[l].bit(i);
+            let b = w1[base + l * net.elem_bits + i];
+            if a != b {
+                let d = enc.b_xor(a, b);
+                if d == B::T {
+                    return Err("prove: tensor output bit is syntactically different".into());
+                }
+                if d != B::F {
+                    diffs.push(d);
+                    pairs.push((a, b));
+                }
+            }
+        }
+    }
+    let mut cutpoints = Vec::new();
+    match aggregate_or(&mut enc, diffs.clone()) {
+        B::F => {}
+        B::T => {
+            return Err("prove: tensor output mismatch is always true".into());
+        }
+        B::L(l) => cutpoints.push(Cutpoint {
+            claim: l,
+            pairs,
+            guards: Vec::new(),
+            frontier: true,
+        }),
+    }
+    let base_cnf = enc.clauses.clone();
+    let owners = enc.owners.clone();
+    enc.assert_or(&diffs);
+    let cnf = enc.clauses;
+    let deps = enc.deps;
     Ok(Encoded {
         nvars: enc.nvars,
         base_cnf,
@@ -1977,12 +1987,13 @@ fn prove_with_cutpoints(enc: &Encoded) -> Result<(Vec<Vec<i32>>, u64, usize), St
     }
     for (ci, cp) in enc.cutpoints.iter().enumerate() {
         let claim = cp.claim;
+        let mut assumptions: Vec<i32> = cp.guards.clone();
+        assumptions.push(claim);
         // Localise to the current claim's definition cone, stopping at
         // state operands already fixed by earlier cut-point clauses.
         let mut mark = vec![false; enc.nvars + 1];
-        let mut stack: Vec<i32> = vec![claim];
+        let mut stack: Vec<i32> = assumptions.clone();
         if cp.frontier && cp.guards.is_empty() {
-            stack.extend(cp.guards.iter().copied());
             stack.extend(guard_seeds.iter().copied());
         }
         while let Some(l) = stack.pop() {
@@ -2005,43 +2016,69 @@ fn prove_with_cutpoints(enc: &Encoded) -> Result<(Vec<Vec<i32>>, u64, usize), St
                 }
             }
         }
-        local.extend(eq_clauses.iter().cloned());
-        let mut assumptions: Vec<i32> = cp.guards.clone();
-        assumptions.push(claim);
+        // Only equality hypotheses touching this cut-point cone can matter.
+        // Keeping unrelated cut-point equalities makes later local SAT runs
+        // grow without bound; a subset of clauses is still a sound refutation
+        // premise for the full formula (and the RUP kernel re-checks every
+        // lifted lemma against the complete CNF).
+        for cl in &eq_clauses {
+            if cl.iter().all(|&l| mark[l.unsigned_abs() as usize]) {
+                local.push(cl.clone());
+            }
+        }
         for &a in &assumptions {
             local.push(vec![a]);
         }
         let t0 = std::time::Instant::now();
-        let (lp, conflicts) = match Solver::new(enc.nvars, &local).solve() {
-            Solved::Unsat { proof, conflicts } => (proof, conflicts),
-            Solved::Sat { model } => {
-                if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
-                    let eval = |b: B| -> i8 {
-                        match b {
-                            B::T => 1,
-                            B::F => -1,
-                            B::L(x) => {
-                                let m = model.get(x.unsigned_abs() as usize).copied().unwrap_or(0);
-                                if x > 0 { m } else { -m }
-                            }
-                        }
-                    };
-                    let mut shown = 0;
-                    for &(a, b) in &cp.pairs {
-                        let va = eval(a);
-                        let vb = eval(b);
-                        if va != vb && shown < 8 {
-                            eprintln!("pair mismatch a={:?}({}) b={:?}({})", a, va, b, vb);
-                            shown += 1;
-                        }
-                    }
+        // Compact this local problem to only the variables it actually uses.
+        // The global encoding can hold millions of variables; allocating
+        // watches/assignment arrays at that global width for every cut point
+        // dominates runtime. Proof lemmas are translated back to global
+        // literals before they enter the RUP certificate.
+        let mut var_map: HashMap<u32, i32> = HashMap::new();
+        let mut rev_map: Vec<i32> = vec![0];
+        for cl in &local {
+            for &l in cl {
+                let v = l.unsigned_abs();
+                if !var_map.contains_key(&v) {
+                    let id = rev_map.len() as i32;
+                    var_map.insert(v, id);
+                    rev_map.push(v as i32);
                 }
+            }
+        }
+        let local_new: Vec<Vec<i32>> = local
+            .iter()
+            .map(|cl| {
+                cl.iter()
+                    .map(|&l| {
+                        let id = var_map[&l.unsigned_abs()];
+                        if l > 0 { id } else { -id }
+                    })
+                    .collect()
+            })
+            .collect();
+        let nlocal = rev_map.len() - 1;
+        let (lp_new, conflicts) = match Solver::new(nlocal, &local_new).solve() {
+            Solved::Unsat { proof, conflicts } => (proof, conflicts),
+            Solved::Sat { .. } => {
                 return Err(format!(
                     "prove: cutpoint mismatch is satisfiable (cut {}/{} claim {}, frontier {}) — netlist disagrees with source",
                     ci + 1, n_cuts, cp.claim, cp.frontier
                 ))
             }
         };
+        let lp: Vec<Vec<i32>> = lp_new
+            .into_iter()
+            .map(|cl| {
+                cl.into_iter()
+                    .map(|l| {
+                        let v = rev_map[l.unsigned_abs() as usize];
+                        if l > 0 { v } else { -v }
+                    })
+                    .collect()
+            })
+            .collect();
         if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
             eprintln!("  cut {}/{} solved in {:?} conflicts={} local_clauses={}", ci + 1, n_cuts, t0.elapsed(), conflicts, local.len());
         }
@@ -2202,24 +2239,27 @@ fn run_one(
 ) -> Result<(), String> {
     let _src = std::fs::read_to_string(file).map_err(|e| format!("{}: {e}", file.display()))?;
     let (_s, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
-    let _ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+    let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
 
-    let nets = crate::rev_emit::netlists(&ast);
+    let mut nets = crate::rev_emit::netlists(&ast);
+    nets.extend(crate::rev_emit::tensor_netlists(&ck));
     let mut names: Vec<String> = Vec::new();
     for n in &nets {
         if let Some(nm) = n["name"].as_str() {
-            if fn_name.as_deref().map(|x| x == nm).unwrap_or(true) {
+            if fn_name.as_deref().map(|x| x == nm).unwrap_or(true)
+                && !names.iter().any(|x| x == nm)
+            {
                 names.push(nm.to_string());
             }
         }
     }
     if let Some(ref want) = fn_name {
         if names.is_empty() {
-            return Err(format!("prove: no rev host fn `{want}` in {}", file.display()));
+            return Err(format!("prove: no rev fn `{want}` in {}", file.display()));
         }
     }
     if names.is_empty() {
-        return Err("prove: no rev host fn to prove".into());
+        return Err("prove: no rev fn to prove".into());
     }
 
     let mut rows = Vec::new();
@@ -2235,13 +2275,28 @@ fn run_one(
             ));
         }
         let net = parse_net(netv).map_err(|e| format!("prove: {name}: {e}"))?;
-        let Some(f) = ast.decls.iter().find_map(|d| match d {
-            Decl::HostFn(h) if h.v.name == *name && h.v.rev => Some(&h.v),
-            _ => None,
-        }) else {
-            return Err(format!("prove: `{name}` is not a rev host fn in the AST"));
+        if std::env::var_os("COYOTE_DEBUG_CUTS").is_some() {
+            eprintln!("net `{name}`: gates={} wires={} inputs={} outputs={} trace={}", net.gates.len(), net.n_wires, net.inputs.len(), net.outputs.len(), net.trace.len());
+        }
+        let enc = if net.tensor {
+            let tp = ck
+                .ane
+                .iter()
+                .find(|(nm, p)| nm == name && p.target == coyote::ast::Target::Rev)
+                .map(|(_, p)| p)
+                .ok_or_else(|| {
+                    format!("prove: `{name}` is not a checked tensor rev fn in the AST")
+                })?;
+            encode_tensor_miter(&net, tp).map_err(|e| format!("prove: {name}: {e}"))?
+        } else {
+            let Some(f) = ast.decls.iter().find_map(|d| match d {
+                Decl::HostFn(h) if h.v.name == *name && h.v.rev => Some(&h.v),
+                _ => None,
+            }) else {
+                return Err(format!("prove: `{name}` is not a rev host fn in the AST"));
+            };
+            encode_miter(&ast, &net, f).map_err(|e| format!("prove: {name}: {e}"))?
         };
-        let enc = encode_miter(&ast, &net, f).map_err(|e| format!("prove: {name}: {e}"))?;
 
         let stored = if let Some(ref pf) = check {
             let raw = std::fs::read_to_string(pf)
@@ -2320,7 +2375,7 @@ fn run_one(
                 "wires": net.n_wires,
                 "lemmas": checked.proof_lemmas,
                 "cutpoints": enc.cutpoints.len(),
-                "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
+                "theorems": ["equiv_forward", "reversing_restores_every_wire"],
                 "proof": proof_to_json(&proof),
                 "cnf": proof_to_cnf_json(&enc.cnf),
                 "netlist_gates": gate_list,
@@ -2340,7 +2395,7 @@ fn run_one(
             "lemmas": checked.proof_lemmas,
             "rup_propagations": checked.propagations,
             "netlist_sha256": net.sha,
-            "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
+            "theorems": ["equiv_forward", "reversing_restores_every_wire"],
             "proof_checked": true,
         });
         if !json_out && !quiet {
@@ -2370,9 +2425,6 @@ fn run_one(
                 "  ✓ theorem reversing_restores_every_wire: kernel rule checked — all {} gates are involutions, reverse restores all {} wires",
                 rev_checked, net.n_wires
             );
-            println!(
-                "  ✓ theorem compiler_inverse_exact: derived inverse netlist equals reversed forward gate sequence for all inputs (reverse gate list is an involution)"
-            );
             println!("  ✓ pass — machine-checked for all inputs");
         }
         rows.push(row);
@@ -2385,7 +2437,7 @@ fn run_one(
                 "held": true,
                 "functions": rows,
                 "kernel": "rup",
-                "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
+                "theorems": ["equiv_forward", "reversing_restores_every_wire"],
                 "trusted_base": ["rup.rs", "CNF encodings in gateproof.rs", "Tseitin", "netlist + source read"],
                 "note": "proof is checked by the small RUP kernel; the CDCL solver is untrusted",
             })
@@ -2399,13 +2451,16 @@ fn run_one(
 /// binds these digests into the certificate.
 pub(crate) fn proof_claim(file: &std::path::Path) -> Result<(bool, Value), String> {
     let (_src, ast) = coyote::parser::parse_file(file).map_err(|d| d.to_string())?;
-    let nets = crate::rev_emit::netlists(&ast);
+    let ck = coyote::typeck::check_all(&ast).map_err(|d| d.to_string())?;
+    let mut nets = crate::rev_emit::netlists(&ast);
+    nets.extend(crate::rev_emit::tensor_netlists(&ck));
     let mut rows = Vec::new();
     let mut held = true;
     let mut idx = 0usize;
     for n in &nets {
         let Some(name) = n["name"].as_str() else { continue };
         if n["supported"].as_bool() != Some(true) {
+            held = false;
             rows.push(json!({
                 "name": name,
                 "supported": false,
@@ -2467,7 +2522,7 @@ pub(crate) fn proof_claim(file: &std::path::Path) -> Result<(bool, Value), Strin
             "spec": "cygateproof/0.1",
             "held": held,
             "functions": rows,
-            "theorems": ["equiv_forward", "reversing_restores_every_wire", "compiler_inverse_exact"],
+            "theorems": ["equiv_forward", "reversing_restores_every_wire"],
             "note": "proof_sha256 is the SHA-256 of the stored self-contained proof artifact"
         }),
     ))
@@ -2526,6 +2581,76 @@ mod tests {
             Solved::Sat { .. } => panic!("contradictory units must be UNSAT"),
         };
         assert!(rup::check(enc.nvars, &enc.clauses, &proof).is_ok());
+    }
+
+    fn prove_src(tag: &str, src: &str, func: &str) -> Result<(), String> {
+        let base = std::env::temp_dir().join(format!(
+            "cygateproof-test-{}-{tag}",
+            std::process::id()
+        ));
+        let src_path = base.with_extension("cy");
+        let out_path = base.with_extension("proof.json");
+        std::fs::write(&src_path, src).map_err(|e| e.to_string())?;
+        let r = run_one(
+            &src_path,
+            Some(func.to_string()),
+            None,
+            Some(out_path.clone()),
+            None,
+            None,
+            true,
+            true,
+        );
+        let _ = std::fs::remove_file(&src_path);
+        let _ = std::fs::remove_file(&out_path);
+        r
+    }
+
+    #[test]
+    fn proves_bounded_while_and_context_match() {
+        let wh = r#"
+rev host fn step(st: i64, k: i64) -> i64 {
+    var v = st;
+    var i = 0;
+    while i < 3 { v += k; i += 1; }
+    return v;
+}
+"#;
+        prove_src("while", wh, "step").expect("bounded while must prove");
+        let m = r#"
+rev host fn sw(st: i64, k: i64) -> i64 {
+    var v = st;
+    match bitand(k, 1) {
+        0 => { v += k; }
+        _ => { v ^= 12345; }
+    }
+    return v;
+}
+"#;
+        prove_src("match", m, "sw").expect("context match must prove");
+    }
+
+    #[test]
+    fn proves_tensor_rev_fn() {
+        let example = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("examples")
+            .join("rev_tensor_args.cy");
+        let out = std::env::temp_dir().join(format!(
+            "cygateproof-test-tensor-{}.json",
+            std::process::id()
+        ));
+        let r = run_one(
+            &example,
+            Some("tadd".to_string()),
+            None,
+            Some(out.clone()),
+            None,
+            None,
+            true,
+            true,
+        );
+        let _ = std::fs::remove_file(&out);
+        r.expect("tensor rev fn must prove");
     }
 
     #[test]

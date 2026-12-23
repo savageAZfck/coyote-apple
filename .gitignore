@@ -1,4 +1,5 @@
 /target
+/build
 coyote_out/
 coyote_bench/
 

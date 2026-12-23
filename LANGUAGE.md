@@ -18,7 +18,7 @@ gpu fn step_g(x: f16[64]) -> f16[64] {   // Metal — the GPU
     softmax(x @ wq * 0.125) + x
 }
 
-enc fn score(x: f16[4]) -> f16[4] {      // ciphertext — LWE-encrypted
+enc fn score(x: f16[4]) -> f16[4] {      // ciphertext — CKKS-encrypted
     x + x * 2.0                          //   inputs, plaintext weights
 }
 
@@ -30,9 +30,10 @@ host fn main() -> i64 {                // CPU — the organism layer
 ```
 
 `fn` lowers to the Neural Engine through MIL/HWX. `gpu fn` lowers to
-Metal. `enc fn` executes on ciphertexts — inputs are encrypted on
-entry, the body evaluates homomorphically against plaintext params,
-the result decrypts on exit. `host fn` is the CPU orchestration layer —
+Metal. `enc fn` executes on leveled ring-LWE CKKS ciphertexts — inputs are
+encrypted on entry, the body evaluates homomorphically against plaintext
+params (slots, ct×ct with relinearization, rotations, rescaling), and the
+result decrypts on exit. Bootstrapping is not implemented. `host fn` is the CPU orchestration layer —
 the organism's nervous system. `det`/`stoch` mark determinism contracts
 the checker enforces; `reflex` marks always-on host fns.
 
@@ -55,7 +56,7 @@ pcc fn relay(x: f16[64]) -> f16[64] {    // attested remote — the client
                                          // and every result is signed.
 
 pcc enc fn boxd(x: f16[64]) -> f16[64] { // the sovereignty square:
-    x @ w                                // client encrypts (LWE), the
+    x @ w                                // client encrypts (CKKS), the
 }                                        // attested node evals the
                                          // ciphertext domain, client
                                          // decrypts — node never sees
@@ -271,9 +272,10 @@ rev host fn arx8(st: Pair, key: i64) -> Pair {   // host stratum —
   host through the VM) and fails on any divergence;
   `certify` binds `reversible` and `gate_reversible` claims that
   `--check` re-derives.
-- **Gate lowering** — `coyote-apple rev_emit f.cy` lowers the
-  straight-line host ARX subset, dual-branch `fi`, and scalar-state
-  composition to a
+- **Gate lowering** — `coyote-apple rev_emit f.cy` lowers the bounded
+  host ARX subset (including struct-state fields, dual-branch `fi`,
+  constant-bound `for` loops up to 65,536 trips, and scalar-state
+  composition) to a
   `NOT`/`CNOT`/`Toffoli` netlist, checks the forward state against the
   reference interpreter, then reverses the gate list and requires every
   wire (ancillas included) to return. Composition inlines the callee's
@@ -404,5 +406,8 @@ serve ask mind fleet fleetcheck ranknode meshnode pccnode peernode replay
 Tensor types are `dtype[dims]`: `f16[64, 64]`, `f32[K]`, `i32`,
 `q4[...]`. Dims may be literal or generic (`fn f<M, N>(x: f16[M, N])` —
 checked at call sites). Host types: `i64`, `f64`, `bool`, `str`,
-`token`, `dfa`, plus `struct`, `enum`, `match`, `table` (host-only
-data source), `extern` fns with capability bounds.
+`token`, `dfa`, function values `fn(T, ...) -> R`, plus `struct`, `enum`,
+rich `match` patterns (literal/bool/string/variant/`|`), `table` (host-only
+data source), `extern` fns with capability bounds. Host declarations also
+support generic functions (`host fn id<T>(x: T) -> T`), closures
+(`|x| x + k`), and static methods/traits (`trait`, `impl`, `recv.method()`).

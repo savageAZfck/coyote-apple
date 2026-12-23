@@ -55,26 +55,7 @@
     ]
   },
   "initialized_lock_device_pointers": [],
-  "ring_sizes": [
-    {
-      "owner": "nvme_dev",
-      "field": "q_depth",
-      "value": 16,
-      "power_of_two": true
-    },
-    {
-      "owner": "nvme_dev",
-      "field": "sqsize",
-      "value": 16,
-      "power_of_two": true
-    },
-    {
-      "owner": "cyfw_v3",
-      "field": "sqsize",
-      "value": 16,
-      "power_of_two": true
-    }
-  ],
+  "ring_sizes": [],
   "dereferenced_member_tokens": [
     "cmb_use_sqes",
     "ctrl",

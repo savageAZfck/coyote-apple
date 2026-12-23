@@ -188,17 +188,26 @@ pub fn run(args: &[String]) -> Result<(), String> {
                     toks,
                     &live_hash[..12]
                 ),
-                Some(th) => println!(
-                    "✗ replay seq {} divergent — recorded {}… vs live {}…{}",
-                    e.seq,
-                    &th[..12.min(th.len())],
-                    &live_hash[..12],
-                    if sampled {
-                        " (sampled — divergence may be legitimate)"
-                    } else {
-                        " — det violation"
+                Some(th) => {
+                    let det_violation = !sampled;
+                    println!(
+                        "✗ replay seq {} divergent — recorded {}… vs live {}…{}",
+                        e.seq,
+                        &th[..12.min(th.len())],
+                        &live_hash[..12],
+                        if sampled {
+                            " (sampled — divergence may be legitimate)"
+                        } else {
+                            " — det violation"
+                        }
+                    );
+                    if det_violation {
+                        return Err(format!(
+                            "replay seq {} deterministic divergence: recorded {} vs live {}",
+                            e.seq, th, live_hash
+                        ));
                     }
-                ),
+                }
                 None => println!(
                     "· replay seq {} executed — {} toks, thash {}… (no recorded thash to diff)",
                     e.seq,

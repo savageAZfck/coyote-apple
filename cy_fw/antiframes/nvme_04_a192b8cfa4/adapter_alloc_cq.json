@@ -59,12 +59,6 @@
   "ring_sizes": [
     {
       "owner": "nvme_dev",
-      "field": "q_depth",
-      "value": 16,
-      "power_of_two": true
-    },
-    {
-      "owner": "nvme_dev",
       "field": "qsize",
       "value": 16,
       "power_of_two": true
@@ -72,12 +66,6 @@
     {
       "owner": "cyfw_v3",
       "field": "qsize",
-      "value": 16,
-      "power_of_two": true
-    },
-    {
-      "owner": "nvme_queue",
-      "field": "q_depth",
       "value": 16,
       "power_of_two": true
     },

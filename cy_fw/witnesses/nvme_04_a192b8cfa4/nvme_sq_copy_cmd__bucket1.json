@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_04_a192b8cfa4",
   "function": "nvme_sq_copy_cmd",
-  "bucket_key": "nvme_04_a192b8cfa4|nvme_sq_copy_cmd|None|asan_memory_error|909b7d483a20a08e",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_sq_copy_cmd|None|asan_memory_error|23f3b3c0fe4c8d50",
   "source_line": null,
   "sanitizer_kind": "asan_memory_error",
-  "branch_path_hash": "909b7d483a20a08e",
+  "branch_path_hash": "23f3b3c0fe4c8d50",
   "reproduced_seed": 11111,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -30,20 +30,7 @@
       ]
     },
     "initialized_lock_device_pointers": [],
-    "ring_sizes": [
-      {
-        "owner": "nvme_queue",
-        "field": "q_depth",
-        "value": 16,
-        "power_of_two": true
-      },
-      {
-        "owner": "nvme_command",
-        "field": "q_depth",
-        "value": 16,
-        "power_of_two": true
-      }
-    ],
+    "ring_sizes": [],
     "dereferenced_member_tokens": [
       "q_depth",
       "sq_cmds",

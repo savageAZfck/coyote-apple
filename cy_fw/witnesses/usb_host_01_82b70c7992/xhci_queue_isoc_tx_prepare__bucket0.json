@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "usb_host_01_82b70c7992",
   "function": "xhci_queue_isoc_tx_prepare",
-  "bucket_key": "usb_host_01_82b70c7992|xhci_queue_isoc_tx_prepare|14|out_of_bounds|5fe4c83a3d0b6b21",
-  "source_line": 14,
-  "sanitizer_kind": "out_of_bounds",
-  "branch_path_hash": "5fe4c83a3d0b6b21",
+  "bucket_key": "usb_host_01_82b70c7992|xhci_queue_isoc_tx_prepare|15|bad_pointer_or_null|04e649ab2a58f190",
+  "source_line": 15,
+  "sanitizer_kind": "bad_pointer_or_null",
+  "branch_path_hash": "04e649ab2a58f190",
   "reproduced_seed": 0,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -108,9 +108,9 @@
     "dereferenced pointer is non-null and points to a valid typed struct"
   ],
   "error_state_r": {
-    "crash_kind": "out_of_bounds",
-    "source_line": 14,
-    "source_excerpt": "xdev = xhci->devs[slot_id];"
+    "crash_kind": "bad_pointer_or_null",
+    "source_line": 15,
+    "source_excerpt": "xep = &xhci->devs[slot_id]->eps[ep_index];"
   },
   "reachable_from_valid_antiframe": true,
   "discarded_precondition_trap": false,

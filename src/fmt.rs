@@ -338,7 +338,9 @@ pub fn run(args: &[String]) -> Result<(), i32> {
         let (_s1, a1) = coyote::parser::parse_src_at(&path, &src).map_err(|d| d.to_string())?;
         let (_s2, a2) = coyote::parser::parse_src_at(&path, &out)
             .map_err(|d| format!("fmt produced unparseable output: {}", d.msg))?;
-        let _ = (a1, a2);
+        if a1 != a2 {
+            return Err("fmt produced output with a different AST — refusing lossy output".into());
+        }
         if to_stdout {
             print!("{out}");
             return Ok(());

@@ -4,8 +4,9 @@
 
 `coyote-apple` is the Apple-silicon engine and toolchain distribution for
 [Coyote](https://github.com/savageAZfck/coyote). Write one typed program and
-run it on the CPU, Metal GPU, Apple Neural Engine, encrypted LWE/CKKS
-ciphertext, or as a reversible program with a compiler-derived inverse. The
+run it on the CPU, Metal GPU, Apple Neural Engine, leveled ring-LWE CKKS
+ciphertext (with slots, rotations, and relinearization; no bootstrap), or as
+a reversible program with a compiler-derived inverse. The
 same artifact can also cross a treaty'd mesh, an attested remote node, or a
 multi-rank ANE pipeline, with signed results and one hash-chained witness log.
 
@@ -24,7 +25,7 @@ stays MIT and clean-room; this distribution is source-available under
 | `fn` | ANE through MIL/Espresso | resident-pipeline shards, one `execute_sync` per token |
 | `gpu fn` | Metal | fused kernels and resident parameter buffers |
 | `host fn` / `reflex` | CPU organism VM | deterministic replay, witness chain, `det`/`stoch` constitution |
-| `enc fn` | LWE/CKKS ciphertext | evaluation without plaintext; `enc_rev` also garbles reversible circuits with a ciphertext-space inverse |
+| `enc fn` | leveled ring-LWE CKKS ciphertext | slot arithmetic, ciphertext×ciphertext multiplication with relinearization, rotations, and rescaling without plaintext (leveled, no bootstrap); `enc_rev` also garbles reversible circuits with a ciphertext-space inverse |
 | `rev fn` / `rev host fn` | compiler-derived inverse | `uncall f` runs the inverse; `revcheck` checks `inv ∘ f = id`; `rev_emit` lowers to NOT/CNOT/Toffoli; `prove` checks the netlist and reversal for **all inputs** with a small RUP kernel |
 
 **Sites** add location to the stratum: `mesh fn` runs on a treaty'd peer,
@@ -271,7 +272,10 @@ nodes, one organism, five substrate × site strata, and one witness chain live.
 The `cy_fw/` tree is the folded-in fail-closed pipeline for unmodified Linux
 kernel driver and bus/firmware source: selection, freeze, header synthesis,
 verbatim slicing, reversible `.cy` lifting through `coyote-apple port`, bounded
-RUP proof checking, and sanitizer/fault fuzzing. Its artifacts stay under
+RUP proof checking, and sanitizer/fault fuzzing. Its tools are pure Rust except
+the standalone C11 proof checker; no Python is used. All 424 lifted functions
+currently have emitted proofs that pass the independent C checker (0 over
+budget), and the full v5 fuzz pass covers all 5 faults. Its artifacts stay under
 `cy_fw/` and `cy_fw/ground_truth/` remains mode `000` until scoring unlocks it.
 
 ```bash

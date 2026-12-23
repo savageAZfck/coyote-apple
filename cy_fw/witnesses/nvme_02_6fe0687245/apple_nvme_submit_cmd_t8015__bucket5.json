@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_02_6fe0687245",
   "function": "apple_nvme_submit_cmd_t8015",
-  "bucket_key": "nvme_02_6fe0687245|apple_nvme_submit_cmd_t8015|None|asan_memory_error|e71271891456b5ad",
+  "bucket_key": "nvme_02_6fe0687245|apple_nvme_submit_cmd_t8015|None|asan_memory_error|1d60f766c451da42",
   "source_line": null,
   "sanitizer_kind": "asan_memory_error",
-  "branch_path_hash": "e71271891456b5ad",
+  "branch_path_hash": "1d60f766c451da42",
   "reproduced_seed": 55555,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -45,26 +45,7 @@
       ]
     },
     "initialized_lock_device_pointers": [],
-    "ring_sizes": [
-      {
-        "owner": "apple_nvme_queue",
-        "field": "max_queue_depth",
-        "value": 16,
-        "power_of_two": true
-      },
-      {
-        "owner": "cyfw_any",
-        "field": "max_queue_depth",
-        "value": 16,
-        "power_of_two": true
-      },
-      {
-        "owner": "nvme_command",
-        "field": "max_queue_depth",
-        "value": 16,
-        "power_of_two": true
-      }
-    ],
+    "ring_sizes": [],
     "dereferenced_member_tokens": [
       "hw",
       "is_adminq",

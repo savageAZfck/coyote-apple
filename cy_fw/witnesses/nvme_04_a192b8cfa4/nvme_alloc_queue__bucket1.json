@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_04_a192b8cfa4",
   "function": "nvme_alloc_queue",
-  "bucket_key": "nvme_04_a192b8cfa4|nvme_alloc_queue|4|out_of_bounds|a83c5ba17491f5a2",
-  "source_line": 4,
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_alloc_queue|24|out_of_bounds|ed2efc11734d8a22",
+  "source_line": 24,
   "sanitizer_kind": "out_of_bounds",
-  "branch_path_hash": "a83c5ba17491f5a2",
+  "branch_path_hash": "ed2efc11734d8a22",
   "reproduced_seed": 11111,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -53,14 +53,7 @@
       ]
     },
     "initialized_lock_device_pointers": [],
-    "ring_sizes": [
-      {
-        "owner": "nvme_dev",
-        "field": "q_depth",
-        "value": 16,
-        "power_of_two": true
-      }
-    ],
+    "ring_sizes": [],
     "dereferenced_member_tokens": [
       "cq_dma_addr",
       "cq_head",
@@ -88,8 +81,8 @@
   ],
   "error_state_r": {
     "crash_kind": "out_of_bounds",
-    "source_line": 4,
-    "source_excerpt": "struct nvme_queue *nvmeq = &dev->queues[qid];"
+    "source_line": 24,
+    "source_excerpt": "nvmeq->q_db = &dev->dbs[qid * 2 * dev->db_stride];"
   },
   "reachable_from_valid_antiframe": true,
   "discarded_precondition_trap": false,

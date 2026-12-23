@@ -9,7 +9,7 @@ Standalone automated pipeline over 40 unmodified upstream Linux kernel commit pa
 | Frozen commit pairs | 40 / 40 |
 | Subsystems | 8 |
 | Frozen files SHA-256 sealed before unlock | 524 |
-| Bundle files sealed before unlock | 23538 |
+| Bundle files sealed before unlock | 24137 |
 | Raw function definitions across all frozen TUs | 2403 |
 | Duplicate-symbol `#ifdef` alternates skipped (logged) | 25 |
 | Extracted unique function slices (cap removed, unlimited) | 2378 |
@@ -22,18 +22,18 @@ Standalone automated pipeline over 40 unmodified upstream Linux kernel commit pa
 | Blocked functions | 1775 |
 | Lift coverage | 17.83% |
 | `revcheck --tol 0` pairs total | 424 |
-| RUP proofs emitted and re-checked by tools/verify_proof.c | 375 (attempted 424, over 15 s budget 49) |
-| Proof wall seconds (max per emitted proof) | 985.091 s (13.347 s) |
-| Stateful fuzz slices passed / fail-reproduced / timeout (>=100,000 sequences each) | 1654 pass / 243 fail-reproduced / 14 timeout of 1911 |
-| Fuzz sequences executed (4-step lifecycle, ASan/UBSan, faults, network denied) | 165400335 |
-| Reproducers checked against unmodified C~1 vs extracted C slices | 1449 (12 matched) |
+| RUP proofs emitted and re-checked by tools/verify_proof.c | 424 (attempted 424, over 15 s budget and NOT proved 0) |
+| Proof wall seconds (max per emitted proof) | 1138.867 s (102.414 s) |
+| Stateful fuzz slices passed / fail-reproduced / timeout (passing slices >=100,000 sequences each; failing slices report actual sequences executed) | 1658 pass / 241 fail-reproduced / 12 timeout of 1911 |
+| Fuzz sequences executed (4-step lifecycle, ASan/UBSan, faults, network denied) | 165800287 |
+| Reproducers checked against unmodified C~1 vs extracted C slices | 1452 (12 matched) |
 | Weak-memory litmus findings | 0 |
 | Matched upstream fixes (C~1 fails, C passes) | 12 / 40 |
-| Shared failures (fixed_also_fails, reported separately) | 1431 |
-| Unmatched reproducible defects | 1437 |
-| Bi-abductive anti-frame specs emitted | 1911 (lazy init depth 3, angelic on-read stubs True) |
-| Crash buckets / incorrectness witnesses / discarded traps | 1449 / 1449 / 0 |
-| Reversible uncall solved targets (revcheck --tol 0 max_diff 0.000000) | 457 / 457 across 424 lifted functions (424 revcheck pass) |
+| Shared failures (fixed_also_fails, reported separately) | 1434 |
+| Unmatched reproducible defects | 1440 |
+| Bi-abductive anti-frame specs emitted | 1911 (lazy init depth 3, angelic on-read stubs true) |
+| Crash buckets / incorrectness witnesses / discarded traps | 1440 / 1440 / 0 |
+| Forward target entry-state solves (revcheck --tol 0 max_diff 0.000000; inverse execution not verified) | 457 / 457 across 424 lifted functions (424 revcheck pass) |
 | Ground truth mode before score | `000` (unlocked only after full seal verification) |
 | External API cost | **$0.00** |
 
@@ -48,20 +48,20 @@ Standalone automated pipeline over 40 unmodified upstream Linux kernel commit pa
 | lifted (reversible .cy emitted) | 424 | 22.19% | GAP: remaining logged in blocked/partial table |
 | revcheck_attempted | 424 | 22.19% | attempted on every lifted; passed 424 |
 | proof_attempted | 424 | 22.19% | attempted on every lifted |
-| fuzzed | 1911 | 100.00% | PASS: >=100,000 4-step sequences each |
+| fuzzed | 1911 | 100.00% | PASS: target 100,000 4-step sequences per slice; failing slices report actual sequences executed |
 
 ## Per-subsystem breakdown
 
 | Subsystem | Cases | Selected | Compiled | Lifted | Partial | Blocked | Lift % | Proofs | Fuzz pass | Inputs |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | virtio | 5 | 136 | 123 | 36 | 9 | 91 | 26.47% | 36 | 94/123 | 9400036 |
-| nvme | 5 | 805 | 624 | 153 | 51 | 601 | 19.01% | 142 | 550/624 | 55000072 |
-| net/ethernet | 5 | 325 | 246 | 29 | 24 | 272 | 8.92% | 20 | 204/246 | 20400040 |
-| usb/host | 5 | 285 | 236 | 45 | 17 | 223 | 15.79% | 42 | 188/236 | 18800051 |
-| spi+ i2c/busses | 5 | 156 | 135 | 37 | 17 | 102 | 23.72% | 34 | 119/135 | 11900016 |
-| mmc/host | 5 | 251 | 236 | 47 | 39 | 165 | 18.73% | 40 | 217/236 | 21700085 |
-| dma | 5 | 248 | 205 | 48 | 16 | 184 | 19.36% | 38 | 184/205 | 18400024 |
-| firmware | 5 | 172 | 106 | 29 | 6 | 137 | 16.86% | 23 | 98/106 | 9800011 |
+| nvme | 5 | 805 | 624 | 153 | 51 | 601 | 19.01% | 153 | 550/624 | 55000072 |
+| net/ethernet | 5 | 325 | 246 | 29 | 24 | 272 | 8.92% | 29 | 206/246 | 20600040 |
+| usb/host | 5 | 285 | 236 | 45 | 17 | 223 | 15.79% | 45 | 188/236 | 18800051 |
+| spi+ i2c/busses | 5 | 156 | 135 | 37 | 17 | 102 | 23.72% | 37 | 119/135 | 11900016 |
+| mmc/host | 5 | 251 | 236 | 47 | 39 | 165 | 18.73% | 47 | 219/236 | 21900037 |
+| dma | 5 | 248 | 205 | 48 | 16 | 184 | 19.36% | 48 | 184/205 | 18400024 |
+| firmware | 5 | 172 | 106 | 29 | 6 | 137 | 16.86% | 29 | 98/106 | 9800011 |
 
 ## Per-case results
 
@@ -72,41 +72,41 @@ Standalone automated pipeline over 40 unmodified upstream Linux kernel commit pa
 | `virtio_03_95c7b0ad6c` | 14 | 14 | 3 | 0 | 11 | 3 | 12/14 | 1200002 |
 | `virtio_04_e40b6abe0b` | 26 | 21 | 3 | 0 | 23 | 3 | 12/21 | 1200009 |
 | `virtio_05_89a216ed97` | 35 | 34 | 13 | 1 | 21 | 13 | 24/34 | 2400010 |
-| `nvme_01_26acdaa357` | 197 | 150 | 40 | 14 | 143 | 37 | 132/150 | 13200018 |
-| `nvme_02_6fe0687245` | 58 | 43 | 10 | 4 | 44 | 8 | 35/43 | 3500007 |
-| `nvme_03_0967074f68` | 195 | 147 | 39 | 13 | 143 | 37 | 130/147 | 13000017 |
-| `nvme_04_a192b8cfa4` | 160 | 137 | 25 | 7 | 128 | 23 | 123/137 | 12300013 |
-| `nvme_05_001e57554d` | 195 | 147 | 39 | 13 | 143 | 37 | 130/147 | 13000017 |
-| `net_ethernet_01_6ab752e0b5` | 88 | 55 | 5 | 9 | 74 | 2 | 45/55 | 4500010 |
-| `net_ethernet_02_a7c6debfec` | 106 | 85 | 7 | 10 | 89 | 5 | 73/85 | 7300010 |
-| `net_ethernet_03_de74d8fd10` | 47 | 41 | 6 | 2 | 39 | 3 | 36/41 | 3600005 |
+| `nvme_01_26acdaa357` | 197 | 150 | 40 | 14 | 143 | 40 | 132/150 | 13200018 |
+| `nvme_02_6fe0687245` | 58 | 43 | 10 | 4 | 44 | 10 | 35/43 | 3500007 |
+| `nvme_03_0967074f68` | 195 | 147 | 39 | 13 | 143 | 39 | 130/147 | 13000017 |
+| `nvme_04_a192b8cfa4` | 160 | 137 | 25 | 7 | 128 | 25 | 123/137 | 12300013 |
+| `nvme_05_001e57554d` | 195 | 147 | 39 | 13 | 143 | 39 | 130/147 | 13000017 |
+| `net_ethernet_01_6ab752e0b5` | 88 | 55 | 5 | 9 | 74 | 5 | 45/55 | 4500010 |
+| `net_ethernet_02_a7c6debfec` | 106 | 85 | 7 | 10 | 89 | 7 | 75/85 | 7500010 |
+| `net_ethernet_03_de74d8fd10` | 47 | 41 | 6 | 2 | 39 | 6 | 36/41 | 3600005 |
 | `net_ethernet_04_f9ba47fce5` | 50 | 31 | 4 | 1 | 45 | 4 | 24/31 | 2400007 |
-| `net_ethernet_05_c63ee62a3c` | 34 | 34 | 7 | 2 | 25 | 6 | 26/34 | 2600008 |
-| `usb_host_01_82b70c7992` | 114 | 86 | 8 | 6 | 100 | 7 | 71/86 | 7100015 |
+| `net_ethernet_05_c63ee62a3c` | 34 | 34 | 7 | 2 | 25 | 7 | 26/34 | 2600008 |
+| `usb_host_01_82b70c7992` | 114 | 86 | 8 | 6 | 100 | 8 | 71/86 | 7100015 |
 | `usb_host_02_cff06b03b5` | 45 | 44 | 8 | 2 | 35 | 8 | 39/44 | 3900005 |
-| `usb_host_03_5a4c828b8b` | 75 | 63 | 17 | 5 | 53 | 15 | 42/63 | 4200018 |
+| `usb_host_03_5a4c828b8b` | 75 | 63 | 17 | 5 | 53 | 17 | 42/63 | 4200018 |
 | `usb_host_04_452af0f9ff` | 42 | 35 | 9 | 3 | 30 | 9 | 28/35 | 2800013 |
 | `usb_host_05_679b771ea0` | 9 | 8 | 3 | 1 | 5 | 3 | 8/8 | 800000 |
-| `spi_i2c_01_7fc2c3dcae` | 25 | 23 | 7 | 4 | 14 | 6 | 18/23 | 1800006 |
-| `spi_i2c_02_5504e50ffb` | 37 | 36 | 5 | 3 | 29 | 3 | 29/36 | 2900007 |
+| `spi_i2c_01_7fc2c3dcae` | 25 | 23 | 7 | 4 | 14 | 7 | 18/23 | 1800006 |
+| `spi_i2c_02_5504e50ffb` | 37 | 36 | 5 | 3 | 29 | 5 | 29/36 | 2900007 |
 | `spi_i2c_03_d322d820e0` | 27 | 23 | 5 | 2 | 20 | 5 | 23/23 | 2300000 |
 | `spi_i2c_04_10dd1a736d` | 43 | 32 | 13 | 2 | 28 | 13 | 32/32 | 3200000 |
 | `spi_i2c_05_2e9a7f6832` | 24 | 21 | 7 | 6 | 11 | 7 | 17/21 | 1700003 |
-| `mmc_host_01_d04e0151d3` | 30 | 28 | 6 | 3 | 21 | 4 | 23/28 | 2300028 |
+| `mmc_host_01_d04e0151d3` | 30 | 28 | 6 | 3 | 21 | 6 | 24/28 | 2400004 |
 | `mmc_host_02_8d4ae34e99` | 70 | 70 | 5 | 19 | 46 | 5 | 67/70 | 6700024 |
-| `mmc_host_03_4f28846aaf` | 30 | 28 | 6 | 3 | 21 | 4 | 23/28 | 2300028 |
-| `mmc_host_04_52957cdad3` | 73 | 68 | 24 | 10 | 39 | 22 | 66/68 | 6600002 |
-| `mmc_host_05_8f4d20a710` | 48 | 42 | 6 | 4 | 38 | 5 | 38/42 | 3800003 |
+| `mmc_host_03_4f28846aaf` | 30 | 28 | 6 | 3 | 21 | 6 | 24/28 | 2400004 |
+| `mmc_host_04_52957cdad3` | 73 | 68 | 24 | 10 | 39 | 24 | 66/68 | 6600002 |
+| `mmc_host_05_8f4d20a710` | 48 | 42 | 6 | 4 | 38 | 6 | 38/42 | 3800003 |
 | `dma_01_9d12eb9858` | 36 | 20 | 4 | 2 | 30 | 4 | 19/20 | 1900001 |
-| `dma_02_df0c2dc687` | 67 | 65 | 15 | 5 | 47 | 13 | 58/65 | 5800010 |
-| `dma_03_4651df83b6` | 42 | 39 | 14 | 5 | 23 | 9 | 33/39 | 3300006 |
-| `dma_04_92f853f064` | 62 | 48 | 6 | 2 | 54 | 5 | 46/48 | 4600002 |
-| `dma_05_5fbf3a2a3b` | 41 | 33 | 9 | 2 | 30 | 7 | 28/33 | 2800005 |
-| `firmware_01_8ae5f8e483` | 87 | 40 | 7 | 0 | 80 | 6 | 37/40 | 3700006 |
-| `firmware_02_30b1f763bf` | 31 | 30 | 16 | 0 | 15 | 14 | 30/30 | 3000000 |
-| `firmware_03_7fe40c32a3` | 18 | 12 | 2 | 2 | 14 | 1 | 10/12 | 1000002 |
-| `firmware_04_c889b14647` | 18 | 12 | 2 | 2 | 14 | 1 | 11/12 | 1100001 |
-| `firmware_05_bf296f83a3` | 18 | 12 | 2 | 2 | 14 | 1 | 10/12 | 1000002 |
+| `dma_02_df0c2dc687` | 67 | 65 | 15 | 5 | 47 | 15 | 58/65 | 5800010 |
+| `dma_03_4651df83b6` | 42 | 39 | 14 | 5 | 23 | 14 | 33/39 | 3300006 |
+| `dma_04_92f853f064` | 62 | 48 | 6 | 2 | 54 | 6 | 46/48 | 4600002 |
+| `dma_05_5fbf3a2a3b` | 41 | 33 | 9 | 2 | 30 | 9 | 28/33 | 2800005 |
+| `firmware_01_8ae5f8e483` | 87 | 40 | 7 | 0 | 80 | 7 | 37/40 | 3700006 |
+| `firmware_02_30b1f763bf` | 31 | 30 | 16 | 0 | 15 | 16 | 30/30 | 3000000 |
+| `firmware_03_7fe40c32a3` | 18 | 12 | 2 | 2 | 14 | 2 | 10/12 | 1000002 |
+| `firmware_04_c889b14647` | 18 | 12 | 2 | 2 | 14 | 2 | 11/12 | 1100001 |
+| `firmware_05_bf296f83a3` | 18 | 12 | 2 | 2 | 14 | 2 | 10/12 | 1000002 |
 
 ## Exact remaining blocked/partial rows (per case)
 
@@ -2076,23 +2076,23 @@ Standalone automated pipeline over 40 unmodified upstream Linux kernel commit pa
 | Lifted functions | 37 | 122 | 125 | 424 |
 | Partial functions | 23 | 55 | 57 | 179 |
 | Blocked functions | 405 | 716 | 711 | 1775 |
-| RUP proofs (emitted/attempted/over budget; max seconds) | 37/37/0 (6.787 s) | 118/122/4 (6.865 s) | 119/125/6 (10.258 s) | 375/424/49 (13.347 s) |
-| Fuzz pass / compilable | 148/148 | 576/696 (+116 fail-reproduced, 4 timeout) | 568/696 (+124 fail-reproduced, 4 timeout) | 1654/1911 (+243 fail-reproduced, 14 timeout) |
-| Inputs / sequences executed | 14800000 | 57600185 | 56800183 | 165400335 (4 steps each) |
-| Reproducers tested | 0 | 116 | 136 | 1449 |
+| RUP proofs (emitted/attempted/over budget; max seconds) | 37/37/0 (6.787 s) | 118/122/4 (6.865 s) | 119/125/6 (10.258 s) | 424/424/0 (102.414 s) |
+| Fuzz pass / compilable | 148/148 | 576/696 (+116 fail-reproduced, 4 timeout) | 568/696 (+124 fail-reproduced, 4 timeout) | 1658/1911 (+241 fail-reproduced, 12 timeout) |
+| Inputs / sequences executed | 14800000 | 57600185 | 56800183 | 165800287 (4 steps each) |
+| Reproducers tested | 0 | 116 | 136 | 1452 |
 | Matched upstream fixes (C~1 fails, C passes) | 0 / 40 | 1 / 40 | 1 / 40 | 12 / 40 |
-| Shared failures (fixed_also_fails) | 0 | 114 | 134 | 1431 |
-| Bundle files sealed | 2803 | 4426 | 7603 | 23538 |
+| Shared failures (fixed_also_fails) | 0 | 114 | 134 | 1434 |
+| Bundle files sealed | 2803 | 4426 | 7603 | 24137 |
 | External API cost | $0.00 | $0.00 | $0.00 | $0.00 |
 
 ## Honest limitations
 
 - Slice shim synthesis uses bounded generic declaration stubs; 467/2378 selected slices still fail clang compilation (exact compiler diagnostics listed above).
 - Desugaring is mechanical and conservative: 179 slices reach port but fail reversible/model gates, and 424 yield reversible `.cy` functions.
-- Fuzzing uses deterministic 4-step lifecycle sequences with boundary-biased queue/ring indices, fault-injectable MMIO/DMA/alloc hooks, ASan/UBSan, DMA double-unmap/leak and init-state-restore invariants; UBSan `builtin` check is disabled because shim constants are synthesized.
+- Fuzzing uses deterministic 4-step lifecycle sequences with boundary-biased queue/ring indices, fault-injectable MMIO/alloc hooks (implemented model: torn MMIO read, stuck poll bit, allocation failure), ASan/UBSan, DMA double-unmap/leak and init-state-restore invariants; UBSan `builtin` check is disabled because shim constants are synthesized.
 - v4 adds intra-slice bi-abductive anti-frame specs (minimum non-null pointer fields, valid struct shapes, initialized lock/device pointers, power-of-two ring sizes), bounded UC-KLEE lazy initialization (depth 3, fresh non-aliased typed storage), and demand-driven angelic on-read/allocator stubs.
 - v4 buckets crashes by (case_id, function, source_line, sanitizer_kind); v5 extends the key with branch_path_hash and records one minimized reproducer per distinct (case_id, function, source_line, sanitizer_kind, branch_path_hash) tuple.
 - v5 exhaustive count: compiled 1911 == lift_attempted 1911 == fuzzed 1911; revcheck/proof attempted 424/424 equals lifted 424, not all compiled: the remaining 1487 compilable functions are individually logged in the blocked/partial table with exact lifter/compiler diagnostics and are NOT silently skipped.
 - v5 raw extraction: 2403 definitions minus 25 duplicate-symbol `#ifdef` alternates = 2378 unique extracted functions; top-24 ranking cap removed.
-- v4 reversible uncall solves exact entry state for target fault predicates and checks `.cy` inversion with `revcheck --tol 0` (max_diff 0.000000).
-- 1449 reproducers were checked; 12 passed the strict unmodified C~1-fails / extracted-C-passes rule. Shared failures (fixed_also_fails) are reported separately. Ground truth was unlocked only after every artifact/manifest was sealed.
+- v4 forward target solving finds entry states for fault predicates and checks `.cy` inversion with `revcheck --tol 0` (max_diff 0.000000); inverse execution of the target is not verified.
+- 1452 reproducers were checked; 12 passed the strict unmodified C~1-fails / extracted-C-passes rule. Shared failures (fixed_also_fails) are reported separately. Ground truth was unlocked only after every artifact/manifest was sealed.

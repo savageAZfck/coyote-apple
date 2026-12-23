@@ -8,7 +8,7 @@ FUZZ_INPUTS ?= 100000
 
 all: slice lift uncall prove fuzz seal score verify_cy_fw
 
-build: build/cy_fw_synth_headers build/cy_fw_slice build/cy_fw_lift build/cy_fw_fuzz build/cy_fw_prove build/verify_proof
+build: build/cy_fw_synth_headers build/cy_fw_slice build/cy_fw_lift build/cy_fw_fuzz build/cy_fw_prove build/verify_proof build/cy_fw_uncall build/seal_bundles build/score_cy_fw build/verify_cy_fw build/cy_fw_select build/merge_proofs
 
 build/cy_fw_synth_headers: tools/cy_fw_synth_headers.rs
 	@mkdir -p build
@@ -34,6 +34,30 @@ build/verify_proof: tools/verify_proof.c
 	@mkdir -p build
 	cc -O2 -std=c11 -Wall -Wextra tools/verify_proof.c -o $@
 
+build/cy_fw_uncall: tools/cy_fw_uncall.rs
+	@mkdir -p build
+	rustc -O tools/cy_fw_uncall.rs -o $@
+
+build/seal_bundles: tools/seal_bundles.rs
+	@mkdir -p build
+	rustc -O tools/seal_bundles.rs -o $@
+
+build/score_cy_fw: tools/score_cy_fw.rs
+	@mkdir -p build
+	rustc -O tools/score_cy_fw.rs -o $@
+
+build/verify_cy_fw: tools/verify_cy_fw.rs
+	@mkdir -p build
+	rustc -O tools/verify_cy_fw.rs -o $@
+
+build/cy_fw_select: tools/cy_fw_select.rs
+	@mkdir -p build
+	rustc -O tools/cy_fw_select.rs -o $@
+
+build/merge_proofs: tools/merge_proofs.rs
+	@mkdir -p build
+	rustc -O tools/merge_proofs.rs -o $@
+
 synth: build/cy_fw_synth_headers
 	./build/cy_fw_synth_headers "$(ROOT)"
 
@@ -43,8 +67,8 @@ slice: build/cy_fw_slice
 lift: synth build/cy_fw_lift
 	COYOTE_APPLE_BIN="$(COYOTE)" ./build/cy_fw_lift "$(ROOT)"
 
-uncall:
-	python3 tools/cy_fw_uncall.py
+uncall: build/cy_fw_uncall
+	COYOTE_APPLE_BIN="$(COYOTE)" ./build/cy_fw_uncall "$(ROOT)"
 
 prove: build/cy_fw_prove build/verify_proof
 	COYOTE_APPLE_BIN="$(COYOTE)" ./build/cy_fw_prove "$(ROOT)"
@@ -55,15 +79,15 @@ fuzz: build/cy_fw_fuzz
 	/usr/bin/sandbox-exec -f build/fuzz.sandbox \
 	  ./build/cy_fw_fuzz --root "$(ROOT)" --deny-read "$$PWD/ground_truth" --inputs $(FUZZ_INPUTS)
 
-seal:
-	python3 tools/seal_bundles.py
+seal: build/seal_bundles
+	./build/seal_bundles
 
-score: seal
-	python3 tools/score_cy_fw.py
+score: seal build/score_cy_fw
+	./build/score_cy_fw
 
-verify_cy_fw: build/verify_proof
+verify_cy_fw: build/verify_proof build/verify_cy_fw
 	@mkdir -p build
-	python3 tools/verify_cy_fw.py
+	./build/verify_cy_fw
 
 clean:
 	rm -rf build

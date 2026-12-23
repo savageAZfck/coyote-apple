@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_03_0967074f68",
   "function": "nvme_init_ctrl_finish",
-  "bucket_key": "nvme_03_0967074f68|nvme_init_ctrl_finish|None|asan_memory_error|9abddc90b139d67f",
+  "bucket_key": "nvme_03_0967074f68|nvme_init_ctrl_finish|None|asan_memory_error|099a8e0697415602",
   "source_line": null,
   "sanitizer_kind": "asan_memory_error",
-  "branch_path_hash": "9abddc90b139d67f",
+  "branch_path_hash": "099a8e0697415602",
   "reproduced_seed": 22222,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -39,14 +39,7 @@
       ]
     },
     "initialized_lock_device_pointers": [],
-    "ring_sizes": [
-      {
-        "owner": "nvme_ctrl",
-        "field": "sqsize",
-        "value": 16,
-        "power_of_two": true
-      }
-    ],
+    "ring_sizes": [],
     "dereferenced_member_tokens": [
       "cap",
       "device",

@@ -2,7 +2,7 @@
   "schema": "cyfw.uncall/1",
   "case_id": "nvme_01_26acdaa357",
   "function": "nvme_remove_admin_tag_set",
-  "method": "reversible_xor_uncall_with_exact_zero_input_transition",
+  "method": "xor_entry_state_solver_with_revcheck_tol0",
   "solved_targets": 1,
   "targets": [
     {
@@ -31,11 +31,13 @@
         0,
         0
       ],
-      "forward_inverse_verified": true,
       "revcheck_tol0_pass": true,
-      "max_diff": "0.000000"
+      "max_diff": "0.000000",
+      "forward_target_verified": true,
+      "inverse_execution_verified": false
     }
   ],
   "revcheck_tol0_pass": true,
-  "max_diff": "0.000000"
+  "max_diff": "0.000000",
+  "inverse_execution_verified": false
 }

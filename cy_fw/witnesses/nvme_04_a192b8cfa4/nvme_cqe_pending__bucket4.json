@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_04_a192b8cfa4",
   "function": "nvme_cqe_pending",
-  "bucket_key": "nvme_04_a192b8cfa4|nvme_cqe_pending|None|asan_memory_error|3a558eb3b79979ab",
-  "source_line": null,
-  "sanitizer_kind": "asan_memory_error",
-  "branch_path_hash": "3a558eb3b79979ab",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_cqe_pending|4|out_of_bounds|072d053677eb0ff0",
+  "source_line": 4,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "072d053677eb0ff0",
   "reproduced_seed": 44444,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -34,11 +34,14 @@
     "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
     "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
   },
-  "backward_necessary_preconditions": [],
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
   "error_state_r": {
-    "crash_kind": "asan_memory_error",
-    "source_line": null,
-    "source_excerpt": ""
+    "crash_kind": "out_of_bounds",
+    "source_line": 4,
+    "source_excerpt": "struct nvme_completion *hcqe = &nvmeq->cqes[nvmeq->cq_head];"
   },
   "reachable_from_valid_antiframe": true,
   "discarded_precondition_trap": false,

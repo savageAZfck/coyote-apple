@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_04_a192b8cfa4",
   "function": "nvme_cmb_qdepth",
-  "bucket_key": "nvme_04_a192b8cfa4|nvme_cmb_qdepth|6|undefined_behavior|b11524a369d5418b",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_cmb_qdepth|6|undefined_behavior|bfac2faa2159aeed",
   "source_line": 6,
   "sanitizer_kind": "undefined_behavior",
-  "branch_path_hash": "b11524a369d5418b",
+  "branch_path_hash": "bfac2faa2159aeed",
   "reproduced_seed": 33333,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -22,14 +22,7 @@
       ]
     },
     "initialized_lock_device_pointers": [],
-    "ring_sizes": [
-      {
-        "owner": "nvme_dev",
-        "field": "q_depth",
-        "value": 16,
-        "power_of_two": true
-      }
-    ],
+    "ring_sizes": [],
     "dereferenced_member_tokens": [
       "cmb_size",
       "q_depth"

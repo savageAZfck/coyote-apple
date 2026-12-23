@@ -33,9 +33,12 @@ struct State {
     clauses: Vec<Vec<i32>>,
     /// Two-watched-literal lists keyed by literal index.
     watches: Vec<Vec<usize>>,
-    units: Vec<i32>,
     has_empty: bool,
-    /// Epoch-marked assignment arrays: 0 = unassigned, 1 = true, -1 = false.
+    /// Root-level assignments implied by CNF unit clauses, computed once.
+    base: Vec<i8>,
+    /// Unit lemmas accepted so far (normally very few).
+    derived_units: Vec<i32>,
+    /// Epoch-marked lemma assignment arrays: 0 = unassigned, 1 = true, -1 = false.
     val: Vec<i8>,
     epoch: Vec<u32>,
     cur: u32,
@@ -43,9 +46,23 @@ struct State {
 }
 
 impl State {
+    fn assign_base(&mut self, l: i32, queue: &mut Vec<i32>) -> Result<(), ()> {
+        let v = l.unsigned_abs() as usize;
+        let want: i8 = if l > 0 { 1 } else { -1 };
+        if self.base[v] != 0 {
+            return if self.base[v] == want { Ok(()) } else { Err(()) };
+        }
+        self.base[v] = want;
+        queue.push(l);
+        Ok(())
+    }
+
     fn assign(&mut self, l: i32, queue: &mut Vec<i32>) -> Result<(), ()> {
         let v = l.unsigned_abs() as usize;
         let want: i8 = if l > 0 { 1 } else { -1 };
+        if self.base[v] != 0 {
+            return if self.base[v] == want { Ok(()) } else { Err(()) };
+        }
         if self.epoch[v] == self.cur {
             if self.val[v] == want {
                 return Ok(());
@@ -60,7 +77,9 @@ impl State {
 
     #[inline]
     fn value(&self, v: usize) -> i8 {
-        if self.epoch[v] == self.cur {
+        if self.base[v] != 0 {
+            self.base[v]
+        } else if self.epoch[v] == self.cur {
             self.val[v]
         } else {
             0
@@ -69,7 +88,7 @@ impl State {
 
     /// Unit propagation from `queue` using two watched literals. Returns
     /// true on conflict.
-    fn propagate(&mut self, queue: &mut Vec<i32>) -> bool {
+    fn propagate(&mut self, queue: &mut Vec<i32>, base_mode: bool) -> bool {
         let mut head = 0usize;
         while head < queue.len() {
             let p = queue[head];
@@ -126,7 +145,13 @@ impl State {
                 let other_unassigned = a_other == 0;
                 if other_false {
                     conflict = true;
-                } else if other_unassigned && self.assign(other, queue).is_err() {
+                } else if other_unassigned
+                    && if base_mode {
+                        self.assign_base(other, queue).is_err()
+                    } else {
+                        self.assign(other, queue).is_err()
+                    }
+                {
                     conflict = true;
                 }
                 if conflict {
@@ -175,8 +200,9 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
     let mut st = State {
         clauses: Vec::with_capacity(cnf.len() + proof.len()),
         watches: vec![Vec::new(); n_watch],
-        units: Vec::new(),
         has_empty: false,
+        base: vec![0; nvars + 1],
+        derived_units: Vec::new(),
         val: vec![0; nvars + 1],
         epoch: vec![0; nvars + 1],
         cur: 0,
@@ -188,7 +214,7 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
             st.has_empty = true;
         }
         if track_unit && cl.len() == 1 {
-            st.units.push(cl[0]);
+            st.derived_units.push(cl[0]);
         }
         if cl.len() >= 2 {
             st.watches[lit_index(cl[0])].push(ci);
@@ -196,11 +222,26 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
         }
         st.clauses.push(cl.clone());
     };
+    let mut queue: Vec<i32> = Vec::with_capacity(nvars + 16);
     for cl in cnf {
-        add(cl, &mut st, true);
+        add(cl, &mut st, false);
+    }
+    // Compute root unit propagation once. Its assignments are valid premises
+    // for every lemma; re-scanning thousands of unit clauses per lemma made
+    // checking large proofs unnecessarily quadratic.
+    for cl in cnf {
+        if cl.len() == 1 && !st.has_empty {
+            if st.assign_base(cl[0], &mut queue).is_err() {
+                st.has_empty = true;
+            }
+        }
+    }
+    if !st.has_empty && st.propagate(&mut queue, true) {
+        st.has_empty = true;
     }
 
-    let mut queue: Vec<i32> = Vec::with_capacity(nvars + 16);
+    let derived_units = st.derived_units.len();
+    let _ = derived_units;
     for (pi, lemma) in proof.iter().enumerate() {
         st.cur = st.cur.wrapping_add(1);
         if st.cur == 0 {
@@ -219,9 +260,9 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
             }
         }
         if !conflict {
-            let nu = st.units.len();
+            let nu = st.derived_units.len();
             for ui in 0..nu {
-                let u = st.units[ui];
+                let u = st.derived_units[ui];
                 if st.assign(u, &mut queue).is_err() {
                     conflict = true;
                     break;
@@ -229,7 +270,7 @@ pub fn check(nvars: usize, cnf: &[Vec<i32>], proof: &[Vec<i32>]) -> Result<Check
             }
         }
         if !conflict {
-            conflict = st.propagate(&mut queue);
+            conflict = st.propagate(&mut queue, false);
         }
         if !conflict {
             return Err(format!(

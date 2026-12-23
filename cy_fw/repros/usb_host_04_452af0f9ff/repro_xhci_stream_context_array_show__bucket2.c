@@ -1,6 +1,6 @@
 /* generated cy-fw slice fuzz harness */
 #ifndef CYFW_SLICE_SHIM
-#define CYFW_SLICE_SHIM "/Users/adamclark/cy-fw/shims/slices/usb_host_04_452af0f9ff/xhci_stream_context_array_show_shim.h"
+#define CYFW_SLICE_SHIM "/Users/adamclark/coyote-apple/cy_fw/shims/slices/usb_host_04_452af0f9ff/xhci_stream_context_array_show_shim.h"
 #endif
 #include CYFW_SLICE_SHIM
 static unsigned char cyfw_safe_area[1048576] __attribute__((aligned(16)));
@@ -130,6 +130,14 @@ u8 cyfw_angelic_readb(const volatile void *, int);
 u16 cyfw_angelic_readw(const volatile void *, int);
 u32 cyfw_angelic_readl(const volatile void *, int);
 u64 cyfw_angelic_readq(const volatile void *, int);
+#undef request_irq
+#undef request_threaded_irq
+#undef devm_request_irq
+#undef devm_request_threaded_irq
+#define request_irq(irq, h, f, n, d) (cyfw_faults.irq_dropped ? -1 : 0)
+#define request_threaded_irq(irq, h, t, f, n, d) (cyfw_faults.irq_dropped ? -1 : 0)
+#define devm_request_irq(d, irq, h, f, n, c) (cyfw_faults.irq_dropped ? -1 : 0)
+#define devm_request_threaded_irq(d, irq, h, t, f, n, c) (cyfw_faults.irq_dropped ? -1 : 0)
 #undef readb
 #define readb(a) cyfw_angelic_readb((const volatile void *)(a), __LINE__)
 #undef readw
@@ -139,7 +147,7 @@ u64 cyfw_angelic_readq(const volatile void *, int);
 #undef readq
 #define readq(a) cyfw_angelic_readq((const volatile void *)(a), __LINE__)
 #ifndef CYFW_SLICE_FILE
-#define CYFW_SLICE_FILE "/Users/adamclark/cy-fw/slices/usb_host_04_452af0f9ff/xhci_stream_context_array_show.c"
+#define CYFW_SLICE_FILE "/Users/adamclark/coyote-apple/cy_fw/slices/usb_host_04_452af0f9ff/xhci_stream_context_array_show.c"
 #endif
 #include CYFW_SLICE_FILE
 
@@ -163,8 +171,8 @@ static void cyfw_dma_record(uintptr_t a) { for (size_t i = 0; i < cyfw_dma_activ
 static void cyfw_dma_release(uintptr_t a) { for (size_t i = 0; i < cyfw_dma_active_n; i++) if (cyfw_dma_active[i] == a) { cyfw_dma_active[i] = cyfw_dma_active[--cyfw_dma_active_n]; return; } cyfw_dma_fail("double_unmap"); }
 void *cyfw_dma_alloc_coherent(size_t n, dma_addr_t *h) { void *p = cyfw_kzalloc(n); if (h) *h = (dma_addr_t)(uintptr_t)p; return p; }
 void cyfw_dma_free_coherent(void *v, size_t n, dma_addr_t h) { (void)n; (void)h; cyfw_kfree(v); }
-dma_addr_t cyfw_dma_map_single(void *p, size_t s) { uintptr_t a = ((uintptr_t)p ^ (uintptr_t)s) | 0x1000ULL; cyfw_dma_record(a); return (dma_addr_t)a; }
-void cyfw_dma_unmap_single(dma_addr_t a, size_t s) { (void)s; cyfw_dma_release((uintptr_t)a); }
+dma_addr_t cyfw_dma_map_single(void *p, size_t s) { uintptr_t a = ((uintptr_t)p ^ (uintptr_t)s) | 0x1000ULL; if (cyfw_faults.dma_reorder && cyfw_dma_active_n > 0) { return (dma_addr_t)cyfw_dma_active[cyfw_rnd() % cyfw_dma_active_n]; } cyfw_dma_record(a); return (dma_addr_t)a; }
+void cyfw_dma_unmap_single(dma_addr_t a, size_t s) { (void)s; if (cyfw_faults.dma_reorder && cyfw_dma_active_n > 1) { cyfw_dma_release(cyfw_dma_active[0]); return; } cyfw_dma_release((uintptr_t)a); }
 dma_addr_t cyfw_dma_map_page(size_t s) { return 0x1000ULL + (dma_addr_t)s; }
 int cyfw_dma_map_sg(int n) { return n; }
 void cyfw_dma_unmap_sg(int n) { (void)n; }
@@ -216,7 +224,7 @@ int main(int argc, char **argv) {
   for (size_t cyfw_j = 0; cyfw_j < sizeof(cyfw_scratch_area) / 8; cyfw_j++) ((uintptr_t*)cyfw_scratch_area)[cyfw_j] = (uintptr_t)cyfw_scratch_area;
   static unsigned char cyfw_arg_0[sizeof(struct seq_file) + 64] __attribute__((aligned(16))); memset(cyfw_arg_0, 0, sizeof(cyfw_arg_0));
   static unsigned char cyfw_arg_1[1048576] __attribute__((aligned(16)));
-  long long start = 77777, count = 1;
+  long long start = 22222, count = 1;
   for (long long it = start; it < start + count; it++) {
     cyfw_rng_state = 0x9e3779b97f4a7c15ULL ^ (uint64_t)(it * 0x100000001b3ULL);
     if (!cyfw_rng_state) cyfw_rng_state = 1;
@@ -229,9 +237,9 @@ int main(int argc, char **argv) {
       uint64_t ft = cyfw_rnd();
       cyfw_faults.mmio_stuck = ((ft >> (cyfw_step * 2)) & 0xf) == 0;
       cyfw_faults.mmio_torn = ((ft >> (4 + cyfw_step * 2)) & 0xf0) == 0x10;
-      cyfw_faults.dma_reorder = (ft >> 8) & 3;
-      cyfw_faults.irq_dropped = (ft >> 12) & 3;
       cyfw_faults.alloc_fail_step = ((ft >> (16 + cyfw_step)) & 0x1f) == 0 ? (unsigned)((ft >> 21) % 8 + 1) : 0;
+      cyfw_faults.dma_reorder = ((ft >> (24 + cyfw_step * 2)) & 0x3) == 0;
+      cyfw_faults.irq_dropped = ((ft >> (32 + cyfw_step * 2)) & 0x3) == 0;
       size_t cyfw_dma_before = cyfw_dma_active_n;
       int64_t cyfw_ret = (int64_t)(xhci_stream_context_array_show((struct seq_file*)cyfw_arg_0, (void *)cyfw_arg_1));
       (void)cyfw_ret;

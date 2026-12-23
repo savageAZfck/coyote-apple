@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_04_a192b8cfa4",
   "function": "adapter_alloc_sq",
-  "bucket_key": "nvme_04_a192b8cfa4|adapter_alloc_sq|None|asan_memory_error|00dedbfe37163de1",
+  "bucket_key": "nvme_04_a192b8cfa4|adapter_alloc_sq|None|asan_memory_error|4fa6e37669189dca",
   "source_line": null,
   "sanitizer_kind": "asan_memory_error",
-  "branch_path_hash": "00dedbfe37163de1",
+  "branch_path_hash": "4fa6e37669189dca",
   "reproduced_seed": 55555,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -70,12 +70,6 @@
     "ring_sizes": [
       {
         "owner": "nvme_dev",
-        "field": "q_depth",
-        "value": 16,
-        "power_of_two": true
-      },
-      {
-        "owner": "nvme_dev",
         "field": "qsize",
         "value": 16,
         "power_of_two": true
@@ -83,12 +77,6 @@
       {
         "owner": "cyfw_v3",
         "field": "qsize",
-        "value": 16,
-        "power_of_two": true
-      },
-      {
-        "owner": "nvme_queue",
-        "field": "q_depth",
         "value": 16,
         "power_of_two": true
       },

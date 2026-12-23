@@ -1,5 +1,5 @@
 {
-  "schema": "cyfw.fuzz/4",
+  "schema": "cyfw.fuzz/5",
   "case_id": "net_ethernet_04_f9ba47fce5",
   "slices_selected": 50,
   "slices_compiled": 31,
@@ -10,7 +10,7 @@
   "sequences_target": 3100000,
   "sequences_executed": 2400007,
   "steps_per_sequence": 4,
-  "deny_read": "/Users/adamclark/cy-fw/ground_truth",
+  "deny_read": "/Users/adamclark/coyote-apple/cy_fw/ground_truth",
   "deny_read_enforced": true,
   "sanitizers": [
     "address",
@@ -19,11 +19,9 @@
   "fault_model": [
     "torn_mmio_read",
     "stuck_poll_bit",
-    "inverted_phase_cycle",
-    "hostile_device_dma",
-    "store_buffer_reorder",
-    "spurious_irq",
-    "alloc_fail_step"
+    "alloc_fail_step",
+    "dma_reorder",
+    "irq_dropped"
   ],
   "invariant_checks": [
     "asan_ubsan",
@@ -57,11 +55,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -96,11 +92,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -130,16 +124,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.515,
+      "wall_seconds": 18.23,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -174,11 +166,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -213,11 +203,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -252,11 +240,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -286,16 +272,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.804,
+      "wall_seconds": 13.439,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -324,17 +308,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_fill_frag_skb.c:30:7: runtime error: member access within null pointer of type 'struct sk_buff'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_fill_frag_skb.c:30:7 \n",
-      "wall_seconds": 0.266,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_fill_frag_skb.c:8:36: runtime error: index 255 out of bounds for type 'unsigned long[64]'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_fill_frag_skb.c:8:36 \n",
+      "wall_seconds": 11.503,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -349,46 +331,46 @@
       "angelic_stubs": "demand_driven_on_read_and_alloc",
       "crash_buckets": [
         {
-          "source_line": 30,
-          "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "e9c6fb44b6db0a6b",
+          "source_line": 8,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "69b95bdf3c77d5d3",
           "seed": 0,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|30|bad_pointer_or_null|e9c6fb44b6db0a6b"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|8|out_of_bounds|69b95bdf3c77d5d3"
         },
         {
-          "source_line": 8,
-          "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "30dfd963a796c1e1",
+          "source_line": 30,
+          "sanitizer_kind": "bad_pointer_or_null",
+          "branch_path_hash": "8fc40bf6eed767a6",
           "seed": 11111,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|8|out_of_bounds|30dfd963a796c1e1"
-        },
-        {
-          "source_line": 30,
-          "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "1a60832a17f148c7",
-          "seed": 22222,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|30|bad_pointer_or_null|1a60832a17f148c7"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|30|bad_pointer_or_null|8fc40bf6eed767a6"
         },
         {
           "source_line": 8,
           "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "79863eefa61587e7",
+          "branch_path_hash": "5802cfc480638582",
+          "seed": 22222,
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|8|out_of_bounds|5802cfc480638582"
+        },
+        {
+          "source_line": 30,
+          "sanitizer_kind": "bad_pointer_or_null",
+          "branch_path_hash": "cb07ac0d23aea52d",
           "seed": 33333,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|8|out_of_bounds|79863eefa61587e7"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|30|bad_pointer_or_null|cb07ac0d23aea52d"
         },
         {
-          "source_line": 30,
-          "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "d17b1c9e805fdfc9",
+          "source_line": 8,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "5463e52b9ff2cbd3",
           "seed": 44444,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|30|bad_pointer_or_null|d17b1c9e805fdfc9"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|8|out_of_bounds|5463e52b9ff2cbd3"
         },
         {
           "source_line": 30,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "5ad89609647aee71",
+          "branch_path_hash": "fe29cd8c53bc6b09",
           "seed": 55555,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|30|bad_pointer_or_null|5ad89609647aee71"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_fill_frag_skb|30|bad_pointer_or_null|fe29cd8c53bc6b09"
         }
       ],
       "witness_files": [
@@ -414,16 +396,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.367,
+      "wall_seconds": 16.402,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -452,17 +432,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "pa_start/harness:arm64+0x100005538)\n    #1 0x0001046ee9bc  (/Users/adamclark/cy-fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_tpa_start/harness:arm64+0x1000029bc)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000104abed68 is located 352 bytes after global variable 'main.cyfw_arg_1' defined in '/Users/adamclark/cy-fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_tpa_start/harness.c' (0x000104abe4e0) of size 1832\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/cy-fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_tpa_start/harness:arm64+0x100005538) \nShadow bytes around the buggy address:\n  0x000104abea80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104abeb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104abeb80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104abec00: 00 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000104abec80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n=>0x000104abed00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9[f9]f9 f9\n  0x000104abed80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00\n  0x000104abee00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104abee80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104abef00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104abef80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==81200==ABORTING\n",
-      "wall_seconds": 0.301,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_tpa_start.c:6:36: runtime error: index 4334816288 out of bounds for type 'unsigned long[64]'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_tpa_start.c:6:36 \n",
+      "wall_seconds": 16.234,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -477,46 +455,46 @@
       "angelic_stubs": "demand_driven_on_read_and_alloc",
       "crash_buckets": [
         {
-          "source_line": null,
-          "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "917ee5af05d22766",
+          "source_line": 6,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "f99e4d8966f9e093",
           "seed": 0,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|None|asan_memory_error|917ee5af05d22766"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|6|out_of_bounds|f99e4d8966f9e093"
         },
         {
-          "source_line": null,
-          "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "7a4bb065e37a58d3",
+          "source_line": 6,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "b5c45cfa20be3d40",
           "seed": 11111,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|None|asan_memory_error|7a4bb065e37a58d3"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|6|out_of_bounds|b5c45cfa20be3d40"
         },
         {
-          "source_line": null,
-          "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "6d3c852bf92a3f72",
+          "source_line": 6,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "1534f9cd133af007",
           "seed": 22222,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|None|asan_memory_error|6d3c852bf92a3f72"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|6|out_of_bounds|1534f9cd133af007"
         },
         {
-          "source_line": null,
-          "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "5ab2c5edf7f43b8c",
+          "source_line": 6,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "ea968c5aa9753c14",
           "seed": 33333,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|None|asan_memory_error|5ab2c5edf7f43b8c"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|6|out_of_bounds|ea968c5aa9753c14"
         },
         {
-          "source_line": null,
-          "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "a4609b6d1af1de99",
+          "source_line": 6,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "aa3dacd07ecfa0fe",
           "seed": 44444,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|None|asan_memory_error|a4609b6d1af1de99"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|6|out_of_bounds|aa3dacd07ecfa0fe"
         },
         {
-          "source_line": null,
-          "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "b27269f56d0e3980",
+          "source_line": 6,
+          "sanitizer_kind": "out_of_bounds",
+          "branch_path_hash": "84813934e34cef9d",
           "seed": 55555,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|None|asan_memory_error|b27269f56d0e3980"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|6|out_of_bounds|84813934e34cef9d"
         }
       ],
       "witness_files": [
@@ -542,16 +520,14 @@
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
       "sanitizer_stderr": "CYFW_INVARIANT:double_unmap!",
-      "wall_seconds": 0.303,
+      "wall_seconds": 12.724,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -636,11 +612,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -675,11 +649,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -714,11 +686,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -748,16 +718,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.322,
+      "wall_seconds": 9.686,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -792,11 +760,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -831,11 +797,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -865,16 +829,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.367,
+      "wall_seconds": 11.231,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -904,16 +866,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.364,
+      "wall_seconds": 11.254,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -948,11 +908,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -981,17 +939,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_xdp_xmit.c:16:6: runtime error: member access within null pointer of type 'struct eth_tx_1st_bd'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_xdp_xmit.c:16:6 \n",
-      "wall_seconds": 0.286,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_xdp_xmit.c:16:6: runtime error: member access within null pointer of type 'struct eth_tx_1st_bd'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_xdp_xmit.c:16:6 \n",
+      "wall_seconds": 13.045,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1008,44 +964,44 @@
         {
           "source_line": 16,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "0228b2b42254716b",
+          "branch_path_hash": "d9b7227b7ac5748e",
           "seed": 0,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|0228b2b42254716b"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|d9b7227b7ac5748e"
         },
         {
           "source_line": 16,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "48366c72ab61f4e3",
+          "branch_path_hash": "d779c60b38b16920",
           "seed": 11111,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|48366c72ab61f4e3"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|d779c60b38b16920"
         },
         {
           "source_line": 16,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "43cf5a128999fe03",
+          "branch_path_hash": "ef7f5b687991ef90",
           "seed": 22222,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|43cf5a128999fe03"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|ef7f5b687991ef90"
         },
         {
           "source_line": 16,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "1e99f3c2b3fa5a78",
+          "branch_path_hash": "da59d040102a8415",
           "seed": 33333,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|1e99f3c2b3fa5a78"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|da59d040102a8415"
         },
         {
           "source_line": 16,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "682b4412e5fabd67",
+          "branch_path_hash": "c38c57504550a895",
           "seed": 44444,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|682b4412e5fabd67"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|c38c57504550a895"
         },
         {
           "source_line": 16,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "560a9115ca41b1f8",
+          "branch_path_hash": "bc6e69123d53caab",
           "seed": 55555,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|560a9115ca41b1f8"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_xdp_xmit|16|bad_pointer_or_null|bc6e69123d53caab"
         }
       ],
       "witness_files": [
@@ -1076,11 +1032,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1110,16 +1064,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.498,
+      "wall_seconds": 10.571,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1149,16 +1101,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.48,
+      "wall_seconds": 10.488,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1193,11 +1143,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1227,16 +1175,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.371,
+      "wall_seconds": 9.106,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1266,16 +1212,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.466,
+      "wall_seconds": 10.116,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1304,17 +1248,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "use_page/harness:arm64+0x1000040c4)\n    #2 0x0001047ea800  (/Users/adamclark/cy-fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_reuse_page/harness:arm64+0x100002800)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000104a79d90 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/cy-fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_reuse_page/harness.c' (0x000104a79ae0) of size 688\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/cy-fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_reuse_page/harness:arm64+0x1000040c4) \nShadow bytes around the buggy address:\n  0x000104a79b00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104a79b80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104a79c00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104a79c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104a79d00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000104a79d80: 00 00[f9]f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000104a79e00: f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00 00 00 00 00\n  0x000104a79e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104a79f00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104a79f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104a7a000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==81976==ABORTING\n",
-      "wall_seconds": 0.324,
+      "sanitizer_stderr": " #2 0x0001046d2d84  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_reuse_page/harness:arm64+0x100002d84)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x0001049645f0 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_reuse_page/harness.c' (0x000104964340) of size 688\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/net_ethernet_04_f9ba47fce5/qede_reuse_page/harness:arm64+0x1000041f8) \nShadow bytes around the buggy address:\n  0x000104964300: f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00 00 00 00 00\n  0x000104964380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104964400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104964480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104964500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000104964580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00[f9]f9\n  0x000104964600: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000104964680: f9 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104964700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104964780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104964800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==32378==ABORTING\n",
+      "wall_seconds": 12.896,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1331,44 +1273,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "015d8610c0e9c5a6",
+          "branch_path_hash": "e4fd70d52129d260",
           "seed": 0,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|015d8610c0e9c5a6"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|e4fd70d52129d260"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "96fb3840701c1ce5",
+          "branch_path_hash": "80b5584d596a280d",
           "seed": 11111,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|96fb3840701c1ce5"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|80b5584d596a280d"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "bc3cfeb3e189f73c",
+          "branch_path_hash": "60edc663287ece75",
           "seed": 22222,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|bc3cfeb3e189f73c"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|60edc663287ece75"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "ce2ae136ba83a45b",
+          "branch_path_hash": "5efdb72ac407876b",
           "seed": 33333,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|ce2ae136ba83a45b"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|5efdb72ac407876b"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "a8c2abf8ef38dc80",
+          "branch_path_hash": "364eb20f6f0a3f3d",
           "seed": 44444,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|a8c2abf8ef38dc80"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|364eb20f6f0a3f3d"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "b9757c24fb58d830",
+          "branch_path_hash": "f7f208a2d76958c0",
           "seed": 55555,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|b9757c24fb58d830"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_reuse_page|None|asan_memory_error|f7f208a2d76958c0"
         }
       ],
       "witness_files": [
@@ -1399,11 +1341,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1433,16 +1373,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.409,
+      "wall_seconds": 9.987,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1477,11 +1415,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1516,11 +1452,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1555,11 +1489,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1594,11 +1526,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1628,16 +1558,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.309,
+      "wall_seconds": 10.302,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1667,16 +1595,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.352,
+      "wall_seconds": 9.858,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1706,16 +1632,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.322,
+      "wall_seconds": 8.852,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1745,16 +1669,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.38,
+      "wall_seconds": 9.164,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1784,16 +1706,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.105,
+      "wall_seconds": 9.777,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1822,17 +1742,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ip_csum.c:10:6: runtime error: member access within null pointer of type 'struct tcphdr'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ip_csum.c:10:6 \n",
-      "wall_seconds": 0.365,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ip_csum.c:10:6: runtime error: member access within null pointer of type 'struct tcphdr'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ip_csum.c:10:6 \n",
+      "wall_seconds": 9.197,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1849,44 +1767,44 @@
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "0a88c09cb5ae0bc7",
+          "branch_path_hash": "d90808e71ea393a3",
           "seed": 0,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|0a88c09cb5ae0bc7"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|d90808e71ea393a3"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "5c1d60191ae9b1cf",
+          "branch_path_hash": "2566fa0ebdc3d474",
           "seed": 11111,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|5c1d60191ae9b1cf"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|2566fa0ebdc3d474"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "ee05c425942731f9",
+          "branch_path_hash": "edf03c643e7ea5cd",
           "seed": 22222,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|ee05c425942731f9"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|edf03c643e7ea5cd"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "3f40295500eb0f71",
+          "branch_path_hash": "381c5189cbd37c70",
           "seed": 33333,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|3f40295500eb0f71"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|381c5189cbd37c70"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "b9c9c58f8392b6ba",
+          "branch_path_hash": "5e0dcbe371c8d7bb",
           "seed": 44444,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|b9c9c58f8392b6ba"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|5e0dcbe371c8d7bb"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "fb2b25c10985a6de",
+          "branch_path_hash": "f482adb0f50a9beb",
           "seed": 55555,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|fb2b25c10985a6de"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ip_csum|10|bad_pointer_or_null|f482adb0f50a9beb"
         }
       ],
       "witness_files": [
@@ -1911,17 +1829,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ipv6_csum.c:10:6: runtime error: member access within null pointer of type 'struct tcphdr'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ipv6_csum.c:10:6 \n",
-      "wall_seconds": 0.299,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ipv6_csum.c:10:6: runtime error: member access within null pointer of type 'struct tcphdr'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/net_ethernet_04_f9ba47fce5/qede_gro_ipv6_csum.c:10:6 \n",
+      "wall_seconds": 9.842,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1938,44 +1854,44 @@
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "1a1643a19d3712db",
+          "branch_path_hash": "a2fb168b22f461ad",
           "seed": 0,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|1a1643a19d3712db"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|a2fb168b22f461ad"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "bb3e3231810c2587",
+          "branch_path_hash": "278119ff46e9b5a5",
           "seed": 11111,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|bb3e3231810c2587"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|278119ff46e9b5a5"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "765f1da2f7d6dcc7",
+          "branch_path_hash": "5ef0a2902bda5e26",
           "seed": 22222,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|765f1da2f7d6dcc7"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|5ef0a2902bda5e26"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "cb1ca9e6e0fa5c7d",
+          "branch_path_hash": "6cad689a4c7813b6",
           "seed": 33333,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|cb1ca9e6e0fa5c7d"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|6cad689a4c7813b6"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "cb2bec4625c2b386",
+          "branch_path_hash": "640eca9e10b04bf2",
           "seed": 44444,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|cb2bec4625c2b386"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|640eca9e10b04bf2"
         },
         {
           "source_line": 10,
           "sanitizer_kind": "bad_pointer_or_null",
-          "branch_path_hash": "fc49e290121a8b12",
+          "branch_path_hash": "2a9209bf1a300574",
           "seed": 55555,
-          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|fc49e290121a8b12"
+          "bucket_key": "net_ethernet_04_f9ba47fce5|qede_gro_ipv6_csum|10|bad_pointer_or_null|2a9209bf1a300574"
         }
       ],
       "witness_files": [
@@ -2001,16 +1917,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.453,
+      "wall_seconds": 10.365,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2040,16 +1954,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.438,
+      "wall_seconds": 10.608,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2084,11 +1996,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2118,16 +2028,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.367,
+      "wall_seconds": 10.557,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2157,16 +2065,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.488,
+      "wall_seconds": 10.105,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2196,16 +2102,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.486,
+      "wall_seconds": 9.594,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2235,16 +2139,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.336,
+      "wall_seconds": 8.629,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2274,16 +2176,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.332,
+      "wall_seconds": 7.623,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2313,16 +2213,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.218,
+      "wall_seconds": 6.543,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2340,5 +2238,5 @@
       "discarded_precondition_traps": 0
     }
   ],
-  "wall_seconds": 17.693
+  "wall_seconds": 337.928
 }

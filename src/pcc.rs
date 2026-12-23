@@ -10,10 +10,11 @@
 //!   2. `bind` — program source upload, as mesh. The bind frame carries
 //!      the engine tag (`plain` or `enc`) so a `pcc enc fn` node stages
 //!      ciphertext evaluation.
-//!   3. `exec` — inputs as f32 payload (plain) or Ct quads (enc: four
-//!      u64 LE words per lane — the client holds the LWE secret and
-//!      decrypts the result; the node evaluates in the ciphertext
-//!      domain and never sees plaintext). Every `result` is signed:
+//!   3. `exec` — inputs as f32 payload (plain) or length-prefixed ring-LWE
+//!      CKKS ciphertexts plus the client's public evaluation key (enc). The
+//!      client holds the CKKS secret and decrypts the result; the node
+//!      evaluates in the ciphertext domain and never sees plaintext. Every
+//!      `result` is signed:
 //!      `text` = HMAC(secret, "pcc-result:{nonce}:{sha256(payload)}"),
 //!      verified client-side before the data is trusted.
 //!
@@ -266,8 +267,8 @@ impl Backend for PccBackend {
                 })
                 .unwrap_or_default(),
             remote_wit: std::collections::VecDeque::new(),
-            lwe_secret: (seed | 1) % 1000 + 1,
-            lwe_rng: seed | 0x9e37_79b9,
+            ckks_key: enc_ckks::CkksKey::new(seed),
+            ckks_rng: seed ^ 0x9e37_79b9_7f4a_7c15,
         }))
     }
 }
@@ -280,8 +281,8 @@ struct PccExec {
     secret: Vec<u8>,
     ins: Vec<String>,
     remote_wit: std::collections::VecDeque<(String, String)>,
-    lwe_secret: u64,
-    lwe_rng: u64,
+    ckks_key: enc_ckks::CkksKey,
+    ckks_rng: u64,
 }
 
 impl PccExec {
@@ -331,12 +332,15 @@ impl PccExec {
             .collect())
     }
 
-    /// enc×pcc — client encrypts, node evals the ciphertext domain,
-    /// client decrypts. Payload is Ct quads: 4×u64 LE per lane
-    /// (a, b, noise, scale).
+    /// enc×pcc — client encrypts with CKKS slots, sends the public
+    /// evaluation key plus length-prefixed ciphertexts, and decrypts the
+    /// length-prefixed ciphertext results. The node never sees the secret.
     fn run_enc(&mut self, writes: &[(String, Vec<f32>)]) -> Result<Vec<f32>, String> {
         let mut payload = Vec::new();
         let mut lanes = 0usize;
+        let eval_bytes = enc_ckks::serialize_eval_key(&self.ckks_key.eval);
+        payload.extend_from_slice(&(eval_bytes.len() as u32).to_le_bytes());
+        payload.extend_from_slice(&eval_bytes);
         for port in &self.ins {
             let data = writes
                 .iter()
@@ -344,17 +348,17 @@ impl PccExec {
                 .map(|(_, d)| d.clone())
                 .unwrap_or_default();
             for m in &data {
-                let c = enc_ckks::lwe_enc(*m as f64, self.lwe_secret, &mut self.lwe_rng);
-                for w in [c.a, c.b, c.noise, c.scale] {
-                    payload.extend_from_slice(&w.to_le_bytes());
-                }
+                let c = enc_ckks::encrypt_scalar(&self.ckks_key, *m as f64, &mut self.ckks_rng);
+                let bytes = enc_ckks::serialize_ct(&c);
+                payload.extend_from_slice(&(bytes.len() as u32).to_le_bytes());
+                payload.extend_from_slice(&bytes);
                 lanes += 1;
             }
         }
         let mut f = wire::Frame::new("exec");
         f.text = Some("enc".into());
         f.shape = Some(vec![lanes]);
-        f.dtype = Some("ct-quad".into());
+        f.dtype = Some("ckks-ringlwe".into());
         wire::write_packet(&mut self.stream, &f, &payload, self.cipher.as_ref())?;
         let (resp, payload) = wire::read_packet(&mut self.stream, self.cipher.as_ref())?;
         if resp.op == "error" {
@@ -364,16 +368,24 @@ impl PccExec {
         if let Some(w) = resp.witness {
             self.remote_wit.extend(w);
         }
-        let mut out = Vec::with_capacity(payload.len() / 32);
-        for c in payload.chunks_exact(32) {
-            let rd = |i: usize| u64::from_le_bytes(c[i * 8..i * 8 + 8].try_into().unwrap());
-            let ct = enc_ckks::Ct {
-                a: rd(0),
-                b: rd(1),
-                noise: rd(2),
-                scale: rd(3),
-            };
-            out.push(enc_ckks::lwe_dec(&ct, self.lwe_secret) as f32);
+        let mut out = Vec::new();
+        let mut pos = 0usize;
+        while pos < payload.len() {
+            if pos + 4 > payload.len() {
+                return Err("pcc enc result: truncated ciphertext length".into());
+            }
+            let len = u32::from_le_bytes(payload[pos..pos + 4].try_into().unwrap()) as usize;
+            pos += 4;
+            if pos + len > payload.len() {
+                return Err("pcc enc result: truncated ciphertext body".into());
+            }
+            let start = pos;
+            let ct = enc_ckks::deserialize_ct(&payload[..pos + len], &mut pos)
+                .map_err(|e| format!("pcc enc result: {e}"))?;
+            if pos != start + len {
+                return Err("pcc enc result: ciphertext length mismatch".into());
+            }
+            out.push(enc_ckks::decrypt_scalar(&self.ckks_key, &ct)? as f32);
         }
         Ok(out)
     }
@@ -395,7 +407,8 @@ impl BackendExec for PccExec {
 
 // ---------------------------------------------------------------------------
 // pccnode — the attested end of the pair. Serves attest/bind/exec; for
-// bound enc programs the exec payload is Ct quads and the node evaluates
+// bound enc programs the exec payload is length-prefixed CKKS ciphertexts
+// plus the public evaluation key, and the node evaluates
 // in the ciphertext domain.
 // ---------------------------------------------------------------------------
 
@@ -578,7 +591,9 @@ fn serve_conn(s: &mut TcpStream, secret: &[u8], enc: bool) -> Result<(), String>
                     .ok_or_else(|| "exec before bind".to_string())?;
                 prog.seq += 1;
                 let (payload_out, tag) =
-                    if prog.engine == "enc" || frame.dtype.as_deref() == Some("ct-quad") {
+                    if prog.engine == "enc"
+                        || frame.dtype.as_deref() == Some("ckks-ringlwe")
+                    {
                         exec_ciphertext(prog, &payload)?
                     } else {
                         exec_plain(prog, &payload)?
@@ -633,28 +648,53 @@ fn exec_plain(prog: &mut BoundProgram, payload: &[u8]) -> Result<(Vec<u8>, Strin
     Ok((payload_out, "plain".into()))
 }
 
-/// Ct quads in → Ct quads out — the node never holds the secret.
+/// Ring-LWE CKKS ciphertexts in → ciphertexts out — the node never holds
+/// the secret. Payload: `[eval_key_len u32][eval_key][ct_len u32][ct]...`.
 fn exec_ciphertext(prog: &mut BoundProgram, payload: &[u8]) -> Result<(Vec<u8>, String), String> {
+    let mut pos = 0usize;
+    if pos + 4 > payload.len() {
+        return Err("pcc enc: truncated evaluation-key length".into());
+    }
+    let eval_len = u32::from_le_bytes(payload[pos..pos + 4].try_into().unwrap()) as usize;
+    pos += 4;
+    if pos + eval_len > payload.len() {
+        return Err("pcc enc: truncated evaluation key".into());
+    }
+    let mut epos = pos;
+    let eval = enc_ckks::deserialize_eval_key(&payload[..pos + eval_len], &mut epos)
+        .map_err(|e| format!("pcc enc eval key: {e}"))?;
+    if epos != pos + eval_len {
+        return Err("pcc enc: evaluation-key length mismatch".into());
+    }
+    pos += eval_len;
     let mut ct_ins: Vec<(String, Vec<enc_ckks::Ct>)> = Vec::new();
-    let mut off = 0usize;
     for (pname, dir, ty) in prog.tp.ios.iter() {
         if !matches!(dir, IoDir::In) {
             continue;
         }
         let lanes: usize = ty.dims.iter().map(|d| (*d).max(0) as usize).product();
-        let end = (off + lanes * 32).min(payload.len());
         let mut cts = Vec::with_capacity(lanes);
-        for c in payload[off..end].chunks_exact(32) {
-            let rd = |i: usize| u64::from_le_bytes(c[i * 8..i * 8 + 8].try_into().unwrap());
-            cts.push(enc_ckks::Ct {
-                a: rd(0),
-                b: rd(1),
-                noise: rd(2),
-                scale: rd(3),
-            });
+        for _ in 0..lanes {
+            if pos + 4 > payload.len() {
+                return Err("pcc enc: truncated ciphertext length".into());
+            }
+            let len = u32::from_le_bytes(payload[pos..pos + 4].try_into().unwrap()) as usize;
+            pos += 4;
+            if pos + len > payload.len() {
+                return Err("pcc enc: truncated ciphertext body".into());
+            }
+            let start = pos;
+            let ct = enc_ckks::deserialize_ct(&payload[..pos + len], &mut pos)
+                .map_err(|e| format!("pcc enc ciphertext: {e}"))?;
+            if pos != start + len {
+                return Err("pcc enc: ciphertext length mismatch".into());
+            }
+            cts.push(ct);
         }
         ct_ins.push((pname.clone(), cts));
-        off = end;
+    }
+    if pos != payload.len() {
+        return Err("pcc enc: trailing input bytes".into());
     }
     // node params stay plaintext — CHET posture: weights are the node's,
     // the data is the client's, encrypted end to end.
@@ -664,12 +704,12 @@ fn exec_ciphertext(prog: &mut BoundProgram, payload: &[u8]) -> Result<(Vec<u8>, 
         .iter()
         .map(|p| (p.name.clone(), vec![0.0; p.ty.numel() as usize]))
         .collect();
-    let out = enc_ckks::run_ciphertext(&prog.tp, &ct_ins, &pt)?;
-    let mut payload_out = Vec::with_capacity(out.len() * 32);
+    let out = enc_ckks::run_ciphertext_with_key(&prog.tp, &ct_ins, &pt, &eval)?;
+    let mut payload_out = Vec::new();
     for c in &out {
-        for w in [c.a, c.b, c.noise, c.scale] {
-            payload_out.extend_from_slice(&w.to_le_bytes());
-        }
+        let bytes = enc_ckks::serialize_ct(c);
+        payload_out.extend_from_slice(&(bytes.len() as u32).to_le_bytes());
+        payload_out.extend_from_slice(&bytes);
     }
     Ok((payload_out, "enc".into()))
 }

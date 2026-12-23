@@ -1,6 +1,6 @@
 {
   "schema": "cyfw.funnel_attribution/2",
-  "scope": "aggregate_counts_only_inside_score_cy_fw.py",
+  "scope": "aggregate_counts_only_inside_score_cy_fw.rs",
   "ground_truth_unlocked_inside_scorer_only": true,
   "v2_baseline": {
     "cases": 40,

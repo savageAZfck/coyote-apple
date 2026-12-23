@@ -6,5 +6,6 @@
   "total_targets": 457,
   "revcheck_tol0_pass": 424,
   "max_diff": "0.000000",
-  "ground_truth_denied": true
+  "ground_truth_denied": true,
+  "inverse_execution_verified": false
 }

@@ -26,20 +26,7 @@
     ]
   },
   "initialized_lock_device_pointers": [],
-  "ring_sizes": [
-    {
-      "owner": "apple_nvme_queue",
-      "field": "max_queue_depth",
-      "value": 16,
-      "power_of_two": true
-    },
-    {
-      "owner": "cyfw_any",
-      "field": "max_queue_depth",
-      "value": 16,
-      "power_of_two": true
-    }
-  ],
+  "ring_sizes": [],
   "dereferenced_member_tokens": [
     "cq_head",
     "cq_phase",

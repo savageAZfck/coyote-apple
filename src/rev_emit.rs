@@ -30,10 +30,13 @@
 //! erasing it when a caller wants to reuse the wire set without running
 //! the inverse. Only `state` wires are semantic outputs.
 //!
-//! Open (documented, not hidden): tensor-stratum `rev fn` lowering and
-//! struct-state composition. This pass covers straight-line host ARX,
-//! the dual-branch `fi` conditional, and scalar-state composition of
-//! `rev host fn`s.
+//! Scope: straight-line host ARX, the dual-branch `fi` conditional,
+//! constant-trip `for`, bounded counter `while`, context-dispatched
+//! `switch`/`match`, scalar-state composition, and tensor-stratum `rev fn`
+//! lowering. Struct-state composition is type-checked by `revck` for
+//! state cells whose type matches a struct-state callee; gate-level
+//! inlining currently supports scalar integer state cells (nested-struct
+//! composition is reported unsupported rather than silently accepted).
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -136,6 +139,17 @@ struct Circuit {
     trace: Vec<TraceStep>,
     /// active branch-condition wire indices for guarded cut points
     guard_stack: Vec<usize>,
+    /// statically known integer values for local loop counters / lets
+    static_ints: HashMap<String, i128>,
+    /// Use direct active-guard lowering for clean `fi` branches. Set only
+    /// when the replay path would produce an oversized netlist (deeply
+    /// nested conditionals expand controls exponentially); existing small
+    /// netlists keep their exact gate list.
+    force_merge: bool,
+    /// Current active branch guard wire. Computational gates are emitted
+    /// controlled by this single wire; reversing/uncomputing ranges and the
+    /// multi-control helper write physical gates directly.
+    active_guard: Option<usize>,
 }
 
 #[derive(Clone, Debug)]
@@ -155,6 +169,9 @@ impl Circuit {
             record_lets: true,
             trace: Vec::new(),
             guard_stack: Vec::new(),
+            static_ints: HashMap::new(),
+            force_merge: false,
+            active_guard: None,
         }
     }
 
@@ -172,25 +189,40 @@ impl Circuit {
         (0..n).map(|_| self.fresh()).collect()
     }
 
-    fn not_block(&mut self, b: &[usize]) {
-        for &t in b {
-            self.gates.push(Gate::Not { t });
+    /// Emit one computational gate, controlled by the active branch guard
+    /// when there is one. The guard is folded once per gate; it is never
+    /// re-applied on top of already-controlled gates, so nested branches
+    /// grow linearly rather than exponentially.
+    fn emit_gate(&mut self, g: Gate) -> Result<(), String> {
+        let Some(cg) = self.active_guard else {
+            self.gates.push(g);
+            return Ok(());
+        };
+        match g {
+            Gate::Not { t } => self.multi_control(&[Bit::W(cg)], t),
+            Gate::Cnot { c, t } => self.multi_control(&[Bit::W(cg), Bit::W(c)], t),
+            Gate::Toffoli { a, b, t } => {
+                self.multi_control(&[Bit::W(cg), Bit::W(a), Bit::W(b)], t)
+            }
         }
+    }
+
+    fn not_block(&mut self, b: &[usize]) -> Result<(), String> {
+        for &t in b {
+            self.emit_gate(Gate::Not { t })?;
+        }
+        Ok(())
     }
 
     fn cnot_bit(&mut self, c: Bit, t: Bit) -> Result<(), String> {
         match (c, t) {
             (Bit::C(false), _) => Ok(()),
-            (Bit::C(true), Bit::W(tw)) => {
-                self.gates.push(Gate::Not { t: tw });
-                Ok(())
-            }
+            (Bit::C(true), Bit::W(tw)) => self.emit_gate(Gate::Not { t: tw }),
             (Bit::W(cw), Bit::W(tw)) => {
                 if cw == tw {
                     return Err("rev_emit: self-XOR is not reversible".into());
                 }
-                self.gates.push(Gate::Cnot { c: cw, t: tw });
-                Ok(())
+                self.emit_gate(Gate::Cnot { c: cw, t: tw })
             }
             (_, Bit::C(_)) => Err("rev_emit: cannot target a constant".into()),
         }
@@ -207,12 +239,11 @@ impl Circuit {
                 }
                 match t {
                     Bit::W(tw) if tw != aw && tw != bw => {
-                        self.gates.push(Gate::Toffoli {
+                        self.emit_gate(Gate::Toffoli {
                             a: aw,
                             b: bw,
                             t: tw,
-                        });
-                        Ok(())
+                        })
                     }
                     _ => Err("rev_emit: Toffoli target aliases a control".into()),
                 }
@@ -674,7 +705,7 @@ impl Circuit {
                 let bits = *c as i128 as u128;
                 for i in 0..t.len() {
                     if bits.checked_shr(i as u32).map(|v| v & 1 == 1).unwrap_or(false) {
-                        self.gates.push(Gate::Not { t: t[i] });
+                        self.emit_gate(Gate::Not { t: t[i] })?;
                     }
                 }
                 Ok(())
@@ -689,12 +720,12 @@ impl Circuit {
             }
             Expr::Unary(UnOp::Not, x) => {
                 self.lower_expr(&x.v, env, t)?;
-                self.not_block(t);
+                self.not_block(t)?;
                 Ok(())
             }
             Expr::Unary(UnOp::Neg, x) => {
                 self.lower_expr(&x.v, env, t)?;
-                self.not_block(t);
+                self.not_block(t)?;
                 self.add_sig_into(t, &Sig::C(1))?;
                 Ok(())
             }
@@ -828,15 +859,11 @@ impl Circuit {
     /// leave the ancillas for the caller's Bennett cleanup.
     fn lower_bool_into(&mut self, e: &Expr, env: &Env, w: usize) -> Result<(), String> {
         match e {
-            Expr::Bool(true) => {
-                self.gates.push(Gate::Not { t: w });
-                Ok(())
-            }
+            Expr::Bool(true) => self.emit_gate(Gate::Not { t: w }),
             Expr::Bool(false) => Ok(()),
             Expr::Unary(UnOp::Not, x) => {
                 self.lower_bool_into(&x.v, env, w)?;
-                self.gates.push(Gate::Not { t: w });
-                Ok(())
+                self.emit_gate(Gate::Not { t: w })
             }
             Expr::Bin(BinOp::And, a, b) => {
                 let x = self.fresh();
@@ -885,7 +912,7 @@ impl Circuit {
                 _ => unreachable!(),
             };
             if held {
-                self.gates.push(Gate::Not { t: w });
+                self.emit_gate(Gate::Not { t: w })?;
             }
             return Ok(());
         }
@@ -894,7 +921,7 @@ impl Circuit {
                 let d = self.diff_block(x, y)?;
                 self.or_reduce_into(&d, w)?;
                 if *op == BinOp::Eq {
-                    self.gates.push(Gate::Not { t: w });
+                    self.emit_gate(Gate::Not { t: w })?;
                 }
                 Ok(())
             }
@@ -902,12 +929,12 @@ impl Circuit {
             BinOp::Gt => self.lt_bits(y, x, w),
             BinOp::Le => {
                 self.lt_bits(y, x, w)?;
-                self.gates.push(Gate::Not { t: w });
+                self.emit_gate(Gate::Not { t: w })?;
                 Ok(())
             }
             BinOp::Ge => {
                 self.lt_bits(x, y, w)?;
-                self.gates.push(Gate::Not { t: w });
+                self.emit_gate(Gate::Not { t: w })?;
                 Ok(())
             }
             _ => unreachable!(),
@@ -944,7 +971,7 @@ impl Circuit {
         let width = sig_len(x, y);
         if let (Sig::C(a), Sig::C(b)) = (x, y) {
             if const_signed(*a, width) < const_signed(*b, width) {
-                self.gates.push(Gate::Not { t: w });
+                self.emit_gate(Gate::Not { t: w })?;
             }
             return Ok(());
         }
@@ -957,12 +984,12 @@ impl Circuit {
         self.cnot_bit(ys, Bit::W(diff))?;
         // xs & !ys
         let nys = self.fresh();
-        self.gates.push(Gate::Not { t: nys });
+        self.emit_gate(Gate::Not { t: nys })?;
         self.cnot_bit(ys, Bit::W(nys))?;
         self.toffoli_bit(xs, Bit::W(nys), Bit::W(w))?;
         // !(xs ^ ys) & ds
         let same = self.fresh();
-        self.gates.push(Gate::Not { t: same });
+        self.emit_gate(Gate::Not { t: same })?;
         self.cnot_bit(Bit::W(diff), Bit::W(same))?;
         let term = self.fresh();
         self.toffoli_bit(Bit::W(same), ds, Bit::W(term))?;
@@ -976,7 +1003,7 @@ impl Circuit {
             Bit::C(x) => Bit::C(!x),
             Bit::W(w) => {
                 let nw = self.fresh();
-                self.gates.push(Gate::Not { t: nw });
+                self.emit_gate(Gate::Not { t: nw })?;
                 self.cnot_bit(Bit::W(w), Bit::W(nw))?;
                 Bit::W(nw)
             }
@@ -987,7 +1014,7 @@ impl Circuit {
     fn clear_complement(&mut self, orig: Bit, not_bit: Bit) -> Result<(), String> {
         if let (Bit::W(w), Bit::W(nw)) = (orig, not_bit) {
             self.cnot_bit(Bit::W(w), Bit::W(nw))?;
-            self.gates.push(Gate::Not { t: nw });
+            self.emit_gate(Gate::Not { t: nw })?;
         }
         Ok(())
     }
@@ -1033,6 +1060,9 @@ impl Circuit {
             safe = false;
         }
 
+        if self.force_merge {
+            return self.lower_rev_if_guarded(test_bit, test_clean, then, els, env, fns);
+        }
         if !safe {
             return self.lower_rev_if_merge(test_bit, test_clean, then, els, env, fns);
         }
@@ -1100,6 +1130,79 @@ impl Circuit {
         self.trace.truncate(else_trace);
         self.replay_controlled(&else_gates, not_test, else_mark, else_pending)?;
 
+        self.record_lets = was_recording;
+        self.clear_complement(test_bit, not_test)?;
+        if let Some((s, e)) = test_clean {
+            self.uncompute_range(s, e);
+        }
+        Ok(())
+    }
+
+    /// Direct active-guard `fi` lowering for oversized netlists. The test
+    /// was materialized under the enclosing guard, so `test_bit` already
+    /// equals the reference then-guard (`parent & test`). Its complement
+    /// under the same guard equals the else-guard (`parent & !test`). Each
+    /// branch runs in place with a single active guard wire, so nested
+    /// conditionals grow linearly instead of replaying controlled gates
+    /// exponentially. Branch traces are recorded with the guard wire so
+    /// the proof tool can check each branch arm under its guard.
+    fn lower_rev_if_guarded(
+        &mut self,
+        test_bit: Bit,
+        test_clean: Option<(usize, usize)>,
+        then: &[coyote::ast::Sp<Stmt>],
+        els: &[coyote::ast::Sp<Stmt>],
+        env: &Env,
+        fns: &HashMap<String, HFn>,
+    ) -> Result<(), String> {
+        let parent_guard = self.active_guard;
+        let Bit::W(tw) = test_bit else {
+            return Err("rev_emit: guarded fi test is not a wire".into());
+        };
+        let not_test = self.complement(test_bit)?;
+        let Bit::W(nw) = not_test else {
+            return Err("rev_emit: guarded fi complement is not a wire".into());
+        };
+
+        let state_wires: HashSet<usize> = env
+            .iter()
+            .filter(|(_, v)| v.mutable)
+            .flat_map(|(_, v)| v.block.iter().copied())
+            .collect();
+        let was_recording = self.record_lets;
+        self.record_lets = true;
+
+        self.active_guard = Some(tw);
+        self.guard_stack.push(tw);
+        let let_base = self.let_stack.len();
+        let mut tenv = env.clone();
+        for s in then {
+            let st = &s.v;
+            if matches!(st, Stmt::Return(_)) {
+                return Err("rev_emit: mid-body return inside fi is not supported".into());
+            }
+            self.lower_stmt(st, &mut tenv, fns)?;
+            self.record_trace(&tenv);
+        }
+        self.uncompute_lets(let_base, &state_wires);
+        self.guard_stack.pop();
+
+        self.active_guard = Some(nw);
+        self.guard_stack.push(nw);
+        let let_base = self.let_stack.len();
+        let mut eenv = env.clone();
+        for s in els {
+            let st = &s.v;
+            if matches!(st, Stmt::Return(_)) {
+                return Err("rev_emit: mid-body return inside fi is not supported".into());
+            }
+            self.lower_stmt(st, &mut eenv, fns)?;
+            self.record_trace(&eenv);
+        }
+        self.uncompute_lets(let_base, &state_wires);
+        self.guard_stack.pop();
+
+        self.active_guard = parent_guard;
         self.record_lets = was_recording;
         self.clear_complement(test_bit, not_test)?;
         if let Some((s, e)) = test_clean {
@@ -1347,7 +1450,7 @@ impl Circuit {
                     let b = self.block_n(bits);
                     for i in 0..bits {
                         if c.checked_shr(i as u32).map(|v| v & 1 == 1).unwrap_or(false) {
-                            self.gates.push(Gate::Not { t: b[i] });
+                            self.emit_gate(Gate::Not { t: b[i] })?;
                         }
                     }
                     const_blocks.push(b.clone());
@@ -1396,7 +1499,7 @@ impl Circuit {
         // constant context seeds were read-only and are still intact;
         // clearing them restores the ancilla budget.
         for b in &const_blocks {
-            self.not_block(b);
+            self.not_block(b)?;
         }
         Ok(())
     }
@@ -1466,7 +1569,7 @@ impl Circuit {
         for i in 0..width {
             let w = self.fresh();
             self.cnot_bit(b.bit(i), Bit::W(w))?;
-            self.gates.push(Gate::Not { t: w });
+            self.emit_gate(Gate::Not { t: w })?;
             nc.push(w);
         }
         let nc_end = self.gates.len();
@@ -1490,8 +1593,11 @@ impl Circuit {
                             .into(),
                     );
                 };
-                if *b < *a || *b - *a > 4096 {
-                    return Err("rev_emit: `for` trip count outside bounded fragment".into());
+                if *b < *a || *b - *a > coyote::revck::MAX_REV_LOOP_TRIPS {
+                    return Err(format!(
+                        "rev_emit: `for` trip count outside bounded fragment (max {})",
+                        coyote::revck::MAX_REV_LOOP_TRIPS
+                    ));
                 }
                 for k in *a..*b {
                     for bs in body {
@@ -1501,6 +1607,43 @@ impl Circuit {
                     }
                 }
                 Ok(())
+            }
+            Stmt::While { cond, body } => {
+                let Some((counter, cmp, bound)) = coyote::revck::loop_condition(cond) else {
+                    return Err(
+                        "rev_emit: `while` needs a bounded counter condition `i < constant`".into(),
+                    );
+                };
+                let Some(&init) = self.static_ints.get(&counter) else {
+                    return Err(format!(
+                        "rev_emit: `while` counter `{counter}` has no constant initializer"
+                    ));
+                };
+                let (step, _) = coyote::revck::loop_counter_step(body, &counter)?;
+                let (trips, final_v) =
+                    coyote::revck::loop_trips(cmp, init as i64, bound, step)?;
+                let trip_limit = coyote::revck::MAX_REV_LOOP_TRIPS as usize;
+                if trips > trip_limit {
+                    return Err(format!(
+                        "rev_emit: `while` trip count {trips} exceeds bounded fragment limit ({trip_limit})"
+                    ));
+                }
+                for _ in 0..trips {
+                    for bs in body {
+                        self.lower_stmt(&bs.v, env, fns)?;
+                        self.record_trace(env);
+                    }
+                }
+                self.static_ints.insert(counter, final_v as i128);
+                Ok(())
+            }
+            Stmt::Match { expr, arms } => {
+                let Some(fi) = coyote::revck::expand_match_to_revif(expr, arms, 0, 0) else {
+                    return Err(
+                        "rev_emit: `match` needs literal int/bool arms with a final wildcard".into(),
+                    );
+                };
+                self.lower_stmt(&fi, env, fns)
             }
             Stmt::Let {
                 name,
@@ -1517,6 +1660,14 @@ impl Circuit {
                     .unwrap_or(BITS);
                 let block = self.block_n(width);
                 self.lower_expr(&expr.v, env, &block)?;
+                match &expr.v {
+                    Expr::Int(k) => {
+                        self.static_ints.insert(name.v.clone(), *k as i128);
+                    }
+                    _ => {
+                        self.static_ints.remove(&name.v);
+                    }
+                }
                 if !*mutable && self.record_lets {
                     self.let_stack.push(LetRec {
                         block: block.clone(),
@@ -1548,18 +1699,17 @@ impl Circuit {
                 }
                 let block = var.block.clone();
                 match op {
-                    AssignOp::Xor => {
-                        let mark = self.gates.len();
-                        let temp = self.block_n(block.len());
-                        self.lower_expr(&expr.v, env, &temp)?;
-                        let end = self.gates.len();
-                        for i in 0..block.len() {
-                            self.cnot_bit(Bit::W(temp[i]), Bit::W(block[i]))?;
-                        }
-                        self.uncompute_range(mark, end);
-                        Ok(())
-                    }
                     AssignOp::Add | AssignOp::Sub => {
+                        if let Expr::Int(k) = &expr.v {
+                            if let Some(cur) = self.static_ints.get(&name.v).copied() {
+                                let delta = if *op == AssignOp::Add { *k as i128 } else { -(*k as i128) };
+                                self.static_ints.insert(name.v.clone(), cur.wrapping_add(delta));
+                            } else {
+                                self.static_ints.remove(&name.v);
+                            }
+                        } else {
+                            self.static_ints.remove(&name.v);
+                        }
                         let mark = self.gates.len();
                         let temp = self.block_n(block.len());
                         self.lower_expr(&expr.v, env, &temp)?;
@@ -1569,6 +1719,17 @@ impl Circuit {
                             self.add_sig_into(&block, &sig)?;
                         } else {
                             self.sub_sig_into(&block, &sig)?;
+                        }
+                        self.uncompute_range(mark, end);
+                        Ok(())
+                    }
+                    AssignOp::Xor => {
+                        let mark = self.gates.len();
+                        let temp = self.block_n(block.len());
+                        self.lower_expr(&expr.v, env, &temp)?;
+                        let end = self.gates.len();
+                        for i in 0..block.len() {
+                            self.cnot_bit(Bit::W(temp[i]), Bit::W(block[i]))?;
                         }
                         self.uncompute_range(mark, end);
                         Ok(())
@@ -1969,6 +2130,9 @@ fn eval_stmt(
         Stmt::For { var, lo, hi, body } => {
             let a = eval_expr(&lo.v, vars, widths, fns, structs)?;
             let b = eval_expr(&hi.v, vars, widths, fns, structs)?;
+            if b < a || b - a > coyote::revck::MAX_REV_LOOP_TRIPS as u128 {
+                return Err("rev_emit: interpreter: for trip count outside bounded fragment".into());
+            }
             let w = width_of_expr(&hi.v, widths)
                 .or_else(|| width_of_expr(&lo.v, widths))
                 .unwrap_or(BITS);
@@ -1980,6 +2144,25 @@ fn eval_stmt(
                 }
             }
             Ok(())
+        }
+        Stmt::While { cond, body } => {
+            let mut guard: usize = 0;
+            while eval_bool(&cond.v, vars, widths, fns, structs)? {
+                guard += 1;
+                if guard as i64 > coyote::revck::MAX_REV_LOOP_TRIPS {
+                    return Err("rev_emit: interpreter: while loop exceeded bounded fragment limit".into());
+                }
+                for bs in body {
+                    eval_stmt(&bs.v, vars, widths, fns, structs)?;
+                }
+            }
+            Ok(())
+        }
+        Stmt::Match { expr, arms } => {
+            let Some(fi) = coyote::revck::expand_match_to_revif(expr, arms, 0, 0) else {
+                return Err("rev_emit: interpreter: unsupported match arm pattern".into());
+            };
+            eval_stmt(&fi, vars, widths, fns, structs)
         }
         Stmt::Return(_) | Stmt::Expr(_) => Ok(()),
         other => Err(format!(
@@ -2087,7 +2270,26 @@ fn lower_fn(
     structs: &HashMap<String, Vec<(String, HTy)>>,
     fns: &HashMap<String, HFn>,
 ) -> Result<FnNet, String> {
+    // Keep the established gate list for normal-sized functions. Only a
+    // function whose clean if-replay netlist exceeds this bound is re-lowered
+    // with copy-and-select, which avoids exponential control expansion on
+    // deeply nested conditionals.
+    const MAX_REPLAY_GATES: usize = 300_000;
+    let net = lower_fn_with(f, structs, fns, false)?;
+    if net.circuit.gates.len() <= MAX_REPLAY_GATES {
+        return Ok(net);
+    }
+    lower_fn_with(f, structs, fns, true)
+}
+
+fn lower_fn_with(
+    f: &coyote::ast::HFn,
+    structs: &HashMap<String, Vec<(String, HTy)>>,
+    fns: &HashMap<String, HFn>,
+    force_merge: bool,
+) -> Result<FnNet, String> {
     let mut c = Circuit::new();
+    c.force_merge = force_merge;
     // a function may not directly compose with itself; recursion through
     // a helper is caught by the same stack during inlining.
     c.inline_stack.push(f.name.clone());
@@ -2371,9 +2573,10 @@ fn gate_counts(c: &Circuit) -> (usize, usize, usize) {
 pub(crate) struct FnOut {
     pub(crate) held: bool,
     /// false when the function uses a construct `rev_emit` does not yet
-    /// lower (uncall, loops, non-i64 fields). An unsupported function is
-    /// reported, not silently certified — but it does not falsify the
-    /// gate claim for the functions that did lower.
+    /// lower (for example nested-struct composition or non-integer host
+    /// fields). An unsupported function is reported, not silently
+    /// certified — but it does not falsify the gate claim for the
+    /// functions that did lower.
     pub(crate) supported: bool,
     pub(crate) error: Option<String>,
     pub(crate) json: Value,
@@ -2790,7 +2993,7 @@ fn i64_mul_const(c: &mut Circuit, x: &Sig, coef: i64) -> Result<Vec<usize>, Stri
         }
     }
     if neg {
-        c.not_block(&out);
+        c.not_block(&out)?;
         c.add_sig_into(&out, &Sig::C(1))?;
     }
     Ok(out)
@@ -2840,7 +3043,7 @@ fn i64_eval_elem(
             let out = c.block();
             i64_copy_sig(c, &sa, &out);
             let mid = c.gates.len();
-            c.not_block(&out);
+            c.not_block(&out)?;
             c.add_sig_into(&out, &Sig::C(1))?;
             c.uncompute_range(ma, mid);
             Ok((Sig::W(out), mark))
@@ -3637,7 +3840,7 @@ fn i64_eval_elem_ast(
             let out = c.block();
             i64_copy_sig(c, &sa, &out);
             let mid = c.gates.len();
-            c.not_block(&out);
+            c.not_block(&out)?;
             c.add_sig_into(&out, &Sig::C(1))?;
             c.uncompute_range(ma, mid);
             Ok((Sig::W(out), dims, mark))
@@ -4805,7 +5008,8 @@ pub(crate) fn netlists(ast: &coyote::ast::Program) -> Vec<Value> {
 
 /// Emit the netlist of the compiler-derived inverse `f_inv` for `f`
 /// through the same lowering used for forward functions. The proof layer
-/// uses this to check `compiler_inverse_exact`.
+/// keeps this helper for downstream diagnostics; the stored proof artifacts
+/// certify only the two theorems they actually check.
 #[allow(dead_code)]
 pub(crate) fn inverse_netlist(ast: &coyote::ast::Program, f: &HFn) -> Result<Value, String> {
     let structs = struct_map(ast);

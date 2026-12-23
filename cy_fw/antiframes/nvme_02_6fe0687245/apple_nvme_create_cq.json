@@ -55,12 +55,6 @@
   "ring_sizes": [
     {
       "owner": "apple_nvme",
-      "field": "max_queue_depth",
-      "value": 16,
-      "power_of_two": true
-    },
-    {
-      "owner": "apple_nvme",
       "field": "qsize",
       "value": 16,
       "power_of_two": true
@@ -68,12 +62,6 @@
     {
       "owner": "cyfw_v3",
       "field": "qsize",
-      "value": 16,
-      "power_of_two": true
-    },
-    {
-      "owner": "cyfw_any",
-      "field": "max_queue_depth",
       "value": 16,
       "power_of_two": true
     }

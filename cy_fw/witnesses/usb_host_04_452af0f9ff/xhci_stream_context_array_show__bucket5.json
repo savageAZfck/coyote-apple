@@ -1,0 +1,65 @@
+{
+  "schema": "cyfw.incorrectness_witness/1",
+  "case_id": "usb_host_04_452af0f9ff",
+  "function": "xhci_stream_context_array_show",
+  "bucket_key": "usb_host_04_452af0f9ff|xhci_stream_context_array_show|18|integer_overflow|076d6b6045814154",
+  "source_line": 18,
+  "sanitizer_kind": "integer_overflow",
+  "branch_path_hash": "076d6b6045814154",
+  "reproduced_seed": 55555,
+  "logic": "incorrectness_under_approximate",
+  "error_triple": "[p] C [er: r]",
+  "entry_precondition_p": {
+    "schema": "cyfw.antiframe/1",
+    "case_id": "usb_host_04_452af0f9ff",
+    "function": "xhci_stream_context_array_show",
+    "depth_limit": 3,
+    "minimum_non_null_pointer_fields": [
+      "seq_file.stream_info",
+      "cyfw_any.self"
+    ],
+    "valid_struct_shapes": {
+      "seq_file": [
+        "ctx_array_dma",
+        "num_stream_ctxs",
+        "num_streams",
+        "private",
+        "stream_ctx_array",
+        "stream_info",
+        "stream_ring"
+      ],
+      "cyfw_any": [
+        "self",
+        "v",
+        "num_stream_ctxs",
+        "stream_ctx_array",
+        "ctx_array_dma",
+        "num_streams"
+      ]
+    },
+    "initialized_lock_device_pointers": [],
+    "ring_sizes": [],
+    "dereferenced_member_tokens": [
+      "ctx_array_dma",
+      "num_stream_ctxs",
+      "num_streams",
+      "private",
+      "stream_ctx_array",
+      "stream_info",
+      "stream_ring"
+    ],
+    "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
+    "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
+  },
+  "backward_necessary_preconditions": [
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
+  "error_state_r": {
+    "crash_kind": "integer_overflow",
+    "source_line": 18,
+    "source_excerpt": "dma = epriv->stream_info->ctx_array_dma + id * 16;"
+  },
+  "reachable_from_valid_antiframe": true,
+  "discarded_precondition_trap": false,
+  "discard_reason": ""
+}

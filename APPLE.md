@@ -446,11 +446,13 @@ Bad Apple rank server speak the same packets.
   `sig` = HMAC(secret, `pcc-result:nonce:sha256(payload)`), checked
   client-side. Loopback attestation class is software-grade by design;
   the manifest shape is what a hardware quote plugs into later.
-- **enc×pcc** — `pcc enc fn` encrypts inputs client-side (LWE), ships
-  Ct quads (4×u64 LE per lane: `a‖b‖noise‖scale`), the node evaluates
-  through `enc_ckks::run_ciphertext` in the ciphertext domain, and the
-  client decrypts. The node never sees plaintext; the client never
-  sees remote weights. This is the CHET posture as a language stratum.
+- **enc×pcc** — `pcc enc fn` encrypts inputs client-side with leveled
+  ring-LWE CKKS (N=128, 64 slots, scale 16,381, depth 3), ships the public
+  evaluation key and length-prefixed ciphertexts, the node evaluates through
+  `enc_ckks::run_ciphertext` in the ciphertext domain (add/sub, ct×ct with
+  relinearization and rescale, rotations, conjugation), and the client
+  decrypts. The node never sees plaintext; the client never sees remote
+  weights. Bootstrapping is not implemented; the manifest states this.
 - **witness across the wire** — `BackendExec::drain_remote()` hands the
   node's per-exec witness entries to the VM, which appends them to its
   own hash-chained log in dispatch order. One computation, N nodes,

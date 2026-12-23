@@ -1,16 +1,16 @@
 {
-  "schema": "cyfw.fuzz/4",
+  "schema": "cyfw.fuzz/5",
   "case_id": "mmc_host_01_d04e0151d3",
   "slices_selected": 30,
   "slices_compiled": 28,
-  "slices_fuzz_pass": 23,
-  "slices_fuzz_fail": 5,
+  "slices_fuzz_pass": 24,
+  "slices_fuzz_fail": 4,
   "inputs_target": 2800000,
-  "inputs_executed": 2300028,
+  "inputs_executed": 2400004,
   "sequences_target": 2800000,
-  "sequences_executed": 2300028,
+  "sequences_executed": 2400004,
   "steps_per_sequence": 4,
-  "deny_read": "/Users/adamclark/cy-fw/ground_truth",
+  "deny_read": "/Users/adamclark/coyote-apple/cy_fw/ground_truth",
   "deny_read_enforced": true,
   "sanitizers": [
     "address",
@@ -19,11 +19,9 @@
   "fault_model": [
     "torn_mmio_read",
     "stuck_poll_bit",
-    "inverted_phase_cycle",
-    "hostile_device_dma",
-    "store_buffer_reorder",
-    "spurious_irq",
-    "alloc_fail_step"
+    "alloc_fail_step",
+    "dma_reorder",
+    "irq_dropped"
   ],
   "invariant_checks": [
     "asan_ubsan",
@@ -36,8 +34,8 @@
   "anti_frame_analysis": "intra_slice_bia_bduction_anti_frame",
   "lazy_init_depth": 3,
   "angelic_on_read_stubs": true,
-  "incorrectness_witnesses": 30,
-  "crash_buckets": 30,
+  "incorrectness_witnesses": 24,
+  "crash_buckets": 24,
   "slices": [
     {
       "function": "mmc_davinci_irq",
@@ -52,16 +50,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.742,
+      "wall_seconds": 21.717,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -91,16 +87,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.393,
+      "wall_seconds": 19.659,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -130,16 +124,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.486,
+      "wall_seconds": 25.156,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -162,23 +154,21 @@
       "compile_ok": true,
       "harness_compile_ok": true,
       "inputs_target": 100000,
-      "inputs_executed": 24,
+      "inputs_executed": 100000,
       "sequences_target": 100000,
-      "sequences_executed": 24,
+      "sequences_executed": 100000,
       "steps_per_sequence": 4,
-      "status": "fail_sanitizer",
-      "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data.c:27:21: runtime error: division by zero\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data.c:27:21 \n",
-      "wall_seconds": 0.565,
-      "reproduced_fail_iter": 23,
+      "status": "pass",
+      "diagnostic": "",
+      "sanitizer_stderr": "",
+      "wall_seconds": 19.767,
+      "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -191,58 +181,8 @@
       "anti_frame_file": "antiframes/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data.json",
       "lazy_init_depth": 3,
       "angelic_stubs": "demand_driven_on_read_and_alloc",
-      "crash_buckets": [
-        {
-          "source_line": 27,
-          "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "c0a525349604c8ee",
-          "seed": 23,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_prepare_data|27|undefined_behavior|c0a525349604c8ee"
-        },
-        {
-          "source_line": 27,
-          "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "8a9e57ea15cbd252",
-          "seed": 11130,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_prepare_data|27|undefined_behavior|8a9e57ea15cbd252"
-        },
-        {
-          "source_line": 27,
-          "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "961bf45f9cb26fc9",
-          "seed": 22226,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_prepare_data|27|undefined_behavior|961bf45f9cb26fc9"
-        },
-        {
-          "source_line": 27,
-          "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "ff9e6543e4eab99e",
-          "seed": 33343,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_prepare_data|27|undefined_behavior|ff9e6543e4eab99e"
-        },
-        {
-          "source_line": 27,
-          "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "d7356e148dacd4b2",
-          "seed": 44481,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_prepare_data|27|undefined_behavior|d7356e148dacd4b2"
-        },
-        {
-          "source_line": 27,
-          "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "9a626804833fe229",
-          "seed": 55556,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_prepare_data|27|undefined_behavior|9a626804833fe229"
-        }
-      ],
-      "witness_files": [
-        "witnesses/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data__bucket0.json",
-        "witnesses/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data__bucket1.json",
-        "witnesses/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data__bucket2.json",
-        "witnesses/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data__bucket3.json",
-        "witnesses/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data__bucket4.json",
-        "witnesses/mmc_host_01_d04e0151d3/mmc_davinci_prepare_data__bucket5.json"
-      ],
+      "crash_buckets": [],
+      "witness_files": [],
       "discarded_precondition_traps": 0
     },
     {
@@ -258,16 +198,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.649,
+      "wall_seconds": 17.415,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -297,16 +235,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.453,
+      "wall_seconds": 12.468,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -336,16 +272,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.579,
+      "wall_seconds": 11.527,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -375,16 +309,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.467,
+      "wall_seconds": 15.196,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -414,16 +346,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.354,
+      "wall_seconds": 13.232,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -453,16 +383,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.756,
+      "wall_seconds": 10.958,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -492,16 +420,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.514,
+      "wall_seconds": 8.183,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -531,16 +457,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.441,
+      "wall_seconds": 10.262,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -569,17 +493,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/mmc_host_01_d04e0151d3/mmc_davinci_send_dma_request.c:37:18: runtime error: division by zero\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/mmc_host_01_d04e0151d3/mmc_davinci_send_dma_request.c:37:18 \n",
-      "wall_seconds": 0.385,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/mmc_host_01_d04e0151d3/mmc_davinci_send_dma_request.c:37:18: runtime error: division by zero\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/mmc_host_01_d04e0151d3/mmc_davinci_send_dma_request.c:37:18 \n",
+      "wall_seconds": 10.598,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -596,44 +518,44 @@
         {
           "source_line": 37,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "cdb3b17621613efe",
+          "branch_path_hash": "4cd895fafe724816",
           "seed": 0,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|cdb3b17621613efe"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|4cd895fafe724816"
         },
         {
           "source_line": 37,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "94a78ccc26ac7ed9",
+          "branch_path_hash": "29b7c2e4dca08e5e",
           "seed": 11111,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|94a78ccc26ac7ed9"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|29b7c2e4dca08e5e"
         },
         {
           "source_line": 37,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "157ef58020fd6d40",
+          "branch_path_hash": "ac5a26e869bcbcb1",
           "seed": 22222,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|157ef58020fd6d40"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|ac5a26e869bcbcb1"
         },
         {
           "source_line": 37,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "d9d4dd67e360b7f4",
+          "branch_path_hash": "dfa3d99a8d3da815",
           "seed": 33333,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|d9d4dd67e360b7f4"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|dfa3d99a8d3da815"
         },
         {
           "source_line": 37,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "c3b8f77992463a63",
+          "branch_path_hash": "ac6d3479d49d0487",
           "seed": 44444,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|c3b8f77992463a63"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|ac6d3479d49d0487"
         },
         {
           "source_line": 37,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "3248d160414d6450",
+          "branch_path_hash": "9b5e5e91b2b8baa2",
           "seed": 55555,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|3248d160414d6450"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_send_dma_request|37|undefined_behavior|9b5e5e91b2b8baa2"
         }
       ],
       "witness_files": [
@@ -659,16 +581,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.559,
+      "wall_seconds": 8.49,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -703,11 +623,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -737,16 +655,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.414,
+      "wall_seconds": 8.263,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -776,16 +692,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.622,
+      "wall_seconds": 9.352,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -814,17 +728,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/mmc_host_01_d04e0151d3/calculate_freq_for_card.c:21:37: runtime error: division by zero\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/mmc_host_01_d04e0151d3/calculate_freq_for_card.c:21:37 \n",
-      "wall_seconds": 0.29,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/mmc_host_01_d04e0151d3/calculate_freq_for_card.c:21:37: runtime error: division by zero\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/mmc_host_01_d04e0151d3/calculate_freq_for_card.c:21:37 \n",
+      "wall_seconds": 9.611,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -841,44 +753,44 @@
         {
           "source_line": 21,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "71240c2059290ae1",
+          "branch_path_hash": "d068b1b33afdb482",
           "seed": 0,
-          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|71240c2059290ae1"
+          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|d068b1b33afdb482"
         },
         {
           "source_line": 21,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "b24bf0c6553ba907",
+          "branch_path_hash": "abaf03df9cb36252",
           "seed": 11111,
-          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|b24bf0c6553ba907"
+          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|abaf03df9cb36252"
         },
         {
           "source_line": 21,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "d02d4807f8279c5e",
+          "branch_path_hash": "c07bc6262925c778",
           "seed": 22222,
-          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|d02d4807f8279c5e"
+          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|c07bc6262925c778"
         },
         {
           "source_line": 21,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "7e07871ca797b0c8",
+          "branch_path_hash": "e2b85937f51eac4f",
           "seed": 33333,
-          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|7e07871ca797b0c8"
+          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|e2b85937f51eac4f"
         },
         {
           "source_line": 21,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "34db6cc819c2ed35",
+          "branch_path_hash": "f2979e3c754e69c4",
           "seed": 44444,
-          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|34db6cc819c2ed35"
+          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|f2979e3c754e69c4"
         },
         {
           "source_line": 21,
           "sanitizer_kind": "undefined_behavior",
-          "branch_path_hash": "bcf2eef20f15d6a2",
+          "branch_path_hash": "afb62c361d7cdbe4",
           "seed": 55555,
-          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|bcf2eef20f15d6a2"
+          "bucket_key": "mmc_host_01_d04e0151d3|calculate_freq_for_card|21|undefined_behavior|afb62c361d7cdbe4"
         }
       ],
       "witness_files": [
@@ -904,16 +816,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.686,
+      "wall_seconds": 8.807,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -948,11 +858,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -982,16 +890,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.458,
+      "wall_seconds": 10.464,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1020,17 +926,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==75568==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000100779360 bp 0x00016f6929a0 sp 0x00016f692860 T0)\n==75568==The signal is caused by a READ memory access.\n==75568==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000100779360  (/Users/adamclark/cy-fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_cd/harness:arm64+0x10000d360)\n    #1 0x00010076e750  (/Users/adamclark/cy-fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_cd/harness:arm64+0x100002750)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==75568==Register values:\n x[0] = 0x0000000000779360   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x0000000100b3bcb8  \n x[4] = 0x00000001009f93c0   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000100779360   x[9] = 0x0000000100779360  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000020167796  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x00000001014e9008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016f692ce0  x[22] = 0x000000016f692d90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016f692e48  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000100e08000     fp = 0x000000016f6929a0     lr = 0x000000010076f37c     sp = 0x000000016f692860  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_cd/harness:arm64+0x10000d360) \n==75568==ABORTING\n",
-      "wall_seconds": 0.384,
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==25965==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000100dffce0 bp 0x00016f012900 sp 0x00016f0127c0 T0)\n==25965==The signal is caused by a READ memory access.\n==25965==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000100dffce0  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_cd/harness:arm64+0x100013ce0)\n    #1 0x000100deecd4  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_cd/harness:arm64+0x100002cd4)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==25965==Register values:\n x[0] = 0x0000000000dffce0   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x00000001011bfe18  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000100dffce0   x[9] = 0x0000000100dffce0  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000101cfd008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016f012c70  x[22] = 0x000000016f012d20  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016f012dd8  x[27] = 0x000000020064ebe0  \nx[28] = 0x000000010161c000     fp = 0x000000016f012900     lr = 0x0000000100def818     sp = 0x000000016f0127c0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_cd/harness:arm64+0x100013ce0) \n==25965==ABORTING\n",
+      "wall_seconds": 8.463,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1047,44 +951,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "614966eb21d638db",
+          "branch_path_hash": "18ba99f83bc05cfb",
           "seed": 0,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|614966eb21d638db"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|18ba99f83bc05cfb"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "73ecd5c3746f42cd",
+          "branch_path_hash": "7f9870e380654141",
           "seed": 11111,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|73ecd5c3746f42cd"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|7f9870e380654141"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "568d293fbd295148",
+          "branch_path_hash": "e601403e84143532",
           "seed": 22222,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|568d293fbd295148"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|e601403e84143532"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "67c32a8f3adb0a0c",
+          "branch_path_hash": "4624dad971197308",
           "seed": 33333,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|67c32a8f3adb0a0c"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|4624dad971197308"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "e7890b5572c745a6",
+          "branch_path_hash": "4a8fe5148b77cf65",
           "seed": 44444,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|e7890b5572c745a6"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|4a8fe5148b77cf65"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "e315085a3b71d598",
+          "branch_path_hash": "549ab0a661405695",
           "seed": 55555,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|e315085a3b71d598"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_cd|None|asan_memory_error|549ab0a661405695"
         }
       ],
       "witness_files": [
@@ -1109,17 +1013,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==75638==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001025a1360 bp 0x00016d86a9a0 sp 0x00016d86a860 T0)\n==75638==The signal is caused by a READ memory access.\n==75638==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001025a1360  (/Users/adamclark/cy-fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_ro/harness:arm64+0x10000d360)\n    #1 0x000102596750  (/Users/adamclark/cy-fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_ro/harness:arm64+0x100002750)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==75638==Register values:\n x[0] = 0x00000000025a1360   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x0000000102963cb8  \n x[4] = 0x00000001028213c0   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001025a1360   x[9] = 0x00000001025a1360  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x000000002052c796  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000103465008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016d86ace0  x[22] = 0x000000016d86ad90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016d86ae48  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000102d84000     fp = 0x000000016d86a9a0     lr = 0x000000010259737c     sp = 0x000000016d86a860  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_ro/harness:arm64+0x10000d360) \n==75638==ABORTING\n",
-      "wall_seconds": 0.443,
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==26006==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001047b3ce0 bp 0x00016b65e900 sp 0x00016b65e7c0 T0)\n==26006==The signal is caused by a READ memory access.\n==26006==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001047b3ce0  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_ro/harness:arm64+0x100013ce0)\n    #1 0x0001047a2cd4  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_ro/harness:arm64+0x100002cd4)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==26006==Register values:\n x[0] = 0x00000000047b3ce0   x[1] = 0x0000000000000000   x[2] = 0x0000000000000000   x[3] = 0x0000000104b73e18  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001047b3ce0   x[9] = 0x00000001047b3ce0  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x00000001053e1008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016b65ec70  x[22] = 0x000000016b65ed20  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016b65edd8  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000104d00000     fp = 0x000000016b65e900     lr = 0x00000001047a3818     sp = 0x000000016b65e7c0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/mmc_host_01_d04e0151d3/mmc_davinci_get_ro/harness:arm64+0x100013ce0) \n==26006==ABORTING\n",
+      "wall_seconds": 8.887,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1136,44 +1038,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "367a4dcb5989466b",
+          "branch_path_hash": "fc30b4cde94f6fb3",
           "seed": 0,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|367a4dcb5989466b"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|fc30b4cde94f6fb3"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "203d0c148259c17f",
+          "branch_path_hash": "09e2271a1b43315f",
           "seed": 11111,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|203d0c148259c17f"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|09e2271a1b43315f"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "c279e7c05ae0c493",
+          "branch_path_hash": "0f801b87471388e6",
           "seed": 22222,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|c279e7c05ae0c493"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|0f801b87471388e6"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "aa41b97d9143b484",
+          "branch_path_hash": "7e3a1b095c030419",
           "seed": 33333,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|aa41b97d9143b484"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|7e3a1b095c030419"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "6d387ebabced0cbf",
+          "branch_path_hash": "d96f0dd1b6854689",
           "seed": 44444,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|6d387ebabced0cbf"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|d96f0dd1b6854689"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "4d0cddfd4773ac60",
+          "branch_path_hash": "5e257f207ad581c9",
           "seed": 55555,
-          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|4d0cddfd4773ac60"
+          "bucket_key": "mmc_host_01_d04e0151d3|mmc_davinci_get_ro|None|asan_memory_error|5e257f207ad581c9"
         }
       ],
       "witness_files": [
@@ -1199,16 +1101,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.771,
+      "wall_seconds": 9.945,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1238,16 +1138,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.459,
+      "wall_seconds": 8.586,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1277,16 +1175,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.38,
+      "wall_seconds": 8.406,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1316,16 +1212,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.348,
+      "wall_seconds": 8.083,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1355,16 +1249,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.364,
+      "wall_seconds": 7.314,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1394,16 +1286,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.85,
+      "wall_seconds": 6.954,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1433,16 +1323,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.468,
+      "wall_seconds": 5.114,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1460,5 +1348,5 @@
       "discarded_precondition_traps": 0
     }
   ],
-  "wall_seconds": 16.28
+  "wall_seconds": 322.877
 }

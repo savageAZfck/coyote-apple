@@ -15,14 +15,7 @@
     ]
   },
   "initialized_lock_device_pointers": [],
-  "ring_sizes": [
-    {
-      "owner": "nvme_queue",
-      "field": "q_depth",
-      "value": 16,
-      "power_of_two": true
-    }
-  ],
+  "ring_sizes": [],
   "dereferenced_member_tokens": [
     "dbbuf_sq_db",
     "dbbuf_sq_ei",

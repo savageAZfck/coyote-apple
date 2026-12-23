@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "net_ethernet_04_f9ba47fce5",
   "function": "qede_tpa_start",
-  "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|None|asan_memory_error|7a4bb065e37a58d3",
-  "source_line": null,
-  "sanitizer_kind": "asan_memory_error",
-  "branch_path_hash": "7a4bb065e37a58d3",
+  "bucket_key": "net_ethernet_04_f9ba47fce5|qede_tpa_start|6|out_of_bounds|b5c45cfa20be3d40",
+  "source_line": 6,
+  "sanitizer_kind": "out_of_bounds",
+  "branch_path_hash": "b5c45cfa20be3d40",
   "reproduced_seed": 11111,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -105,11 +105,14 @@
     "untouched_frame": "all remaining heap bytes are unconstrained and left as an untouched frame",
     "lazy_initialization": "fresh non-aliased typed backing storage is allocated on first pointer dereference path, bounded to depth 3"
   },
-  "backward_necessary_preconditions": [],
+  "backward_necessary_preconditions": [
+    "index < inferred ring size (power-of-two anti-frame size)",
+    "dereferenced pointer is non-null and points to a valid typed struct"
+  ],
   "error_state_r": {
-    "crash_kind": "asan_memory_error",
-    "source_line": null,
-    "source_excerpt": ""
+    "crash_kind": "out_of_bounds",
+    "source_line": 6,
+    "source_excerpt": "struct qede_agg_info *tpa_info = &rxq->tpa_info[cqe->tpa_agg_index];"
   },
   "reachable_from_valid_antiframe": true,
   "discarded_precondition_trap": false,

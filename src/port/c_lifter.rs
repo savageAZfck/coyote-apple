@@ -1950,9 +1950,9 @@ fn rev_walk(
                         break;
                     }
                     steps += 1;
-                    if steps > 4096 {
+                    if steps > 65536 {
                         return Err(format!(
-                            "line {line}: reversible loop unrolls past 4096 iterations — raise the bound in the legacy source or split it"
+                            "line {line}: reversible loop unrolls past 65536 iterations — raise the bound in the legacy source or split it"
                         ));
                     }
                     let mut sub = subst.clone();

@@ -1,5 +1,5 @@
 {
-  "schema": "cyfw.fuzz/4",
+  "schema": "cyfw.fuzz/5",
   "case_id": "usb_host_03_5a4c828b8b",
   "slices_selected": 75,
   "slices_compiled": 63,
@@ -10,7 +10,7 @@
   "sequences_target": 6300000,
   "sequences_executed": 4200018,
   "steps_per_sequence": 4,
-  "deny_read": "/Users/adamclark/cy-fw/ground_truth",
+  "deny_read": "/Users/adamclark/coyote-apple/cy_fw/ground_truth",
   "deny_read_enforced": true,
   "sanitizers": [
     "address",
@@ -19,11 +19,9 @@
   "fault_model": [
     "torn_mmio_read",
     "stuck_poll_bit",
-    "inverted_phase_cycle",
-    "hostile_device_dma",
-    "store_buffer_reorder",
-    "spurious_irq",
-    "alloc_fail_step"
+    "alloc_fail_step",
+    "dma_reorder",
+    "irq_dropped"
   ],
   "invariant_checks": [
     "asan_ubsan",
@@ -57,11 +55,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -96,11 +92,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -130,16 +124,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.562,
+      "wall_seconds": 13.628,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -174,11 +166,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -207,17 +197,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_enter_elpg.c:28:32: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_enter_elpg.c:28:32 \n",
-      "wall_seconds": 0.335,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_enter_elpg.c:28:32: runtime error: shift exponent 64 is too large for 64-bit type 'unsigned long'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_enter_elpg.c:28:32 \n",
+      "wall_seconds": 20.567,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -234,44 +222,44 @@
         {
           "source_line": 28,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "9935a8d9d44dae77",
+          "branch_path_hash": "b9d2e02189f5be6c",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|9935a8d9d44dae77"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|b9d2e02189f5be6c"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "eeae955de144e527",
+          "branch_path_hash": "e84a5385ab7aaa92",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|eeae955de144e527"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|e84a5385ab7aaa92"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "12999ea5992512a2",
+          "branch_path_hash": "da294c34356e85a6",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|12999ea5992512a2"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|da294c34356e85a6"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "545e75531dd3c8de",
+          "branch_path_hash": "d9e91b5a357dbd9d",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|545e75531dd3c8de"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|d9e91b5a357dbd9d"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "a9473dd12c5367d5",
+          "branch_path_hash": "cd77b50f6802190c",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|a9473dd12c5367d5"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|cd77b50f6802190c"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "848c21bc8a710c93",
+          "branch_path_hash": "8188c71b7c1c2a9f",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|848c21bc8a710c93"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_enter_elpg|28|shift_out_of_bounds|8188c71b7c1c2a9f"
         }
       ],
       "witness_files": [
@@ -296,17 +284,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==96603==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000102526060 bp 0x00016da2a990 sp 0x00016da2a2e0 T0)\n==96603==The signal is caused by a READ memory access.\n==96603==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000102526060  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_send/harness:arm64+0x100152060)\n    #1 0x0001023d6800  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_send/harness:arm64+0x100002800)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==96603==Register values:\n x[0] = 0x0000000102666060   x[1] = 0x0000000000000001   x[2] = 0x0000000000000000   x[3] = 0x0000000102be8ad8  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000102526060   x[9] = 0x00000001027a8aa0  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x000000010350d008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016da2ace0  x[22] = 0x000000016da2ad90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016da2ae48  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000102e2c000     fp = 0x000000016da2a990     lr = 0x00000001023d81a8     sp = 0x000000016da2a2e0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_send/harness:arm64+0x100152060) \n==96603==ABORTING\n",
-      "wall_seconds": 0.342,
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==48656==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001049fc9e0 bp 0x00016b5568f0 sp 0x00016b556240 T0)\n==48656==The signal is caused by a READ memory access.\n==48656==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001049fc9e0  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_send/harness:arm64+0x1001549e0)\n    #1 0x0001048aad84  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_send/harness:arm64+0x100002d84)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==48656==Register values:\n x[0] = 0x0000000104b3c9e0   x[1] = 0x0000000000000001   x[2] = 0x0000000000000000   x[3] = 0x00000001050bcc38  \n x[4] = 0x0000000104c7d040   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001049fc9e0   x[9] = 0x0000000104c7cc00  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000020a17986  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000105bb9008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016b556c70  x[22] = 0x000000016b556d20  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016b556dd8  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001054d8000     fp = 0x000000016b5568f0     lr = 0x00000001048ac644     sp = 0x000000016b556240  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_send/harness:arm64+0x1001549e0) \n==48656==ABORTING\n",
+      "wall_seconds": 17.533,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -323,44 +309,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "2d410275981710ac",
+          "branch_path_hash": "e199d166d679e4d6",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|2d410275981710ac"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|e199d166d679e4d6"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "a2375d8d9d82b836",
+          "branch_path_hash": "6a467d0049eac044",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|a2375d8d9d82b836"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|6a467d0049eac044"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "f3e6db3315a4d2c5",
+          "branch_path_hash": "0cbc96bf4c07d4a2",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|f3e6db3315a4d2c5"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|0cbc96bf4c07d4a2"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "3da314d3e53041ec",
+          "branch_path_hash": "32e6033462c0090c",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|3da314d3e53041ec"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|32e6033462c0090c"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "d1e6ca2a76135d2a",
+          "branch_path_hash": "3d35bea113227142",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|d1e6ca2a76135d2a"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|3d35bea113227142"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "4ce8e5291dee0f36",
+          "branch_path_hash": "5a5010abe2ceaf1a",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|4ce8e5291dee0f36"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_send|None|asan_memory_error|5a5010abe2ceaf1a"
         }
       ],
       "witness_files": [
@@ -385,17 +371,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_exit_elpg.c:28:8: runtime error: index 64 out of bounds for type 'unsigned long[64]'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_exit_elpg.c:28:8 \n",
-      "wall_seconds": 0.305,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_exit_elpg.c:28:8: runtime error: index 64 out of bounds for type 'unsigned long[64]'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/usb_host_03_5a4c828b8b/tegra_xusb_exit_elpg.c:28:8 \n",
+      "wall_seconds": 16.912,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -412,44 +396,44 @@
         {
           "source_line": 28,
           "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "785a8aef5f61757c",
+          "branch_path_hash": "05f662187701fbcc",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|785a8aef5f61757c"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|05f662187701fbcc"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "ef63775c6b372340",
+          "branch_path_hash": "ae1e56ecf613ab2c",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|ef63775c6b372340"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|ae1e56ecf613ab2c"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "ee2125225ef769b2",
+          "branch_path_hash": "a4151e864495b96a",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|ee2125225ef769b2"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|a4151e864495b96a"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "2ff3daecfbd6e19f",
+          "branch_path_hash": "88d377a04bcd4980",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|2ff3daecfbd6e19f"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|88d377a04bcd4980"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "70c5ff22a8a84d13",
+          "branch_path_hash": "5cdbbf60f8783b02",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|70c5ff22a8a84d13"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|5cdbbf60f8783b02"
         },
         {
           "source_line": 28,
           "sanitizer_kind": "out_of_bounds",
-          "branch_path_hash": "c8451e8eb65839f3",
+          "branch_path_hash": "5d8667c1705fd84b",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|c8451e8eb65839f3"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_exit_elpg|28|out_of_bounds|5d8667c1705fd84b"
         }
       ],
       "witness_files": [
@@ -480,11 +464,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -514,16 +496,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.415,
+      "wall_seconds": 11.808,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -553,16 +533,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.99,
+      "wall_seconds": 26.723,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -592,16 +570,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.394,
+      "wall_seconds": 13.2,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -631,16 +607,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.327,
+      "wall_seconds": 9.727,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -670,16 +644,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.321,
+      "wall_seconds": 8.987,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -709,16 +681,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.321,
+      "wall_seconds": 9.625,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -747,17 +717,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "+0x100003f94)\n    #2 0x000104d2a750  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/harness:arm64+0x100002750)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x0001050b9b00 is located 0 bytes after global variable 'cyfw_pool' defined in '/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/harness.c' (0x000104fb9b00) of size 1048576\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/harness:arm64+0x100003f94) \nShadow bytes around the buggy address:\n  0x0001050b9880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0001050b9900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0001050b9980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0001050b9a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x0001050b9a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x0001050b9b00:[f9]f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x0001050b9b80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x0001050b9c00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x0001050b9c80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x0001050b9d00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x0001050b9d80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==97145==ABORTING\n",
-      "wall_seconds": 0.336,
+      "sanitizer_stderr": "Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/harness:arm64+0x100002cd4)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000105384460 is located 0 bytes after global variable 'cyfw_pool' defined in '/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/harness.c' (0x000105284460) of size 1048576\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_request_firmware/harness:arm64+0x100004430) \nShadow bytes around the buggy address:\n  0x000105384180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000105384200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000105384280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000105384300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000105384380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000105384400: 00 00 00 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9\n  0x000105384480: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000105384500: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000105384580: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000105384600: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000105384680: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==48936==ABORTING\n",
+      "wall_seconds": 14.077,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -774,44 +742,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "4b146bfdfc1e385d",
+          "branch_path_hash": "c9a3d5c281cbcd44",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|4b146bfdfc1e385d"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|c9a3d5c281cbcd44"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "c5d7d87f1babf7be",
+          "branch_path_hash": "a8fbdffd4b7b20d7",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|c5d7d87f1babf7be"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|a8fbdffd4b7b20d7"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "6df4f6ecf71f80f3",
+          "branch_path_hash": "241efd055bbe6107",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|6df4f6ecf71f80f3"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|241efd055bbe6107"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "7d87ab4e62943a4b",
+          "branch_path_hash": "b08389d25d020643",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|7d87ab4e62943a4b"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|b08389d25d020643"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "3bbfa858cdd35233",
+          "branch_path_hash": "9da0b1b3a189b6dd",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|3bbfa858cdd35233"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|9da0b1b3a189b6dd"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "e051dbf0d94443bb",
+          "branch_path_hash": "4d9b5ac87e832b0d",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|e051dbf0d94443bb"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_request_firmware|None|asan_memory_error|4d9b5ac87e832b0d"
         }
       ],
       "witness_files": [
@@ -837,16 +805,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.403,
+      "wall_seconds": 10.05,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -876,16 +842,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.364,
+      "wall_seconds": 9.686,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -915,16 +879,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.344,
+      "wall_seconds": 9.813,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -954,16 +916,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.349,
+      "wall_seconds": 9.83,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -993,16 +953,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.367,
+      "wall_seconds": 10.09,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1032,16 +990,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.358,
+      "wall_seconds": 10.022,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1071,16 +1027,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.338,
+      "wall_seconds": 9.995,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1115,11 +1069,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1148,17 +1100,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==97412==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000104d85120 bp 0x00016b086910 sp 0x00016b0866c0 T0)\n==97412==The signal is caused by a READ memory access.\n==97412==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000104d85120  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_irq/harness:arm64+0x10000d120)\n    #1 0x000104d7a9f0  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_irq/harness:arm64+0x1000029f0)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==97412==Register values:\n x[0] = 0x0000000105005120   x[1] = 0x0000000104d85120   x[2] = 0x0000000000000000   x[3] = 0x00000001052879d8  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000104d85120   x[9] = 0x0000000104d85120  x[10] = 0x0000000000000000  x[11] = 0x0000000000000018  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x0000000105d99008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016b086ce0  x[22] = 0x000000016b086d90  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016b086e48  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001056b8000     fp = 0x000000016b086910     lr = 0x0000000104d7b358     sp = 0x000000016b0866c0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_irq/harness:arm64+0x10000d120) \n==97412==ABORTING\n",
-      "wall_seconds": 0.295,
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==49068==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001021d7aa0 bp 0x00016dc36870 sp 0x00016dc36620 T0)\n==49068==The signal is caused by a READ memory access.\n==49068==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001021d7aa0  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_irq/harness:arm64+0x10000faa0)\n    #1 0x0001021caf74  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_irq/harness:arm64+0x100002f74)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==49068==Register values:\n x[0] = 0x0000000102457aa0   x[1] = 0x00000001021d7aa0   x[2] = 0x0000000000000000   x[3] = 0x00000001026d7b38  \n x[4] = 0x0000000000000001   x[5] = 0x0000000000000020   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001021d7aa0   x[9] = 0x00000001021d7aa0  x[10] = 0x0000000000000000  x[11] = 0x0000000000000018  \nx[12] = 0x00000000204daf66  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x000000019836da90  x[17] = 0x0000000103141008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016dc36c70  x[22] = 0x000000016dc36d20  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016dc36dd8  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000102a60000     fp = 0x000000016dc36870     lr = 0x00000001021cb7f4     sp = 0x000000016dc36620  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_mbox_irq/harness:arm64+0x10000faa0) \n==49068==ABORTING\n",
+      "wall_seconds": 11.045,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1175,44 +1125,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "daf076e11651c1be",
+          "branch_path_hash": "43d849557d293f81",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|daf076e11651c1be"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|43d849557d293f81"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "880cf334bd287a77",
+          "branch_path_hash": "db3fba03e9112736",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|880cf334bd287a77"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|db3fba03e9112736"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "9387cb9db9d71376",
+          "branch_path_hash": "67174e1c3b1ab346",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|9387cb9db9d71376"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|67174e1c3b1ab346"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "8a4db98763a1046f",
+          "branch_path_hash": "4874b12472404c19",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|8a4db98763a1046f"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|4874b12472404c19"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "e365f101b86b5055",
+          "branch_path_hash": "ec6d5f12382d3681",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|e365f101b86b5055"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|ec6d5f12382d3681"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "5fa3e5879724b64d",
+          "branch_path_hash": "7dca9f3061cd7cdf",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|5fa3e5879724b64d"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_mbox_irq|None|asan_memory_error|7dca9f3061cd7cdf"
         }
       ],
       "witness_files": [
@@ -1237,17 +1187,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "NAL\n=================================================================\n==97481==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x000103f22b3c bp 0x00016ce86590 sp 0x00016ce85d10 T0)\n==97481==The signal is caused by a READ memory access.\n==97481==Hint: address points to the zero page.\n    #0 0x000103f22b3c  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16b3c)\n    #1 0x000102f7bc94  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_enable_phy_sleepwalk_wake/harness:arm64+0x100003c94)\n    #2 0x000102f7a750  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_enable_phy_sleepwalk_wake/harness:arm64+0x100002750)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==97481==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x0000000102f81040   x[2] = 0x0000000000000000   x[3] = 0x000000010378e578  \n x[4] = 0x000000010320b640   x[5] = 0x0000000000000010   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000000   x[9] = 0x000000010334e580  x[10] = 0x0000000000000000  x[11] = 0x000000010334e558  \nx[12] = 0x0000000000000000  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x0000000103f22afc  x[17] = 0x0000000103fbd008  x[18] = 0x0000000000000000  x[19] = 0x0000000102f81040  \nx[20] = 0x0000000000000000  x[21] = 0x0000000102f7bc98  x[22] = 0x000000016ce86d80  x[23] = 0xffffffffffffffff  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016ce86e38  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001038dc000     fp = 0x000000016ce86590     lr = 0x0000000103f22b30     sp = 0x000000016ce85d10  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_enable_phy_sleepwalk_wake/harness:arm64+0x100003c94) \n==97481==ABORTING\n",
-      "wall_seconds": 0.347,
+      "sanitizer_stderr": "==============================\n==49354==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x00010524ab3c bp 0x00016bd564e0 sp 0x00016bd55c60 T0)\n==49354==The signal is caused by a READ memory access.\n==49354==Hint: address points to the zero page.\n    #0 0x00010524ab3c  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16b3c)\n    #1 0x0001040ac130  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_enable_phy_sleepwalk_wake/harness:arm64+0x100004130)\n    #2 0x0001040aacd4  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_enable_phy_sleepwalk_wake/harness:arm64+0x100002cd4)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==49354==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x00000001040b1500   x[2] = 0x0000000000000000   x[3] = 0x00000001048be6d8  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000000   x[9] = 0x000000010447e6e0  x[10] = 0x0000000000000000  x[11] = 0x000000010447e6b8  \nx[12] = 0x0000000000000000  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000010524aafc  x[17] = 0x00000001052e5008  x[18] = 0x0000000000000000  x[19] = 0x00000001040b1500  \nx[20] = 0x0000000000000000  x[21] = 0x00000001040ac134  x[22] = 0x000000016bd56d00  x[23] = 0xffffffffffffffff  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016bd56db8  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000104c04000     fp = 0x000000016bd564e0     lr = 0x000000010524ab30     sp = 0x000000016bd55c60  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_enable_phy_sleepwalk_wake/harness:arm64+0x100004130) \n==49354==ABORTING\n",
+      "wall_seconds": 16.733,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1264,44 +1212,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "f8165982fc0e32c3",
+          "branch_path_hash": "4f25f507297aa768",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|f8165982fc0e32c3"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|4f25f507297aa768"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "4dcf3ab52b882d0f",
+          "branch_path_hash": "caad208134bfec97",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|4dcf3ab52b882d0f"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|caad208134bfec97"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "29fb4de057f8a1e7",
+          "branch_path_hash": "2927d03a4d4e8c81",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|29fb4de057f8a1e7"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|2927d03a4d4e8c81"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "79566925bf223334",
+          "branch_path_hash": "6714d5a0bea9d822",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|79566925bf223334"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|6714d5a0bea9d822"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "7449b80f2c46ef48",
+          "branch_path_hash": "64d523c8f1878fb8",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|7449b80f2c46ef48"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|64d523c8f1878fb8"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "192b0538a9e4db37",
+          "branch_path_hash": "b4f0d9d8fea29741",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|192b0538a9e4db37"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_enable_phy_sleepwalk_wake|None|asan_memory_error|b4f0d9d8fea29741"
         }
       ],
       "witness_files": [
@@ -1327,16 +1275,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.559,
+      "wall_seconds": 9.772,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1371,11 +1317,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1405,16 +1349,14 @@
       "status": "fail_timeout",
       "diagnostic": "fuzz_timeout_after_100000_inputs",
       "sanitizer_stderr": "",
-      "wall_seconds": 35.222,
+      "wall_seconds": 46.29,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1443,17 +1385,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==97843==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001044e5280 bp 0x00016ba66980 sp 0x00016ba668c0 T0)\n==97843==The signal is caused by a READ memory access.\n==97843==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001044e5280  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_readl/harness:arm64+0x10014d280)\n    #1 0x00010439a8ec  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_readl/harness:arm64+0x1000028ec)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==97843==Register values:\n x[0] = 0x0000000104625280   x[1] = 0x000000000000ffff   x[2] = 0x0000000000000000   x[3] = 0x0000000104ba7bb8  \n x[4] = 0x0000000104767d00   x[5] = 0x0000000000000020   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001044e5280   x[9] = 0x00000001044e5280  x[10] = 0x0000000000000000  x[11] = 0x0000000000000019  \nx[12] = 0x0000000020974f76  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x000000019836da90  x[17] = 0x00000001054d5008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016ba66d00  x[22] = 0x000000016ba66db0  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016ba66e68  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000104df4000     fp = 0x000000016ba66980     lr = 0x000000010439b45c     sp = 0x000000016ba668c0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_readl/harness:arm64+0x10014d280) \n==97843==ABORTING\n",
-      "wall_seconds": 0.286,
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==49149==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000100227c00 bp 0x00016fd268d0 sp 0x00016fd26810 T0)\n==49149==The signal is caused by a READ memory access.\n==49149==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000100227c00  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_readl/harness:arm64+0x10014fc00)\n    #1 0x0001000dae70  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_readl/harness:arm64+0x100002e70)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==49149==Register values:\n x[0] = 0x0000000100367c00   x[1] = 0x000000000000ffff   x[2] = 0x0000000000000000   x[3] = 0x00000001008e7d18  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000100227c00   x[9] = 0x0000000100227c00  x[10] = 0x0000000000000000  x[11] = 0x0000000000000019  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x000000010117d008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016fd26c80  x[22] = 0x000000016fd26d30  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016fd26de8  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000100a9c000     fp = 0x000000016fd268d0     lr = 0x00000001000db8f8     sp = 0x000000016fd26810  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_readl/harness:arm64+0x10014fc00) \n==49149==ABORTING\n",
+      "wall_seconds": 9.296,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1470,44 +1410,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "d0832e10243d7708",
+          "branch_path_hash": "2d1a0b8f4c69dfb0",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|d0832e10243d7708"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|2d1a0b8f4c69dfb0"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "7e62f6edd0eabdc3",
+          "branch_path_hash": "9cca30f575eaa8b2",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|7e62f6edd0eabdc3"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|9cca30f575eaa8b2"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "6842ea76d1833a4b",
+          "branch_path_hash": "2e18904a4b946cce",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|6842ea76d1833a4b"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|2e18904a4b946cce"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "da7007161f8dbcfe",
+          "branch_path_hash": "868f788c9751e96f",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|da7007161f8dbcfe"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|868f788c9751e96f"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "6071a6d7a10d2ff7",
+          "branch_path_hash": "c945ccfb3c8a4f8f",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|6071a6d7a10d2ff7"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|c945ccfb3c8a4f8f"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "4e386ac65edb4ffe",
+          "branch_path_hash": "425cd233868b47e5",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|4e386ac65edb4ffe"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_readl|None|asan_memory_error|425cd233868b47e5"
         }
       ],
       "witness_files": [
@@ -1533,16 +1473,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.573,
+      "wall_seconds": 13.539,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1577,11 +1515,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1610,17 +1546,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==98173==ERROR: AddressSanitizer: BUS on unknown address (pc 0x0001047d92e0 bp 0x00016b772930 sp 0x00016b772870 T0)\n==98173==The signal is caused by a READ memory access.\n==98173==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x0001047d92e0  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_writel/harness:arm64+0x10014d2e0)\n    #1 0x00010468ea7c  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_writel/harness:arm64+0x100002a7c)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==98173==Register values:\n x[0] = 0x00000001049192e0   x[1] = 0x000000000000ffff   x[2] = 0x0000000000000002   x[3] = 0x0000000104e9bc18  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001047d92e0   x[9] = 0x00000001047d92e0  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000000000005  x[13] = 0x0000000000000004  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x00000001059e9008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016b772cf0  x[22] = 0x000000016b772da0  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016b772e58  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000105308000     fp = 0x000000016b772930     lr = 0x000000010468f5f0     sp = 0x000000016b772870  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_writel/harness:arm64+0x10014d2e0) \n==98173==ABORTING\n",
-      "wall_seconds": 0.334,
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==49247==ERROR: AddressSanitizer: BUS on unknown address (pc 0x000104d43c60 bp 0x00016b20e890 sp 0x00016b20e7d0 T0)\n==49247==The signal is caused by a READ memory access.\n==49247==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x000104d43c60  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_writel/harness:arm64+0x100153c60)\n    #1 0x000104bf3000  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_writel/harness:arm64+0x100003000)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==49247==Register values:\n x[0] = 0x0000000104e83c60   x[1] = 0x000000000000ffff   x[2] = 0x0000000000000002   x[3] = 0x0000000105403d78  \n x[4] = 0x0000000104fc3ec0   x[5] = 0x0000000000000010   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000104d43c60   x[9] = 0x0000000104d43c60  x[10] = 0x0000000000000000  x[11] = 0x0000000000000002  \nx[12] = 0x0000000020a807ae  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x000000019836da90  x[17] = 0x0000000105cd9008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016b20ec80  x[22] = 0x000000016b20ed30  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016b20ede8  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001055f8000     fp = 0x000000016b20e890     lr = 0x0000000104bf3a8c     sp = 0x000000016b20e7d0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/csb_writel/harness:arm64+0x100153c60) \n==49247==ABORTING\n",
+      "wall_seconds": 9.38,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1637,44 +1571,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "474daf48c20d922c",
+          "branch_path_hash": "f29b026145bbf90f",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|474daf48c20d922c"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|f29b026145bbf90f"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "e278928fe5d633dc",
+          "branch_path_hash": "5b86baa6b075a93f",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|e278928fe5d633dc"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|5b86baa6b075a93f"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "1bc7ff189b46c4d5",
+          "branch_path_hash": "bdfa8e0b9d70ff56",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|1bc7ff189b46c4d5"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|bdfa8e0b9d70ff56"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "3dd9d403e0893937",
+          "branch_path_hash": "f0750791b4988752",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|3dd9d403e0893937"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|f0750791b4988752"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "2063932967a1a99c",
+          "branch_path_hash": "12178ba3e6c9bdc1",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|2063932967a1a99c"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|12178ba3e6c9bdc1"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "bae3f53224d0dd58",
+          "branch_path_hash": "c5151a0d39f05fc9",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|bae3f53224d0dd58"
+          "bucket_key": "usb_host_03_5a4c828b8b|csb_writel|None|asan_memory_error|c5151a0d39f05fc9"
         }
       ],
       "witness_files": [
@@ -1705,11 +1639,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1739,16 +1671,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.359,
+      "wall_seconds": 14.169,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1777,17 +1707,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==98558==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x000101e8eb3c bp 0x00016f026730 sp 0x00016f025eb0 T0)\n==98558==The signal is caused by a READ memory access.\n==98558==Hint: address points to the zero page.\n    #0 0x000101e8eb3c  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16b3c)\n    #1 0x000100ddb868  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_host_mode_phy/harness:arm64+0x100003868)\n    #2 0x000100ddaa7c  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_host_mode_phy/harness:arm64+0x100002a7c)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==98558==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x0000000100ddfa40   x[2] = 0x0000000000000002   x[3] = 0x00000001015ecb58  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000000   x[9] = 0x000000010142cb28  x[10] = 0x000000000000ffff  x[11] = 0x00000001011acb30  \nx[12] = 0x000000000027ffd8  x[13] = 0x000000000000ffff  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x0000000101e8eafc  x[17] = 0x0000000101f29008  x[18] = 0x0000000000000000  x[19] = 0x0000000100ddfa40  \nx[20] = 0x0000000000000000  x[21] = 0x0000000100ddb86c  x[22] = 0x000000016f026db0  x[23] = 0xffffffffffffffff  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016f026e68  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000101848000     fp = 0x000000016f026730     lr = 0x0000000101e8eb30     sp = 0x000000016f025eb0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_host_mode_phy/harness:arm64+0x100003868) \n==98558==ABORTING\n",
-      "wall_seconds": 0.295,
+      "sanitizer_stderr": "ssSanitizer:DEADLYSIGNAL\n=================================================================\n==49462==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x00010386eb3c bp 0x00016d636670 sp 0x00016d635df0 T0)\n==49462==The signal is caused by a READ memory access.\n==49462==Hint: address points to the zero page.\n    #0 0x00010386eb3c  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16b3c)\n    #1 0x0001027cbd04  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_host_mode_phy/harness:arm64+0x100003d04)\n    #2 0x0001027cb000  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_host_mode_phy/harness:arm64+0x100003000)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==49462==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x00000001027cff00   x[2] = 0x0000000000000002   x[3] = 0x0000000102fdccb8  \n x[4] = 0x0000000102b9ebc0   x[5] = 0x0000000000000020   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000000   x[9] = 0x0000000102e1cc88  x[10] = 0x000000000000ffff  x[11] = 0x0000000102b9cc90  \nx[12] = 0x000000000027ffd8  x[13] = 0x000000000000ffff  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x000000010386eafc  x[17] = 0x0000000103909008  x[18] = 0x0000000000000000  x[19] = 0x00000001027cff00  \nx[20] = 0x0000000000000000  x[21] = 0x00000001027cbd08  x[22] = 0x000000016d636d20  x[23] = 0xffffffffffffffff  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016d636dd8  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000103228000     fp = 0x000000016d636670     lr = 0x000000010386eb30     sp = 0x000000016d635df0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_host_mode_phy/harness:arm64+0x100003d04) \n==49462==ABORTING\n",
+      "wall_seconds": 13.3,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1804,44 +1732,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "80aa74471b24704f",
+          "branch_path_hash": "30b64ffd8d1d88b1",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|80aa74471b24704f"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|30b64ffd8d1d88b1"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "787a69cdb5648e2d",
+          "branch_path_hash": "32938d8facfc7273",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|787a69cdb5648e2d"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|32938d8facfc7273"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "f01c9208367cc201",
+          "branch_path_hash": "8a59e09551ffe359",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|f01c9208367cc201"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|8a59e09551ffe359"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "1fe881c97e5b8413",
+          "branch_path_hash": "a8c86542534fe68d",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|1fe881c97e5b8413"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|a8c86542534fe68d"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "12555e797848f7c0",
+          "branch_path_hash": "ec0a5659212ef533",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|12555e797848f7c0"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|ec0a5659212ef533"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "49efe82624c31d84",
+          "branch_path_hash": "02321f645c88d70c",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|49efe82624c31d84"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_host_mode_phy|None|asan_memory_error|02321f645c88d70c"
         }
       ],
       "witness_files": [
@@ -1872,11 +1800,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1906,16 +1832,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.441,
+      "wall_seconds": 13.24,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1950,11 +1874,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -1983,17 +1905,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "===============================================================\n==98977==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x000101402b3c bp 0x00016fbf27f0 sp 0x00016fbf1f70 T0)\n==98977==The signal is caused by a READ memory access.\n==98977==Hint: address points to the zero page.\n    #0 0x000101402b3c  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16b3c)\n    #1 0x00010020f6b8  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/harness:arm64+0x1000036b8)\n    #2 0x00010020e750  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/harness:arm64+0x100002750)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==98977==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x00000001002133a0   x[2] = 0x0000000000000000   x[3] = 0x0000000100a1c938  \n x[4] = 0x00000001005de880   x[5] = 0x0000000000000010   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000000   x[9] = 0x00000001005dc938  x[10] = 0x0000000000000000  x[11] = 0x00000001005dc918  \nx[12] = 0x0000000000000000  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x0000000101402afc  x[17] = 0x000000010149d008  x[18] = 0x0000000000000000  x[19] = 0x00000001002133a0  \nx[20] = 0x0000000000000000  x[21] = 0x000000010020f6bc  x[22] = 0x000000016fbf2d70  x[23] = 0xffffffffffffffff  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016fbf2e28  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000100dbc000     fp = 0x000000016fbf27f0     lr = 0x0000000101402b30     sp = 0x000000016fbf1f70  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/harness:arm64+0x1000036b8) \n==98977==ABORTING\n",
-      "wall_seconds": 0.302,
+      "sanitizer_stderr": "========================\n==49562==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x000103bc2b3c bp 0x00016d3de750 sp 0x00016d3dded0 T0)\n==49562==The signal is caused by a READ memory access.\n==49562==Hint: address points to the zero page.\n    #0 0x000103bc2b3c  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16b3c)\n    #1 0x000102a23b54  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/harness:arm64+0x100003b54)\n    #2 0x000102a22cd4  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/harness:arm64+0x100002cd4)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==49562==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x0000000102a27880   x[2] = 0x0000000000000000   x[3] = 0x0000000103234a98  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000000   x[9] = 0x0000000102df4a98  x[10] = 0x0000000000000000  x[11] = 0x0000000102df4a78  \nx[12] = 0x0000000000000000  x[13] = 0x0000000000000000  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x0000000103bc2afc  x[17] = 0x0000000103c5d008  x[18] = 0x0000000000000000  x[19] = 0x0000000102a27880  \nx[20] = 0x0000000000000000  x[21] = 0x0000000102a23b58  x[22] = 0x000000016d3ded00  x[23] = 0xffffffffffffffff  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016d3dedb8  x[27] = 0x000000020064ebe0  \nx[28] = 0x000000010357c000     fp = 0x000000016d3de750     lr = 0x0000000103bc2b30     sp = 0x000000016d3dded0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_program_utmi_power_lp0_exit/harness:arm64+0x100003b54) \n==49562==ABORTING\n",
+      "wall_seconds": 13.16,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2010,44 +1930,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "3528b2db9d04aec2",
+          "branch_path_hash": "9d84ff1f0ec28f45",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|3528b2db9d04aec2"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|9d84ff1f0ec28f45"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "3dd2efe6f0179085",
+          "branch_path_hash": "79c06bd0e5574f12",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|3dd2efe6f0179085"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|79c06bd0e5574f12"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "b441f0c4e76ee891",
+          "branch_path_hash": "73f806bab9b95b4f",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|b441f0c4e76ee891"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|73f806bab9b95b4f"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "8663ad5cce0fc666",
+          "branch_path_hash": "4a722c52f507d0f8",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|8663ad5cce0fc666"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|4a722c52f507d0f8"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "aec7f6b8113d44a6",
+          "branch_path_hash": "64e1ae5f33670449",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|aec7f6b8113d44a6"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|64e1ae5f33670449"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "d9e1356408957ade",
+          "branch_path_hash": "3925975e1ddd21d1",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|d9e1356408957ade"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_program_utmi_power_lp0_exit|None|asan_memory_error|3925975e1ddd21d1"
         }
       ],
       "witness_files": [
@@ -2073,16 +1993,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.787,
+      "wall_seconds": 14.406,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2112,16 +2030,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 1.094,
+      "wall_seconds": 13.078,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2156,11 +2072,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2190,16 +2104,14 @@
       "status": "fail_timeout",
       "diagnostic": "fuzz_timeout_after_100000_inputs",
       "sanitizer_stderr": "",
-      "wall_seconds": 35.186,
+      "wall_seconds": 45.954,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2229,16 +2141,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.317,
+      "wall_seconds": 13.119,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2268,16 +2178,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.303,
+      "wall_seconds": 12.56,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2307,16 +2215,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.302,
+      "wall_seconds": 10.293,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2346,16 +2252,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.315,
+      "wall_seconds": 9.564,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2385,16 +2289,14 @@
       "status": "fail_timeout",
       "diagnostic": "fuzz_timeout_after_100000_inputs",
       "sanitizer_stderr": "",
-      "wall_seconds": 35.195,
+      "wall_seconds": 44.883,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2429,11 +2331,9 @@
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2462,17 +2362,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "/Users/adamclark/cy-fw/slices/usb_host_03_5a4c828b8b/extract_field.c:5:32: runtime error: shift exponent 2147483647 is too large for 32-bit type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/cy-fw/slices/usb_host_03_5a4c828b8b/extract_field.c:5:32 \n",
-      "wall_seconds": 0.312,
+      "sanitizer_stderr": "/Users/adamclark/coyote-apple/cy_fw/slices/usb_host_03_5a4c828b8b/extract_field.c:5:32: runtime error: shift exponent 2147483647 is too large for 32-bit type 'int'\nSUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Users/adamclark/coyote-apple/cy_fw/slices/usb_host_03_5a4c828b8b/extract_field.c:5:32 \n",
+      "wall_seconds": 8.774,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2489,44 +2387,44 @@
         {
           "source_line": 5,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "5ff79b23138f146d",
+          "branch_path_hash": "9cea044b3513eda6",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|5ff79b23138f146d"
+          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|9cea044b3513eda6"
         },
         {
           "source_line": 5,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "029c18e668e44b44",
+          "branch_path_hash": "23e77308f87ebe8d",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|029c18e668e44b44"
+          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|23e77308f87ebe8d"
         },
         {
           "source_line": 5,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "629ed2c107de36ef",
+          "branch_path_hash": "7cb6b9a7ad93c526",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|629ed2c107de36ef"
+          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|7cb6b9a7ad93c526"
         },
         {
           "source_line": 5,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "295d7a7d336fc4d8",
+          "branch_path_hash": "90315776e265a991",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|295d7a7d336fc4d8"
+          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|90315776e265a991"
         },
         {
           "source_line": 5,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "8210a5bae9c0390e",
+          "branch_path_hash": "04bc349e041028db",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|8210a5bae9c0390e"
+          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|04bc349e041028db"
         },
         {
           "source_line": 5,
           "sanitizer_kind": "shift_out_of_bounds",
-          "branch_path_hash": "595571eef6e75703",
+          "branch_path_hash": "40fcc4794429c522",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|595571eef6e75703"
+          "bucket_key": "usb_host_03_5a4c828b8b|extract_field|5|shift_out_of_bounds|40fcc4794429c522"
         }
       ],
       "witness_files": [
@@ -2552,16 +2450,14 @@
       "status": "fail_timeout",
       "diagnostic": "fuzz_timeout_after_100000_inputs",
       "sanitizer_stderr": "",
-      "wall_seconds": 35.196,
+      "wall_seconds": 45.771,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2591,16 +2487,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.345,
+      "wall_seconds": 9.961,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2629,17 +2523,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==3646==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x000101856ff8 bp 0x00016f8326e0 sp 0x00016f831e70 T0)\n==3646==The signal is caused by a READ memory access.\n==3646==Hint: address points to the zero page.\n    #0 0x000101856ff8  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16ff8)\n    #1 0x0001005cf930  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_phy/harness:arm64+0x100003930)\n    #2 0x0001005cea6c  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_phy/harness:arm64+0x100002a6c)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==3646==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x000000010085e760   x[2] = 0x0000000000000001   x[3] = 0x000000019836aa90  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000001   x[9] = 0x0000000000000000  x[10] = 0x000000802012bcec  x[11] = 0x000000002010bcec  \nx[12] = 0x000000002010bcec  x[13] = 0x0000000000000000  x[14] = 0x00000000f9f9f9f9  x[15] = 0x0000000000000000  \nx[16] = 0x0000000101856fac  x[17] = 0x00000001018f13d8  x[18] = 0x0000000000000000  x[19] = 0x0000000000000001  \nx[20] = 0x000000010085e760  x[21] = 0x0000000000000000  x[22] = 0x00000001005cf934  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016f832e58  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000000000000     fp = 0x000000016f8326e0     lr = 0x0000000101856fec     sp = 0x000000016f831e70  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_phy/harness:arm64+0x100003930) \n==3646==ABORTING\n",
-      "wall_seconds": 0.283,
+      "sanitizer_stderr": "tizer:DEADLYSIGNAL\n=================================================================\n==49815==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x00010329aff8 bp 0x00016dc5a630 sp 0x00016dc59dc0 T0)\n==49815==The signal is caused by a READ memory access.\n==49815==Hint: address points to the zero page.\n    #0 0x00010329aff8  (/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.asan_osx_dynamic.dylib:arm64e+0x16ff8)\n    #1 0x0001021a7dcc  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_phy/harness:arm64+0x100003dcc)\n    #2 0x0001021a6ff0  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_phy/harness:arm64+0x100002ff0)\n    #3 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==49815==Register values:\n x[0] = 0x0000000000000001   x[1] = 0x00000001024390e0   x[2] = 0x0000000000000001   x[3] = 0x000000019836aa90  \n x[4] = 0x000000010257cac0   x[5] = 0x0000000000000020   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x0000000000000001   x[9] = 0x0000000000000000  x[10] = 0x00000080204a721c  x[11] = 0x000000002048721c  \nx[12] = 0x000000002048721c  x[13] = 0x0000000000000000  x[14] = 0x00000000f9f9f9f9  x[15] = 0x0000000197acc100  \nx[16] = 0x000000010329afac  x[17] = 0x00000001033353d8  x[18] = 0x0000000000000000  x[19] = 0x0000000000000001  \nx[20] = 0x00000001024390e0  x[21] = 0x0000000000000000  x[22] = 0x00000001021a7dd0  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016dc5add8  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000000000000     fp = 0x000000016dc5a630     lr = 0x000000010329afec     sp = 0x000000016dc59dc0  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_phy/harness:arm64+0x100003dcc) \n==49815==ABORTING\n",
+      "wall_seconds": 10.543,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2656,44 +2548,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "1b26d87706fef8fa",
+          "branch_path_hash": "e2541dfbc215dab8",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|1b26d87706fef8fa"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|e2541dfbc215dab8"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "0a48c12f52fe7f2b",
+          "branch_path_hash": "c74e85a8e7dc3c34",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|0a48c12f52fe7f2b"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|c74e85a8e7dc3c34"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "f1706491a8f95ecc",
+          "branch_path_hash": "267e72ceb3b807d9",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|f1706491a8f95ecc"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|267e72ceb3b807d9"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "0c92dbcaf45252c8",
+          "branch_path_hash": "bdf9adb42f909e91",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|0c92dbcaf45252c8"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|bdf9adb42f909e91"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "e31dccc069fa9100",
+          "branch_path_hash": "66135ea4a73646e6",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|e31dccc069fa9100"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|66135ea4a73646e6"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "2bd1f76793062841",
+          "branch_path_hash": "433bcd63a8cc5693",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|2bd1f76793062841"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_phy|None|asan_memory_error|433bcd63a8cc5693"
         }
       ],
       "witness_files": [
@@ -2719,16 +2611,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.291,
+      "wall_seconds": 12.229,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2757,17 +2647,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "ss:arm64+0x1000031c0)\n    #1 0x000102b0290c  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_usb2_port/harness:arm64+0x10000290c)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000102d8d248 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_usb2_port/harness.c' (0x000102d8d000) of size 584\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_usb2_port/harness:arm64+0x1000031c0) \nShadow bytes around the buggy address:\n  0x000102d8cf80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000102d8d000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102d8d080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102d8d100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102d8d180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000102d8d200: 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9 f9 f9\n  0x000102d8d280: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00\n  0x000102d8d300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102d8d380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102d8d400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102d8d480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==3759==ABORTING\n",
-      "wall_seconds": 0.284,
+      "sanitizer_stderr": "e90  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_usb2_port/harness:arm64+0x100002e90)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x00010084bbc8 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_usb2_port/harness.c' (0x00010084b980) of size 584\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_get_usb2_port/harness:arm64+0x10000365c) \nShadow bytes around the buggy address:\n  0x00010084b900: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x00010084b980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x00010084ba00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x00010084ba80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x00010084bb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x00010084bb80: 00 00 00 00 00 00 00 00 00[f9]f9 f9 f9 f9 f9 f9\n  0x00010084bc00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 00 00 00 00\n  0x00010084bc80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x00010084bd00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x00010084bd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x00010084be00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==49915==ABORTING\n",
+      "wall_seconds": 9.84,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2784,44 +2672,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "d4e27e1d219881ec",
+          "branch_path_hash": "19f8bc11b0d08f5d",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|d4e27e1d219881ec"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|19f8bc11b0d08f5d"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "bcdc479362e573ae",
+          "branch_path_hash": "06eb9a77efd82c56",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|bcdc479362e573ae"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|06eb9a77efd82c56"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "a0c81a8dd93fea78",
+          "branch_path_hash": "4f6a5444ef87389a",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|a0c81a8dd93fea78"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|4f6a5444ef87389a"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "042aa7ec5df54c9f",
+          "branch_path_hash": "dd534c0eb02da1f4",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|042aa7ec5df54c9f"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|dd534c0eb02da1f4"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "2602673ca122575f",
+          "branch_path_hash": "ebbf30539e951df6",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|2602673ca122575f"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|ebbf30539e951df6"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "be2b3fe2715bc06c",
+          "branch_path_hash": "daa267fb03a504cd",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|be2b3fe2715bc06c"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_get_usb2_port|None|asan_memory_error|daa267fb03a504cd"
         }
       ],
       "witness_files": [
@@ -2847,16 +2735,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.486,
+      "wall_seconds": 11.656,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2886,16 +2772,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.558,
+      "wall_seconds": 10.243,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2925,16 +2809,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.55,
+      "wall_seconds": 12.777,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -2964,16 +2846,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.62,
+      "wall_seconds": 12.998,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3002,17 +2882,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==3890==ERROR: AddressSanitizer: BUS on unknown address (pc 0x00010071300c bp 0x00016f6ee970 sp 0x00016f6ee910 T0)\n==3890==The signal is caused by a READ memory access.\n==3890==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x00010071300c  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_usb2_otg_phy/harness:arm64+0x10000300c)\n    #1 0x0001007128ec  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_usb2_otg_phy/harness:arm64+0x1000028ec)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==3890==Register values:\n x[0] = 0x000000010099cf60   x[1] = 0x00000000ffffffff   x[2] = 0x0000000000000000   x[3] = 0x0000000100adfad8  \n x[4] = 0x0000000000000000   x[5] = 0x0000000000000000   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x000000010099cf60   x[9] = 0x00000000ffffffff  x[10] = 0x00000000ffffffff  x[11] = 0x000000010099cf60  \nx[12] = 0x00000007fffffff8  x[13] = 0x00000000ffffffff  x[14] = 0x0000000000000000  x[15] = 0x0000000000000000  \nx[16] = 0x000000019836da90  x[17] = 0x00000001013e1008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016f6eecf0  x[22] = 0x000000016f6eeda0  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016f6eee58  x[27] = 0x000000020064ebe0  \nx[28] = 0x0000000100d00000     fp = 0x000000016f6ee970     lr = 0x00000001007128f0     sp = 0x000000016f6ee910  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_usb2_otg_phy/harness:arm64+0x10000300c) \n==3890==ABORTING\n",
-      "wall_seconds": 0.261,
+      "sanitizer_stderr": "AddressSanitizer:DEADLYSIGNAL\n=================================================================\n==50030==ERROR: AddressSanitizer: BUS on unknown address (pc 0x00010422b4a8 bp 0x00016bbd68d0 sp 0x00016bbd6870 T0)\n==50030==The signal is caused by a READ memory access.\n==50030==Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.\n    #0 0x00010422b4a8  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_usb2_otg_phy/harness:arm64+0x1000034a8)\n    #1 0x00010422ae70  (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_usb2_otg_phy/harness:arm64+0x100002e70)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n==50030==Register values:\n x[0] = 0x00000001044b78e0   x[1] = 0x00000000ffffffff   x[2] = 0x0000000000000000   x[3] = 0x00000001045f7c38  \n x[4] = 0x00000001044b7940   x[5] = 0x0000000000000020   x[6] = 0x0000000000000063   x[7] = 0x0000000000000000  \n x[8] = 0x00000001044b78e0   x[9] = 0x00000000ffffffff  x[10] = 0x00000000ffffffff  x[11] = 0x00000001044b78e0  \nx[12] = 0x00000007fffffff8  x[13] = 0x00000000ffffffff  x[14] = 0x0000000000000000  x[15] = 0x0000000197acc100  \nx[16] = 0x000000019836da90  x[17] = 0x0000000104fd1008  x[18] = 0x0000000000000000  x[19] = 0x00000002003740d8  \nx[20] = 0x0000000200374180  x[21] = 0x000000016bbd6c80  x[22] = 0x000000016bbd6d30  x[23] = 0x000000020064ebf0  \nx[24] = 0x0000000000000001  x[25] = 0x0000000fffffc10c  x[26] = 0x000000016bbd6de8  x[27] = 0x000000020064ebe0  \nx[28] = 0x00000001048f0000     fp = 0x000000016bbd68d0     lr = 0x000000010422ae74     sp = 0x000000016bbd6870  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: BUS (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/is_usb2_otg_phy/harness:arm64+0x1000034a8) \n==50030==ABORTING\n",
+      "wall_seconds": 8.763,
       "reproduced_fail_iter": 2,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3029,44 +2907,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "c5770b4cb7043e0b",
+          "branch_path_hash": "8e96f69ffa846f8b",
           "seed": 2,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|c5770b4cb7043e0b"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|8e96f69ffa846f8b"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "409b2fa615d66c74",
+          "branch_path_hash": "a3d82f3b2b50c3f9",
           "seed": 11113,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|409b2fa615d66c74"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|a3d82f3b2b50c3f9"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "0850d13313818f1b",
+          "branch_path_hash": "9a58626f27fc1477",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|0850d13313818f1b"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|9a58626f27fc1477"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "b3f9e2b4046737e3",
+          "branch_path_hash": "b08ea2f9f61614ea",
           "seed": 33336,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|b3f9e2b4046737e3"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|b08ea2f9f61614ea"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "0654d687905c6005",
+          "branch_path_hash": "e7fa1aeec6f1ff88",
           "seed": 44455,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|0654d687905c6005"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|e7fa1aeec6f1ff88"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "a1d4f5ab4a0d5791",
+          "branch_path_hash": "8533f53c93854b11",
           "seed": 55556,
-          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|a1d4f5ab4a0d5791"
+          "bucket_key": "usb_host_03_5a4c828b8b|is_usb2_otg_phy|None|asan_memory_error|8533f53c93854b11"
         }
       ],
       "witness_files": [
@@ -3092,16 +2970,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.569,
+      "wall_seconds": 10.862,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3130,17 +3006,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "rm64+0x100003398)\n    #1 0x000102dce768  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_deinit_usb_phy/harness:arm64+0x100002768)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000103059278 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_deinit_usb_phy/harness.c' (0x000103059020) of size 600\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_deinit_usb_phy/harness:arm64+0x100003398) \nShadow bytes around the buggy address:\n  0x000103058f80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000103059000: f9 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000103059080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000103059100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000103059180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000103059200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00[f9]\n  0x000103059280: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000103059300: 00 f9 f9 f9 00 f9 f9 f9 00 00 00 00 00 00 00 00\n  0x000103059380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000103059400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000103059480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==4015==ABORTING\n",
-      "wall_seconds": 0.289,
+      "sanitizer_stderr": " (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_deinit_usb_phy/harness:arm64+0x100002cec)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000104e8fbf8 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_deinit_usb_phy/harness.c' (0x000104e8f9a0) of size 600\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xusb_deinit_usb_phy/harness:arm64+0x100003834) \nShadow bytes around the buggy address:\n  0x000104e8f900: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000104e8f980: f9 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e8fa00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e8fa80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e8fb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000104e8fb80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00[f9]\n  0x000104e8fc00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000104e8fc80: 00 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e8fd00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e8fd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e8fe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==50140==ABORTING\n",
+      "wall_seconds": 9.729,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3157,44 +3031,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "38c1aa47f4fcb6eb",
+          "branch_path_hash": "13b6fb9c7115e9e1",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|38c1aa47f4fcb6eb"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|13b6fb9c7115e9e1"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "e435cf725b3b29b7",
+          "branch_path_hash": "8f71ce585c3d5e1b",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|e435cf725b3b29b7"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|8f71ce585c3d5e1b"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "ddb1c61b0ed47a10",
+          "branch_path_hash": "43d198d409f11a0e",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|ddb1c61b0ed47a10"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|43d198d409f11a0e"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "69f651816ba3725d",
+          "branch_path_hash": "4987bed56180f101",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|69f651816ba3725d"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|4987bed56180f101"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "9618347fa8d5d02f",
+          "branch_path_hash": "0e3c67840ec72717",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|9618347fa8d5d02f"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|0e3c67840ec72717"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "0629d5479e89c395",
+          "branch_path_hash": "28f793a49d58cb33",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|0629d5479e89c395"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xusb_deinit_usb_phy|None|asan_memory_error|28f793a49d58cb33"
         }
       ],
       "witness_files": [
@@ -3219,17 +3093,15 @@
       "steps_per_sequence": 4,
       "status": "fail_sanitizer",
       "diagnostic": "sanitizer_or_crash_exit",
-      "sanitizer_stderr": "  #1 0x00010293a750  (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/harness:arm64+0x100002750)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000102bc51f0 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/harness.c' (0x000102bc4fa0) of size 592\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/cy-fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/harness:arm64+0x10000316c) \nShadow bytes around the buggy address:\n  0x000102bc4f00: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000102bc4f80: f9 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102bc5000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102bc5080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102bc5100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000102bc5180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00[f9]f9\n  0x000102bc5200: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000102bc5280: 00 f9 f9 f9 00 f9 f9 f9 00 00 00 00 00 00 00 00\n  0x000102bc5300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102bc5380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000102bc5400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==4118==ABORTING\n",
-      "wall_seconds": 0.259,
+      "sanitizer_stderr": "oyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/harness:arm64+0x100002cd4)\n    #2 0x0001932d0d78  (/usr/lib/dyld:arm64e+0x31d78)\n\n0x000104e7fb70 is located 0 bytes after global variable 'main.cyfw_arg_0' defined in '/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/harness.c' (0x000104e7f920) of size 592\nSUMMARY: AddressSanitizer: global-buffer-overflow (/Users/adamclark/coyote-apple/cy_fw/build/slicefuzz/usb_host_03_5a4c828b8b/tegra_xhci_disable_phy_sleepwalk/harness:arm64+0x100003608) \nShadow bytes around the buggy address:\n  0x000104e7f880: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000104e7f900: f9 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e7f980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e7fa00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e7fa80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n=>0x000104e7fb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00[f9]f9\n  0x000104e7fb80: f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9 f9\n  0x000104e7fc00: 00 f9 f9 f9 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e7fc80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e7fd00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0x000104e7fd80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==50245==ABORTING\n",
+      "wall_seconds": 10.409,
       "reproduced_fail_iter": 0,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3246,44 +3118,44 @@
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "4613d8be12b67630",
+          "branch_path_hash": "0816275f914a765f",
           "seed": 0,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|4613d8be12b67630"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|0816275f914a765f"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "f98cc433253d96d1",
+          "branch_path_hash": "5e11721b6662b013",
           "seed": 11111,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|f98cc433253d96d1"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|5e11721b6662b013"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "8b84f5321d616a41",
+          "branch_path_hash": "5bd1083b9c7eadf3",
           "seed": 22222,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|8b84f5321d616a41"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|5bd1083b9c7eadf3"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "c1e849b557bcc837",
+          "branch_path_hash": "a1d17d6df984869c",
           "seed": 33333,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|c1e849b557bcc837"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|a1d17d6df984869c"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "12f7279aedd562f6",
+          "branch_path_hash": "86203336ea038faf",
           "seed": 44444,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|12f7279aedd562f6"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|86203336ea038faf"
         },
         {
           "source_line": null,
           "sanitizer_kind": "asan_memory_error",
-          "branch_path_hash": "989148ef054accff",
+          "branch_path_hash": "cdbbf2a0c91b6e16",
           "seed": 55555,
-          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|989148ef054accff"
+          "bucket_key": "usb_host_03_5a4c828b8b|tegra_xhci_disable_phy_sleepwalk|None|asan_memory_error|cdbbf2a0c91b6e16"
         }
       ],
       "witness_files": [
@@ -3309,16 +3181,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.334,
+      "wall_seconds": 10.296,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3348,16 +3218,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.286,
+      "wall_seconds": 10.668,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3387,16 +3255,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.297,
+      "wall_seconds": 9.737,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3426,16 +3292,14 @@
       "status": "fail_timeout",
       "diagnostic": "fuzz_timeout_after_100000_inputs",
       "sanitizer_stderr": "",
-      "wall_seconds": 35.247,
+      "wall_seconds": 44.525,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3465,16 +3329,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.365,
+      "wall_seconds": 9.477,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3504,16 +3366,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.329,
+      "wall_seconds": 9.06,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3543,16 +3403,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.286,
+      "wall_seconds": 9.549,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3582,16 +3440,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.271,
+      "wall_seconds": 9.436,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3621,16 +3477,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.515,
+      "wall_seconds": 9.938,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3660,16 +3514,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.291,
+      "wall_seconds": 8.123,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3699,16 +3551,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.356,
+      "wall_seconds": 7.856,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3738,16 +3588,14 @@
       "status": "pass",
       "diagnostic": "",
       "sanitizer_stderr": "",
-      "wall_seconds": 0.267,
+      "wall_seconds": 6.855,
       "reproduced_fail_iter": null,
       "fault_model": [
         "torn_mmio_read",
         "stuck_poll_bit",
-        "inverted_phase_cycle",
-        "hostile_device_dma",
-        "store_buffer_reorder",
-        "spurious_irq",
-        "alloc_fail_step"
+        "alloc_fail_step",
+        "dma_reorder",
+        "irq_dropped"
       ],
       "invariant_checks": [
         "asan_ubsan",
@@ -3765,5 +3613,5 @@
       "discarded_precondition_traps": 0
     }
   ],
-  "wall_seconds": 198.83
+  "wall_seconds": 896.129
 }

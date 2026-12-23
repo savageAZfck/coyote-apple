@@ -1,5 +1,6 @@
-//! cy_fw_lift — mechanical pointer-to-state / MMIO / barrier / goto desugarer
+//! cy_fw_lift — mechanical pointer-to-state / MMIO / barrier / switch desugarer
 //! and verified coyote-apple port lifter over verbatim frozen slices.
+//! Unsupported control flow (goto/while/do) fails closed with a diagnostic.
 //!
 //! Reads manifests/<case>.slice.json, slices/ and shims/slices/ only.
 //! Never reads ground_truth/ and never modifies frozen/.
@@ -1642,6 +1643,7 @@ fn process_case(root: &Path, case: &str, coyote: &str) -> (usize, usize, usize) 
         };
         let out_cy_raw = fdir.join("out.cy");
         let cases_arg = "32";
+        let port_cases: usize = cases_arg.parse().unwrap_or(0);
         let (mut ok, _so, mut se) = run_coyote(coyote, &["port", pre_path.to_str().unwrap_or(""), "--oracle", oracle.to_str().unwrap_or(""), "-o", out_cy_raw.to_str().unwrap_or(""), "--cases", cases_arg, "--reversible", "--json"]);
         let mut reversible = true;
         if !ok {
@@ -1678,7 +1680,7 @@ fn process_case(root: &Path, case: &str, coyote: &str) -> (usize, usize, usize) 
         let with_caps = format!("// caps(mmio | dma | irq | alloc)\n// source slice sha256: {}\ncap mmio, dma, irq, alloc\n\n{}", slice_sha, port_cy);
         fs::write(&dest, &with_caps).ok();
         let (check_ok, check_out, check_err) = run_coyote(coyote, &["check", dest.to_str().unwrap_or("")]);
-        let (caps_ok, caps_out, caps_err) = run_coyote(coyote, &["caps", dest.to_str().unwrap_or(""), "--allow", "mmio,dma,irq,alloc", "--json"]);
+        let (caps_ok, caps_out, caps_err) = run_coyote(coyote, &["caps", dest.to_str().unwrap_or(""), "--allow=mmio,dma,irq,alloc", "--json"]);
         revcheck_attempted += 1;
         let (rev_ok0, rev_out, rev_err) = if check_ok { run_coyote(coyote, &["revcheck", dest.to_str().unwrap_or(""), "--tol", "0", "--json"]) } else { (false, String::new(), String::new()) };
         let pair_ok = rev_out.contains("\"pair\":") && rev_out.contains("max_diff\":0.000000") && rev_out.contains("\"verdict\":\"pass\"");
@@ -1698,9 +1700,9 @@ fn process_case(root: &Path, case: &str, coyote: &str) -> (usize, usize, usize) 
         let cy_sha = sha256(with_caps.as_bytes());
         let pre_sha = sha256(preport.as_bytes());
         lifted_details.push(format!(
-            "{{\"function\": \"{}\", \"status\": \"lifted\", \"cy_file\": \"{}\", \"slice_sha256\": \"{}\", \"preport_sha256\": \"{}\", \"cy_sha256\": \"{}\", \"reversible\": {}, \"port_cases\": 167, \"real_ops\": {}, \"op_evidence\": {}, \"properties\": [{}], \"state_fields\": [{}], \"ops\": [{}], \"check_ok\": {}, \"caps_ok\": {}, \"revcheck_ok\": {}, \"revcheck_pairs\": 1, \"revcheck_pair\": \"{} ↔ {}_inv\"}}",
+            "{{\"function\": \"{}\", \"status\": \"lifted\", \"cy_file\": \"{}\", \"slice_sha256\": \"{}\", \"preport_sha256\": \"{}\", \"cy_sha256\": \"{}\", \"reversible\": {}, \"port_cases\": {}, \"real_ops\": {}, \"op_evidence\": {}, \"properties\": [{}], \"state_fields\": [{}], \"ops\": [{}], \"check_ok\": {}, \"caps_ok\": {}, \"revcheck_ok\": {}, \"revcheck_pairs\": 1, \"revcheck_pair\": \"{} ↔ {}_inv\"}}",
             json_escape(name), dest.strip_prefix(root).unwrap_or(&dest).display(), slice_sha, pre_sha, cy_sha,
-            reversible, real_transitions, op_evidence,
+            reversible, port_cases, real_transitions, op_evidence,
             props.iter().map(|p| format!("\"{}\"", p)).collect::<Vec<_>>().join(", "),
             fields_json, ops_json, check_ok, caps_ok, rev_ok, json_escape(name), json_escape(name)
         ));

@@ -22,30 +22,75 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 pub fn run(args: &[String]) -> Result<(), i32> {
-    let Some(file) = args
-        .iter()
-        .find(|a| !a.starts_with('-') && !a.contains('='))
-    else {
+    // Parse flags first so a value following `--deny`/`--allow` is never
+    // mistaken for the input file. Both `--deny x,y` and `--deny=x,y` are
+    // accepted; repeated flags are merged.
+    let mut file: Option<String> = None;
+    let mut deny: Vec<String> = Vec::new();
+    let mut allow: Vec<String> = Vec::new();
+    let mut pure = false;
+    let mut json_out = false;
+    let mut i = 0usize;
+    while i < args.len() {
+        let a = &args[i];
+        let mut take_list = |flag: &str, inline: Option<&str>, dst: &mut Vec<String>| -> Result<(), ()> {
+            let raw = match inline {
+                Some(v) => v.to_string(),
+                None => {
+                    i += 1;
+                    args.get(i).cloned().ok_or(())?
+                }
+            };
+            for s in raw.split(',') {
+                let s = s.trim();
+                if !s.is_empty() {
+                    dst.push(s.to_string());
+                }
+            }
+            let _ = flag;
+            Ok(())
+        };
+        if let Some(v) = a.strip_prefix("--deny=") {
+            take_list("--deny", Some(v), &mut deny).map_err(|_| {
+                eprintln!("usage: coyote-apple caps <file.cy> [--deny a,b] [--allow a,b] [--pure] [--json]");
+                2
+            })?;
+        } else if a == "--deny" {
+            take_list("--deny", None, &mut deny).map_err(|_| {
+                eprintln!("usage: coyote-apple caps <file.cy> [--deny a,b] [--allow a,b] [--pure] [--json]");
+                2
+            })?;
+        } else if let Some(v) = a.strip_prefix("--allow=") {
+            take_list("--allow", Some(v), &mut allow).map_err(|_| {
+                eprintln!("usage: coyote-apple caps <file.cy> [--deny a,b] [--allow a,b] [--pure] [--json]");
+                2
+            })?;
+        } else if a == "--allow" {
+            take_list("--allow", None, &mut allow).map_err(|_| {
+                eprintln!("usage: coyote-apple caps <file.cy> [--deny a,b] [--allow a,b] [--pure] [--json]");
+                2
+            })?;
+        } else if a == "--pure" {
+            pure = true;
+        } else if a == "--json" {
+            json_out = true;
+        } else if a.starts_with('-') {
+            eprintln!("✗ unknown flag: {a}");
+            return Err(2);
+        } else if file.is_none() {
+            file = Some(a.clone());
+        } else {
+            eprintln!("✗ unexpected argument: {a}");
+            return Err(2);
+        }
+        i += 1;
+    }
+    let Some(file) = file else {
         eprintln!(
             "usage: coyote-apple caps <file.cy> [--deny a,b] [--allow a,b] [--pure] [--json]"
         );
         return Err(2);
     };
-    let list = |flag: &str| -> Vec<String> {
-        args.iter()
-            .find(|a| a.starts_with(&format!("{flag}=")))
-            .map(|a| {
-                a[flag.len() + 1..]
-                    .split(',')
-                    .map(|s| s.trim().to_string())
-                    .collect()
-            })
-            .unwrap_or_default()
-    };
-    let deny = list("--deny");
-    let allow = list("--allow");
-    let pure = args.iter().any(|a| a == "--pure");
-    let json_out = args.iter().any(|a| a == "--json");
 
     let r = (|| -> Result<Vec<String>, String> {
         let path = PathBuf::from(file);

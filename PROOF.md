@@ -47,6 +47,14 @@ guard path is true. A cut point is used as a frontier for later cone
 pruning only when it is unconditional; guarded arm equalities stay in
 the global clause set and are used under their guards.
 
+For oversized netlists (where controlled replay would exceed 300,000 gates),
+`rev_emit` lowers nested `fi` branches directly under one active guard wire
+per branch arm instead of replaying controlled gates. The materialized test
+wire itself equals the reference then-guard (`parent & test`), and its
+complement under the parent guard equals the else-guard (`parent & !test`),
+so nested guards compose linearly rather than exponentially. Smaller
+netlists keep the replay path unchanged.
+
 For each cut point, the prover assumes one mismatch literal, solves the
 local equivalence problem over the base circuit clauses plus the already
 proved cut-point equality clauses, and lifts the local RUP proof by
@@ -194,9 +202,10 @@ Nested composition is lowered recursively and its statement boundaries
 are included in the cut-point trace. The tensor stratum also accepts
 fixed-shape tensor arguments such as `i64[4]`; dimensions are part of
 the type and each element is flattened into a fixed-width lane block.
-`compiler_inverse_exact` is certified by the kernel reversal rule: the
-compiler-derived inverse gate list is the forward update gate list in
-reverse order, excluding the state-seed copies.
+The kernel reversal rule certifies that every lowered gate is an involution:
+the reversed forward update gate list (excluding state-seed copies) restores
+every wire. The proof artifact no longer advertises a separate
+`compiler_inverse_exact` theorem.
 
 Tests: `tests/gateproof.sh` proves `sgd_step`, `arx_mv`, `seal`,
 `arx8`, `nest`, `loopmix`, `swmix`, `ladder`, `w32`, and `w128u` for all

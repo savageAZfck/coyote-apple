@@ -396,8 +396,10 @@ fn check(cert_path: &Path, allow_effects: bool) -> Result<(), String> {
     let tmp = std::env::temp_dir().join(format!("cycert-check-{}", std::process::id()));
     let (dev_trace, dev_ret) = run_backend(file, &tmp.join("dev"), false)?;
     let (cpu_trace, cpu_ret) = run_backend(file, &tmp.join("cpu"), true)?;
+    let (dev2_trace, _) = run_backend(file, &tmp.join("dev2"), false)?;
     let c_dev = commitment(&dev_trace);
     let c_cpu = commitment(&cpu_trace);
+    let c_dev2 = commitment(&dev2_trace);
     let claims = &v["claims"];
     let mut ok = true;
     let mut check = |name: &str, held: bool| {
@@ -412,6 +414,16 @@ fn check(cert_path: &Path, allow_effects: bool) -> Result<(), String> {
             && c_dev == claims["commitments"]["silicon"].as_str().unwrap_or("")
             && c_cpu
                 == claims["commitments"]["cpu_reference"]
+                    .as_str()
+                    .unwrap_or(""),
+    );
+    let fresh_replay = c_dev == c_dev2;
+    check(
+        "replay_determinism",
+        fresh_replay
+            && claims["replay_determinism"]["held"].as_bool() == Some(fresh_replay)
+            && c_dev2
+                == claims["commitments"]["silicon_replay"]
                     .as_str()
                     .unwrap_or(""),
     );

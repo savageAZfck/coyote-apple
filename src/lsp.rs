@@ -217,6 +217,42 @@ fn symbols_of(text: &str, path: &PathBuf) -> Vec<Sym> {
                 12,
                 format!("host fn {}", f.v.name),
             ),
+            Decl::Trait(t) => (
+                t.name.v.clone(),
+                t.name.line,
+                t.name.col,
+                11,
+                format!("trait {} ({} methods)", t.name.v, t.methods.len()),
+            ),
+            Decl::Impl(im) => (
+                match &im.trait_name {
+                    Some(tr) => format!("{}::{:?}", tr.v, im.ty.v),
+                    None => format!("impl {:?}", im.ty.v),
+                },
+                im.ty.line,
+                im.ty.col,
+                12,
+                format!(
+                    "impl {}{} ({} methods)",
+                    im.trait_name
+                        .as_ref()
+                        .map(|t| format!("{} for ", t.v))
+                        .unwrap_or_default(),
+                    format!("{:?}", im.ty.v),
+                    im.methods.len()
+                ),
+            ),
+            Decl::GenericHostFn { func, typarams } => (
+                func.v.name.clone(),
+                func.line,
+                func.col,
+                12,
+                format!(
+                    "host fn {}<{}>",
+                    func.v.name,
+                    typarams.iter().map(|t| t.v.as_str()).collect::<Vec<_>>().join(", ")
+                ),
+            ),
             Decl::Treaty { name, allow, deny } => (
                 name.v.clone(),
                 name.line,

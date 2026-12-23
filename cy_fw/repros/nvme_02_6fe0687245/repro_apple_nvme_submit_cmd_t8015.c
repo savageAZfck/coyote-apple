@@ -1,6 +1,6 @@
 /* generated cy-fw slice fuzz harness */
 #ifndef CYFW_SLICE_SHIM
-#define CYFW_SLICE_SHIM "/Users/adamclark/cy-fw/shims/slices/nvme_02_6fe0687245/apple_nvme_submit_cmd_t8015_shim.h"
+#define CYFW_SLICE_SHIM "/Users/adamclark/coyote-apple/cy_fw/shims/slices/nvme_02_6fe0687245/apple_nvme_submit_cmd_t8015_shim.h"
 #endif
 #include CYFW_SLICE_SHIM
 static unsigned char cyfw_safe_area[1048576] __attribute__((aligned(16)));
@@ -130,6 +130,14 @@ u8 cyfw_angelic_readb(const volatile void *, int);
 u16 cyfw_angelic_readw(const volatile void *, int);
 u32 cyfw_angelic_readl(const volatile void *, int);
 u64 cyfw_angelic_readq(const volatile void *, int);
+#undef request_irq
+#undef request_threaded_irq
+#undef devm_request_irq
+#undef devm_request_threaded_irq
+#define request_irq(irq, h, f, n, d) (cyfw_faults.irq_dropped ? -1 : 0)
+#define request_threaded_irq(irq, h, t, f, n, d) (cyfw_faults.irq_dropped ? -1 : 0)
+#define devm_request_irq(d, irq, h, f, n, c) (cyfw_faults.irq_dropped ? -1 : 0)
+#define devm_request_threaded_irq(d, irq, h, t, f, n, c) (cyfw_faults.irq_dropped ? -1 : 0)
 #undef readb
 #define readb(a) cyfw_angelic_readb((const volatile void *)(a), __LINE__)
 #undef readw
@@ -139,7 +147,7 @@ u64 cyfw_angelic_readq(const volatile void *, int);
 #undef readq
 #define readq(a) cyfw_angelic_readq((const volatile void *)(a), __LINE__)
 #ifndef CYFW_SLICE_FILE
-#define CYFW_SLICE_FILE "/Users/adamclark/cy-fw/slices/nvme_02_6fe0687245/apple_nvme_submit_cmd_t8015.c"
+#define CYFW_SLICE_FILE "/Users/adamclark/coyote-apple/cy_fw/slices/nvme_02_6fe0687245/apple_nvme_submit_cmd_t8015.c"
 #endif
 #include CYFW_SLICE_FILE
 
@@ -163,8 +171,8 @@ static void cyfw_dma_record(uintptr_t a) { for (size_t i = 0; i < cyfw_dma_activ
 static void cyfw_dma_release(uintptr_t a) { for (size_t i = 0; i < cyfw_dma_active_n; i++) if (cyfw_dma_active[i] == a) { cyfw_dma_active[i] = cyfw_dma_active[--cyfw_dma_active_n]; return; } cyfw_dma_fail("double_unmap"); }
 void *cyfw_dma_alloc_coherent(size_t n, dma_addr_t *h) { void *p = cyfw_kzalloc(n); if (h) *h = (dma_addr_t)(uintptr_t)p; return p; }
 void cyfw_dma_free_coherent(void *v, size_t n, dma_addr_t h) { (void)n; (void)h; cyfw_kfree(v); }
-dma_addr_t cyfw_dma_map_single(void *p, size_t s) { uintptr_t a = ((uintptr_t)p ^ (uintptr_t)s) | 0x1000ULL; cyfw_dma_record(a); return (dma_addr_t)a; }
-void cyfw_dma_unmap_single(dma_addr_t a, size_t s) { (void)s; cyfw_dma_release((uintptr_t)a); }
+dma_addr_t cyfw_dma_map_single(void *p, size_t s) { uintptr_t a = ((uintptr_t)p ^ (uintptr_t)s) | 0x1000ULL; if (cyfw_faults.dma_reorder && cyfw_dma_active_n > 0) { return (dma_addr_t)cyfw_dma_active[cyfw_rnd() % cyfw_dma_active_n]; } cyfw_dma_record(a); return (dma_addr_t)a; }
+void cyfw_dma_unmap_single(dma_addr_t a, size_t s) { (void)s; if (cyfw_faults.dma_reorder && cyfw_dma_active_n > 1) { cyfw_dma_release(cyfw_dma_active[0]); return; } cyfw_dma_release((uintptr_t)a); }
 dma_addr_t cyfw_dma_map_page(size_t s) { return 0x1000ULL + (dma_addr_t)s; }
 int cyfw_dma_map_sg(int n) { return n; }
 void cyfw_dma_unmap_sg(int n) { (void)n; }
@@ -194,9 +202,9 @@ static void cyfw_init_apple_nvme_queue(struct apple_nvme_queue *p, int depth) {
   { void *cyfw_lz = cyfw_lazy_alloc(sizeof(struct cyfw_any) + 64); p->hw = (typeof(p->hw))(struct cyfw_any*)cyfw_lz; if (depth > 0 && cyfw_lz) cyfw_init_cyfw_any((struct cyfw_any*)cyfw_lz, depth - 1); else if (cyfw_lz) { for (size_t cyfw_j = 0; cyfw_j < 8; cyfw_j++) ((uintptr_t*)cyfw_lz)[cyfw_j] = (uintptr_t)cyfw_safe_area; } }
   p->is_adminq = (typeof(p->is_adminq))1;
   p->lock = (typeof(p->lock))1;
-  p->max_queue_depth = (typeof(p->max_queue_depth))cyfw_qs;
+  p->max_queue_depth = (typeof(p->max_queue_depth))1;
   p->sq_db = (typeof(p->sq_db))1;
-  p->sq_tail = (typeof(p->sq_tail))cyfw_idx_edges[(cyfw_rnd() >> 3) % (sizeof(cyfw_idx_edges)/sizeof(cyfw_idx_edges[0]))];
+  p->sq_tail = (typeof(p->sq_tail))1;
 }
 static void cyfw_init_cyfw_any(struct cyfw_any *p, int depth) {
   if (!p) return;
@@ -205,7 +213,7 @@ static void cyfw_init_cyfw_any(struct cyfw_any *p, int depth) {
   static const uint64_t cyfw_idx_edges[] = {0, 1, 8, 14, 15, 16, 17, 31, 32, 0xffffffffULL};
   { void *cyfw_lz = cyfw_lazy_alloc(sizeof(struct cyfw_any) + 64); p->self = (typeof(p->self))(struct cyfw_any*)cyfw_lz; if (depth > 0 && cyfw_lz) cyfw_init_cyfw_any((struct cyfw_any*)cyfw_lz, depth - 1); else if (cyfw_lz) { for (size_t cyfw_j = 0; cyfw_j < 8; cyfw_j++) ((uintptr_t*)cyfw_lz)[cyfw_j] = (uintptr_t)cyfw_safe_area; } }
   p->v = (typeof(p->v))1;
-  p->max_queue_depth = (typeof(p->max_queue_depth))cyfw_qs;
+  p->max_queue_depth = (typeof(p->max_queue_depth))1;
 }
 static void cyfw_init_nvme_command(struct nvme_command *p, int depth) {
   if (!p) return;
@@ -215,9 +223,9 @@ static void cyfw_init_nvme_command(struct nvme_command *p, int depth) {
   { void *cyfw_lz = cyfw_lazy_alloc(sizeof(struct cyfw_any) + 64); p->hw = (typeof(p->hw))(struct cyfw_any*)cyfw_lz; if (depth > 0 && cyfw_lz) cyfw_init_cyfw_any((struct cyfw_any*)cyfw_lz, depth - 1); else if (cyfw_lz) { for (size_t cyfw_j = 0; cyfw_j < 8; cyfw_j++) ((uintptr_t*)cyfw_lz)[cyfw_j] = (uintptr_t)cyfw_safe_area; } }
   p->is_adminq = (typeof(p->is_adminq))1;
   p->lock = (typeof(p->lock))1;
-  p->max_queue_depth = (typeof(p->max_queue_depth))cyfw_qs;
+  p->max_queue_depth = (typeof(p->max_queue_depth))1;
   p->sq_db = (typeof(p->sq_db))1;
-  p->sq_tail = (typeof(p->sq_tail))cyfw_idx_edges[(cyfw_rnd() >> 3) % (sizeof(cyfw_idx_edges)/sizeof(cyfw_idx_edges[0]))];
+  p->sq_tail = (typeof(p->sq_tail))1;
 }
 static uint64_t cyfw_hash_bytes(const void *p, size_t n) { const unsigned char *b = (const unsigned char*)p; uint64_t h = 1469598103934665603ULL; for (size_t i = 0; i < n; i++) { h ^= b[i]; h *= 1099511628211ULL; } return h; }
 int main(int argc, char **argv) {
@@ -238,9 +246,9 @@ int main(int argc, char **argv) {
       uint64_t ft = cyfw_rnd();
       cyfw_faults.mmio_stuck = ((ft >> (cyfw_step * 2)) & 0xf) == 0;
       cyfw_faults.mmio_torn = ((ft >> (4 + cyfw_step * 2)) & 0xf0) == 0x10;
-      cyfw_faults.dma_reorder = (ft >> 8) & 3;
-      cyfw_faults.irq_dropped = (ft >> 12) & 3;
       cyfw_faults.alloc_fail_step = ((ft >> (16 + cyfw_step)) & 0x1f) == 0 ? (unsigned)((ft >> 21) % 8 + 1) : 0;
+      cyfw_faults.dma_reorder = ((ft >> (24 + cyfw_step * 2)) & 0x3) == 0;
+      cyfw_faults.irq_dropped = ((ft >> (32 + cyfw_step * 2)) & 0x3) == 0;
       size_t cyfw_dma_before = cyfw_dma_active_n;
       (void)(apple_nvme_submit_cmd_t8015((struct apple_nvme_queue*)cyfw_arg_0, (struct nvme_command*)cyfw_arg_1));
       int64_t cyfw_ret = 0;

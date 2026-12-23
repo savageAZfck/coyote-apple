@@ -2,10 +2,10 @@
   "schema": "cyfw.incorrectness_witness/1",
   "case_id": "nvme_04_a192b8cfa4",
   "function": "nvme_cmb_qdepth",
-  "bucket_key": "nvme_04_a192b8cfa4|nvme_cmb_qdepth|6|integer_overflow|5f3866b3468c8c67",
+  "bucket_key": "nvme_04_a192b8cfa4|nvme_cmb_qdepth|6|undefined_behavior|825de2bae2039fe0",
   "source_line": 6,
-  "sanitizer_kind": "integer_overflow",
-  "branch_path_hash": "5f3866b3468c8c67",
+  "sanitizer_kind": "undefined_behavior",
+  "branch_path_hash": "825de2bae2039fe0",
   "reproduced_seed": 55555,
   "logic": "incorrectness_under_approximate",
   "error_triple": "[p] C [er: r]",
@@ -22,14 +22,7 @@
       ]
     },
     "initialized_lock_device_pointers": [],
-    "ring_sizes": [
-      {
-        "owner": "nvme_dev",
-        "field": "q_depth",
-        "value": 16,
-        "power_of_two": true
-      }
-    ],
+    "ring_sizes": [],
     "dereferenced_member_tokens": [
       "cmb_size",
       "q_depth"
@@ -39,7 +32,7 @@
   },
   "backward_necessary_preconditions": [],
   "error_state_r": {
-    "crash_kind": "integer_overflow",
+    "crash_kind": "undefined_behavior",
     "source_line": 6,
     "source_excerpt": "unsigned q_size_aligned = roundup(q_depth * entry_size,"
   },

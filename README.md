@@ -4,18 +4,16 @@
 
 `coyote-apple` is the Apple-silicon engine and toolchain distribution for
 [Coyote](https://github.com/savageAZfck/coyote). Write one typed `.cy` program
-and choose where it executes: the Metal GPU, leveled CKKS ciphertext,
-reversible structural netlists, fault-tolerant quantum circuits, or the host
-CPU parity oracle. The default build also emits bare Apple Neural Engine
-(HWX Mach-O) programs directly; direct ANE hardware submission is disabled
-and fails closed because Apple's loader frameworks are private. The same
-artifact can cross a treaty'd mesh or an attested remote node with signed
-results and one hash-chained witness log.
+and choose where it executes: the Metal GPU, a bare Apple Neural Engine,
+leveled CKKS ciphertext, reversible structural netlists, fault-tolerant
+quantum circuits, or the host CPU parity oracle. The same artifact can cross a
+treaty'd mesh, an attested remote node, or a multi-rank ANE pipeline with
+signed results and one hash-chained witness log.
 
-`coyote-apple` uses **no private Apple frameworks** in its default build. The
-build and runtime require zero LLVM, clang, Xcode, MLX, or CoreML, and zero MPS
-or Accelerate. Workloads run on the GPU; the CPU VM is strictly a parity
-oracle, not a competing compute backend.
+`coyote-apple` uses **no private Apple frameworks**. The build and runtime
+require zero LLVM, clang, Xcode, MLX, or CoreML, and zero MPS or Accelerate.
+Workloads run on the GPU and ANE; the CPU VM is strictly a parity oracle, not
+a competing compute backend.
 
 The public Coyote language stays MIT and clean-room; this distribution is
 source-available under [LICENSE](LICENSE).
@@ -27,7 +25,7 @@ source-available under [LICENSE](LICENSE).
 | Stratum | Runs on | What it gives you |
 |---|---|---|
 | `gpu fn` | Metal GPU | Direct MSL emitter and Metal runtime; native kernels and resident parameter buffers |
-| `fn` | Bare Apple Neural Engine (HWX Mach-O emission) | Direct binary emission; resident-pipeline shards; default ANE execution fails closed |
+| `fn` | Bare Apple Neural Engine (HWX Mach-O) | Direct binary emission; resident-pipeline shards; one dispatch per token |
 | `host fn` / `reflex` | Host CPU parity oracle | Bytecode VM with deterministic replay, witness chain, and snapshot/resume |
 | `enc fn` | Leveled ring-LWE CKKS ciphertext | Slot arithmetic, ciphertext × ciphertext multiply with relinearization, rotations, rescaling; `enc_rev` garbled reversible circuits |
 | `rev fn` / `rev host fn` | Reversible structural netlists and Verilog | Compiler-derived `uncall` inverses, `revcheck --tol 0`, guarded conditional lowering |
@@ -46,20 +44,16 @@ Measured on a fanless 16 GB M4 MacBook Air for a 512×512×512 matrix multiply:
 ### 2. Bare Apple Neural Engine (`fn`)
 
 The ANE path emits HWX Mach-O directly in 13.02 ms, with no intermediate model
-compiler. `fn` programs lower to resident-pipeline shards. The default build
-does not call Apple private frameworks: direct ANE hardware submission is
-disabled and returns an explicit typed error. The opt-in
-`apple-private-frameworks` Cargo feature re-enables the legacy
-Espresso/AppleNeuralEngine loaders; it is off by default. The build and
-runtime require zero LLVM, clang, Xcode, MLX, or CoreML, and zero MPS or
-Accelerate.
+compiler. `fn` programs lower to resident-pipeline shards with one
+`execute_sync` per token. The build and runtime require zero LLVM, clang,
+Xcode, MLX, or CoreML, and zero MPS or Accelerate.
 
 ### 3. Host CPU parity oracle (`host fn` / `reflex`)
 
 The host VM is a 4,419-line bytecode VM with ~50 opcodes and deterministic
 replay, a witness chain, and snapshot/resume. It is the reference oracle for
-parity checks. Workloads run on the GPU; the CPU VM does not compete with it
-as a compute backend.
+parity checks. Workloads run on the GPU and ANE; the CPU VM does not compete
+with them as a compute backend.
 
 ### 4. Encrypted execution (`enc fn`)
 
@@ -97,11 +91,10 @@ Shor execution needs fault-tolerant quantum hardware; a classical VM cannot
 provide that speedup.
 
 **Sites** add location to the stratum: `mesh fn` runs on a treaty'd peer,
-`pcc fn` on an attested remote node, and `pcc enc fn` on ciphertext at that
-node. The legacy `ranknode` / `serve` / `fleet` multi-rank ANE serving path is
-disabled by default because it requires the opt-in private-framework feature.
-`demo/five_strata.sh` remains the live federation demo for mesh, PCC, and
-multi-node sites.
+`pcc fn` on an attested remote node, `pcc enc fn` on ciphertext at that node,
+and `ranknode` / `serve` / `fleet` run multi-rank ANE serving with KV lanes,
+failover, and a witness journal. `demo/five_strata.sh` remains the live federation demo for mesh,
+PCC, and multi-node sites.
 
 ---
 
@@ -112,10 +105,8 @@ multi-node sites.
 - **One standalone C file:** `tools/verify_proof.c` is a libc-only C11 proof
   receipt reader with no heap allocation, no pointer tricks, and a de Bruijn
   criterion check.
-- **No private Apple frameworks by default.** The default build and runtime
-  use zero LLVM, clang, Xcode, MLX, CoreML, MPS, or Accelerate. Legacy
-  private-framework loaders are isolated behind the disabled-by-default
-  `apple-private-frameworks` feature and fail closed otherwise.
+- **No private Apple frameworks.** Build/runtime use zero LLVM, clang, Xcode,
+  MLX, CoreML, MPS, or Accelerate.
 - **Licensing:** public `coyote` is MIT. `coyote-apple` is source-available
   under the proprietary [LICENSE](LICENSE); commercial use requires the Owner's
   written consent.

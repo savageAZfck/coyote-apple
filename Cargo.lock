@@ -885,11 +885,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "mil_compile"
+version = "0.2.0"
+source = "git+https://github.com/savageAZfck/mil_spec#c4bd133e412f45d39a99c6d5512963843f8e7c3c"
+dependencies = [
+ "mil_spec",
+]
+
+[[package]]
 name = "mil_infer"
 version = "0.6.0"
+source = "git+https://github.com/savageAZfck/mil_spec#c4bd133e412f45d39a99c6d5512963843f8e7c3c"
 dependencies = [
  "half",
  "libc",
+ "mil_compile",
  "mil_spec",
  "serde",
  "serde_json",
@@ -898,8 +908,7 @@ dependencies = [
 [[package]]
 name = "mil_spec"
 version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d571e389a61a72d727787602db5699b2c1dae2215eabb43966d43c3866959ab0"
+source = "git+https://github.com/savageAZfck/mil_spec#c4bd133e412f45d39a99c6d5512963843f8e7c3c"
 dependencies = [
  "half",
 ]

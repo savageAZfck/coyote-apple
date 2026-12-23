@@ -25,10 +25,6 @@ tokenizers = "0.22"
 ureq = "3.4"
 oq3_parser = "0.7.0"
 
-# Keep default builds free of Apple private-framework loaders.
-[patch."https://github.com/savageAZfck/mil_spec"]
-mil_infer = { path = "vendor/mil_infer" }
-
 # Full-width gate executions are heavy; build test binaries with optimization.
 [profile.test]
 opt-level = 2

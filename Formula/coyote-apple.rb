@@ -2,7 +2,7 @@ class CoyoteApple < Formula
   desc "Apple-silicon engine and toolchain for the Coyote language"
   homepage "https://github.com/savageAZfck/coyote-apple"
   url "https://github.com/savageAZfck/coyote-apple/releases/download/v0.1.0/coyote-apple-0.1.0-arm64-apple-darwin.tar.gz"
-  sha256 "97e0e37a653a76807dc8e4cb72cfd705897fff6fbf51b0833e09c0a46657d4c2"
+  sha256 "e47657390709ad766fd2243d7f5aa3237ffba73d24a1c43ecc3849fb7385db9d"
   license :cannot_represent # Source-available proprietary license with commercial-use restrictions; see LICENSE.
 
   depends_on arch: :arm64

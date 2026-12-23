@@ -13,6 +13,8 @@ This is a separate repo by design: the public language stays MIT and
 clean-room, the distribution carries the org surface — source-available
 under [LICENSE](LICENSE), the same terms as Bad Apple.
 
+ANE execution uses `mil_infer`'s small Espresso `e5rt` shim. The only private Apple framework involved is a small Espresso `e5rt` shim.
+
 ## verbs
 
 ```

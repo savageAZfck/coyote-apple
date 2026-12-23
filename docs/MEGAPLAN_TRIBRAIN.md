@@ -4,7 +4,7 @@
 
 Status: Phase 0 grounded · Phase 1 (greedy14 parity) in flight · 2026-12-15
 Built with: `coyote-apple` (`.cy`) only. Zero Python, zero MLX, zero
-CoreML wrappers, zero external runtimes.
+CoreML wrappers, zero external runtimes. The only private Apple framework involved is a small Espresso `e5rt` shim.
 Companions: `docs/MEGAPLAN_14B.md` (the 14B substrate plan this
 generalizes — phases renumbered here), `docs/SPEC14B.md` (measured
 blockers/evidence), `docs/MEGAPLAN-14B-SPLIT.md` (retired oracle shape).
@@ -73,7 +73,7 @@ rounds (α, K), RSS/swap traces, and the offline re-derivation recipe.
    (`shardize` → `compile_graph` own HWX → `GraphRuntime`); Apple-path
    compilers (`e5_compiler_compile`, ANEC, `coremlc`) are excluded —
    measured rejecting 14B shapes. `Decoder::push`/`rewind` *semantics*
-   are the template, re-expressed on scheduler state binds.
+   are the template, re-expressed on scheduler state binds. The only private Apple framework involved is a small Espresso `e5rt` shim.
 3. **Existing substrate only:** `greedy14`, `shardize`,
    `ane_pipeline` (chaining semantics), `GraphRuntime`,
    `Decoder::push/rewind`, `vstep`, `specdec`, `oracle`, `diffprobe`,

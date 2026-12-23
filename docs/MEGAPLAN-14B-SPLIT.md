@@ -4,7 +4,8 @@
 
 Status: Phase 0 in flight · 2026-12-15
 Built with: `coyote-apple` only (Bad Apple rank binaries are the verified oracle
-this build is gated against, phase by phase — see §5).
+this build is gated against, phase by phase — see §5). ANE execution uses
+`mil_infer`'s small Espresso `e5rt` shim. The only private Apple framework involved is a small Espresso `e5rt` shim.
 Companion plan: `docs/SPEC14B.md` (phases 0–5 of the 14B programme; this plan
 supersedes its P1 target shape — see §2).
 

@@ -10,10 +10,11 @@ quantum circuits, or the host CPU parity oracle. The same artifact can cross a
 treaty'd mesh, an attested remote node, or a multi-rank ANE pipeline with
 signed results and one hash-chained witness log.
 
-`coyote-apple` uses **no private Apple frameworks**. The build and runtime
-require zero LLVM, clang, Xcode, MLX, or CoreML, and zero MPS or Accelerate.
-Workloads run on the GPU and ANE; the CPU VM is strictly a parity oracle, not
-a competing compute backend.
+`coyote-apple` emits and runs its own HWX/MIL artifacts. ANE execution uses
+`mil_infer`'s `e5rt`/`EspressoProgram` runtime (Espresso and AppleNeuralEngine
+loaders). The build and runtime require zero LLVM, clang, Xcode, MLX, or
+CoreML, and zero MPS or Accelerate. Workloads run on the GPU and ANE; the CPU
+VM is strictly a parity oracle, not a competing compute backend.
 
 The public Coyote language stays MIT and clean-room; this distribution is
 source-available under [LICENSE](LICENSE).
@@ -45,8 +46,10 @@ Measured on a fanless 16 GB M4 MacBook Air for a 512×512×512 matrix multiply:
 
 The ANE path emits HWX Mach-O directly in 13.02 ms, with no intermediate model
 compiler. `fn` programs lower to resident-pipeline shards with one
-`execute_sync` per token. The build and runtime require zero LLVM, clang,
-Xcode, MLX, or CoreML, and zero MPS or Accelerate.
+`execute_sync` per token and run on the ANE through `mil_infer`'s
+`e5rt`/`EspressoProgram` runtime (Espresso and AppleNeuralEngine loaders).
+The build and runtime require zero LLVM, clang, Xcode, MLX, or CoreML, and
+zero MPS or Accelerate.
 
 ### 3. Host CPU parity oracle (`host fn` / `reflex`)
 
@@ -105,8 +108,10 @@ PCC, and multi-node sites.
 - **One standalone C file:** `tools/verify_proof.c` is a libc-only C11 proof
   receipt reader with no heap allocation, no pointer tricks, and a de Bruijn
   criterion check.
-- **No private Apple frameworks.** Build/runtime use zero LLVM, clang, Xcode,
-  MLX, CoreML, MPS, or Accelerate.
+- **Native emitters; no external compiler/ML stack.** The build uses zero
+  LLVM, clang, Xcode, MLX, CoreML, MPS, or Accelerate. ANE execution uses
+  `mil_infer`'s `e5rt`/`EspressoProgram` runtime (Espresso and
+  AppleNeuralEngine loaders).
 - **Licensing:** public `coyote` is MIT. `coyote-apple` is source-available
   under the proprietary [LICENSE](LICENSE); commercial use requires the Owner's
   written consent.

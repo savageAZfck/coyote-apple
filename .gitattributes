@@ -1,0 +1,6 @@
+# cy_fw contains a sealed Linux kernel C/header corpus: frozen upstream
+# source, generated shims, slices, reproducers, and build artifacts.
+# Keep every sealed file in the repository, but do not count this corpus
+# as coyote-apple source code in GitHub language stats.
+cy_fw/**/*.c linguist-vendored
+cy_fw/**/*.h linguist-vendored

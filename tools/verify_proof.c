@@ -1,5 +1,5 @@
 /*
- * verify_proof.c — independent checker for coyote-apple gate proofs.
+ * verify_proof.c — standalone C11 proof receipt reader for coyote-apple.
  *
  * Reads a self-contained proof.json written by
  *   coyote-apple prove ... -o proof.json
@@ -11,7 +11,9 @@
  *      valid NOT/CNOT/Toffoli involution over the declared wire range.
  *
  * This file shares no code with the Rust implementation. It needs only a
- * C11 compiler and libc.
+ * C11 compiler and libc. All storage is fixed static storage: there is no
+ * heap allocation (no malloc/calloc/realloc/free) and no pointer tricks
+ * (only ordinary arrays and indices; no pointer casts or aliasing games).
  *
  * Build:   cc -O2 -std=c11 -Wall -Wextra tools/verify_proof.c -o verify_proof
  * Usage:   ./verify_proof proof.json
@@ -21,13 +23,23 @@
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 
+/* Fixed static capacities. Any input above these limits fails closed. */
+#define MAX_TEXT_BYTES (64u * 1024u * 1024u)
+#define MAX_LITS       (4u * 1024u * 1024u)
+#define MAX_REFS       (2u * 1024u * 1024u)
+#define MAX_GATES      (2u * 1024u * 1024u)
+#define MAX_VARS       (1u * 1024u * 1024u)
+
+#define MAX_SPEC_CHARS     64u
+#define MAX_FILE_CHARS     1024u
+#define MAX_FUNCTION_CHARS 256u
+#define MAX_KEY_CHARS      64u
+
 typedef struct {
-    const char *s;
-    size_t len;
     size_t pos;
+    size_t len;
     int failed;
     char err[256];
 } Parser;
@@ -39,46 +51,36 @@ typedef struct {
 
 typedef struct {
     int *data;
-    size_t n, cap;
     ClauseRef *refs;
-    size_t m, rcap;
+    size_t n;
+    size_t m;
 } Store;
-
-typedef struct {
-    size_t *ids;
-    size_t n, cap;
-} OccVec;
 
 typedef struct {
     long long kind, a, b, t;
 } Gate;
 
-typedef struct {
-    Gate *v;
-    size_t n, cap;
-} GateVec;
-
-static void *xmalloc(size_t n) {
-    void *p = malloc(n ? n : 1);
-    if (!p) {
-        fprintf(stderr, "FAIL verify_proof: out of memory\n");
-        exit(1);
-    }
-    return p;
-}
-
-static void *xrealloc(void *p, size_t n) {
-    void *q = realloc(p, n ? n : 1);
-    if (!q) {
-        fprintf(stderr, "FAIL verify_proof: out of memory\n");
-        exit(1);
-    }
-    return q;
-}
+/* All large storage is static; zero-initialized by the C runtime. */
+static char g_text[MAX_TEXT_BYTES + 1u];
+static int g_cnf_data[MAX_LITS];
+static ClauseRef g_cnf_refs[MAX_REFS];
+static int g_proof_data[MAX_LITS];
+static ClauseRef g_proof_refs[MAX_REFS];
+static Gate g_gates[MAX_GATES];
+static size_t g_occ_off[2u * MAX_VARS + 1u];
+static size_t g_occ_cur[2u * MAX_VARS];
+static unsigned int g_occ_ids[MAX_LITS];
+static unsigned int g_mark[MAX_VARS + 1u];
+static int8_t g_val[MAX_VARS + 1u];
+static int g_queue[MAX_VARS + 1u];
+static int g_units[MAX_REFS];
+static char g_spec[MAX_SPEC_CHARS];
+static char g_file[MAX_FILE_CHARS];
+static char g_function[MAX_FUNCTION_CHARS];
 
 static void fail(Parser *p, const char *fmt, ...) {
-    if (p->failed) return;
     va_list ap;
+    if (p->failed) return;
     va_start(ap, fmt);
     vsnprintf(p->err, sizeof(p->err), fmt, ap);
     va_end(ap);
@@ -86,13 +88,13 @@ static void fail(Parser *p, const char *fmt, ...) {
 }
 
 static void skip_ws(Parser *p) {
-    while (p->pos < p->len && isspace((unsigned char)p->s[p->pos]))
+    while (p->pos < p->len && isspace((unsigned char)g_text[p->pos]))
         p->pos++;
 }
 
 static int expect(Parser *p, char c) {
     skip_ws(p);
-    if (p->pos >= p->len || p->s[p->pos] != c) {
+    if (p->pos >= p->len || g_text[p->pos] != c) {
         fail(p, "expected '%c' at byte %zu", c, p->pos);
         return 0;
     }
@@ -107,7 +109,7 @@ static int hex4(Parser *p, unsigned *out) {
             fail(p, "short \\u escape");
             return 0;
         }
-        int c = (unsigned char)p->s[p->pos++];
+        int c = (unsigned char)g_text[p->pos++];
         int d;
         if (c >= '0' && c <= '9') d = c - '0';
         else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
@@ -122,106 +124,130 @@ static int hex4(Parser *p, unsigned *out) {
     return 1;
 }
 
-static void put_utf8(char **buf, size_t *n, size_t cap, unsigned cp) {
-    if (*n + 4 >= cap) return;
+static void put_utf8(Parser *p, char *out, size_t *n, size_t cap, unsigned cp) {
     if (cp < 0x80) {
-        (*buf)[(*n)++] = (char)cp;
+        if (*n + 1u >= cap) { fail(p, "string too long"); return; }
+        out[(*n)++] = (char)cp;
     } else if (cp < 0x800) {
-        (*buf)[(*n)++] = (char)(0xC0 | (cp >> 6));
-        (*buf)[(*n)++] = (char)(0x80 | (cp & 0x3F));
+        if (*n + 2u >= cap) { fail(p, "string too long"); return; }
+        out[(*n)++] = (char)(0xC0 | (cp >> 6));
+        out[(*n)++] = (char)(0x80 | (cp & 0x3F));
     } else {
-        (*buf)[(*n)++] = (char)(0xE0 | (cp >> 12));
-        (*buf)[(*n)++] = (char)(0x80 | ((cp >> 6) & 0x3F));
-        (*buf)[(*n)++] = (char)(0x80 | (cp & 0x3F));
+        if (*n + 3u >= cap) { fail(p, "string too long"); return; }
+        out[(*n)++] = (char)(0xE0 | (cp >> 12));
+        out[(*n)++] = (char)(0x80 | ((cp >> 6) & 0x3F));
+        out[(*n)++] = (char)(0x80 | (cp & 0x3F));
     }
 }
 
-/* Parse a JSON string and return a newly allocated UTF-8 value. */
-static char *parse_string(Parser *p) {
+/* Skip one JSON string without storing it. */
+static int skip_string(Parser *p) {
     skip_ws(p);
-    if (p->pos >= p->len || p->s[p->pos] != '"') {
+    if (p->pos >= p->len || g_text[p->pos] != '"') {
         fail(p, "expected string at byte %zu", p->pos);
-        return NULL;
+        return 0;
     }
     p->pos++;
-    size_t cap = 32, n = 0;
-    char *buf = xmalloc(cap);
     while (p->pos < p->len) {
-        unsigned char c = (unsigned char)p->s[p->pos++];
-        if (c == '"') {
-            buf[n] = '\0';
-            return buf;
-        }
+        unsigned char c = (unsigned char)g_text[p->pos++];
+        if (c == '"') return 1;
         if (c < 0x20) {
             fail(p, "control byte in string at byte %zu", p->pos - 1);
-            free(buf);
-            return NULL;
+            return 0;
         }
         if (c == '\\') {
             if (p->pos >= p->len) {
                 fail(p, "unterminated escape");
-                free(buf);
-                return NULL;
+                return 0;
             }
-            char e = p->s[p->pos++];
-            char out = 0;
+            char e = g_text[p->pos++];
+            if (e == 'u') {
+                unsigned cp = 0;
+                if (!hex4(p, &cp)) return 0;
+            } else if (e != '"' && e != '\\' && e != '/' && e != 'b' &&
+                       e != 'f' && e != 'n' && e != 'r' && e != 't') {
+                fail(p, "bad escape \\%c", e);
+                return 0;
+            }
+        }
+    }
+    fail(p, "unterminated string");
+    return 0;
+}
+
+/* Parse one JSON string into caller-provided bounded storage. */
+static int parse_string(Parser *p, char *out, size_t cap) {
+    skip_ws(p);
+    if (p->pos >= p->len || g_text[p->pos] != '"') {
+        fail(p, "expected string at byte %zu", p->pos);
+        return 0;
+    }
+    p->pos++;
+    size_t n = 0;
+    while (p->pos < p->len) {
+        unsigned char c = (unsigned char)g_text[p->pos++];
+        if (c == '"') {
+            if (n >= cap) { fail(p, "string too long"); return 0; }
+            out[n] = '\0';
+            return 1;
+        }
+        if (c < 0x20) {
+            fail(p, "control byte in string at byte %zu", p->pos - 1);
+            return 0;
+        }
+        if (c == '\\') {
+            if (p->pos >= p->len) {
+                fail(p, "unterminated escape");
+                return 0;
+            }
+            char e = g_text[p->pos++];
+            char decoded = 0;
             switch (e) {
-            case '"': out = '"'; break;
-            case '\\': out = '\\'; break;
-            case '/': out = '/'; break;
-            case 'b': out = '\b'; break;
-            case 'f': out = '\f'; break;
-            case 'n': out = '\n'; break;
-            case 'r': out = '\r'; break;
-            case 't': out = '\t'; break;
+            case '"': decoded = '"'; break;
+            case '\\': decoded = '\\'; break;
+            case '/': decoded = '/'; break;
+            case 'b': decoded = '\b'; break;
+            case 'f': decoded = '\f'; break;
+            case 'n': decoded = '\n'; break;
+            case 'r': decoded = '\r'; break;
+            case 't': decoded = '\t'; break;
             case 'u': {
                 unsigned cp = 0;
-                if (!hex4(p, &cp)) { free(buf); return NULL; }
-                if (n + 8 >= cap) {
-                    cap *= 2;
-                    buf = xrealloc(buf, cap);
-                }
-                put_utf8(&buf, &n, cap, cp);
+                if (!hex4(p, &cp)) return 0;
+                put_utf8(p, out, &n, cap, cp);
+                if (p->failed) return 0;
                 continue;
             }
             default:
                 fail(p, "bad escape \\%c", e);
-                free(buf);
-                return NULL;
+                return 0;
             }
-            if (n + 2 >= cap) {
-                cap *= 2;
-                buf = xrealloc(buf, cap);
-            }
-            buf[n++] = out;
+            if (n + 1u >= cap) { fail(p, "string too long"); return 0; }
+            out[n++] = decoded;
             continue;
         }
-        if (n + 2 >= cap) {
-            cap *= 2;
-            buf = xrealloc(buf, cap);
-        }
-        buf[n++] = (char)c;
+        if (n + 1u >= cap) { fail(p, "string too long"); return 0; }
+        out[n++] = (char)c;
     }
     fail(p, "unterminated string");
-    free(buf);
-    return NULL;
+    return 0;
 }
 
 static long long parse_i64(Parser *p) {
     skip_ws(p);
     size_t start = p->pos;
     int neg = 0;
-    if (p->pos < p->len && p->s[p->pos] == '-') {
+    if (p->pos < p->len && g_text[p->pos] == '-') {
         neg = 1;
         p->pos++;
     }
-    if (p->pos >= p->len || !isdigit((unsigned char)p->s[p->pos])) {
+    if (p->pos >= p->len || !isdigit((unsigned char)g_text[p->pos])) {
         fail(p, "expected integer at byte %zu", start);
         return 0;
     }
     unsigned long long v = 0;
-    while (p->pos < p->len && isdigit((unsigned char)p->s[p->pos])) {
-        unsigned d = (unsigned)(p->s[p->pos++] - '0');
+    while (p->pos < p->len && isdigit((unsigned char)g_text[p->pos])) {
+        unsigned d = (unsigned)(g_text[p->pos++] - '0');
         if (v > (ULLONG_MAX - d) / 10ULL) {
             fail(p, "integer overflow at byte %zu", start);
             return 0;
@@ -244,34 +270,34 @@ static long long parse_i64(Parser *p) {
 }
 
 static void skip_number(Parser *p) {
-    if (p->pos < p->len && p->s[p->pos] == '-') p->pos++;
-    if (p->pos >= p->len || !isdigit((unsigned char)p->s[p->pos])) {
+    if (p->pos < p->len && g_text[p->pos] == '-') p->pos++;
+    if (p->pos >= p->len || !isdigit((unsigned char)g_text[p->pos])) {
         fail(p, "expected number at byte %zu", p->pos);
         return;
     }
-    while (p->pos < p->len && isdigit((unsigned char)p->s[p->pos])) p->pos++;
-    if (p->pos < p->len && p->s[p->pos] == '.') {
+    while (p->pos < p->len && isdigit((unsigned char)g_text[p->pos])) p->pos++;
+    if (p->pos < p->len && g_text[p->pos] == '.') {
         p->pos++;
-        if (p->pos >= p->len || !isdigit((unsigned char)p->s[p->pos])) {
+        if (p->pos >= p->len || !isdigit((unsigned char)g_text[p->pos])) {
             fail(p, "bad fraction at byte %zu", p->pos);
             return;
         }
-        while (p->pos < p->len && isdigit((unsigned char)p->s[p->pos])) p->pos++;
+        while (p->pos < p->len && isdigit((unsigned char)g_text[p->pos])) p->pos++;
     }
-    if (p->pos < p->len && (p->s[p->pos] == 'e' || p->s[p->pos] == 'E')) {
+    if (p->pos < p->len && (g_text[p->pos] == 'e' || g_text[p->pos] == 'E')) {
         p->pos++;
-        if (p->pos < p->len && (p->s[p->pos] == '+' || p->s[p->pos] == '-')) p->pos++;
-        if (p->pos >= p->len || !isdigit((unsigned char)p->s[p->pos])) {
+        if (p->pos < p->len && (g_text[p->pos] == '+' || g_text[p->pos] == '-')) p->pos++;
+        if (p->pos >= p->len || !isdigit((unsigned char)g_text[p->pos])) {
             fail(p, "bad exponent at byte %zu", p->pos);
             return;
         }
-        while (p->pos < p->len && isdigit((unsigned char)p->s[p->pos])) p->pos++;
+        while (p->pos < p->len && isdigit((unsigned char)g_text[p->pos])) p->pos++;
     }
 }
 
 static int match_lit(Parser *p, const char *lit) {
     size_t n = strlen(lit);
-    if (p->pos + n <= p->len && memcmp(p->s + p->pos, lit, n) == 0) {
+    if (p->pos + n <= p->len && memcmp(g_text + p->pos, lit, n) == 0) {
         p->pos += n;
         return 1;
     }
@@ -284,26 +310,24 @@ static void skip_value(Parser *p) {
         fail(p, "unexpected end of input");
         return;
     }
-    char c = p->s[p->pos];
+    char c = g_text[p->pos];
     if (c == '"') {
-        char *v = parse_string(p);
-        free(v);
+        (void)skip_string(p);
         return;
     }
     if (c == '{') {
         p->pos++;
         skip_ws(p);
-        if (p->pos < p->len && p->s[p->pos] == '}') { p->pos++; return; }
+        if (p->pos < p->len && g_text[p->pos] == '}') { p->pos++; return; }
         for (;;) {
-            char *k = parse_string(p);
-            free(k);
-            if (p->failed) return;
+            char key[MAX_KEY_CHARS];
+            if (!parse_string(p, key, sizeof(key))) return;
             if (!expect(p, ':')) return;
             skip_value(p);
             if (p->failed) return;
             skip_ws(p);
-            if (p->pos < p->len && p->s[p->pos] == ',') { p->pos++; continue; }
-            if (p->pos < p->len && p->s[p->pos] == '}') { p->pos++; return; }
+            if (p->pos < p->len && g_text[p->pos] == ',') { p->pos++; continue; }
+            if (p->pos < p->len && g_text[p->pos] == '}') { p->pos++; return; }
             fail(p, "expected ',' or '}' at byte %zu", p->pos);
             return;
         }
@@ -311,13 +335,13 @@ static void skip_value(Parser *p) {
     if (c == '[') {
         p->pos++;
         skip_ws(p);
-        if (p->pos < p->len && p->s[p->pos] == ']') { p->pos++; return; }
+        if (p->pos < p->len && g_text[p->pos] == ']') { p->pos++; return; }
         for (;;) {
             skip_value(p);
             if (p->failed) return;
             skip_ws(p);
-            if (p->pos < p->len && p->s[p->pos] == ',') { p->pos++; continue; }
-            if (p->pos < p->len && p->s[p->pos] == ']') { p->pos++; return; }
+            if (p->pos < p->len && g_text[p->pos] == ',') { p->pos++; continue; }
+            if (p->pos < p->len && g_text[p->pos] == ']') { p->pos++; return; }
             fail(p, "expected ',' or ']' at byte %zu", p->pos);
             return;
         }
@@ -332,28 +356,30 @@ static void skip_value(Parser *p) {
     fail(p, "unexpected value at byte %zu", p->pos);
 }
 
-static void store_push_lit(Store *st, int lit) {
-    if (st->n == st->cap) {
-        st->cap = st->cap ? st->cap * 2 : 64;
-        st->data = xrealloc(st->data, st->cap * sizeof(int));
+static int store_push_lit(Parser *p, Store *st, int lit) {
+    if (st->n >= MAX_LITS) {
+        fail(p, "clause literal store capacity exceeded");
+        return 0;
     }
     st->data[st->n++] = lit;
+    return 1;
 }
 
-static void store_push_ref(Store *st, size_t start, size_t len) {
-    if (st->m == st->rcap) {
-        st->rcap = st->rcap ? st->rcap * 2 : 16;
-        st->refs = xrealloc(st->refs, st->rcap * sizeof(ClauseRef));
+static int store_push_ref(Parser *p, Store *st, size_t start, size_t len) {
+    if (st->m >= MAX_REFS) {
+        fail(p, "clause reference store capacity exceeded");
+        return 0;
     }
     st->refs[st->m].start = start;
     st->refs[st->m].len = len;
     st->m++;
+    return 1;
 }
 
 static void parse_clause_array(Parser *p, Store *st) {
     if (!expect(p, '[')) return;
     skip_ws(p);
-    if (p->pos < p->len && p->s[p->pos] == ']') {
+    if (p->pos < p->len && g_text[p->pos] == ']') {
         p->pos++;
         return;
     }
@@ -362,7 +388,7 @@ static void parse_clause_array(Parser *p, Store *st) {
         skip_ws(p);
         size_t start = st->n;
         size_t count = 0;
-        if (p->pos < p->len && p->s[p->pos] == ']') {
+        if (p->pos < p->len && g_text[p->pos] == ']') {
             p->pos++;
         } else {
             for (;;) {
@@ -372,14 +398,14 @@ static void parse_clause_array(Parser *p, Store *st) {
                     fail(p, "literal out of integer range");
                     return;
                 }
-                store_push_lit(st, (int)v);
+                if (!store_push_lit(p, st, (int)v)) return;
                 count++;
                 skip_ws(p);
-                if (p->pos < p->len && p->s[p->pos] == ',') {
+                if (p->pos < p->len && g_text[p->pos] == ',') {
                     p->pos++;
                     continue;
                 }
-                if (p->pos < p->len && p->s[p->pos] == ']') {
+                if (p->pos < p->len && g_text[p->pos] == ']') {
                     p->pos++;
                     break;
                 }
@@ -387,13 +413,13 @@ static void parse_clause_array(Parser *p, Store *st) {
                 return;
             }
         }
-        store_push_ref(st, start, count);
+        if (!store_push_ref(p, st, start, count)) return;
         skip_ws(p);
-        if (p->pos < p->len && p->s[p->pos] == ',') {
+        if (p->pos < p->len && g_text[p->pos] == ',') {
             p->pos++;
             continue;
         }
-        if (p->pos < p->len && p->s[p->pos] == ']') {
+        if (p->pos < p->len && g_text[p->pos] == ']') {
             p->pos++;
             return;
         }
@@ -402,18 +428,19 @@ static void parse_clause_array(Parser *p, Store *st) {
     }
 }
 
-static void gate_push(GateVec *gv, Gate g) {
-    if (gv->n == gv->cap) {
-        gv->cap = gv->cap ? gv->cap * 2 : 64;
-        gv->v = xrealloc(gv->v, gv->cap * sizeof(Gate));
+static int gate_push(Parser *p, size_t *n, Gate g) {
+    if (*n >= MAX_GATES) {
+        fail(p, "gate store capacity exceeded");
+        return 0;
     }
-    gv->v[gv->n++] = g;
+    g_gates[(*n)++] = g;
+    return 1;
 }
 
-static void parse_gates(Parser *p, GateVec *gv) {
+static void parse_gates(Parser *p, size_t *n) {
     if (!expect(p, '[')) return;
     skip_ws(p);
-    if (p->pos < p->len && p->s[p->pos] == ']') {
+    if (p->pos < p->len && g_text[p->pos] == ']') {
         p->pos++;
         return;
     }
@@ -425,7 +452,7 @@ static void parse_gates(Parser *p, GateVec *gv) {
             if (p->failed) return;
             skip_ws(p);
             if (i < 3) {
-                if (p->pos >= p->len || p->s[p->pos] != ',') {
+                if (p->pos >= p->len || g_text[p->pos] != ',') {
                     fail(p, "expected ',' in gate at byte %zu", p->pos);
                     return;
                 }
@@ -433,13 +460,13 @@ static void parse_gates(Parser *p, GateVec *gv) {
             }
         }
         if (!expect(p, ']')) return;
-        gate_push(gv, (Gate){vals[0], vals[1], vals[2], vals[3]});
+        if (!gate_push(p, n, (Gate){vals[0], vals[1], vals[2], vals[3]})) return;
         skip_ws(p);
-        if (p->pos < p->len && p->s[p->pos] == ',') {
+        if (p->pos < p->len && g_text[p->pos] == ',') {
             p->pos++;
             continue;
         }
-        if (p->pos < p->len && p->s[p->pos] == ']') {
+        if (p->pos < p->len && g_text[p->pos] == ']') {
             p->pos++;
             return;
         }
@@ -448,92 +475,85 @@ static void parse_gates(Parser *p, GateVec *gv) {
     }
 }
 
-static void occ_push(OccVec *ov, size_t ci) {
-    if (ov->n == ov->cap) {
-        ov->cap = ov->cap ? ov->cap * 2 : 4;
-        ov->ids = xrealloc(ov->ids, ov->cap * sizeof(size_t));
-    }
-    ov->ids[ov->n++] = ci;
-}
-
-static inline size_t lit_index(int lit) {
+static size_t lit_index(int lit) {
     int v = lit < 0 ? -lit : lit;
     return 2u * (size_t)(v - 1) + (lit < 0 ? 1u : 0u);
 }
 
-static int assign_lit(int lit, unsigned cur, unsigned *mark, int8_t *val,
-                      int *queue, size_t *qlen) {
+static int assign_lit(int lit, unsigned cur, int *queue, size_t *qlen) {
     int v = lit < 0 ? -lit : lit;
     int want = lit > 0 ? 1 : -1;
-    if (mark[v] == cur) return val[v] == want;
-    mark[v] = cur;
-    val[v] = (int8_t)want;
+    if (g_mark[v] == cur) return g_val[v] == want;
+    g_mark[v] = cur;
+    g_val[v] = (int8_t)want;
     queue[(*qlen)++] = lit;
     return 1;
 }
 
-static int read_file(const char *path, char **out, size_t *out_len) {
+static int read_file(const char *path, size_t *out_len) {
     FILE *f = fopen(path, "rb");
     if (!f) return 0;
     if (fseek(f, 0, SEEK_END) != 0) { fclose(f); return 0; }
     long long sz = ftell(f);
-    if (sz < 0) { fclose(f); return 0; }
+    if (sz < 0 || (unsigned long long)sz > MAX_TEXT_BYTES) { fclose(f); return 0; }
     if (fseek(f, 0, SEEK_SET) != 0) { fclose(f); return 0; }
-    char *buf = xmalloc((size_t)sz + 1);
-    size_t got = fread(buf, 1, (size_t)sz, f);
-    if (got != (size_t)sz || ferror(f)) {
-        free(buf);
+    size_t want = (size_t)sz;
+    size_t got = fread(g_text, 1, want, f);
+    if (got != want || ferror(f)) {
         fclose(f);
         return 0;
     }
     fclose(f);
-    buf[got] = '\0';
-    *out = buf;
+    g_text[got] = '\0';
     *out_len = got;
     return 1;
 }
 
 static int run(const char *path) {
-    char *text = NULL;
     size_t text_len = 0;
-    if (!read_file(path, &text, &text_len)) {
+    if (!read_file(path, &text_len)) {
         fprintf(stderr, "FAIL verify_proof: cannot read %s\n", path);
         return 1;
     }
 
     Parser p;
-    memset(&p, 0, sizeof(p));
-    p.s = text;
+    p.pos = 0;
     p.len = text_len;
+    p.failed = 0;
     p.err[0] = '\0';
 
-    char *spec = NULL, *file = NULL, *function = NULL;
     long long nvars = 0, cnf_clauses = 0, gates_count = 0, wires = 0;
     int have_spec = 0, have_file = 0, have_function = 0, have_nvars = 0;
     int have_cnf_clauses = 0, have_gates = 0, have_wires = 0;
     int have_cnf = 0, have_proof = 0, have_netlist = 0;
-    Store cnf = {0}, proof = {0};
-    GateVec gv = {0};
+    Store cnf;
+    Store proof;
+    cnf.data = g_cnf_data;
+    cnf.refs = g_cnf_refs;
+    cnf.n = 0;
+    cnf.m = 0;
+    proof.data = g_proof_data;
+    proof.refs = g_proof_refs;
+    proof.n = 0;
+    proof.m = 0;
+    size_t gv_n = 0;
 
     skip_ws(&p);
     if (!expect(&p, '{')) goto bad_json;
     skip_ws(&p);
-    if (p.pos < p.len && p.s[p.pos] == '}') {
+    if (p.pos < p.len && g_text[p.pos] == '}') {
         p.pos++;
     } else {
         for (;;) {
-            char *key = parse_string(&p);
-            if (p.failed) goto bad_json;
+            char key[MAX_KEY_CHARS];
+            if (!parse_string(&p, key, sizeof(key))) goto bad_json;
             if (!expect(&p, ':')) goto bad_json;
             if (strcmp(key, "spec") == 0) {
-                spec = parse_string(&p);
-                have_spec = spec != NULL;
+                have_spec = parse_string(&p, g_spec, sizeof(g_spec));
             } else if (strcmp(key, "file") == 0) {
-                file = parse_string(&p);
-                have_file = file != NULL;
+                have_file = parse_string(&p, g_file, sizeof(g_file));
             } else if (strcmp(key, "function") == 0) {
-                function = parse_string(&p);
-                have_function = function != NULL;
+                have_function = parse_string(&p, g_function, sizeof(g_function));
             } else if (strcmp(key, "nvars") == 0) {
                 nvars = parse_i64(&p);
                 have_nvars = !p.failed;
@@ -553,19 +573,18 @@ static int run(const char *path) {
                 parse_clause_array(&p, &proof);
                 have_proof = !p.failed;
             } else if (strcmp(key, "netlist_gates") == 0) {
-                parse_gates(&p, &gv);
+                parse_gates(&p, &gv_n);
                 have_netlist = !p.failed;
             } else {
                 skip_value(&p);
             }
-            free(key);
             if (p.failed) goto bad_json;
             skip_ws(&p);
-            if (p.pos < p.len && p.s[p.pos] == ',') {
+            if (p.pos < p.len && g_text[p.pos] == ',') {
                 p.pos++;
                 continue;
             }
-            if (p.pos < p.len && p.s[p.pos] == '}') {
+            if (p.pos < p.len && g_text[p.pos] == '}') {
                 p.pos++;
                 break;
             }
@@ -584,19 +603,19 @@ static int run(const char *path) {
         fail(&p, "proof.json is missing required fields");
         goto bad_json;
     }
-    if (strcmp(spec, "cygateproof/0.1") != 0) {
+    if (strcmp(g_spec, "cygateproof/0.1") != 0) {
         fprintf(stderr, "FAIL verify_proof: unexpected proof spec\n");
         return 1;
     }
-    if (nvars <= 0) {
-        fprintf(stderr, "FAIL verify_proof: nvars must be positive\n");
+    if (nvars <= 0 || nvars > (long long)MAX_VARS) {
+        fprintf(stderr, "FAIL verify_proof: nvars must be in 1..=%u\n", MAX_VARS);
         return 1;
     }
     if (cnf_clauses < 0 || gates_count < 0 || (size_t)cnf_clauses != cnf.m) {
         fprintf(stderr, "FAIL verify_proof: cnf_clauses count does not match cnf\n");
         return 1;
     }
-    if ((size_t)gates_count != gv.n) {
+    if ((size_t)gates_count != gv_n) {
         fprintf(stderr, "FAIL verify_proof: gates count does not match netlist_gates\n");
         return 1;
     }
@@ -611,8 +630,12 @@ static int run(const char *path) {
 
     /* Range-check every literal in cnf and proof. */
     {
-        Store *stores[2] = {&cnf, &proof};
-        const char *names[2] = {"cnf", "proof"};
+        Store *stores[2];
+        const char *names[2];
+        stores[0] = &cnf;
+        stores[1] = &proof;
+        names[0] = "cnf";
+        names[1] = "proof";
         for (int si = 0; si < 2; si++) {
             Store *st = stores[si];
             for (size_t i = 0; i < st->m; i++) {
@@ -635,18 +658,12 @@ static int run(const char *path) {
     size_t ncnf = cnf.m;
     size_t total_clauses = cnf.m + proof.m;
     size_t base = cnf.n;
-    if (proof.n > 0) {
-        while (cnf.cap < cnf.n + proof.n) {
-            cnf.cap = cnf.cap ? cnf.cap * 2 : 64;
-            cnf.data = xrealloc(cnf.data, cnf.cap * sizeof(int));
-        }
-        memcpy(cnf.data + base, proof.data, proof.n * sizeof(int));
-        cnf.n += proof.n;
+    if (cnf.n + proof.n > MAX_LITS || cnf.m + proof.m > MAX_REFS) {
+        fprintf(stderr, "FAIL verify_proof: combined clause store capacity exceeded\n");
+        return 1;
     }
-    while (cnf.rcap < total_clauses) {
-        cnf.rcap = cnf.rcap ? cnf.rcap * 2 : 16;
-        cnf.refs = xrealloc(cnf.refs, cnf.rcap * sizeof(ClauseRef));
-    }
+    for (size_t i = 0; i < proof.n; i++) cnf.data[base + i] = proof.data[i];
+    cnf.n += proof.n;
     for (size_t i = 0; i < proof.m; i++) {
         cnf.refs[cnf.m].start = proof.refs[i].start + base;
         cnf.refs[cnf.m].len = proof.refs[i].len;
@@ -655,24 +672,49 @@ static int run(const char *path) {
     size_t lemmas = proof.m;
 
     size_t nidx = 2u * (size_t)nvars;
-    OccVec *occ = calloc(nidx, sizeof(OccVec));
-    unsigned *mark = calloc((size_t)nvars + 1, sizeof(unsigned));
-    int8_t *val = calloc((size_t)nvars + 1, sizeof(int8_t));
-    int *queue = xmalloc(((size_t)nvars + 1) * sizeof(int));
-    int *units = xmalloc((total_clauses + 1) * sizeof(int));
-    if (!occ || !mark || !val) {
-        fprintf(stderr, "FAIL verify_proof: out of memory\n");
-        return 1;
+    size_t total_occ = 0;
+    for (size_t i = 0; i < nidx; i++) g_occ_cur[i] = 0;
+    for (size_t ci = 0; ci < total_clauses; ci++) {
+        ClauseRef cr = cnf.refs[ci];
+        for (size_t j = 0; j < cr.len; j++) {
+            size_t idx = lit_index(cnf.data[cr.start + j]);
+            if (idx >= nidx || g_occ_cur[idx] >= MAX_LITS) {
+                fprintf(stderr, "FAIL verify_proof: occurrence capacity exceeded\n");
+                return 1;
+            }
+            g_occ_cur[idx]++;
+        }
     }
+    for (size_t i = 0; i < nidx; i++) {
+        if (total_occ > MAX_LITS || g_occ_cur[i] > MAX_LITS - total_occ) {
+            fprintf(stderr, "FAIL verify_proof: occurrence capacity exceeded\n");
+            return 1;
+        }
+        g_occ_off[i] = total_occ;
+        total_occ += g_occ_cur[i];
+        g_occ_cur[i] = g_occ_off[i];
+    }
+    g_occ_off[nidx] = total_occ;
+    for (size_t ci = 0; ci < total_clauses; ci++) {
+        ClauseRef cr = cnf.refs[ci];
+        for (size_t j = 0; j < cr.len; j++) {
+            size_t idx = lit_index(cnf.data[cr.start + j]);
+            g_occ_ids[g_occ_cur[idx]++] = (unsigned int)ci;
+        }
+    }
+
     size_t units_n = 0;
     int has_empty = 0;
-
     for (size_t ci = 0; ci < ncnf; ci++) {
         ClauseRef cr = cnf.refs[ci];
         if (cr.len == 0) has_empty = 1;
-        if (cr.len == 1) units[units_n++] = cnf.data[cr.start];
-        for (size_t j = 0; j < cr.len; j++)
-            occ_push(&occ[lit_index(cnf.data[cr.start + j])], ci);
+        if (cr.len == 1) {
+            if (units_n >= MAX_REFS) {
+                fprintf(stderr, "FAIL verify_proof: unit store capacity exceeded\n");
+                return 1;
+            }
+            g_units[units_n++] = cnf.data[cr.start];
+        }
     }
 
     unsigned epoch = 0;
@@ -691,7 +733,7 @@ static int run(const char *path) {
         if (!conflict) {
             for (size_t j = 0; j < lemma.len; j++) {
                 if (!assign_lit(-cnf.data[lemma.start + j], epoch,
-                                mark, val, queue, &qlen)) {
+                                g_queue, &qlen)) {
                     conflict = 1;
                     break;
                 }
@@ -699,7 +741,7 @@ static int run(const char *path) {
         }
         if (!conflict) {
             for (size_t ui = 0; ui < units_n; ui++) {
-                if (!assign_lit(units[ui], epoch, mark, val, queue, &qlen)) {
+                if (!assign_lit(g_units[ui], epoch, g_queue, &qlen)) {
                     conflict = 1;
                     break;
                 }
@@ -707,18 +749,20 @@ static int run(const char *path) {
         }
         if (!conflict) {
             while (head < qlen && !conflict) {
-                int pr = queue[head++];
+                int pr = g_queue[head++];
                 propagations++;
-                OccVec *ov = &occ[lit_index(-pr)];
-                for (size_t k = 0; k < ov->n; k++) {
-                    size_t ci = ov->ids[k];
+                size_t idx = lit_index(-pr);
+                size_t begin = g_occ_off[idx];
+                size_t end = g_occ_off[idx + 1];
+                for (size_t k = begin; k < end; k++) {
+                    size_t ci = (size_t)g_occ_ids[k];
                     ClauseRef cr = cnf.refs[ci];
                     int sat = 0, count = 0, unassigned = 0;
                     for (size_t j = 0; j < cr.len; j++) {
                         int q = cnf.data[cr.start + j];
                         int v = q < 0 ? -q : q;
-                        if (mark[v] == epoch) {
-                            if ((val[v] == 1) == (q > 0)) {
+                        if (g_mark[v] == epoch) {
+                            if ((g_val[v] == 1) == (q > 0)) {
                                 sat = 1;
                                 break;
                             }
@@ -734,7 +778,7 @@ static int run(const char *path) {
                         break;
                     }
                     if (count == 1 && !assign_lit(unassigned, epoch,
-                                                  mark, val, queue, &qlen)) {
+                                                  g_queue, &qlen)) {
                         conflict = 1;
                         break;
                     }
@@ -748,17 +792,21 @@ static int run(const char *path) {
             return 1;
         }
         if (lemma.len == 0) has_empty = 1;
-        if (lemma.len == 1) units[units_n++] = cnf.data[lemma.start];
-        for (size_t j = 0; j < lemma.len; j++)
-            occ_push(&occ[lit_index(cnf.data[lemma.start + j])], ci_lemma);
+        if (lemma.len == 1) {
+            if (units_n >= MAX_REFS) {
+                fprintf(stderr, "FAIL verify_proof: unit store capacity exceeded\n");
+                return 1;
+            }
+            g_units[units_n++] = cnf.data[lemma.start];
+        }
     }
 
     if (wires <= 0) {
         fprintf(stderr, "FAIL verify_proof: wires must be positive\n");
         return 1;
     }
-    for (size_t i = 0; i < gv.n; i++) {
-        Gate g = gv.v[i];
+    for (size_t i = 0; i < gv_n; i++) {
+        Gate g = g_gates[i];
         int ok = 0;
         if (g.kind == 0) {
             ok = g.t >= 0 && g.t < wires;
@@ -774,10 +822,10 @@ static int run(const char *path) {
         }
     }
 
-    printf("PASS verify_proof: %s · %s\n", function, file);
+    printf("PASS verify_proof: %s · %s\n", g_function, g_file);
     printf("  rup: proof checked (%zu lemmas, %llu propagations)\n",
            lemmas, propagations);
-    printf("  gates: %zu valid involutions over %lld wires\n", gv.n, wires);
+    printf("  gates: %zu valid involutions over %lld wires\n", gv_n, wires);
     printf("  theorems: equiv_forward, reversing_restores_every_wire\n");
     return 0;
 

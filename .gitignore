@@ -1,5 +1,6 @@
 /target
 /build
+/dist
 coyote_out/
 coyote_bench/
 

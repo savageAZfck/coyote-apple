@@ -78,7 +78,8 @@ becomes mutually exclusive guarded arm paths (`rev_bounded/swmix`).
 
 `prove -o proof.json` embeds the miter CNF and the gate list next to the
 RUP proof. `tools/verify_proof.c` is a second, zero-dependency checker
-written in C with only libc and no shared code with `src/rup.rs`; it
+written in C with only libc and no shared code with `src/rup.rs`; it uses
+fixed static storage with no heap allocation and no pointer tricks, and
 re-checks the CNF range, every RUP lemma, and the gate involution rule.
 Build it with `cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`. `--drat` and
 `--cnf` export DIMACS CNF and DRAT for external tools such as

@@ -138,10 +138,11 @@ argument lowering. Every prove and check must finish under a strict 15-second
 limit.
 
 Proof artifacts embed the CNF and gate list. Re-check one with the
-independent C checker (`tools/verify_proof.c`, C11 with libc only, no shared
-code with `src/rup.rs`) or export DIMACS/DRAT with `--cnf` / `--drat`.
-Build the checker with `cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`,
-then run `/tmp/verify-proof proof.json`. Format:
+independent C checker (`tools/verify_proof.c`, C11 with libc only, no heap
+allocation, no pointer tricks, no shared code with `src/rup.rs`) or export
+DIMACS/DRAT with `--cnf` / `--drat`. Build the checker with
+`cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`, then run
+`/tmp/verify-proof proof.json`. Format:
 [PROOF_FORMAT.md](PROOF_FORMAT.md). Limits and guarantees:
 [PROOF.md § Theoretical boundaries](PROOF.md#theoretical-boundaries-and-honest-guarantees).
 
@@ -158,6 +159,25 @@ git -C ../coyote checkout rev-core
 cargo build --release --offline
 cargo test --release --offline
 ./tests/gateproof.sh
+```
+
+### Homebrew on Apple Silicon (arm64 macOS)
+
+`Formula/coyote-apple.rb` installs the prebuilt arm64 tarball from a custom
+tap. It installs `coyote-apple`, `verify_proof`, `LICENSE`, `README.md`, and
+`SHA256SUMS`. The binaries are ad-hoc signed because this distribution has no
+Apple Developer ID. The install and tests use no Python, LLVM, Clang, or Xcode
+and make no phone-home connection. The formula's test verifies both strict
+code signatures, fail-closed capability denial (`--deny cap` and
+`--deny=cap`), `revcheck --tol 0` with `max_diff: 0.000000`, and every
+`SHA256SUMS` entry bit-for-bit.
+
+```bash
+# For a local test, point the tap at a small git repo that contains
+# Formula/coyote-apple.rb. A published tap uses the same install command.
+brew tap local/coyote-apple /path/to/tap-repo
+brew install --formula local/coyote-apple/coyote-apple
+brew test coyote-apple
 ```
 
 Main proof commands:

@@ -164,7 +164,7 @@ footprint by losing capability is recorded as a failure of that phase.
   write. The general-DAG route is `graph::compile_graph` +
   `GraphRuntime` (per-op HWX via `EspressoProgram::load_precompiled`),
   already wired as the `milc --emit-hwx` fallback; `graph_probe`
-  executes a 2-layer transformer with 0 mismatches on ANE. The only private Apple framework involved is a small Espresso `e5rt` shim.
+  executes a 2-layer transformer with 0 mismatches on ANE. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
 - **State pattern gap.** `compile_graph` rejects `read_state`
   ("op `read_state` not on a graph route", measured on a coyote
   kv_write_mask layer MIL), and `ane_lower` rejects the same graphs

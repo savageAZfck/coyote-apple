@@ -4,7 +4,7 @@
 
 Status: Phase 0 grounded · Phase 1 (greedy14 parity) in flight · 2026-12-15
 Built with: `coyote-apple` (`.cy`) only. Zero Python, zero MLX, zero
-CoreML wrappers, zero external runtimes. The only private Apple framework involved is a small Espresso `e5rt` shim.
+CoreML wrappers, zero external runtimes. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
 Companions: `docs/MEGAPLAN_14B.md` (the 14B substrate plan this
 generalizes — phases renumbered here), `docs/SPEC14B.md` (measured
 blockers/evidence), `docs/MEGAPLAN-14B-SPLIT.md` (retired oracle shape).
@@ -73,7 +73,7 @@ rounds (α, K), RSS/swap traces, and the offline re-derivation recipe.
    (`shardize` → `compile_graph` own HWX → `GraphRuntime`); Apple-path
    compilers (`e5_compiler_compile`, ANEC, `coremlc`) are excluded —
    measured rejecting 14B shapes. `Decoder::push`/`rewind` *semantics*
-   are the template, re-expressed on scheduler state binds. The only private Apple framework involved is a small Espresso `e5rt` shim.
+   are the template, re-expressed on scheduler state binds. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
 3. **Existing substrate only:** `greedy14`, `shardize`,
    `ane_pipeline` (chaining semantics), `GraphRuntime`,
    `Decoder::push/rewind`, `vstep`, `specdec`, `oracle`, `diffprobe`,

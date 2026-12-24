@@ -4,7 +4,7 @@
 
 Status: Phase 0 grounded · n983 unblocked · 0x12 recovery in `ensure()` · 2026-12-15
 Built with: `coyote-apple` (`.cy`) only. Zero Python, zero MLX, zero
-CoreML wrappers, zero external runtimes. The only private Apple framework involved is a small Espresso `e5rt` shim.
+CoreML wrappers, zero external runtimes. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
 Companions: `docs/SPEC14B.md` (measured blockers/evidence),
 `docs/MEGAPLAN-14B-SPLIT.md` (the Bad Apple split-brain oracle shape —
 retired as target by this plan; kept as reference measurements).
@@ -82,7 +82,7 @@ training-vs-baseline deltas, and the offline re-derivation recipe.
    emitters) → `GraphRuntime` (`EspressoProgram::load_precompiled`).
    `Decoder::push`/`rewind` *semantics* (embedding slot, rope-at-pos,
    mask rows) are the template, re-expressed on `GraphRuntime` state
-   binds — not imported as an e5 compile path. The only private Apple framework involved is a small Espresso `e5rt` shim.
+   binds — not imported as an e5 compile path. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
 3. **Existing substrate only:** `shardize`, `ane_pipeline` (chaining
    semantics), `GraphRuntime`, `specdec`, `oracle`, `diffprobe`,
    `ranknode`/`lane_forward`, `gen_qwen14`, `gen_brain`/`train_l{l}`.

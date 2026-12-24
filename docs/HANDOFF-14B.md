@@ -12,7 +12,7 @@ phases 0–5 in `docs/SPEC14B.md` (read that first; it is the plan).
 
 - **Own stack only.** No Apple compiler (`e5_compiler_compile`, ANEC,
   coremlc), no CoreML frontend, no MLX runtime. Own HWX emitters +
-  e5rt/Espresso runtime (`mil_infer`) only. The only private Apple framework involved is a small Espresso `e5rt` shim.
+  e5rt/Espresso runtime (`mil_infer`) only. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
   Apple's compiler rejects 14B graphs (`e5_compiler_compile → 11`, reproduced in <1 s).
 - **Repo boundaries.** Coyote core (`~/coyote`, branch `rev-core`)
   goes to the private repo `savageAZfck/coyote-rev` only — never the

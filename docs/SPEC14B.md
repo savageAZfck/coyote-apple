@@ -162,9 +162,12 @@ footprint by losing capability is recorded as a failure of that phase.
   `e5rt_program_library_create` requires an e5 composite bundle
   (flatbuffer `.e5` manifest + segment dirs) that mil_infer cannot
   write. The general-DAG route is `graph::compile_graph` +
-  `GraphRuntime` (per-op HWX via `EspressoProgram::load_precompiled`),
+  `GraphRuntime` (per-op HWX via precompiled ANE programs),
   already wired as the `milc --emit-hwx` fallback; `graph_probe`
-  executes a 2-layer transformer with 0 mismatches on ANE. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
+  executes a 2-layer transformer with 0 mismatches on ANE. ANE execution
+  uses the public IOKit/IOSurface DirectPath client in
+  `mil_infer/src/ane_direct.rs`; resident shard execution and token decode
+  use `mil_infer::ane_pipeline` and `mil_infer::ane_decode`.
 - **State pattern gap.** `compile_graph` rejects `read_state`
   ("op `read_state` not on a graph route", measured on a coyote
   kv_write_mask layer MIL), and `ane_lower` rejects the same graphs
@@ -221,7 +224,7 @@ measured separately (ablation), capability-gated at every step.
 | FFN activation sparsity loading | LLM-in-a-Flash (ACL'24), DejaVu/PowerInfer, oFFN (2026) | predictor loads only active FFN rows; windowing caches hot neurons | FFN bytes ÷2–5 (measure on Qwen3 SwiGLU first) |
 | KV residual recompute | KV-Direct (arXiv:2603.19664), StreamingLLM | KV bytes/token ~136KB → ~5KB checkpoint; recompute on demand | footprint flat vs context; attention reads ↓ |
 | Batched T-dim verify | prefill-shaped graphs (this repo, new) | K+1 positions in 1 submission | verify ≈ 1 forward, not K+1 dispatches |
-| HWX graph load (no Apple compiler) | mil_spec graph scheduler (`compile_graph` + `GraphRuntime`/`EspressoProgram`) | bypasses e5_compiler_compile limits at 14B shapes | enables P1 at all |
+| HWX graph load (no Apple compiler) | mil_spec graph scheduler (`compile_graph` + `GraphRuntime`/DirectPath) | bypasses e5_compiler_compile limits at 14B shapes | enables P1 at all |
 
 Modeled composite (to be verified per-mechanism, not promised):
 int8-resident baseline ~2.4 tok/s → ×1.6 speculative (α=0.65,K=4,c=0.15)

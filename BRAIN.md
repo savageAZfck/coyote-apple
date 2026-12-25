@@ -357,11 +357,9 @@ partition. Nothing toy stays as the baseline.
 on Apple's Neural Engine.** Not inference — training: forward, backward,
 per-parameter gradients, and optimizer steps all execute as custom
 HWX programs emitted by `mil_spec` and run through the user's own
-Espresso/GraphRuntime path. No CoreML anywhere in the loop. For
-`EspressoProgram`, `eval_inner` tries the public IOKit/IOSurface DirectPath
-client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly
-for model loading on the normal eval path. The `ane_pipeline`/`e5rt` ranknode
-routing still uses the prior path.
+`GraphRuntime` and DirectPath path in `mil_infer/src/ane_direct.rs`. No
+CoreML anywhere in the loop. Resident shard execution and token decode use
+`mil_infer::ane_pipeline` and `mil_infer::ane_decode`.
 
 Why this is a first and why Apple can't claim it:
 - The ANE is undocumented; every skeleton tile was captured through

@@ -10,14 +10,13 @@ quantum circuits, or the host CPU parity oracle. The same artifact can cross a
 treaty'd mesh, an attested remote node, or a multi-rank ANE pipeline with
 signed results and one hash-chained witness log.
 
-`coyote-apple` emits and runs its own HWX/MIL artifacts. ANE execution through
-`mil_infer`'s `EspressoProgram` runtime uses the public IOKit/IOSurface
-DirectPath client in `mil_infer/src/ane_direct.rs` first via
-`EspressoProgram::eval_inner`; `_ANEClient` remains strictly for model loading
-on the normal eval path. The `ane_pipeline`/`e5rt` ranknode routing still uses
-the prior path. The build and runtime require zero LLVM, clang, Xcode, MLX, or
-CoreML, and zero MPS or Accelerate. Workloads run on the GPU and ANE; the CPU
-VM is strictly a parity oracle, not a competing compute backend.
+`coyote-apple` emits and runs its own HWX/MIL artifacts. ANE execution uses
+the public IOKit/IOSurface DirectPath client in
+`mil_infer/src/ane_direct.rs`. Resident shard execution and token decode use
+`mil_infer::ane_pipeline` and `mil_infer::ane_decode`. The build and runtime
+require zero LLVM, clang, Xcode, MLX, or CoreML, and zero MPS or Accelerate.
+Workloads run on the GPU and ANE; the CPU VM is strictly a parity oracle, not
+a competing compute backend.
 
 The public Coyote language stays MIT and clean-room; this distribution is
 source-available under [LICENSE](LICENSE).
@@ -49,13 +48,11 @@ Measured on a fanless 16 GB M4 MacBook Air for a 512×512×512 matrix multiply:
 
 The ANE path emits HWX Mach-O directly in 13.02 ms, with no intermediate model
 compiler. `fn` programs lower to resident-pipeline shards with one
-`execute_sync` per token and run on the ANE through `mil_infer`'s
-`EspressoProgram` runtime; `EspressoProgram::eval_inner` tries the public
-IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first, and
-`_ANEClient` remains strictly for model loading on the normal eval path. The
-`ane_pipeline`/`e5rt` ranknode routing still uses the prior path. The build
-and runtime require zero LLVM, clang, Xcode, MLX, or CoreML, and zero MPS or
-Accelerate.
+`execute_sync` per token. ANE execution uses the public IOKit/IOSurface
+DirectPath client in `mil_infer/src/ane_direct.rs`; resident shard execution
+and token decode use `mil_infer::ane_pipeline` and `mil_infer::ane_decode`.
+The build and runtime require zero LLVM, clang, Xcode, MLX, or CoreML, and
+zero MPS or Accelerate.
 
 ### 3. Host CPU parity oracle (`host fn` / `reflex`)
 
@@ -115,12 +112,10 @@ PCC, and multi-node sites.
   receipt reader with no heap allocation, no pointer tricks, and a de Bruijn
   criterion check.
 - **Native emitters; no external compiler/ML stack.** The build uses zero
-  LLVM, clang, Xcode, MLX, CoreML, MPS, or Accelerate. ANE execution through
-  `mil_infer`'s `EspressoProgram` runtime uses the public IOKit/IOSurface
-  DirectPath client in `mil_infer/src/ane_direct.rs` first via
-  `EspressoProgram::eval_inner`; `_ANEClient` remains strictly for model
-  loading on the normal eval path. The `ane_pipeline`/`e5rt` ranknode routing
-  still uses the prior path.
+  LLVM, clang, Xcode, MLX, CoreML, MPS, or Accelerate. ANE execution uses the
+  public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs`;
+  resident shard execution and token decode use `mil_infer::ane_pipeline` and
+  `mil_infer::ane_decode`.
 - **Licensing:** public `coyote` is MIT. `coyote-apple` is source-available
   under the proprietary [LICENSE](LICENSE); commercial use requires the Owner's
   written consent.

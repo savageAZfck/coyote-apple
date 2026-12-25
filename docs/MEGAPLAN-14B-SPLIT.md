@@ -5,7 +5,9 @@
 Status: Phase 0 in flight · 2026-12-15
 Built with: `coyote-apple` only (Bad Apple rank binaries are the verified oracle
 this build is gated against, phase by phase — see §5). ANE execution uses
-`mil_infer`'s `EspressoProgram` runtime; `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first, `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
+the public IOKit/IOSurface DirectPath client in
+`mil_infer/src/ane_direct.rs`; resident shard execution and token decode use
+`mil_infer::ane_pipeline` and `mil_infer::ane_decode`.
 Companion plan: `docs/SPEC14B.md` (phases 0–5 of the 14B programme; this plan
 supersedes its P1 target shape — see §2).
 

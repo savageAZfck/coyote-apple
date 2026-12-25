@@ -4,7 +4,7 @@
 
 Status: Phase 0 grounded · n983 unblocked · 0x12 recovery in `ensure()` · 2026-12-15
 Built with: `coyote-apple` (`.cy`) only. Zero Python, zero MLX, zero
-CoreML wrappers, zero external runtimes. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
+CoreML wrappers, zero external runtimes. ANE execution uses the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs`; resident shard execution and token decode use `mil_infer::ane_pipeline` and `mil_infer::ane_decode`.
 Companions: `docs/SPEC14B.md` (measured blockers/evidence),
 `docs/MEGAPLAN-14B-SPLIT.md` (the Bad Apple split-brain oracle shape —
 retired as target by this plan; kept as reference measurements).
@@ -79,10 +79,13 @@ training-vs-baseline deltas, and the offline re-derivation recipe.
    `coremlc`, ANEC) are **excluded** — measured rejecting 14B shapes
    (rc 11) and incompatible with rule 1. The resident path is the
    graph scheduler: `shardize` (MIL emit) → `compile_graph` (own HWX
-   emitters) → `GraphRuntime` (`EspressoProgram::load_precompiled`).
+   emitters) → `GraphRuntime` (per-op HWX via precompiled ANE programs).
    `Decoder::push`/`rewind` *semantics* (embedding slot, rope-at-pos,
    mask rows) are the template, re-expressed on `GraphRuntime` state
-   binds — not imported as an e5 compile path. `EspressoProgram::eval_inner` tries the public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs` first; `_ANEClient` remains strictly for model loading on the normal eval path, and `ane_pipeline`/`e5rt` ranknode routing still uses the prior path.
+   binds — not imported as an e5 compile path. ANE execution uses the public
+   IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs`;
+   resident shard execution and token decode use `mil_infer::ane_pipeline`
+   and `mil_infer::ane_decode`.
 3. **Existing substrate only:** `shardize`, `ane_pipeline` (chaining
    semantics), `GraphRuntime`, `specdec`, `oracle`, `diffprobe`,
    `ranknode`/`lane_forward`, `gen_qwen14`, `gen_brain`/`train_l{l}`.
@@ -244,8 +247,8 @@ cold + warm, rc=0, before and after.
 
 **Residual risk recorded (driver design constraint, Phase 1):**
 `aned` retains a patched copy of every precompiled program in a
-SIP-locked Data-Vault cache (`espresso.rs` Drop comment;
-`purgeCompiledModel:` observably weak). Measured this kickoff
+SIP-locked Data-Vault cache (`purgeCompiledModel:` observably weak).
+Measured this kickoff
 (`diag14`, CY4B l0, 975 loads/session):
 
 | Configuration | Avail loss |

@@ -4,7 +4,7 @@
 // Layer 0 of the qwen28 organism verbatim: D=1024, 16 q heads +
 // 8 kv heads at the ANE-native 64-dim width, per-head RoPE and
 // q/k rmsnorm, GQA attention over a 64-deep per-head cache,
-// SwiGLU FFN. `fn` compiles to the ANE via mil_infer/Espresso,
+// SwiGLU FFN. `fn` compiles to the ANE via `mil_infer`'s DirectPath backend,
 // `gpu fn` compiles to Metal, the CPU evaluator is the parity
 // reference. Params bind to the real safetensors checkpoint.
 //

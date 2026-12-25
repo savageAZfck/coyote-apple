@@ -1,7 +1,7 @@
 // decode_3way.cy — one decode step, three backends, one source.
 //
 // The same attention decode step is declared twice: `fn` lowers to
-// the ANE through mil_infer/Espresso, `gpu fn` lowers to Metal. The
+// the ANE through `mil_infer`'s DirectPath backend, `gpu fn` lowers to Metal. The
 // CPU evaluator is the semantic reference every run is diffed
 // against. Shared params, shared state shape, identical math —
 // `coyote-apple prof` times all three.

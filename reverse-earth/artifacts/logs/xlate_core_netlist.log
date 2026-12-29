@@ -1,3 +1,0 @@
-xlate — src/sw_core.cy
-  ✓ wave_core_step · 96 cases · 768 leaves · 28240 gates
-✓ pass — artifact refines source on every checked case

@@ -1,4 +1,0 @@
-PASS verify_proof: wave_core_step · src/sw_core.cy
-  rup: proof checked (55425 lemmas, 59497 propagations)
-  gates: 28240 valid involutions over 7168 wires
-  theorems: equiv_forward, reversing_restores_every_wire

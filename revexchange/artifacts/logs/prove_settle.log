@@ -1,8 +1,0 @@
-prove — src/exchange.cy · function settle
-  netlist 23664 gates · 11776 wires · 4352 input bits
-  miter 40879 vars · 131918 clauses
-  solver: cutpoints 17 · 43424 local conflicts (untrusted)
-  ✓ rup kernel: proof checked (45473 lemmas, 6225184 propagations)
-  ✓ theorem equiv_forward: netlist equals source semantics for all 2^4352 inputs
-  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 23664 gates are involutions, reverse restores all 11776 wires
-  ✓ pass — machine-checked for all inputs

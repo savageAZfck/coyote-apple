@@ -1,9 +1,0 @@
-flow — src/policy.cy
-  lattice public ⊑ secret · default sink main
-  ✓ no secret crosses the observable boundary
-  releases: release
-  ✓ bit_of             return:secret reads_secret:true
-  ✓ entry              return:public reads_secret:true
-  ✓ main               return:public reads_secret:true
-  ✓ release            return:secret reads_secret:true
-✓ pass — internals are noninterfering with the observable boundary

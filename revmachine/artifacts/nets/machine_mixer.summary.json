@@ -1,1 +1,0 @@
-{"schema_version":"revmachine.v1","kind":"net","program":"mixer","file":"src/machine_mixer.cy","instructions":1074,"fields":80,"gates":381908,"garbage_bits_max":0,"landauer_floor_joules":0.0,"json_sha256":"047887dddf3ed544c1e34d232fd66a0b9db34294827ab5ed48d489501723d285","gz_sha256":"4acd98014d7dbcbc96d68bb88fc5dcf91eca6b3ca25992d36811f8e4ce5054c5","gz_bytes":2090448}

@@ -1,1 +1,0 @@
-replay ok order_events=10000 total_events=10005 trades=4480 ops=25348 final_state_sha256=f57d8aca6917ed0fc3d8e1902aecc4faed6a9ad27f8678f58460aface516806f invariants_ok true

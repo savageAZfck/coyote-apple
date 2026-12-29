@@ -1,9 +1,0 @@
-revmachine — reversible machine assembler, reference, fuzzer, bench
-usage:
-  revmachine gen    <program.asm> <out.cy> [--json]
-  revmachine eval   <program.asm> [--json]
-  revmachine disasm <program.asm>
-  revmachine check  <program.asm> [--json]
-  revmachine fuzz   [--cases N] [--seed S] [--json <path>]
-  revmachine bench  [--nets DIR] [--iters N] [--json <path>] [program.asm ...]
-  revmachine --help

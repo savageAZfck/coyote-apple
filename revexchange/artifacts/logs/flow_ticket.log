@@ -1,8 +1,0 @@
-flow — src/public_ticket.cy
-  lattice public ⊑ secret · default sink main
-  ✓ no secret crosses the observable boundary
-  releases: ticket_ack
-  ✓ main               return:public reads_secret:false
-  ✓ publish            return:public reads_secret:false
-  · tensor ticket_ack  reads_secret:true (declassified)
-✓ pass — internals are noninterfering with the observable boundary

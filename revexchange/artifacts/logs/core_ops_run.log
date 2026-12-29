@@ -1,9 +1,0 @@
-parse done — typecheck start
-typeck done — 0 programs
-mid_bid_qty 5
-mid_ask_qty 3
-mid_cash_b 4695596
-mid_shares_b 20
-core_roundtrip 1
-result ok
-✓ organism returned 0

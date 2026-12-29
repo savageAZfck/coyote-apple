@@ -1,5 +1,0 @@
-dp — src/published_stats.cy
-  ✓ calibration and composition hold
-  ✓ rr           randomized_response ε=0.5    δ=0          scale=0.377541
-  composed ε=1.500000 δ=0.000e0 via sequential · budget ε=2 δ=0.000000001
-✓ pass — the serving schedule is within the declared privacy budget

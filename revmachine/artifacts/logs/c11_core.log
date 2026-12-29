@@ -1,4 +1,0 @@
-PASS verify_proof: op_mix · src/core.cy
-  rup: proof checked (5466 lemmas, 6351 propagations)
-  gates: 8473 valid involutions over 2486 wires
-  theorems: equiv_forward, reversing_restores_every_wire

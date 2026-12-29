@@ -1,8 +1,0 @@
-prove — src/core.cy · function op_mix
-  netlist 8473 gates · 2486 wires · 192 input bits
-  miter 7116 vars · 23889 clauses
-  solver: cutpoints 6 · 4441 local conflicts (untrusted)
-  ✓ rup kernel: proof checked (5466 lemmas, 3153413 propagations)
-  ✓ theorem equiv_forward: netlist equals source semantics for all 2^192 inputs
-  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 8473 gates are involutions, reverse restores all 2486 wires
-  ✓ pass — machine-checked for all inputs

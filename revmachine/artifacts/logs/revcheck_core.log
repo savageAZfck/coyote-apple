@@ -1,3 +1,0 @@
-revcheck — src/core.cy (1 pairs, tol 0)
-  ✓ op_mix ↔ op_mix_inv                  max|Δ| 0.000000 
-✓ pass — inv∘f = id on every rev pair

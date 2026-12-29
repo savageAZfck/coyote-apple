@@ -1,9 +1,0 @@
-{
-  "schema": "revexchange.bench/1",
-  "ops": 25348,
-  "build_seconds": 0.003738,
-  "forward_seconds": 0.000064,
-  "rewind_seconds": 0.000104,
-  "forward_ops_per_sec": 395290448.3,
-  "rewind_ops_per_sec": 243438175.3
-}

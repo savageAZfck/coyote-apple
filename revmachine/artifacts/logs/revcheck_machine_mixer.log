@@ -1,3 +1,0 @@
-revcheck — src/machine_mixer.cy (1 pairs, tol 0)
-  ✓ run_mixer ↔ run_mixer_inv            max|Δ| 0.000000 
-✓ pass — inv∘f = id on every rev pair

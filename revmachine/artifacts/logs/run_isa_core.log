@@ -1,6 +1,0 @@
-parse done — typecheck start
-typeck done — 0 programs
-t = 4674736413264740013 -4674736413212666514
-u = 1234567 -98765
-roundtrip ok = 1
-✓ organism returned 1

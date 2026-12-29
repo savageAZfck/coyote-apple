@@ -1,3 +1,0 @@
-xlate — src/model.cy
-  ✓ model_step · 360 cases · 14760 leaves · 132164 gates
-✓ pass — artifact refines source on every checked case

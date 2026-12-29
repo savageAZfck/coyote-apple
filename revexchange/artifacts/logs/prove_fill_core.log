@@ -1,8 +1,0 @@
-prove — src/core_ops.cy · function fill_core
-  netlist 35695 gates · 13914 wires · 576 input bits
-  miter 44777 vars · 152046 clauses
-  solver: cutpoints 16 · 25520 local conflicts (untrusted)
-  ✓ rup kernel: proof checked (27839 lemmas, 54942321 propagations)
-  ✓ theorem equiv_forward: netlist equals source semantics for all 2^576 inputs
-  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 35695 gates are involutions, reverse restores all 13914 wires
-  ✓ pass — machine-checked for all inputs

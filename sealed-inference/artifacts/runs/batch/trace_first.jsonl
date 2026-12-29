@@ -1,6 +1,0 @@
-{"from":"Server","to":"Client","label":"hello"}
-{"from":"Client","to":"Server","label":"ot_req"}
-{"from":"Server","to":"Client","label":"ot_rep"}
-{"from":"Server","to":"Client","label":"tables"}
-{"from":"Client","to":"Server","label":"ack"}
-{"from":"Server","to":"Client","label":"cert"}

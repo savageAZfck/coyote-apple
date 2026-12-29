@@ -1,7 +1,0 @@
-bench arx instructions=966 gates=333748 ops/sec=583976906.917 roundtrip=ok
-bench checksum instructions=76 gates=59855 ops/sec=513773871.895 roundtrip=ok
-bench fib instructions=123 gates=93350 ops/sec=656000000.000 roundtrip=ok
-bench fold instructions=651 gates=207587 ops/sec=595771941.063 roundtrip=ok
-bench mixer instructions=1074 gates=381908 ops/sec=600142491.932 roundtrip=ok
-bench mulconst instructions=39 gates=51356 ops/sec=550653018.002 roundtrip=ok
-bench permnet instructions=521 gates=1235730 ops/sec=563243243.243 roundtrip=ok

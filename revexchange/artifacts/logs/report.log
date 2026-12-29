@@ -1,1 +1,0 @@
-report schema=revexchange.receipts/2 order_events=10000 trades=4480 kernel_ops_forward=25348 kernel_ops_forward_and_rewind=50696 state_bytes=416 snapshot_bytes_avoided=4162080 final_state_sha256=f57d8aca6917ed0fc3d8e1902aecc4faed6a9ad27f8678f58460aface516806f

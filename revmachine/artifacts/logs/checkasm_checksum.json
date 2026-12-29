@@ -1,1 +1,0 @@
-{"schema_version":"revmachine.v1","program":"checksum","instructions":76,"fields":80,"macro_count":0,"outputs":["r3","r5","m15"],"labels":[],"instruction_mix":{"addi":15,"xori":30,"loadx":15,"storex":16}}

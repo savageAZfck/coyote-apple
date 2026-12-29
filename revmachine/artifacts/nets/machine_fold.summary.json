@@ -1,1 +1,0 @@
-{"schema_version":"revmachine.v1","kind":"net","program":"fold","file":"src/machine_fold.cy","instructions":651,"fields":80,"gates":207587,"garbage_bits_max":0,"landauer_floor_joules":0.0,"json_sha256":"25d5dec30675295ae4c9bf7e5d4b71194bad0f0b9a1042370ff1b4b603e9a8bd","gz_sha256":"637a0bb06c87f332fa799ef7d78eb8fd5bbac9f57d37e0ee8098b8d10d94432e","gz_bytes":1146733}

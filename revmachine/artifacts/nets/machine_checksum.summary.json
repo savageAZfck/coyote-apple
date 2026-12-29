@@ -1,1 +1,0 @@
-{"schema_version":"revmachine.v1","kind":"net","program":"checksum","file":"src/machine_checksum.cy","instructions":76,"fields":80,"gates":59855,"garbage_bits_max":0,"landauer_floor_joules":0.0,"json_sha256":"7cf7fe22ef7b3482302c709d6c8ae16bf1f71d2a197645afb55a320f5cdd8bc4","gz_sha256":"868fb1c14d880f1aca938addeb9bfc5b1abf7a6b66e962faf22f917bd59348c2","gz_bytes":312131}

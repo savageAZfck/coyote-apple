@@ -1,8 +1,0 @@
-sessions — src/inference.mps
-  session SealedInference · roles: Client, Server
-  Client     Server?hello.Server!ot_req.Server?ot_rep.Server?tables.Server!ack.Server?cert.end
-  Server     Client!hello.Client?ot_req.Client!ot_rep.Client!tables.Client?ack.Client!cert.end
-  trace 6 messages · must complete
-  ✓ Client     consumed 6/6 
-  ✓ Server     consumed 6/6 
-✓ pass — well-formed, projectable, and (if traced) conforming

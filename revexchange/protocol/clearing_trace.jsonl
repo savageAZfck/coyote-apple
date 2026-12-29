@@ -1,4 +1,0 @@
-{"from":"Client","to":"Exchange","label":"submit"}
-{"from":"Exchange","to":"Clearing","label":"novation"}
-{"from":"Clearing","to":"Exchange","label":"confirm"}
-{"from":"Exchange","to":"Client","label":"fill"}

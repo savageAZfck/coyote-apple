@@ -1,4 +1,0 @@
-PASS verify_proof: adj_b1 · src/exchange.cy
-  rup: proof checked (8527 lemmas, 9288 propagations)
-  gates: 7141 valid involutions over 7616 wires
-  theorems: equiv_forward, reversing_restores_every_wire

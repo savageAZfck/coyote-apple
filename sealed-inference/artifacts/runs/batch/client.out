@@ -1,1 +1,0 @@
-sealed-client batch count=3 all_match=true all_cert_verified=true unique_tables=3 p50_ms=936 p95_ms=936 total_ms=2811 qps=1.067

@@ -1,8 +1,0 @@
-[server] session 0: Server -> Client 113 bytes hello sha256=c1c2d7717cb46927a1bb462ad43a740a279d47ca8fae5f9c0ac11c6685e74613
-[server] session 0: Client -> Server 784 bytes ot_req sha256=20466e711bf607193f59df7689d28de0b8305264dba79778ba371df7eca2ea3e
-[server] session 0: Server -> Client 1536 bytes ot_rep sha256=9140cd6aa3eccf9c33feabe2daa2fc17d06187b75c7c5d989982c756ba9522d6
-[server] session 0: Server -> Client 24561400 bytes tables sha256=4c0e1a1e402ff2309ba07bcf2cdf1e242fa53ef9f296d6066339df8a5f932425
-[server] session 0: Client -> Server 48 bytes ack sha256=12f7f61ae7e28d690d2eff6de178800a0f11a5397badb854917449f14adb9ee7
-[server] session 0: Server -> Client 708 bytes cert sha256=d1acdfacd5036bfd1950f0f8bf0855cc44f9c580d044e1e1c3a7474f33273256
-[server] session 0 complete peer=127.0.0.1:50825 rows=1501544 bytes=24561400 garbling_ms=687 session_ms=887
-[server] done sessions_ok=1 sessions_error=0 total_ms=920

@@ -646,6 +646,19 @@ fn check_bool(e: &Expr) -> Result<(), String> {
     }
 }
 
+fn has_muldiv(e: &Expr) -> bool {
+    match e {
+        Expr::Unary(_, x) => has_muldiv(&x.v),
+        Expr::Bin(BinOp::Mul, _, _) | Expr::Bin(BinOp::Div, _, _) => true,
+        Expr::Bin(_, a, b) => has_muldiv(&a.v) || has_muldiv(&b.v),
+        Expr::Call(_, args, named) => {
+            args.iter().any(|a| has_muldiv(&a.v))
+                || named.iter().any(|(_, a)| has_muldiv(&a.v))
+        }
+        _ => false,
+    }
+}
+
 fn mentions(e: &Expr, name: &str) -> bool {
     match e {
         Expr::Ident(n) => n == name,
@@ -741,6 +754,28 @@ impl Circuit {
                 let m = self.materialize(&b.v, env)?;
                 self.sub_sig_into(t, &m.sig)?;
                 self.cleanup(&m);
+                Ok(())
+            }
+            Expr::Bin(BinOp::Mul, _, _) | Expr::Bin(BinOp::Div, _, _) => {
+                if t.len() != BITS {
+                    return Err(
+                        "rev_emit: Mul/Div gate lowering requires a 64-bit target"
+                            .into(),
+                    );
+                }
+                let mark = self.gates.len();
+                let r = self.raw_value64(e, env)?;
+                let end = self.gates.len();
+                if r.len() != BITS {
+                    return Err(
+                        "rev_emit: Mul/Div gate lowering produced a non-64-bit value"
+                            .into(),
+                    );
+                }
+                for i in 0..BITS {
+                    self.cnot_bit(Bit::W(r[i]), Bit::W(t[i]))?;
+                }
+                self.uncompute_range(mark, end);
                 Ok(())
             }
             Expr::Call(name, args, _) => {
@@ -1504,6 +1539,262 @@ impl Circuit {
         Ok(())
     }
 
+    // ---- raw reversible 64-bit arithmetic circuits ----
+    // These routines only read their inputs and write fresh ancestors.
+    // Callers copy the result into the target and immediately reverse the
+    // whole compute range (Bennett copy/uncompute), so every scratch wire
+    // returns to zero and the emitted segment is an involution that both
+    // computes and uncomputes cleanly. Mul wraps modulo 2^64; Div is signed
+    // truncating division for nonzero denominators (and INT64_MIN / -1 is
+    // outside the declared domain, matching the Coyote VM trap case).
+
+    /// Evaluate a 64-bit arithmetic expression into fresh wires without
+    /// uncomputing intermediates. Inputs are only read. The caller copies
+    /// the returned value into its target and reverses the entire range, so
+    /// all intermediates return to zero with a single Bennett uncompute.
+    fn raw_value64(&mut self, e: &Expr, env: &Env) -> Result<Vec<usize>, String> {
+        match e {
+            Expr::Int(c) => self.raw_const64(*c),
+            Expr::Ident(_) | Expr::Field(_, _) => {
+                let seg = simple_signal(e, env)
+                    .ok_or_else(|| format!("rev_emit: unknown variable in {e:?}"))?;
+                match seg {
+                    Sig::W(w) if w.len() == BITS => Ok(w),
+                    Sig::W(w) => Err(format!(
+                        "rev_emit: Mul/Div raw evaluation requires 64-bit operand (got {})",
+                        w.len()
+                    )),
+                    Sig::C(c) => self.raw_const64(c as u64 as i64),
+                }
+            }
+            Expr::Unary(UnOp::Neg, x) => {
+                let v = self.raw_value64(&x.v, env)?;
+                let z = self.raw_const64(0)?;
+                self.raw_sub_regs64(&z, &v)
+            }
+            Expr::Unary(UnOp::Not, x) => {
+                let v = self.raw_value64(&x.v, env)?;
+                let r = self.raw_copy64(&v)?;
+                for i in 0..BITS {
+                    self.emit_gate(Gate::Not { t: r[i] })?;
+                }
+                Ok(r)
+            }
+            Expr::Bin(BinOp::Add, a, b) => {
+                let x = self.raw_value64(&a.v, env)?;
+                let y = self.raw_value64(&b.v, env)?;
+                self.raw_add_regs64(&x, &y)
+            }
+            Expr::Bin(BinOp::Sub, a, b) => {
+                let x = self.raw_value64(&a.v, env)?;
+                let y = self.raw_value64(&b.v, env)?;
+                self.raw_sub_regs64(&x, &y)
+            }
+            Expr::Bin(BinOp::Mul, a, b) => {
+                let x = self.raw_value64(&a.v, env)?;
+                let y = self.raw_value64(&b.v, env)?;
+                self.raw_mul64(&x, &y)
+            }
+            Expr::Bin(BinOp::Div, a, b) => {
+                let x = self.raw_value64(&a.v, env)?;
+                let y = self.raw_value64(&b.v, env)?;
+                self.raw_sdiv64(&x, &y)
+            }
+            _ => {
+                let m = self.materialize(e, env)?;
+                match m.sig {
+                    Sig::W(w) if w.len() == BITS => Ok(w),
+                    Sig::W(w) => Err(format!(
+                        "rev_emit: Mul/Div raw evaluation requires 64-bit operand (got {})",
+                        w.len()
+                    )),
+                    Sig::C(c) => self.raw_const64(c as u64 as i64),
+                }
+            }
+        }
+    }
+
+    fn raw_const64(&mut self, c: i64) -> Result<Vec<usize>, String> {
+        let r = self.block_n(BITS);
+        let u = c as u64;
+        for b in 0..BITS {
+            if ((u >> b) & 1) != 0 {
+                self.emit_gate(Gate::Not { t: r[b] })?;
+            }
+        }
+        Ok(r)
+    }
+
+    fn raw_copy64(&mut self, a: &[usize]) -> Result<Vec<usize>, String> {
+        let r = self.block_n(a.len());
+        for b in 0..a.len() {
+            self.cnot_bit(Bit::W(a[b]), Bit::W(r[b]))?;
+        }
+        Ok(r)
+    }
+
+    fn raw_add_into64(
+        &mut self,
+        y: &mut [usize],
+        b: &[Option<usize>],
+        cin: Option<usize>,
+    ) -> Result<(), String> {
+        let len = y.len();
+        let mut prev = cin;
+        for i in 0..len {
+            let cn = self.fresh();
+            if let Some(bi) = b[i] {
+                self.toffoli_bit(Bit::W(y[i]), Bit::W(bi), Bit::W(cn))?;
+            }
+            if let Some(ci) = prev {
+                self.toffoli_bit(Bit::W(y[i]), Bit::W(ci), Bit::W(cn))?;
+                if let Some(bi) = b[i] {
+                    self.toffoli_bit(Bit::W(bi), Bit::W(ci), Bit::W(cn))?;
+                }
+            }
+            if let Some(bi) = b[i] {
+                self.cnot_bit(Bit::W(bi), Bit::W(y[i]))?;
+            }
+            if let Some(ci) = prev {
+                self.cnot_bit(Bit::W(ci), Bit::W(y[i]))?;
+            }
+            prev = Some(cn);
+        }
+        Ok(())
+    }
+
+    fn raw_sub_into64(&mut self, y: &mut [usize], b: &[usize]) -> Result<(), String> {
+        let len = y.len();
+        let mut e: Vec<Option<usize>> = Vec::with_capacity(len);
+        for i in 0..len {
+            let ew = self.fresh();
+            self.cnot_bit(Bit::W(b[i]), Bit::W(ew))?;
+            self.emit_gate(Gate::Not { t: ew })?;
+            e.push(Some(ew));
+        }
+        let one = self.fresh();
+        self.emit_gate(Gate::Not { t: one })?;
+        self.raw_add_into64(y, &e, Some(one))
+    }
+
+    fn raw_add_regs64(&mut self, a: &[usize], b: &[usize]) -> Result<Vec<usize>, String> {
+        let mut out = self.raw_copy64(a)?;
+        let ob: Vec<Option<usize>> = b.iter().map(|&w| Some(w)).collect();
+        self.raw_add_into64(&mut out, &ob, None)?;
+        Ok(out)
+    }
+
+    fn raw_sub_regs64(&mut self, a: &[usize], b: &[usize]) -> Result<Vec<usize>, String> {
+        let mut out = self.raw_copy64(a)?;
+        self.raw_sub_into64(&mut out, b)?;
+        Ok(out)
+    }
+
+    fn raw_abs_copy64(&mut self, x: &[usize]) -> Result<Vec<usize>, String> {
+        let mut out = self.raw_copy64(x)?;
+        let sign = x[BITS - 1];
+        for i in 0..BITS {
+            self.cnot_bit(Bit::W(sign), Bit::W(out[i]))?;
+        }
+        let zeros: Vec<Option<usize>> = vec![None; BITS];
+        self.raw_add_into64(&mut out, &zeros, Some(sign))?;
+        Ok(out)
+    }
+
+    fn raw_mul64(&mut self, a: &[usize], b: &[usize]) -> Result<Vec<usize>, String> {
+        let mut p = self.block_n(BITS);
+        for j in 0..BITS {
+            let mut m: Vec<Option<usize>> = vec![None; BITS];
+            for i in j..BITS {
+                let mw = self.fresh();
+                self.toffoli_bit(Bit::W(a[i - j]), Bit::W(b[j]), Bit::W(mw))?;
+                m[i] = Some(mw);
+            }
+            self.raw_add_into64(&mut p, &m, None)?;
+        }
+        Ok(p)
+    }
+
+    fn raw_ge_inner64(&mut self, r: &[usize], d: &[usize]) -> Result<usize, String> {
+        let w = d.len();
+        let mut eq = self.fresh();
+        self.emit_gate(Gate::Not { t: eq })?;
+        let mut lt = self.fresh();
+        for b in (0..=w).rev() {
+            let rb = r[b];
+            let db = if b < w { Some(d[b]) } else { None };
+            if let Some(dw) = db {
+                let nr = self.fresh();
+                self.cnot_bit(Bit::W(rb), Bit::W(nr))?;
+                self.emit_gate(Gate::Not { t: nr })?;
+                let term = self.fresh();
+                self.toffoli_bit(Bit::W(nr), Bit::W(dw), Bit::W(term))?;
+                self.toffoli_bit(Bit::W(eq), Bit::W(term), Bit::W(lt))?;
+            }
+            let eqb = self.fresh();
+            self.cnot_bit(Bit::W(rb), Bit::W(eqb))?;
+            if let Some(dw) = db {
+                self.cnot_bit(Bit::W(dw), Bit::W(eqb))?;
+            }
+            self.emit_gate(Gate::Not { t: eqb })?;
+            let neq = self.fresh();
+            self.toffoli_bit(Bit::W(eq), Bit::W(eqb), Bit::W(neq))?;
+            eq = neq;
+        }
+        let ge = self.fresh();
+        self.cnot_bit(Bit::W(lt), Bit::W(ge))?;
+        self.emit_gate(Gate::Not { t: ge })?;
+        Ok(ge)
+    }
+
+    fn raw_udiv64(
+        &mut self,
+        a: &[usize],
+        d: &[usize],
+    ) -> Result<(Vec<usize>, Vec<usize>), String> {
+        let mut r = self.block_n(BITS + 1);
+        let mut q = self.block_n(BITS);
+        for i in (0..BITS).rev() {
+            for j in (0..BITS).rev() {
+                let (lo, hi) = (r[j], r[j + 1]);
+                self.cnot_bit(Bit::W(lo), Bit::W(hi))?;
+                self.cnot_bit(Bit::W(hi), Bit::W(lo))?;
+                self.cnot_bit(Bit::W(lo), Bit::W(hi))?;
+            }
+            self.cnot_bit(Bit::W(a[i]), Bit::W(r[0]))?;
+            let ge = self.raw_ge_inner64(&r, d)?;
+            let one = self.fresh();
+            self.emit_gate(Gate::Not { t: one })?;
+            let mut eb: Vec<Option<usize>> = Vec::with_capacity(BITS + 1);
+            for k in 0..BITS {
+                let t = self.fresh();
+                self.toffoli_bit(Bit::W(ge), Bit::W(d[k]), Bit::W(t))?;
+                self.emit_gate(Gate::Not { t })?;
+                eb.push(Some(t));
+            }
+            eb.push(Some(one));
+            self.raw_add_into64(&mut r, &eb, Some(one))?;
+            self.cnot_bit(Bit::W(ge), Bit::W(q[i]))?;
+        }
+        Ok((q, r))
+    }
+
+    fn raw_sdiv64(&mut self, num: &[usize], den: &[usize]) -> Result<Vec<usize>, String> {
+        let na = self.raw_abs_copy64(num)?;
+        let da = self.raw_abs_copy64(den)?;
+        let (uq, _ur) = self.raw_udiv64(&na, &da)?;
+        let qs = self.fresh();
+        self.cnot_bit(Bit::W(num[BITS - 1]), Bit::W(qs))?;
+        self.cnot_bit(Bit::W(den[BITS - 1]), Bit::W(qs))?;
+        let mut q = self.raw_copy64(&uq)?;
+        for i in 0..BITS {
+            self.cnot_bit(Bit::W(qs), Bit::W(q[i]))?;
+        }
+        let zeros: Vec<Option<usize>> = vec![None; BITS];
+        self.raw_add_into64(&mut q, &zeros, Some(qs))?;
+        Ok(q)
+    }
+
     /// `a += b` modulo 2^64, garbage-free. Carry ancillas are computed,
     /// used for the sums, then uncomputed in a descending pass that
     /// reconstructs each original `a` bit from the sum, `b`, and the
@@ -1709,6 +2000,28 @@ impl Circuit {
                             }
                         } else {
                             self.static_ints.remove(&name.v);
+                        }
+                        if has_muldiv(&expr.v) && block.len() == BITS {
+                            // Compute the nonlinear RHS once into fresh wires,
+                            // fold it into the state, then reverse the whole
+                            // compute range. This matches the single-Bennett
+                            // shear structure and keeps the netlist compact.
+                            let mark = self.gates.len();
+                            let r = self.raw_value64(&expr.v, env)?;
+                            let end = self.gates.len();
+                            if r.len() != BITS {
+                                return Err(
+                                    "rev_emit: Mul/Div RHS did not produce 64 bits".into(),
+                                );
+                            }
+                            let sig = Sig::W(r);
+                            if *op == AssignOp::Add {
+                                self.add_sig_into(&block, &sig)?;
+                            } else {
+                                self.sub_sig_into(&block, &sig)?;
+                            }
+                            self.uncompute_range(mark, end);
+                            return Ok(());
                         }
                         let mark = self.gates.len();
                         let temp = self.block_n(block.len());
@@ -1923,6 +2236,40 @@ fn eval_expr(
                     .wrapping_sub(eval_expr(&b.v, vars, widths, fns, structs)?),
                 w,
             ))
+        }
+        Expr::Bin(BinOp::Mul, a, b) => {
+            let w = width_of_expr(e, widths).unwrap_or(BITS);
+            if w != BITS {
+                return Err(format!(
+                    "rev_emit: interpreter: Mul gate lowering supports 64-bit integers only (got {w})"
+                ));
+            }
+            let av = eval_expr(&a.v, vars, widths, fns, structs)?;
+            let bv = eval_expr(&b.v, vars, widths, fns, structs)?;
+            let x = av as u64 as i64;
+            let y = bv as u64 as i64;
+            Ok(mask_w(x.wrapping_mul(y) as i128 as u128, w))
+        }
+        Expr::Bin(BinOp::Div, a, b) => {
+            let w = width_of_expr(e, widths).unwrap_or(BITS);
+            if w != BITS {
+                return Err(format!(
+                    "rev_emit: interpreter: Div gate lowering supports 64-bit integers only (got {w})"
+                ));
+            }
+            let av = eval_expr(&a.v, vars, widths, fns, structs)?;
+            let bv = eval_expr(&b.v, vars, widths, fns, structs)?;
+            let x = av as u64 as i64;
+            let y = bv as u64 as i64;
+            if y == 0 {
+                return Err("rev_emit: division by zero is outside the reversible Div domain".into());
+            }
+            if x == i64::MIN && y == -1 {
+                return Err(
+                    "rev_emit: INT64_MIN / -1 is outside the reversible Div domain".into(),
+                );
+            }
+            Ok(mask_w((x / y) as i128 as u128, w))
         }
         Expr::Call(name, args, _) if is_rev_native(name) && args.len() == 2 => {
             let w = width_of_expr(&args[0].v, widths).unwrap_or(BITS);

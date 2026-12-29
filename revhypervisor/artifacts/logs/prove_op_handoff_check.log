@@ -1,0 +1,8 @@
+prove — src/hv_core.cy · function op_handoff
+  netlist 3492 gates · 1152 wires · 192 input bits
+  miter 5422 vars · 18999 clauses
+  solver: skipped — checking the stored proof
+  ✓ rup kernel: proof checked (6301 lemmas, 400478 propagations)
+  ✓ theorem equiv_forward: netlist equals source semantics for all 2^192 inputs
+  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 3492 gates are involutions, reverse restores all 1152 wires
+  ✓ pass — machine-checked for all inputs

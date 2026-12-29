@@ -1,0 +1,3 @@
+xlate — src/isa_core.cy
+  ✓ op_new · 56 cases · 112 leaves · 7013 gates
+✓ pass — artifact refines source on every checked case

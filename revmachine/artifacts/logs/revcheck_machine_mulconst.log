@@ -1,0 +1,3 @@
+revcheck — src/machine_mulconst.cy (1 pairs, tol 0)
+  ✓ run_mulconst ↔ run_mulconst_inv      max|Δ| 0.000000 
+✓ pass — inv∘f = id on every rev pair

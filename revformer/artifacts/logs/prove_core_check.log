@@ -1,0 +1,8 @@
+prove — src/revformer_core.cy · function core
+  netlist 3981 gates · 1152 wires · 128 input bits
+  miter 4224 vars · 14813 clauses
+  solver: skipped — checking the stored proof
+  ✓ rup kernel: proof checked (3388 lemmas, 301403 propagations)
+  ✓ theorem equiv_forward: netlist equals source semantics for all 2^128 inputs
+  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 3981 gates are involutions, reverse restores all 1152 wires
+  ✓ pass — machine-checked for all inputs

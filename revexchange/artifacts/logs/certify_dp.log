@@ -1,0 +1,20 @@
+graph run: 3 nodes, 3 loads, ensure 30.1585ms, eval 729.04µs, total 30.890708ms (live_surf=9)
+graph run: 3 nodes, 3 loads, ensure 5.532624ms, eval 662.458µs, total 6.196708ms (live_surf=9)
+✓ certified → /Users/adamclark/coyote-apple/revexchange/artifacts/certs/published_stats.cert.json (6cda5229b20a178e)
+  compiles: held
+  cross_substrate: held
+  differential_privacy: held
+  encrypted_reversible: held
+  gate_proof: held
+  gate_reversible: held
+  legacy_port: held
+  lineage_carrying: held
+  model_artifact: held
+  noninterference: held
+  parity: held
+  replay_determinism: held
+  reversible: held
+  reversible_training: held
+  session_types: held
+  thermodynamic_budget: held
+  translation_validation: held

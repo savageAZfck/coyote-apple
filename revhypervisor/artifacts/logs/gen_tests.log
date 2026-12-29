@@ -1,0 +1,10 @@
+
+running 5 tests
+test tests::fault_kernels_have_expected_immediates ... ok
+test tests::structure_is_four_tenants ... ok
+test tests::scenarios_are_expected ... ok
+test tests::base_tape_is_legal_round_robin ... ok
+test tests::emission_is_deterministic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

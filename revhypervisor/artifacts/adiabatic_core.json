@@ -1,0 +1,124 @@
+{
+  "file": "src/hv_core.cy",
+  "functions": [
+    {
+      "by_period": [
+        {
+          "dissipation_j": 1.845788987820836e-16,
+          "period_s": 1e-6,
+          "recovery": 4.963836284937768,
+          "resonator_loss_j": 5.236657962415817e-13
+        },
+        {
+          "dissipation_j": 1.8457889878208386e-15,
+          "period_s": 1e-7,
+          "recovery": 4.948144956433039,
+          "resonator_loss_j": 5.236657962415817e-13
+        },
+        {
+          "dissipation_j": 1.8457889878208414e-14,
+          "period_s": 1e-8,
+          "recovery": 4.796520732402428,
+          "resonator_loss_j": 5.236657962415817e-13
+        },
+        {
+          "dissipation_j": 1.8457889878208386e-13,
+          "period_s": 1e-9,
+          "recovery": 3.671481789091427,
+          "resonator_loss_j": 5.236657962415817e-13
+        }
+      ],
+      "conventional_heat_j": 2.6003074999999996e-12,
+      "gates": 3496,
+      "landauer_floor_j": 5.598408825903511e-19,
+      "name": "op_core",
+      "switching_nodes": 957,
+      "transitions_per_cycle": 1461.3515625
+    },
+    {
+      "by_period": [
+        {
+          "dissipation_j": 1.843096806480328e-16,
+          "period_s": 1e-6,
+          "recovery": 4.957955604099647,
+          "resonator_loss_j": 5.230626104520926e-13
+        },
+        {
+          "dissipation_j": 1.843096806480329e-15,
+          "period_s": 1e-7,
+          "recovery": 4.9422876606713295,
+          "resonator_loss_j": 5.230626104520926e-13
+        },
+        {
+          "dissipation_j": 1.843096806480336e-14,
+          "period_s": 1e-8,
+          "recovery": 4.790887838606299,
+          "resonator_loss_j": 5.230626104520926e-13
+        },
+        {
+          "dissipation_j": 1.8430968064803319e-13,
+          "period_s": 1e-9,
+          "recovery": 3.6674252478357228,
+          "resonator_loss_j": 5.230626104520926e-13
+        }
+      ],
+      "conventional_heat_j": 2.594235000000002e-12,
+      "gates": 3492,
+      "landauer_floor_j": 5.655828403605087e-19,
+      "name": "op_handoff",
+      "switching_nodes": 955,
+      "transitions_per_cycle": 1454.7890625
+    },
+    {
+      "by_period": [
+        {
+          "dissipation_j": 8.313491016581692e-17,
+          "period_s": 1e-6,
+          "recovery": 4.709989444700943,
+          "resonator_loss_j": 2.622852874629044e-13
+        },
+        {
+          "dissipation_j": 8.313491016581711e-16,
+          "period_s": 1e-7,
+          "recovery": 4.696595837248685,
+          "resonator_loss_j": 2.622852874629044e-13
+        },
+        {
+          "dissipation_j": 8.313491016581702e-15,
+          "period_s": 1e-8,
+          "recovery": 4.5667334750872906,
+          "resonator_loss_j": 2.622852874629044e-13
+        },
+        {
+          "dissipation_j": 8.313491016581698e-14,
+          "period_s": 1e-9,
+          "recovery": 3.5775339962264208,
+          "resonator_loss_j": 2.622852874629044e-13
+        }
+      ],
+      "conventional_heat_j": 1.2357524999999995e-12,
+      "gates": 1783,
+      "landauer_floor_j": 5.51227945935115e-19,
+      "name": "enc_guest",
+      "switching_nodes": 512,
+      "transitions_per_cycle": 742.1796875
+    }
+  ],
+  "mode": "adiabatic",
+  "model": {
+    "c_unit_f": 1e-15,
+    "conventional_heat_per_event": "1/2 * C * V^2",
+    "event_heat": "min(pi^2/8 * (R*C/Tr), 1/2) * C * V^2",
+    "fanout_model": "C_w = C_unit * (1 + fanout(w))",
+    "note": "circuit-level dissipation model for logical netlists; complements (does not reproduce) Vaire test-structure resonator measurements",
+    "q": 20.0,
+    "r_ohm": 1000.0,
+    "ramp": "sinusoidal power clock, Tr = period/4",
+    "resonator": "E_res = (2*pi/Q) * sum_switching 1/2*C*V^2",
+    "rounds": 128,
+    "vdd": 0.8
+  },
+  "skipped_unsupported": [],
+  "spec": "cyadiabatic/0.1",
+  "verdict": "pass"
+}

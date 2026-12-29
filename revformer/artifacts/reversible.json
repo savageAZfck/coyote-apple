@@ -1,0 +1,19 @@
+{
+  "schema_version": "revformer.reversible/2",
+  "examples": 30297,
+  "layers": 3,
+  "state_lanes": 24,
+  "baseline_activation_bytes_per_example": 576,
+  "working_state_bytes_per_example": 192,
+  "reversible_activation_bytes_per_example": 0,
+  "baseline_activation_bytes_total": 17451072,
+  "reversible_activation_bytes_total": 0,
+  "activation_mismatches": 0,
+  "init_mismatches": 0,
+  "forward_activation_sha256": "524c037805c809fe441f4ce1e801044b6341166940e7c830b4ef97c15ed75270",
+  "recomputed_activation_sha256": "524c037805c809fe441f4ce1e801044b6341166940e7c830b4ef97c15ed75270",
+  "forward_init_sha256": "924ea91d5c053a040e0124f4ce77bcc291f7841243cd2df081a1b983d8fbe4ef",
+  "recovered_init_sha256": "924ea91d5c053a040e0124f4ce77bcc291f7841243cd2df081a1b983d8fbe4ef",
+  "tamper_detected": 1,
+  "tamper_equal": 0
+}

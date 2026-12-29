@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","program":"permnet","instructions":521,"fields":80,"labels":3,"macros":1,"kernel":"run_permnet","out":"build/regen_permnet.cy","bytes":45321}

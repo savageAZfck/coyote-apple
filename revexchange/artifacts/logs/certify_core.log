@@ -1,0 +1,36 @@
+mid_bid_qty 5
+mid_ask_qty 3
+mid_cash_b 4695596
+mid_shares_b 20
+core_roundtrip 1
+result ok
+mid_bid_qty 5
+mid_ask_qty 3
+mid_cash_b 4695596
+mid_shares_b 20
+core_roundtrip 1
+result ok
+mid_bid_qty 5
+mid_ask_qty 3
+mid_cash_b 4695596
+mid_shares_b 20
+core_roundtrip 1
+result ok
+✓ certified → /Users/adamclark/coyote-apple/revexchange/artifacts/certs/core_ops.cert.json (997ed7b3c038de0c)
+  compiles: held
+  cross_substrate: held
+  differential_privacy: held
+  encrypted_reversible: held
+  gate_proof: held
+  gate_reversible: held
+  legacy_port: held
+  lineage_carrying: held
+  model_artifact: held
+  noninterference: held
+  parity: held
+  replay_determinism: held
+  reversible: held
+  reversible_training: held
+  session_types: held
+  thermodynamic_budget: held
+  translation_validation: held

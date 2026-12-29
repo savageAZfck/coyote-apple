@@ -1,0 +1,14 @@
+
+running 9 tests
+test tests::adjoint_identity_small ... ok
+test tests::neighbor_wrap ... ok
+test tests::parse_centi_cases ... ok
+test tests::wind_table_cardinal_points ... ok
+test tests::step_roundtrip_is_exact_on_random_states ... ok
+test tests::malformed_data_rejected ... ok
+test tests::data_loads_and_is_pinned_shape ... ok
+test tests::data_state_roundtrip_and_positivity ... ok
+test tests::conservation_of_area_mean_and_digest_sensitivity ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

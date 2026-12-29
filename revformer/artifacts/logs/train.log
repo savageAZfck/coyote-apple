@@ -1,0 +1,17 @@
+corpus data/corpus.txt bytes 201987 sha256 65c62405a680091b092b480d39fe2673992494a2b65993f78ba0216f4a3a952a
+vocab 143 (unk id 143) params 24666 windows 201975 train 171678 (optimizer 171678) heldout 30297
+seed 0x5eed20261228 epochs 3 lr 0.02 batch 64
+gradcheck max|abs err| = 8.423965e-11
+epoch 01  heldout_ce 2.84568 heldout_acc 0.2427
+epoch 02  heldout_ce 2.86099 heldout_acc 0.2387
+epoch 03  train_ce 2.62082 train_acc 0.2711  heldout_ce 2.87998 heldout_acc 0.2462
+float:  train_ce 2.6208 acc 0.2711 | heldout_ce 2.8800 acc 0.2462 ppl 17.81
+exact:  train_ce 2.6202 acc 0.2711 | heldout_ce 2.8790 acc 0.2456 ppl 17.80
+unigram heldout_ce 3.4552 acc 0.1567
+bigram heldout_ce 2.8635 acc 0.2246
+reversible: examples 30297 activation_bytes_baseline 17451072 activation_bytes_rev 0 act_mismatches 0 init_mismatches 0 tamper_detected 1
+activation sha256 forward 524c037805c809fe441f4ce1e801044b6341166940e7c830b4ef97c15ed75270 recomputed 524c037805c809fe441f4ce1e801044b6341166940e7c830b4ef97c15ed75270
+ungenerate last token recovered 1 original 1 exact 1
+generated sample:  the the the the the the the the the the the the the the the the
+train wall 2.696s
+wrote /Users/adamclark/coyote-apple/revformer/artifacts/metrics.json /Users/adamclark/coyote-apple/revformer/artifacts/model_q.txt src/revformer.cy src/revformer_core.cy

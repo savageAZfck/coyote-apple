@@ -1,0 +1,16 @@
+sessions — src/guest_rpc.mps
+  session GuestRpc · roles: GuestA, GuestB, GuestC, GuestD, Host
+  GuestA     Host?launch.Host!report.Host?rewind.end
+  GuestB     Host?launch.Host!report.Host?rewind.end
+  GuestC     Host?launch.Host!report.Host?rewind.end
+  GuestD     Host?launch.Host!report.Host?rewind.end
+  Host       GuestA!launch.GuestB!launch.GuestC!launch.GuestD!launch.GuestA?report.GuestB?report.GuestC?report.GuestD?report.GuestA!rewind.GuestB!rewind.GuestC!rewind.GuestD!rewind.end
+  ✗ [trace]  the fleet trace does not conform to the projected local types
+  trace 11 messages · must complete
+  ✓ GuestA     consumed 3/3 
+  ✓ GuestB     consumed 3/3 
+  ✓ GuestC     consumed 3/3 
+  ✗ GuestD     consumed 2/2 trace ended before recv Host?rewind
+  ✗ Host       consumed 11/11 trace ended before send GuestD!rewind
+✗ fail — the session type or fleet trace is broken
+✗ session check failed

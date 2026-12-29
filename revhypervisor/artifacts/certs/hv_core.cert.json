@@ -1,0 +1,518 @@
+{
+  "built": 1798512415,
+  "claims": {
+    "cert_sha256": "1b684cf8289886be2e4aae8fe55c4b47483f7fed16230b7154ed5802351d0969",
+    "commitments": {
+      "cpu_reference": "cycert-v1",
+      "silicon": "cycert-v1",
+      "silicon_replay": "cycert-v1"
+    },
+    "compiles": {
+      "held": true
+    },
+    "cross_substrate": {
+      "held": true,
+      "receipts": {
+        "attention": {
+          "cases": 4,
+          "failures": [],
+          "hashes": {
+            "canonical_input_sha256": "6907f663f36618ddb25465364992436b000600090fb065f48eb749bf6a2b6538",
+            "canonical_output_sha256": "220bb6155022b562a7d88ca0dbb984c6df396c07037f41d03da1a420d0ada438",
+            "receipt_body_sha256": "a142c34f46948cac29386852d79ec678d9dc3365efbe2af9c0ab824f91c0998c"
+          },
+          "held": true,
+          "max_abs_error": {
+            "ane_mil_sim": 0.00021559460562647903,
+            "enc_ckks_sim": 0.00036280112907666195,
+            "metal_tiled_sim": 0.00010054105644846656
+          },
+          "model_note": "simulated implementations, not live Metal/ANE/CKKS execution",
+          "models": {
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input and intermediate rounding for scores and output accumulation; f32 softmax",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic for QK^T and WV; scale=4096; approximate scores feed f32 softmax; deterministic additive noise <= 1e-5 per value",
+            "metal_tiled_sim": "2x2 score/output tiles; f16 input rounding; f32 dot products, softmax, and V accumulation"
+          },
+          "note": "finite-corpus translation validation; receipt_body_sha256 covers this receipt before the hashes object",
+          "op": "attention",
+          "spec": "cysubstrate/0.1",
+          "substrates": [
+            {
+              "held": true,
+              "max_abs_error": 0.00010054105644846656,
+              "name": "metal_tiled_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.00021559460562647903,
+              "name": "ane_mil_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.00036280112907666195,
+              "name": "enc_ckks_sim",
+              "tolerance": 0.05
+            }
+          ],
+          "tolerance": 0.05
+        },
+        "matmul": {
+          "cases": 5,
+          "failures": [],
+          "hashes": {
+            "canonical_input_sha256": "819aa36d0bf91e27e6e8b5629c328d2062518d90e030fb045e41c4f9ca118807",
+            "canonical_output_sha256": "08fe014b940f6e6bdade0172b5db87f8b2649890b7d532cf315a8bfd26a21a6f",
+            "receipt_body_sha256": "2c765c1512ff9a4aff674cacf0b952654aafab6f902736707406cbf5a09bf68c"
+          },
+          "held": true,
+          "max_abs_error": {
+            "ane_mil_sim": 0.0009218189168229696,
+            "enc_ckks_sim": 0.0003017077396438028,
+            "metal_tiled_sim": 0.00029271601862479457
+          },
+          "model_note": "simulated implementations, not live Metal/ANE/CKKS execution",
+          "models": {
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input, product, and accumulation rounding",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic; scale=4096; rounded per-product rescale; deterministic additive noise <= 1e-5 per output",
+            "metal_tiled_sim": "2x2 output tiles; f16 input rounding; f32 products and accumulation"
+          },
+          "note": "finite-corpus translation validation; receipt_body_sha256 covers this receipt before the hashes object",
+          "op": "matmul",
+          "spec": "cysubstrate/0.1",
+          "substrates": [
+            {
+              "held": true,
+              "max_abs_error": 0.00029271601862479457,
+              "name": "metal_tiled_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.0009218189168229696,
+              "name": "ane_mil_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.0003017077396438028,
+              "name": "enc_ckks_sim",
+              "tolerance": 0.05
+            }
+          ],
+          "tolerance": 0.05
+        }
+      }
+    },
+    "differential_privacy": {
+      "held": true,
+      "note": "no @dp declared",
+      "releases": []
+    },
+    "encrypted_reversible": {
+      "functions": [
+        {
+          "faithful": true,
+          "gate_counts": {
+            "cnot": 1213,
+            "not": 0,
+            "toffoli": 570
+          },
+          "gates": 1783,
+          "held": true,
+          "inputs": [
+            {
+              "bits": 64,
+              "name": "st.x",
+              "value": 2058684615719740354,
+              "wire": 0
+            },
+            {
+              "bits": 64,
+              "name": "st.y",
+              "value": -2837673420221680008,
+              "wire": 64
+            },
+            {
+              "bits": 64,
+              "name": "k",
+              "value": -1611813122652532592,
+              "wire": 128
+            }
+          ],
+          "inverse_labels": true,
+          "key_commitment": "aa9f97c7bb72de0b0e1c0c0dd924f17ff98d88b82b5561a6aeab10b845087317",
+          "label_bits": 128,
+          "name": "enc_guest",
+          "netlist_sha256": "9cf128552a9e8055e780fdfe68b378ab5e17b312d62559674a91ae0d2278d3cb",
+          "note": "the evaluator saw only 128-bit labels; forward decodes to the plaintext result and the backward tables recover every initial label",
+          "outputs": [
+            {
+              "decoded": -5930934699478047158,
+              "faithful": true,
+              "name": "ret.x",
+              "value": -5930934699478047158,
+              "wire": 192
+            },
+            {
+              "decoded": -4993876362477247709,
+              "faithful": true,
+              "name": "ret.y",
+              "value": -4993876362477247709,
+              "wire": 256
+            }
+          ],
+          "recovered_inputs": [
+            {
+              "decoded": 2058684615719740354,
+              "labels_identical": true,
+              "name": "st.x",
+              "value": 2058684615719740354
+            },
+            {
+              "decoded": -2837673420221680008,
+              "labels_identical": true,
+              "name": "st.y",
+              "value": -2837673420221680008
+            },
+            {
+              "decoded": -1611813122652532592,
+              "labels_identical": true,
+              "name": "k",
+              "value": -1611813122652532592
+            }
+          ],
+          "supported": true,
+          "table_entries": 18824,
+          "wires": 704,
+          "wrong_key_probe": {
+            "checked": 18824,
+            "valid_label_collisions": 0
+          }
+        }
+      ],
+      "held": true,
+      "label_bits": 128,
+      "note": "encrypted reversible evaluation holds: labels in, labels out, inverse recovers the input labels",
+      "table_entries": 18824
+    },
+    "gate_proof": {
+      "functions": [
+        {
+          "cutpoints": 6,
+          "held": true,
+          "lemmas": 6568,
+          "name": "op_core",
+          "netlist_sha256": "f6d55e7d5402b4d7e53f6dce411a7c333a178253f2b2002ff73f8fbea68e8f02",
+          "proof_sha256": "7d83cc03643dafb710e6a9396d59774011d3dec1063eac37608a90eb95970706",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 6,
+          "held": true,
+          "lemmas": 6301,
+          "name": "op_handoff",
+          "netlist_sha256": "988ed2748fe8788c20b5bcbc4095a458dd8ad10d496db7c5c3805f7619361921",
+          "proof_sha256": "52624bbffeab606e9f02ac959ed3998f2d83a0c5d4c94eb9efc8a247b8313e3c",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 3607,
+          "name": "enc_guest",
+          "netlist_sha256": "9cf128552a9e8055e780fdfe68b378ab5e17b312d62559674a91ae0d2278d3cb",
+          "proof_sha256": "e3a98d64b774e35eb0315bc0096c3948a370cc54d821062c4748cb0f1b56bdf9",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        }
+      ],
+      "held": true,
+      "note": "proof_sha256 is the SHA-256 of the stored self-contained proof artifact",
+      "spec": "cygateproof/0.1",
+      "theorems": [
+        "equiv_forward",
+        "reversing_restores_every_wire"
+      ]
+    },
+    "gate_reversible": {
+      "erasure": {
+        "garbage_bits": 0,
+        "landauer_floor_joules": 0.0,
+        "note": "uncompute is free; floor applies only to residual ancilla garbage at forward exit",
+        "temperature_k": 300.0
+      },
+      "functions": [
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 3496,
+          "landauer_floor_joules": 0.0,
+          "name": "op_core",
+          "netlist_sha256": "f6d55e7d5402b4d7e53f6dce411a7c333a178253f2b2002ff73f8fbea68e8f02",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 3492,
+          "landauer_floor_joules": 0.0,
+          "name": "op_handoff",
+          "netlist_sha256": "988ed2748fe8788c20b5bcbc4095a458dd8ad10d496db7c5c3805f7619361921",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 1783,
+          "landauer_floor_joules": 0.0,
+          "name": "enc_guest",
+          "netlist_sha256": "9cf128552a9e8055e780fdfe68b378ab5e17b312d62559674a91ae0d2278d3cb",
+          "supported": true,
+          "verified": true
+        }
+      ],
+      "gates": 8771,
+      "held": true,
+      "supported": 3,
+      "unsupported": 0
+    },
+    "legacy_port": {
+      "held": true,
+      "note": "no @port declared"
+    },
+    "lineage_carrying": {
+      "held": true,
+      "note": "no @lineage declared"
+    },
+    "model_artifact": {
+      "held": true,
+      "note": "no @model declared"
+    },
+    "noninterference": {
+      "functions": [
+        {
+          "declassified": false,
+          "held": true,
+          "name": "enc_guest",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "main",
+          "reads_secret": false,
+          "return": "public",
+          "sink": true,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "op_core",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "op_handoff",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        }
+      ],
+      "held": true,
+      "lattice": "public ⊑ secret",
+      "note": "no secret reaches an observable channel without an audited declassification",
+      "releases": [],
+      "secrets": {
+        "args": {},
+        "params": [],
+        "state": []
+      },
+      "sinks": {
+        "builtins": [
+          "print",
+          "witness",
+          "write_file",
+          "ckpt",
+          "migrate",
+          "die",
+          "cortex_ask"
+        ],
+        "functions": {
+          "declared": [],
+          "default": [
+            "main"
+          ]
+        }
+      },
+      "tensor_functions": [],
+      "violations": []
+    },
+    "parity": {
+      "cpu_return": "1",
+      "cpu_witness": 0,
+      "held": true,
+      "silicon_return": "1",
+      "silicon_witness": 0
+    },
+    "replay_determinism": {
+      "held": true
+    },
+    "reversible": {
+      "held": true,
+      "pairs": {
+        "enc_guest ↔ enc_guest_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "op_core ↔ op_core_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "op_handoff ↔ op_handoff_inv": {
+          "held": true,
+          "max_diff": 0.0
+        }
+      },
+      "tol": 0.0
+    },
+    "reversible_training": {
+      "chains": [
+        {
+          "ctx_per_step": 1,
+          "forward": "op_core",
+          "held": true,
+          "inverse": "op_core_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "op_handoff",
+          "held": true,
+          "inverse": "op_handoff_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "enc_guest",
+          "held": true,
+          "inverse": "enc_guest_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        }
+      ],
+      "held": true,
+      "note": "inv^N ∘ f^N = id — the training run is a bijection",
+      "steps": 8
+    },
+    "session_types": {
+      "held": true,
+      "note": "no @session declared"
+    },
+    "thermodynamic_budget": {
+      "declared": {
+        "fn": {},
+        "garbage_bits": 0,
+        "landauer_joules": 0.0,
+        "temperature_k": null
+      },
+      "gate_measured": true,
+      "held": true,
+      "measured": {
+        "garbage_bits": 0,
+        "gates": 8771,
+        "landauer_floor_joules_at_declared_temperature": 0.0,
+        "unsupported": 0
+      },
+      "violations": []
+    },
+    "translation_validation": {
+      "functions": [
+        {
+          "artifact": false,
+          "bounded_bits": null,
+          "cases": 56,
+          "compared_leaves": 112,
+          "error": null,
+          "gates": 3496,
+          "held": true,
+          "mismatches": [],
+          "name": "op_core",
+          "netlist_sha256": "f6d55e7d5402b4d7e53f6dce411a7c333a178253f2b2002ff73f8fbea68e8f02",
+          "note": "the bit-level artifact refines the VM's word semantics on every case checked",
+          "wires": 1152
+        },
+        {
+          "artifact": false,
+          "bounded_bits": null,
+          "cases": 56,
+          "compared_leaves": 112,
+          "error": null,
+          "gates": 3492,
+          "held": true,
+          "mismatches": [],
+          "name": "op_handoff",
+          "netlist_sha256": "988ed2748fe8788c20b5bcbc4095a458dd8ad10d496db7c5c3805f7619361921",
+          "note": "the bit-level artifact refines the VM's word semantics on every case checked",
+          "wires": 1152
+        },
+        {
+          "artifact": false,
+          "bounded_bits": null,
+          "cases": 56,
+          "compared_leaves": 112,
+          "error": null,
+          "gates": 1783,
+          "held": true,
+          "mismatches": [],
+          "name": "enc_guest",
+          "netlist_sha256": "9cf128552a9e8055e780fdfe68b378ab5e17b312d62559674a91ae0d2278d3cb",
+          "note": "the bit-level artifact refines the VM's word semantics on every case checked",
+          "wires": 704
+        }
+      ],
+      "held": true,
+      "note": "every validated netlist refines the VM's word-level semantics",
+      "spec": "cyxlate/0.1"
+    }
+  },
+  "program": "src/hv_core.cy",
+  "program_sha256": "adca10fb337b1b4744b4df4aec2ef114bebdaddf61786effa8efffab6b63547c",
+  "spec": "cycert/0.1",
+  "toolchain": {
+    "crate": "coyote-apple",
+    "version": "0.1.0"
+  },
+  "verdict": "CERTIFIED"
+}

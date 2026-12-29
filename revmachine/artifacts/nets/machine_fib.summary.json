@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","kind":"net","program":"fib","file":"src/machine_fib.cy","instructions":123,"fields":80,"gates":93350,"garbage_bits_max":0,"landauer_floor_joules":0.0,"json_sha256":"342494d616f5e286e28a24eebc45e618f53b3efb095e11e1d15741037f250f28","gz_sha256":"31f60c545a937ffe699ca64324e6541a02280c104c98847f5136eec878652182","gz_bytes":491869}

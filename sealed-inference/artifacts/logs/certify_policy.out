@@ -1,0 +1,18 @@
+✓ certified → /Users/adamclark/coyote-apple/sealed-inference/artifacts/certs/policy.cert.json (11e78b340b31a873)
+  compiles: held
+  cross_substrate: held
+  differential_privacy: held
+  encrypted_reversible: held
+  gate_proof: held
+  gate_reversible: held
+  legacy_port: held
+  lineage_carrying: held
+  model_artifact: held
+  noninterference: held
+  parity: held
+  replay_determinism: held
+  reversible: held
+  reversible_training: held
+  session_types: held
+  thermodynamic_budget: held
+  translation_validation: held

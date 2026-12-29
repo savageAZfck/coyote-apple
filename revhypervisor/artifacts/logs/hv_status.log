@@ -1,0 +1,7 @@
+receipts /Users/adamclark/coyote-apple/revhypervisor/artifacts/receipts.json
+spec revhypervisor-receipts/0.2 · ticks 512 · tenants 4 · state 52 fields / 416 B
+  mem_flip · bad_tick 137 · fault_ticks [137]
+  reg_tamper · bad_tick 224 · fault_ticks [224]
+  guard_flip · bad_tick 331 · fault_ticks [331]
+  double_fault · bad_tick 97 · fault_ticks [97, 401]
+PASS status · 4 scenarios · all_ok true

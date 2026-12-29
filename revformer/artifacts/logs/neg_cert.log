@@ -1,0 +1,33 @@
+forward 49 24 144 26 36 39 25 96 13 30 32 33 13 43 23 74 140 38 47 79 18 100 0 30
+initial 49 24 144 20 36 33 22 96 13 29 32 33 13 43 20 74 140 31 44 73 15 99 0 29
+recovered 49 24 144 20 36 33 22 96 13 29 32 33 13 43 20 74 140 31 44 73 15 99 0 29
+xor_diff_fields = 0
+roundtrip ok = 1
+forward 49 24 144 26 36 39 25 96 13 30 32 33 13 43 23 74 140 38 47 79 18 100 0 30
+initial 49 24 144 20 36 33 22 96 13 29 32 33 13 43 20 74 140 31 44 73 15 99 0 29
+recovered 49 24 144 20 36 33 22 96 13 29 32 33 13 43 20 74 140 31 44 73 15 99 0 29
+xor_diff_fields = 0
+roundtrip ok = 1
+forward 49 24 144 26 36 39 25 96 13 30 32 33 13 43 23 74 140 38 47 79 18 100 0 30
+initial 49 24 144 20 36 33 22 96 13 29 32 33 13 43 20 74 140 31 44 73 15 99 0 29
+recovered 49 24 144 20 36 33 22 96 13 29 32 33 13 43 20 74 140 31 44 73 15 99 0 29
+xor_diff_fields = 0
+roundtrip ok = 1
+  source_unchanged: held
+  parity: held
+  replay_determinism: BROKEN
+  reversible: BROKEN
+  gate_reversible: BROKEN
+  thermodynamic_budget: BROKEN
+  noninterference: BROKEN
+  differential_privacy: BROKEN
+  session_types: BROKEN
+  encrypted_reversible: BROKEN
+  model_artifact: BROKEN
+  translation_validation: BROKEN
+  gate_proof: BROKEN
+  cross_substrate: BROKEN
+  lineage_carrying: BROKEN
+  reversible_training: BROKEN
+  legacy_port: BROKEN
+✗ certificate claims broken

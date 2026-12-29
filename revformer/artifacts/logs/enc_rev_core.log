@@ -1,0 +1,6 @@
+enc_rev — src/revformer_core.cy
+  ✓ core · 1152 wires · 3981 gates · 45528 table entries · 128 labels
+    plaintext in  st.a=-4662534339890732457, st.b=435719407014909460
+    decoded  out  ret.a=-4660832310957080459, ret.b=435719407014909461
+    faithful=true inverse_labels=true wrong-key probes=45528 collisions=0
+✓ pass — encrypted forward and backward evaluation hold

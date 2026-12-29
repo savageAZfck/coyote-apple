@@ -1,0 +1,4 @@
+PASS verify_proof: settle_core · src/core_ops.cy
+  rup: proof checked (14287 lemmas, 15303 propagations)
+  gates: 7260 valid involutions over 2688 wires
+  theorems: equiv_forward, reversing_restores_every_wire

@@ -1,0 +1,4 @@
+revtrain — src/revformer.cy (8 steps)
+  ✓ [host] block ↔ block_inv   chain 8, tape 0 ctx, recovered bit-exact
+  gates 278514  garbage 0 bits  Landauer 0.000e0 J
+✓ pass — the training run is a bijection; the inverse recovers the initial model

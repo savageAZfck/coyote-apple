@@ -1,0 +1,6 @@
+parse done — typecheck start
+typeck done — 0 programs
+core_cells 4
+core_roundtrip_ok 1
+result ok
+✓ organism returned 1

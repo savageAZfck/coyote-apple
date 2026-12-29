@@ -1,0 +1,8 @@
+prove — src/sw_core.cy · function wave_core_step
+  netlist 28240 gates · 7168 wires · 512 input bits
+  miter 42579 vars · 152194 clauses
+  solver: cutpoints 21 · 52352 local conflicts (untrusted)
+  ✓ rup kernel: proof checked (55425 lemmas, 13919438 propagations)
+  ✓ theorem equiv_forward: netlist equals source semantics for all 2^512 inputs
+  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 28240 gates are involutions, reverse restores all 7168 wires
+  ✓ pass — machine-checked for all inputs

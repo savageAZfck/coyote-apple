@@ -1,0 +1,18 @@
+{
+  "spec": "revhypervisor-bench/0.2",
+  "ticks_per_direction": 512,
+  "ticks_per_pass": 1024,
+  "passes": 200,
+  "tick_calls": 204800,
+  "elapsed_ns": 540125,
+  "forward_plus_rewind_pass_us": 2.701,
+  "ns_per_tick": 2.637,
+  "ticks_per_second": 379171488.1,
+  "state_fields": 52,
+  "state_bits": 3328,
+  "state_bytes": 416,
+  "tape_bytes": 20480,
+  "snapshot_bytes_for_all_ticks": 212992,
+  "tape_to_snapshot_ratio": "10.40",
+  "sink": 0
+}

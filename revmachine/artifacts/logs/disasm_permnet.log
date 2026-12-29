@@ -1,0 +1,525 @@
+program permnet — 521 instructions, 80 fields, 3 labels, 1 macros
+  seed:
+     0  xori r0, -7046029254386353131
+     1  xori r1, -4658895280553007687
+     2  xori r2, -7723592293110705685
+     3  xori r3, 7640891576956012808
+     4  xori r4, -4942790177534073029
+     5  xori r5, 4354685564936845355
+     6  xori r6, -6534734903238641935
+     7  xori r7, 5840696475078001361
+     8  xori r8, -7276294671716946913
+     9  xori r9, 2270897969802886507
+    10  xori r10, 6620516959819538809
+    11  xori r11, 4794697086780616226
+    12  xori r12, 1
+    13  xori r13, 0
+    14  xori r14, 3
+  network:
+    15  cswap r0, r1, r12
+    16  cswap r2, r3, r13
+    17  cswap r4, r5, r14
+    18  cswap r6, r7, r12
+    19  cswap r8, r9, r13
+    20  cswap r10, r11, r14
+    21  add r0, r2
+    22  xor r3, r1
+    23  xrotl r4, r5, 7
+    24  tand r6, r7, r8
+    25  swap r9, r10
+    26  xshr r11, r2, 4
+    27  cswap r0, r1, r12
+    28  cswap r2, r3, r13
+    29  cswap r4, r5, r14
+    30  cswap r6, r7, r12
+    31  cswap r8, r9, r13
+    32  cswap r10, r11, r14
+    33  add r0, r2
+    34  xor r3, r1
+    35  xrotl r4, r5, 7
+    36  tand r6, r7, r8
+    37  swap r9, r10
+    38  xshr r11, r2, 4
+    39  cswap r0, r1, r12
+    40  cswap r2, r3, r13
+    41  cswap r4, r5, r14
+    42  cswap r6, r7, r12
+    43  cswap r8, r9, r13
+    44  cswap r10, r11, r14
+    45  add r0, r2
+    46  xor r3, r1
+    47  xrotl r4, r5, 7
+    48  tand r6, r7, r8
+    49  swap r9, r10
+    50  xshr r11, r2, 4
+    51  cswap r0, r1, r12
+    52  cswap r2, r3, r13
+    53  cswap r4, r5, r14
+    54  cswap r6, r7, r12
+    55  cswap r8, r9, r13
+    56  cswap r10, r11, r14
+    57  add r0, r2
+    58  xor r3, r1
+    59  xrotl r4, r5, 7
+    60  tand r6, r7, r8
+    61  swap r9, r10
+    62  xshr r11, r2, 4
+    63  cswap r0, r1, r12
+    64  cswap r2, r3, r13
+    65  cswap r4, r5, r14
+    66  cswap r6, r7, r12
+    67  cswap r8, r9, r13
+    68  cswap r10, r11, r14
+    69  add r0, r2
+    70  xor r3, r1
+    71  xrotl r4, r5, 7
+    72  tand r6, r7, r8
+    73  swap r9, r10
+    74  xshr r11, r2, 4
+    75  cswap r0, r1, r12
+    76  cswap r2, r3, r13
+    77  cswap r4, r5, r14
+    78  cswap r6, r7, r12
+    79  cswap r8, r9, r13
+    80  cswap r10, r11, r14
+    81  add r0, r2
+    82  xor r3, r1
+    83  xrotl r4, r5, 7
+    84  tand r6, r7, r8
+    85  swap r9, r10
+    86  xshr r11, r2, 4
+    87  cswap r0, r1, r12
+    88  cswap r2, r3, r13
+    89  cswap r4, r5, r14
+    90  cswap r6, r7, r12
+    91  cswap r8, r9, r13
+    92  cswap r10, r11, r14
+    93  add r0, r2
+    94  xor r3, r1
+    95  xrotl r4, r5, 7
+    96  tand r6, r7, r8
+    97  swap r9, r10
+    98  xshr r11, r2, 4
+    99  cswap r0, r1, r12
+   100  cswap r2, r3, r13
+   101  cswap r4, r5, r14
+   102  cswap r6, r7, r12
+   103  cswap r8, r9, r13
+   104  cswap r10, r11, r14
+   105  add r0, r2
+   106  xor r3, r1
+   107  xrotl r4, r5, 7
+   108  tand r6, r7, r8
+   109  swap r9, r10
+   110  xshr r11, r2, 4
+   111  cswap r0, r1, r12
+   112  cswap r2, r3, r13
+   113  cswap r4, r5, r14
+   114  cswap r6, r7, r12
+   115  cswap r8, r9, r13
+   116  cswap r10, r11, r14
+   117  add r0, r2
+   118  xor r3, r1
+   119  xrotl r4, r5, 7
+   120  tand r6, r7, r8
+   121  swap r9, r10
+   122  xshr r11, r2, 4
+   123  cswap r0, r1, r12
+   124  cswap r2, r3, r13
+   125  cswap r4, r5, r14
+   126  cswap r6, r7, r12
+   127  cswap r8, r9, r13
+   128  cswap r10, r11, r14
+   129  add r0, r2
+   130  xor r3, r1
+   131  xrotl r4, r5, 7
+   132  tand r6, r7, r8
+   133  swap r9, r10
+   134  xshr r11, r2, 4
+   135  cswap r0, r1, r12
+   136  cswap r2, r3, r13
+   137  cswap r4, r5, r14
+   138  cswap r6, r7, r12
+   139  cswap r8, r9, r13
+   140  cswap r10, r11, r14
+   141  add r0, r2
+   142  xor r3, r1
+   143  xrotl r4, r5, 7
+   144  tand r6, r7, r8
+   145  swap r9, r10
+   146  xshr r11, r2, 4
+   147  cswap r0, r1, r12
+   148  cswap r2, r3, r13
+   149  cswap r4, r5, r14
+   150  cswap r6, r7, r12
+   151  cswap r8, r9, r13
+   152  cswap r10, r11, r14
+   153  add r0, r2
+   154  xor r3, r1
+   155  xrotl r4, r5, 7
+   156  tand r6, r7, r8
+   157  swap r9, r10
+   158  xshr r11, r2, 4
+   159  cswap r0, r1, r12
+   160  cswap r2, r3, r13
+   161  cswap r4, r5, r14
+   162  cswap r6, r7, r12
+   163  cswap r8, r9, r13
+   164  cswap r10, r11, r14
+   165  add r0, r2
+   166  xor r3, r1
+   167  xrotl r4, r5, 7
+   168  tand r6, r7, r8
+   169  swap r9, r10
+   170  xshr r11, r2, 4
+   171  cswap r0, r1, r12
+   172  cswap r2, r3, r13
+   173  cswap r4, r5, r14
+   174  cswap r6, r7, r12
+   175  cswap r8, r9, r13
+   176  cswap r10, r11, r14
+   177  add r0, r2
+   178  xor r3, r1
+   179  xrotl r4, r5, 7
+   180  tand r6, r7, r8
+   181  swap r9, r10
+   182  xshr r11, r2, 4
+   183  cswap r0, r1, r12
+   184  cswap r2, r3, r13
+   185  cswap r4, r5, r14
+   186  cswap r6, r7, r12
+   187  cswap r8, r9, r13
+   188  cswap r10, r11, r14
+   189  add r0, r2
+   190  xor r3, r1
+   191  xrotl r4, r5, 7
+   192  tand r6, r7, r8
+   193  swap r9, r10
+   194  xshr r11, r2, 4
+   195  cswap r0, r1, r12
+   196  cswap r2, r3, r13
+   197  cswap r4, r5, r14
+   198  cswap r6, r7, r12
+   199  cswap r8, r9, r13
+   200  cswap r10, r11, r14
+   201  add r0, r2
+   202  xor r3, r1
+   203  xrotl r4, r5, 7
+   204  tand r6, r7, r8
+   205  swap r9, r10
+   206  xshr r11, r2, 4
+   207  cswap r0, r1, r12
+   208  cswap r2, r3, r13
+   209  cswap r4, r5, r14
+   210  cswap r6, r7, r12
+   211  cswap r8, r9, r13
+   212  cswap r10, r11, r14
+   213  add r0, r2
+   214  xor r3, r1
+   215  xrotl r4, r5, 7
+   216  tand r6, r7, r8
+   217  swap r9, r10
+   218  xshr r11, r2, 4
+   219  cswap r0, r1, r12
+   220  cswap r2, r3, r13
+   221  cswap r4, r5, r14
+   222  cswap r6, r7, r12
+   223  cswap r8, r9, r13
+   224  cswap r10, r11, r14
+   225  add r0, r2
+   226  xor r3, r1
+   227  xrotl r4, r5, 7
+   228  tand r6, r7, r8
+   229  swap r9, r10
+   230  xshr r11, r2, 4
+   231  cswap r0, r1, r12
+   232  cswap r2, r3, r13
+   233  cswap r4, r5, r14
+   234  cswap r6, r7, r12
+   235  cswap r8, r9, r13
+   236  cswap r10, r11, r14
+   237  add r0, r2
+   238  xor r3, r1
+   239  xrotl r4, r5, 7
+   240  tand r6, r7, r8
+   241  swap r9, r10
+   242  xshr r11, r2, 4
+   243  cswap r0, r1, r12
+   244  cswap r2, r3, r13
+   245  cswap r4, r5, r14
+   246  cswap r6, r7, r12
+   247  cswap r8, r9, r13
+   248  cswap r10, r11, r14
+   249  add r0, r2
+   250  xor r3, r1
+   251  xrotl r4, r5, 7
+   252  tand r6, r7, r8
+   253  swap r9, r10
+   254  xshr r11, r2, 4
+   255  cswap r0, r1, r12
+   256  cswap r2, r3, r13
+   257  cswap r4, r5, r14
+   258  cswap r6, r7, r12
+   259  cswap r8, r9, r13
+   260  cswap r10, r11, r14
+   261  add r0, r2
+   262  xor r3, r1
+   263  xrotl r4, r5, 7
+   264  tand r6, r7, r8
+   265  swap r9, r10
+   266  xshr r11, r2, 4
+   267  cswap r0, r1, r12
+   268  cswap r2, r3, r13
+   269  cswap r4, r5, r14
+   270  cswap r6, r7, r12
+   271  cswap r8, r9, r13
+   272  cswap r10, r11, r14
+   273  add r0, r2
+   274  xor r3, r1
+   275  xrotl r4, r5, 7
+   276  tand r6, r7, r8
+   277  swap r9, r10
+   278  xshr r11, r2, 4
+   279  cswap r0, r1, r12
+   280  cswap r2, r3, r13
+   281  cswap r4, r5, r14
+   282  cswap r6, r7, r12
+   283  cswap r8, r9, r13
+   284  cswap r10, r11, r14
+   285  add r0, r2
+   286  xor r3, r1
+   287  xrotl r4, r5, 7
+   288  tand r6, r7, r8
+   289  swap r9, r10
+   290  xshr r11, r2, 4
+   291  cswap r0, r1, r12
+   292  cswap r2, r3, r13
+   293  cswap r4, r5, r14
+   294  cswap r6, r7, r12
+   295  cswap r8, r9, r13
+   296  cswap r10, r11, r14
+   297  add r0, r2
+   298  xor r3, r1
+   299  xrotl r4, r5, 7
+   300  tand r6, r7, r8
+   301  swap r9, r10
+   302  xshr r11, r2, 4
+   303  cswap r0, r1, r12
+   304  cswap r2, r3, r13
+   305  cswap r4, r5, r14
+   306  cswap r6, r7, r12
+   307  cswap r8, r9, r13
+   308  cswap r10, r11, r14
+   309  add r0, r2
+   310  xor r3, r1
+   311  xrotl r4, r5, 7
+   312  tand r6, r7, r8
+   313  swap r9, r10
+   314  xshr r11, r2, 4
+   315  cswap r0, r1, r12
+   316  cswap r2, r3, r13
+   317  cswap r4, r5, r14
+   318  cswap r6, r7, r12
+   319  cswap r8, r9, r13
+   320  cswap r10, r11, r14
+   321  add r0, r2
+   322  xor r3, r1
+   323  xrotl r4, r5, 7
+   324  tand r6, r7, r8
+   325  swap r9, r10
+   326  xshr r11, r2, 4
+   327  cswap r0, r1, r12
+   328  cswap r2, r3, r13
+   329  cswap r4, r5, r14
+   330  cswap r6, r7, r12
+   331  cswap r8, r9, r13
+   332  cswap r10, r11, r14
+   333  add r0, r2
+   334  xor r3, r1
+   335  xrotl r4, r5, 7
+   336  tand r6, r7, r8
+   337  swap r9, r10
+   338  xshr r11, r2, 4
+   339  cswap r0, r1, r12
+   340  cswap r2, r3, r13
+   341  cswap r4, r5, r14
+   342  cswap r6, r7, r12
+   343  cswap r8, r9, r13
+   344  cswap r10, r11, r14
+   345  add r0, r2
+   346  xor r3, r1
+   347  xrotl r4, r5, 7
+   348  tand r6, r7, r8
+   349  swap r9, r10
+   350  xshr r11, r2, 4
+   351  cswap r0, r1, r12
+   352  cswap r2, r3, r13
+   353  cswap r4, r5, r14
+   354  cswap r6, r7, r12
+   355  cswap r8, r9, r13
+   356  cswap r10, r11, r14
+   357  add r0, r2
+   358  xor r3, r1
+   359  xrotl r4, r5, 7
+   360  tand r6, r7, r8
+   361  swap r9, r10
+   362  xshr r11, r2, 4
+   363  cswap r0, r1, r12
+   364  cswap r2, r3, r13
+   365  cswap r4, r5, r14
+   366  cswap r6, r7, r12
+   367  cswap r8, r9, r13
+   368  cswap r10, r11, r14
+   369  add r0, r2
+   370  xor r3, r1
+   371  xrotl r4, r5, 7
+   372  tand r6, r7, r8
+   373  swap r9, r10
+   374  xshr r11, r2, 4
+   375  cswap r0, r1, r12
+   376  cswap r2, r3, r13
+   377  cswap r4, r5, r14
+   378  cswap r6, r7, r12
+   379  cswap r8, r9, r13
+   380  cswap r10, r11, r14
+   381  add r0, r2
+   382  xor r3, r1
+   383  xrotl r4, r5, 7
+   384  tand r6, r7, r8
+   385  swap r9, r10
+   386  xshr r11, r2, 4
+   387  cswap r0, r1, r12
+   388  cswap r2, r3, r13
+   389  cswap r4, r5, r14
+   390  cswap r6, r7, r12
+   391  cswap r8, r9, r13
+   392  cswap r10, r11, r14
+   393  add r0, r2
+   394  xor r3, r1
+   395  xrotl r4, r5, 7
+   396  tand r6, r7, r8
+   397  swap r9, r10
+   398  xshr r11, r2, 4
+   399  cswap r0, r1, r12
+   400  cswap r2, r3, r13
+   401  cswap r4, r5, r14
+   402  cswap r6, r7, r12
+   403  cswap r8, r9, r13
+   404  cswap r10, r11, r14
+   405  add r0, r2
+   406  xor r3, r1
+   407  xrotl r4, r5, 7
+   408  tand r6, r7, r8
+   409  swap r9, r10
+   410  xshr r11, r2, 4
+   411  cswap r0, r1, r12
+   412  cswap r2, r3, r13
+   413  cswap r4, r5, r14
+   414  cswap r6, r7, r12
+   415  cswap r8, r9, r13
+   416  cswap r10, r11, r14
+   417  add r0, r2
+   418  xor r3, r1
+   419  xrotl r4, r5, 7
+   420  tand r6, r7, r8
+   421  swap r9, r10
+   422  xshr r11, r2, 4
+   423  cswap r0, r1, r12
+   424  cswap r2, r3, r13
+   425  cswap r4, r5, r14
+   426  cswap r6, r7, r12
+   427  cswap r8, r9, r13
+   428  cswap r10, r11, r14
+   429  add r0, r2
+   430  xor r3, r1
+   431  xrotl r4, r5, 7
+   432  tand r6, r7, r8
+   433  swap r9, r10
+   434  xshr r11, r2, 4
+   435  cswap r0, r1, r12
+   436  cswap r2, r3, r13
+   437  cswap r4, r5, r14
+   438  cswap r6, r7, r12
+   439  cswap r8, r9, r13
+   440  cswap r10, r11, r14
+   441  add r0, r2
+   442  xor r3, r1
+   443  xrotl r4, r5, 7
+   444  tand r6, r7, r8
+   445  swap r9, r10
+   446  xshr r11, r2, 4
+   447  cswap r0, r1, r12
+   448  cswap r2, r3, r13
+   449  cswap r4, r5, r14
+   450  cswap r6, r7, r12
+   451  cswap r8, r9, r13
+   452  cswap r10, r11, r14
+   453  add r0, r2
+   454  xor r3, r1
+   455  xrotl r4, r5, 7
+   456  tand r6, r7, r8
+   457  swap r9, r10
+   458  xshr r11, r2, 4
+   459  cswap r0, r1, r12
+   460  cswap r2, r3, r13
+   461  cswap r4, r5, r14
+   462  cswap r6, r7, r12
+   463  cswap r8, r9, r13
+   464  cswap r10, r11, r14
+   465  add r0, r2
+   466  xor r3, r1
+   467  xrotl r4, r5, 7
+   468  tand r6, r7, r8
+   469  swap r9, r10
+   470  xshr r11, r2, 4
+   471  cswap r0, r1, r12
+   472  cswap r2, r3, r13
+   473  cswap r4, r5, r14
+   474  cswap r6, r7, r12
+   475  cswap r8, r9, r13
+   476  cswap r10, r11, r14
+   477  add r0, r2
+   478  xor r3, r1
+   479  xrotl r4, r5, 7
+   480  tand r6, r7, r8
+   481  swap r9, r10
+   482  xshr r11, r2, 4
+   483  cswap r0, r1, r12
+   484  cswap r2, r3, r13
+   485  cswap r4, r5, r14
+   486  cswap r6, r7, r12
+   487  cswap r8, r9, r13
+   488  cswap r10, r11, r14
+   489  add r0, r2
+   490  xor r3, r1
+   491  xrotl r4, r5, 7
+   492  tand r6, r7, r8
+   493  swap r9, r10
+   494  xshr r11, r2, 4
+   495  cswap r0, r1, r12
+   496  cswap r2, r3, r13
+   497  cswap r4, r5, r14
+   498  cswap r6, r7, r12
+   499  cswap r8, r9, r13
+   500  cswap r10, r11, r14
+   501  add r0, r2
+   502  xor r3, r1
+   503  xrotl r4, r5, 7
+   504  tand r6, r7, r8
+   505  swap r9, r10
+   506  xshr r11, r2, 4
+   507  cswap r0, r1, r12
+   508  cswap r2, r3, r13
+   509  cswap r4, r5, r14
+   510  cswap r6, r7, r12
+   511  cswap r8, r9, r13
+   512  cswap r10, r11, r14
+   513  add r0, r2
+   514  xor r3, r1
+   515  xrotl r4, r5, 7
+   516  tand r6, r7, r8
+   517  swap r9, r10
+   518  xshr r11, r2, 4
+  finish:
+   519  storex r0, m0
+   520  xrotl r1, r11, 15

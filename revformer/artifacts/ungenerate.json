@@ -1,0 +1,15 @@
+{
+  "schema_version": "revformer.ungenerate/2",
+  "heldout_window_index": 171678,
+  "input_tokens": "25 0 9 13 1 9 28 5 0 2 13 1",
+  "target_token": 0,
+  "final_state": "49 24 144 26 36 39 25 96 13 30 32 33 13 43 23 74 140 38 47 79 18 100 0 30",
+  "recovered_initial_matches": 1,
+  "recovered_last_embedding": "0 29",
+  "recovered_last_embedding_matches": 1,
+  "recovered_last_token": 1,
+  "original_last_token": 1,
+  "last_token_exact": 1,
+  "init_sha256": "51de635fc62978c7628c1dd684f978caef2fd50cec604ceca763269c2cef75f4",
+  "recovered_sha256": "51de635fc62978c7628c1dd684f978caef2fd50cec604ceca763269c2cef75f4"
+}

@@ -1,0 +1,27 @@
+core_cells 4
+core_roundtrip_ok 1
+result ok
+core_cells 4
+core_roundtrip_ok 1
+result ok
+core_cells 4
+core_roundtrip_ok 1
+result ok
+✓ certified → /Users/adamclark/coyote-apple/reverse-earth/artifacts/certs/sw_core.cert.json (2797eb4ba4b72b87)
+  compiles: held
+  cross_substrate: held
+  differential_privacy: held
+  encrypted_reversible: held
+  gate_proof: held
+  gate_reversible: held
+  legacy_port: held
+  lineage_carrying: held
+  model_artifact: held
+  noninterference: held
+  parity: held
+  replay_determinism: held
+  reversible: held
+  reversible_training: held
+  session_types: held
+  thermodynamic_budget: held
+  translation_validation: held

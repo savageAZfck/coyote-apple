@@ -1,0 +1,6 @@
+xlate — src/sw_core.cy
+  ✗ wave_core_step · artifact digest does not match its gate list
+      {"artifact":7329622947487933243,"case":0,"expected":7329622947487933242,"leaf":"ret.p0"}
+      {"artifact":-4599204291899569536,"case":2,"expected":-4599204291899569535,"leaf":"ret.p0"}
+      {"artifact":-6900122776131642240,"case":7,"expected":-6900122776131642239,"leaf":"ret.p0"}
+✗ fail — artifact and source semantics disagree

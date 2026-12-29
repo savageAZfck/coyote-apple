@@ -1,0 +1,15 @@
+{
+  "spec": "revhypervisor-fuzz/0.2",
+  "seed": 1592594996,
+  "cases": 24,
+  "tape_ticks_per_case": 64,
+  "checks": {
+    "monitor": 24,
+    "roundtrip": 24,
+    "rewind": 24,
+    "tamper": 24
+  },
+  "failures": 0,
+  "digest_sha256": "f264f79597000ffd8dc6f0244fd9422d6e72b138b2414b8b387efd6d39fd3441",
+  "all_ok": true
+}

@@ -1,0 +1,5 @@
+sealed-client probe sent mode=magic bytes=8
+sealed-client probe sent mode=version bytes=8
+sealed-client probe sent mode=tag bytes=8
+sealed-client probe sent mode=len bytes=8
+sealed-client probe sent mode=trunc bytes=11

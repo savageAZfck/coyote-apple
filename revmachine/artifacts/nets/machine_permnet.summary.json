@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","kind":"net","program":"permnet","file":"src/machine_permnet.cy","instructions":521,"fields":80,"gates":1235730,"garbage_bits_max":0,"landauer_floor_joules":0.0,"json_sha256":"acc0461850134de9237b05be17262c35ba83e7f9a15b2f808083547b043a1207","gz_sha256":"71df03160f317e6975e969267b1ee7d8f651d138b2a54e2ed876302724c0d779","gz_bytes":6109910}

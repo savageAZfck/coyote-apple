@@ -1,0 +1,8 @@
+prove — src/exchange.cy · function adj_b1
+  netlist 7141 gates · 7616 wires · 3520 input bits
+  miter 10368 vars · 24733 clauses
+  solver: cutpoints 4 · 8142 local conflicts (untrusted)
+  ✓ rup kernel: proof checked (8527 lemmas, 489142 propagations)
+  ✓ theorem equiv_forward: netlist equals source semantics for all 2^3520 inputs
+  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 7141 gates are involutions, reverse restores all 7616 wires
+  ✓ pass — machine-checked for all inputs

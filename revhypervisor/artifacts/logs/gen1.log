@@ -1,0 +1,5 @@
+fields=52 tenants=4 ticks=512 kernels=5 scenarios=4 state_bytes=416 tape_bytes=20480 snapshot_bytes=212992 bytes_written=1971388
+scenario mem_flip bad_tick=137 faults=[137]
+scenario reg_tamper bad_tick=224 faults=[224]
+scenario guard_flip bad_tick=331 faults=[331]
+scenario double_fault bad_tick=97 faults=[97, 401]

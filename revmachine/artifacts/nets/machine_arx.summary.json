@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","kind":"net","program":"arx","file":"src/machine_arx.cy","instructions":966,"fields":80,"gates":333748,"garbage_bits_max":0,"landauer_floor_joules":0.0,"json_sha256":"4e9a124cd5ff18c85c6e90e4a0406163e26bb6a491058ac96ff6b6bf8453ec62","gz_sha256":"fc83bf8e6077e2b373c671b502d35b41a00942961e542ff855eb74da78574990","gz_bytes":1854261}

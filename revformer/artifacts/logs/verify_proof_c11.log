@@ -1,0 +1,4 @@
+PASS verify_proof: core · src/revformer_core.cy
+  rup: proof checked (3388 lemmas, 4021 propagations)
+  gates: 3981 valid involutions over 1152 wires
+  theorems: equiv_forward, reversing_restores_every_wire

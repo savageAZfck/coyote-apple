@@ -1,0 +1,2506 @@
+{
+  "built": 1798512741,
+  "claims": {
+    "cert_sha256": "879f2e53dc7a82d3fdd5caf5eff002c1c3e5f513218dabfef59532575e72d00f",
+    "commitments": {
+      "cpu_reference": "cycert-v1",
+      "silicon": "cycert-v1",
+      "silicon_replay": "cycert-v1"
+    },
+    "compiles": {
+      "held": true
+    },
+    "cross_substrate": {
+      "held": true,
+      "receipts": {
+        "attention": {
+          "cases": 4,
+          "failures": [],
+          "hashes": {
+            "canonical_input_sha256": "6907f663f36618ddb25465364992436b000600090fb065f48eb749bf6a2b6538",
+            "canonical_output_sha256": "220bb6155022b562a7d88ca0dbb984c6df396c07037f41d03da1a420d0ada438",
+            "receipt_body_sha256": "a142c34f46948cac29386852d79ec678d9dc3365efbe2af9c0ab824f91c0998c"
+          },
+          "held": true,
+          "max_abs_error": {
+            "ane_mil_sim": 0.00021559460562647903,
+            "enc_ckks_sim": 0.00036280112907666195,
+            "metal_tiled_sim": 0.00010054105644846656
+          },
+          "model_note": "simulated implementations, not live Metal/ANE/CKKS execution",
+          "models": {
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input and intermediate rounding for scores and output accumulation; f32 softmax",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic for QK^T and WV; scale=4096; approximate scores feed f32 softmax; deterministic additive noise <= 1e-5 per value",
+            "metal_tiled_sim": "2x2 score/output tiles; f16 input rounding; f32 dot products, softmax, and V accumulation"
+          },
+          "note": "finite-corpus translation validation; receipt_body_sha256 covers this receipt before the hashes object",
+          "op": "attention",
+          "spec": "cysubstrate/0.1",
+          "substrates": [
+            {
+              "held": true,
+              "max_abs_error": 0.00010054105644846656,
+              "name": "metal_tiled_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.00021559460562647903,
+              "name": "ane_mil_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.00036280112907666195,
+              "name": "enc_ckks_sim",
+              "tolerance": 0.05
+            }
+          ],
+          "tolerance": 0.05
+        },
+        "matmul": {
+          "cases": 5,
+          "failures": [],
+          "hashes": {
+            "canonical_input_sha256": "819aa36d0bf91e27e6e8b5629c328d2062518d90e030fb045e41c4f9ca118807",
+            "canonical_output_sha256": "08fe014b940f6e6bdade0172b5db87f8b2649890b7d532cf315a8bfd26a21a6f",
+            "receipt_body_sha256": "2c765c1512ff9a4aff674cacf0b952654aafab6f902736707406cbf5a09bf68c"
+          },
+          "held": true,
+          "max_abs_error": {
+            "ane_mil_sim": 0.0009218189168229696,
+            "enc_ckks_sim": 0.0003017077396438028,
+            "metal_tiled_sim": 0.00029271601862479457
+          },
+          "model_note": "simulated implementations, not live Metal/ANE/CKKS execution",
+          "models": {
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input, product, and accumulation rounding",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic; scale=4096; rounded per-product rescale; deterministic additive noise <= 1e-5 per output",
+            "metal_tiled_sim": "2x2 output tiles; f16 input rounding; f32 products and accumulation"
+          },
+          "note": "finite-corpus translation validation; receipt_body_sha256 covers this receipt before the hashes object",
+          "op": "matmul",
+          "spec": "cysubstrate/0.1",
+          "substrates": [
+            {
+              "held": true,
+              "max_abs_error": 0.00029271601862479457,
+              "name": "metal_tiled_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.0009218189168229696,
+              "name": "ane_mil_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": true,
+              "max_abs_error": 0.0003017077396438028,
+              "name": "enc_ckks_sim",
+              "tolerance": 0.05
+            }
+          ],
+          "tolerance": 0.05
+        }
+      }
+    },
+    "differential_privacy": {
+      "held": true,
+      "note": "no @dp declared",
+      "releases": []
+    },
+    "encrypted_reversible": {
+      "held": true,
+      "note": "no @enc declared"
+    },
+    "gate_proof": {
+      "functions": [
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_b0",
+          "netlist_sha256": "81bea96da388b2c8f06b314da1e37934203c378f87d480fb27845d90e03620a8",
+          "proof_sha256": "4c7d0b198df5af6450deb44c331a1ae338a90e04d1e9c0b2752c92f35c75a341",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_b1",
+          "netlist_sha256": "4d261e0d63fc36db5b68d3ef483373bdb98a36baa8ebafc6931b49e9787ef1cc",
+          "proof_sha256": "2883366dfd93d0359ae1e7b4e3dedff2047301c420b0b5e46745d1c9f9f09699",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_b2",
+          "netlist_sha256": "0bb8966d7f787612075cd8163dfa08a1540e1c1e69a0bf3537a7099f785c18c1",
+          "proof_sha256": "83b966a2170f146c10564133535a0a342a8560bbfa10cfbc6e0aedefdb0ad84f",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_b3",
+          "netlist_sha256": "cb2ba1401abe519beb899208aeeb5cbbc96ae8aaeec0e1605e06e1f3b671342b",
+          "proof_sha256": "8b0ca1b9830e9b83d0b6cf0022f7eef2200ed9b20cd71f2db2dd15b01dd787b0",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_b4",
+          "netlist_sha256": "15dcadbf608d0b75b4937327e0ce6c926e7b01f975563583d04652392b9686a4",
+          "proof_sha256": "ed4c701f296dfe79edcde8fcd1379a522eee6ec0fccdb1ecb03e0b369c22d530",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_b5",
+          "netlist_sha256": "dc4beb002a23dd028389df4ba9327a2bc125ff3ccd55008e1dce97d47374a05b",
+          "proof_sha256": "5b594f8b6d713bb2ef6c0c99cfef8b87781b7c98da87a48161013fcdb22dbf38",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_a0",
+          "netlist_sha256": "04894a8ebe21c2077eb1309720a6df955e4c8ee73e0149bd36f346ebc9c51076",
+          "proof_sha256": "1c7ccd4b4d9d9f81a7e2859bb4d112de13be133eb72fa2de70581db5d2af4f34",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_a1",
+          "netlist_sha256": "f765c7c4dcd5a0053067322a7be51c9cd2f50552bb729720f3880e59cc29fbde",
+          "proof_sha256": "62cfa4fd421b221a204bf18aafe438a0b12bec59770718b43bce742bf23081f1",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_a2",
+          "netlist_sha256": "efccd7a1aab96bfd8f3f5b9b786db53ad4878824781f2eaad6c1af9d3da1def8",
+          "proof_sha256": "d44ad9fe132e1401faa121ba2e84b2fc185450776002f2f426d5a4cf9fc0b17c",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_a3",
+          "netlist_sha256": "2fdeb7b3902522c7734d91604a1c0c00d9a8f3812632f0888d64af459a366cd5",
+          "proof_sha256": "bc1760fb193cedaff704283e5c95b926b4893018ef300e4c7ab9a616372971dc",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_a4",
+          "netlist_sha256": "cd3fd98cb368f741c4aae1008aaeecda69cdf7a506be3454fae9f7fe548188a9",
+          "proof_sha256": "f569e7692179d817b3c803d4b19ea1f5d461d73dab591fcda6b31badf6338b9b",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 4,
+          "held": true,
+          "lemmas": 8527,
+          "name": "adj_a5",
+          "netlist_sha256": "8840427215e193c82650798cd03243903356d19d4233148cc2ce0b9824cbc5bf",
+          "proof_sha256": "27d3c5fcf02e306e97cec54e293bdbe95c846e1dfa6c1dd80b150b823b3c2729",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_0_0",
+          "netlist_sha256": "eaa302215598a961c12fda8e2eea91686f132dd4d7d11e0c7cae3fa72693431b",
+          "proof_sha256": "db1316d04c78ed61f9461037b48bbeb6d19651822418872e28e97bf111bb865d",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_0_1",
+          "netlist_sha256": "ca5679c80ade4093375c733d4080902308dd7deee34240c9c82c09fcf0f9e4e6",
+          "proof_sha256": "a9b7fc1a3ff2f27cf765620bd100d837c216e6bcc9448b11c2aba9dfb00cfe4f",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_0_2",
+          "netlist_sha256": "979d2565099074012090ed4943337f5ef85593b8f016ac285b6e03a59b955f35",
+          "proof_sha256": "ebef434bedfa7c5fbb347d14f8818bd41c0283c447429977db297bc2734953f4",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_0_3",
+          "netlist_sha256": "0981798889144c16aeb9dca18141a33e7a619cff3cd891eb250b984602f473c6",
+          "proof_sha256": "33036568e30f039c808b95f2ad213347928dbf622fa3a87f31b0962b2aa49d63",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_0_4",
+          "netlist_sha256": "074ce0a7a05be73828b854f90aaf1265e05722a1c38fbd57dfe4c1c8d443bc08",
+          "proof_sha256": "2ceee37e4c6515421388dab504d6cbc65593a4985d53c70fc00ea56b9831ecfd",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_0_5",
+          "netlist_sha256": "392af7caff1e5bec09a85b3af75324f2d6f84615815735cb026198874bdf099e",
+          "proof_sha256": "d8c47397f2bd831b9989a61454bb27e3ebf24b7a8f8c56ce785f1b9f9b55d351",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_1_0",
+          "netlist_sha256": "6d3476c3adfbd9ef856506226fc3f663c5ffab7a8ee3187a1d376f572acbf723",
+          "proof_sha256": "de9a2edf69960240ecd52487161e8d1045e4174c29c1a4ee5890eed936b27bb6",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_1_1",
+          "netlist_sha256": "523792049ce52c66aff452fdab375805b756a483ad8014f65b53be1947870e5e",
+          "proof_sha256": "a89c625b97aabcce71f9676280be5b279a540f400da349f36ec4b3fcda337229",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_1_2",
+          "netlist_sha256": "29b24a40bf612bb8dc575aac5caecfcaae3f4c37bd6f57b0887467612411b55a",
+          "proof_sha256": "c618d522145ab2e958d5e6de254d23f87dd2490161d2631dc5c2f5f9a002a7a6",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_1_3",
+          "netlist_sha256": "98418293802fd3c6b488bc03ecaa627609ea4e567bb9e8c849b1d6f7e0c1353c",
+          "proof_sha256": "0e7113fe1c7fdd3495eb0abf145d4776966181211ec0037bfd0e466ddda522ea",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_1_4",
+          "netlist_sha256": "157159e6ca4d854684b6278843146109abcd372a019100a4e98ad09b3244ad59",
+          "proof_sha256": "311369f809fb1593ae6ce08ef7211bf5ea3f030cbacebbfef7313e1e4436e6f0",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_1_5",
+          "netlist_sha256": "5a4dd85fb51e927db54d31023bc1a4cfbde4fa4acd5a8b9adf4785dada6de4f8",
+          "proof_sha256": "e24a31993d192516db1c713cea256bc642dda936bb4de92cfb76a18efcf94549",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_2_0",
+          "netlist_sha256": "a4ea847db6b8299460124aec5e3645480cf19cda46401976ca8997c06b25824c",
+          "proof_sha256": "26bbbeaffe41f8455081572031a8339da8b0b2d26f64ee9d55d77641925b9c09",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_2_1",
+          "netlist_sha256": "af2b5527300c06cc4ff7f4d8e900ef066e22a027a6dc0649f7b16a8dcaed2caa",
+          "proof_sha256": "89c0c2c20cd840f1e0cb074bc7cd384a9bf4009c3c17d3a62cb1c339fdf19e0c",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_2_2",
+          "netlist_sha256": "5fe9a0082c4fd8977edb6400adf847ed5be5ad758371e9225c24e28b895a91b5",
+          "proof_sha256": "76fdd1c7a95571ee789d4f7f95aa479b4a4b487a650916d6538a4c309c5be374",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_2_3",
+          "netlist_sha256": "969a21ea11580cf2727c14e387eb92b40003c3a1a3b11fab8a38907f924f39d0",
+          "proof_sha256": "fe0f6dc304287db3d4a862ce09b5ab9539a70ba20a657dc19d403f104075ee20",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_2_4",
+          "netlist_sha256": "c22cf5e762f17d312977f32276089abf2239ea12ee80abb3af2f8a8727d2218a",
+          "proof_sha256": "28e930bdbe1648c90f0dd614a58ce904b16273b19f271df0107c441a1a30fd11",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_2_5",
+          "netlist_sha256": "debf7a7f419ec072bd6fae833361a1a1637fc92bd3111316a8fff16a016d9bf7",
+          "proof_sha256": "2b7c699c4e6df27e0232639c88ca2e81c329e49f98913d9f292f5dcefd72abc9",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_3_0",
+          "netlist_sha256": "aa29042b130a17d08d00b38785de5503dcd94eda65f164f68f3871cb8986d34d",
+          "proof_sha256": "1108583ca151d770457fdffac8d14cd20e67fb00c51c59ca64e13f2964d56f32",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_3_1",
+          "netlist_sha256": "9db688e5365342265c2e0a928bc686909b23fd955495c74d233d411b54a296ad",
+          "proof_sha256": "ba6390daea513494bc01b4ebe41969927b406c53bc6d96c9495213934440eee1",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_3_2",
+          "netlist_sha256": "3fe2f6b06336c985524d75242e38784ffd035e9430225c752fd545c886862d1a",
+          "proof_sha256": "8e8e2e4cca6f59c5223b63ff29fc625250f00a2a0bc0914848fd4ccbc20f8377",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_3_3",
+          "netlist_sha256": "94c1a38c6faf2b57c33ec38ade60c26be4d96e63f977ebe9d78444f3de1be632",
+          "proof_sha256": "08bc4b46f2c1b44eb1e35e0ee4cc1bc88da7f719278c30ce7b0dddf538873e4f",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_3_4",
+          "netlist_sha256": "c30ea5eaad1319878f5b7414118e8c8c74d7fa10cef8645f290bcf8ffd704fc4",
+          "proof_sha256": "5db7dc6768cc74d2e0743b52382001f381209f72a245b7d785c0884d2854a2fd",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_3_5",
+          "netlist_sha256": "45dc650cd2d8e46551e75507cd2c563846482b2db274e01be807695758e9f903",
+          "proof_sha256": "9338f8863420183c3d058b847f83ec31d31f83725273db344ad2d857a2ff0711",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_4_0",
+          "netlist_sha256": "4a05cff02dcfcbff4c14347318144131ddd59095bd121e2e49339e65bbc941a7",
+          "proof_sha256": "ca802ebacba81f365b5b6b53fa1cc859dceb90781a4d2ced32e75903fe6dbfd9",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_4_1",
+          "netlist_sha256": "33dede852a32e2687ba7e1fc98ef145946866114bfa6dadf3657f7b9c8e1fc64",
+          "proof_sha256": "754be1a5ba462aa027b3ecc96b4bda8e4b67df87853ff122e4d327b85eb7ce9f",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_4_2",
+          "netlist_sha256": "2270c30787b60f8edb947149fd58a4f3743bebf0f402e078b94f3917dc4a9a45",
+          "proof_sha256": "870b07f03d78e8a75c6c0de80256e472e9374ac184b1f584e3ed5f91a73d1043",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_4_3",
+          "netlist_sha256": "f82b933db98c4d039c819dfd45457a376e98ecde6d7367bfb3db598b4c312a96",
+          "proof_sha256": "40315f2bdde85212ff6d849c08860e44d7b7daba77c4e4bd28962d8dd82a3945",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_4_4",
+          "netlist_sha256": "33432da23c7b363549707262c96ce313a91db087d938e92a17393057b261cc5c",
+          "proof_sha256": "62c8a9a8ac12ee708437912a9c492adf7b654f545df07cf87ab57ad9a8c39e3a",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_4_5",
+          "netlist_sha256": "a310c8bd24fa72ae59ddef7f59d87089860ab72977e35d9ddf1203a128f39206",
+          "proof_sha256": "989e8c1c3f7296e046dfc29dcb913546430f5f9655dfb1a461f645fc214595b3",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_5_0",
+          "netlist_sha256": "e6c31dcef18a1aa94d160141b4994917a383e7d7a064089f658e41eecd8dc42e",
+          "proof_sha256": "afffc452bc859ac724e7fb05ea76025a61e1b0c83ab5a17c016fe7698c8d30e4",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_5_1",
+          "netlist_sha256": "1b3df1c6b1de1929bdd9e0325adddc0a572b2963b014bda5bbcdffa126f7ff8c",
+          "proof_sha256": "e66d3d7cf93698f95451b24143c5ff27530e3c2e8656b71371220092c9cdb80d",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_5_2",
+          "netlist_sha256": "e95bc40a6a111876420d2170ce557d44712b5ea724d145ea9ccdf13afb63b61d",
+          "proof_sha256": "622d483df6995c36111c2a188c0461c95cea495d4ba35001ccfbf9928d24dc97",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_5_3",
+          "netlist_sha256": "8639facfdad7b9c1cbf4640d9851c859c83265af664cc38830eee2a9b7e34617",
+          "proof_sha256": "6bf196f2b73c887f69346f26e9ea4ff6b6b2b2b8e6f84df506561e80078ff05a",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_5_4",
+          "netlist_sha256": "7a71fcd1f0b6d2b62a19d9d812115d411dc504f783be75d12089798e7e23dfd6",
+          "proof_sha256": "9b036fbd08e5c99395e6935d82cd897b0209d2d116b66d1c5facb3670d0a7140",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 8,
+          "held": true,
+          "lemmas": 11005,
+          "name": "fill_5_5",
+          "netlist_sha256": "7ce1dc25337eef34760bb947c6c195578342a2df180e3852ade6836d2c87b499",
+          "proof_sha256": "fb97546b5e0215c8540ea163528e6efd9ad9b56fb8becb55b72f20d1fb6f7500",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        },
+        {
+          "cutpoints": 17,
+          "held": true,
+          "lemmas": 45473,
+          "name": "settle",
+          "netlist_sha256": "87e81e7cc1fd1f15f8a566ab10420152ce2af3b80376df18fd8ddb963c3bcbda",
+          "proof_sha256": "5868e5839d7c0767216c30ca5ed456865b2846abd63314e421cec32048161c7e",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        }
+      ],
+      "held": true,
+      "note": "proof_sha256 is the SHA-256 of the stored self-contained proof artifact",
+      "spec": "cygateproof/0.1",
+      "theorems": [
+        "equiv_forward",
+        "reversing_restores_every_wire"
+      ]
+    },
+    "gate_reversible": {
+      "erasure": {
+        "garbage_bits": 0,
+        "landauer_floor_joules": 0.0,
+        "note": "uncompute is free; floor applies only to residual ancilla garbage at forward exit",
+        "temperature_k": 300.0
+      },
+      "functions": [
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_b0",
+          "netlist_sha256": "81bea96da388b2c8f06b314da1e37934203c378f87d480fb27845d90e03620a8",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_b1",
+          "netlist_sha256": "4d261e0d63fc36db5b68d3ef483373bdb98a36baa8ebafc6931b49e9787ef1cc",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_b2",
+          "netlist_sha256": "0bb8966d7f787612075cd8163dfa08a1540e1c1e69a0bf3537a7099f785c18c1",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_b3",
+          "netlist_sha256": "cb2ba1401abe519beb899208aeeb5cbbc96ae8aaeec0e1605e06e1f3b671342b",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_b4",
+          "netlist_sha256": "15dcadbf608d0b75b4937327e0ce6c926e7b01f975563583d04652392b9686a4",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_b5",
+          "netlist_sha256": "dc4beb002a23dd028389df4ba9327a2bc125ff3ccd55008e1dce97d47374a05b",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_a0",
+          "netlist_sha256": "04894a8ebe21c2077eb1309720a6df955e4c8ee73e0149bd36f346ebc9c51076",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_a1",
+          "netlist_sha256": "f765c7c4dcd5a0053067322a7be51c9cd2f50552bb729720f3880e59cc29fbde",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_a2",
+          "netlist_sha256": "efccd7a1aab96bfd8f3f5b9b786db53ad4878824781f2eaad6c1af9d3da1def8",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_a3",
+          "netlist_sha256": "2fdeb7b3902522c7734d91604a1c0c00d9a8f3812632f0888d64af459a366cd5",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_a4",
+          "netlist_sha256": "cd3fd98cb368f741c4aae1008aaeecda69cdf7a506be3454fae9f7fe548188a9",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 7141,
+          "landauer_floor_joules": 0.0,
+          "name": "adj_a5",
+          "netlist_sha256": "8840427215e193c82650798cd03243903356d19d4233148cc2ce0b9824cbc5bf",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_0_0",
+          "netlist_sha256": "eaa302215598a961c12fda8e2eea91686f132dd4d7d11e0c7cae3fa72693431b",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_0_1",
+          "netlist_sha256": "ca5679c80ade4093375c733d4080902308dd7deee34240c9c82c09fcf0f9e4e6",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_0_2",
+          "netlist_sha256": "979d2565099074012090ed4943337f5ef85593b8f016ac285b6e03a59b955f35",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_0_3",
+          "netlist_sha256": "0981798889144c16aeb9dca18141a33e7a619cff3cd891eb250b984602f473c6",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_0_4",
+          "netlist_sha256": "074ce0a7a05be73828b854f90aaf1265e05722a1c38fbd57dfe4c1c8d443bc08",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_0_5",
+          "netlist_sha256": "392af7caff1e5bec09a85b3af75324f2d6f84615815735cb026198874bdf099e",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_1_0",
+          "netlist_sha256": "6d3476c3adfbd9ef856506226fc3f663c5ffab7a8ee3187a1d376f572acbf723",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_1_1",
+          "netlist_sha256": "523792049ce52c66aff452fdab375805b756a483ad8014f65b53be1947870e5e",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_1_2",
+          "netlist_sha256": "29b24a40bf612bb8dc575aac5caecfcaae3f4c37bd6f57b0887467612411b55a",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_1_3",
+          "netlist_sha256": "98418293802fd3c6b488bc03ecaa627609ea4e567bb9e8c849b1d6f7e0c1353c",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_1_4",
+          "netlist_sha256": "157159e6ca4d854684b6278843146109abcd372a019100a4e98ad09b3244ad59",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_1_5",
+          "netlist_sha256": "5a4dd85fb51e927db54d31023bc1a4cfbde4fa4acd5a8b9adf4785dada6de4f8",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_2_0",
+          "netlist_sha256": "a4ea847db6b8299460124aec5e3645480cf19cda46401976ca8997c06b25824c",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_2_1",
+          "netlist_sha256": "af2b5527300c06cc4ff7f4d8e900ef066e22a027a6dc0649f7b16a8dcaed2caa",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_2_2",
+          "netlist_sha256": "5fe9a0082c4fd8977edb6400adf847ed5be5ad758371e9225c24e28b895a91b5",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_2_3",
+          "netlist_sha256": "969a21ea11580cf2727c14e387eb92b40003c3a1a3b11fab8a38907f924f39d0",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_2_4",
+          "netlist_sha256": "c22cf5e762f17d312977f32276089abf2239ea12ee80abb3af2f8a8727d2218a",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_2_5",
+          "netlist_sha256": "debf7a7f419ec072bd6fae833361a1a1637fc92bd3111316a8fff16a016d9bf7",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_3_0",
+          "netlist_sha256": "aa29042b130a17d08d00b38785de5503dcd94eda65f164f68f3871cb8986d34d",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_3_1",
+          "netlist_sha256": "9db688e5365342265c2e0a928bc686909b23fd955495c74d233d411b54a296ad",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_3_2",
+          "netlist_sha256": "3fe2f6b06336c985524d75242e38784ffd035e9430225c752fd545c886862d1a",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_3_3",
+          "netlist_sha256": "94c1a38c6faf2b57c33ec38ade60c26be4d96e63f977ebe9d78444f3de1be632",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_3_4",
+          "netlist_sha256": "c30ea5eaad1319878f5b7414118e8c8c74d7fa10cef8645f290bcf8ffd704fc4",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_3_5",
+          "netlist_sha256": "45dc650cd2d8e46551e75507cd2c563846482b2db274e01be807695758e9f903",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_4_0",
+          "netlist_sha256": "4a05cff02dcfcbff4c14347318144131ddd59095bd121e2e49339e65bbc941a7",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_4_1",
+          "netlist_sha256": "33dede852a32e2687ba7e1fc98ef145946866114bfa6dadf3657f7b9c8e1fc64",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_4_2",
+          "netlist_sha256": "2270c30787b60f8edb947149fd58a4f3743bebf0f402e078b94f3917dc4a9a45",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_4_3",
+          "netlist_sha256": "f82b933db98c4d039c819dfd45457a376e98ecde6d7367bfb3db598b4c312a96",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_4_4",
+          "netlist_sha256": "33432da23c7b363549707262c96ce313a91db087d938e92a17393057b261cc5c",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_4_5",
+          "netlist_sha256": "a310c8bd24fa72ae59ddef7f59d87089860ab72977e35d9ddf1203a128f39206",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_5_0",
+          "netlist_sha256": "e6c31dcef18a1aa94d160141b4994917a383e7d7a064089f658e41eecd8dc42e",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_5_1",
+          "netlist_sha256": "1b3df1c6b1de1929bdd9e0325adddc0a572b2963b014bda5bbcdffa126f7ff8c",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_5_2",
+          "netlist_sha256": "e95bc40a6a111876420d2170ce557d44712b5ea724d145ea9ccdf13afb63b61d",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_5_3",
+          "netlist_sha256": "8639facfdad7b9c1cbf4640d9851c859c83265af664cc38830eee2a9b7e34617",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_5_4",
+          "netlist_sha256": "7a71fcd1f0b6d2b62a19d9d812115d411dc504f783be75d12089798e7e23dfd6",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 21131,
+          "landauer_floor_joules": 0.0,
+          "name": "fill_5_5",
+          "netlist_sha256": "7ce1dc25337eef34760bb947c6c195578342a2df180e3852ade6836d2c87b499",
+          "supported": true,
+          "verified": true
+        },
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 23664,
+          "landauer_floor_joules": 0.0,
+          "name": "settle",
+          "netlist_sha256": "87e81e7cc1fd1f15f8a566ab10420152ce2af3b80376df18fd8ddb963c3bcbda",
+          "supported": true,
+          "verified": true
+        }
+      ],
+      "gates": 870072,
+      "held": true,
+      "supported": 49,
+      "unsupported": 0
+    },
+    "legacy_port": {
+      "held": true,
+      "note": "no @port declared"
+    },
+    "lineage_carrying": {
+      "held": true,
+      "note": "no @lineage declared"
+    },
+    "model_artifact": {
+      "held": true,
+      "note": "no @model declared"
+    },
+    "noninterference": {
+      "functions": [
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_a0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_a1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_a2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_a3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_a4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_a5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_b0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_b1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_b2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_b3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_b4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "adj_b5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_0_0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_0_1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_0_2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_0_3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_0_4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_0_5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_1_0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_1_1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_1_2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_1_3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_1_4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_1_5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_2_0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_2_1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_2_2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_2_3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_2_4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_2_5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_3_0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_3_1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_3_2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_3_3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_3_4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_3_5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_4_0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_4_1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_4_2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_4_3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_4_4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_4_5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_5_0",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_5_1",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_5_2",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_5_3",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_5_4",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "fill_5_5",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "main",
+          "reads_secret": false,
+          "return": "public",
+          "sink": true,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": true,
+          "name": "settle",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        }
+      ],
+      "held": true,
+      "lattice": "public ⊑ secret",
+      "note": "no secret reaches an observable channel without an audited declassification",
+      "releases": [],
+      "secrets": {
+        "args": {},
+        "params": [],
+        "state": []
+      },
+      "sinks": {
+        "builtins": [
+          "print",
+          "witness",
+          "write_file",
+          "ckpt",
+          "migrate",
+          "die",
+          "cortex_ask"
+        ],
+        "functions": {
+          "declared": [],
+          "default": [
+            "main"
+          ]
+        }
+      },
+      "tensor_functions": [],
+      "violations": []
+    },
+    "parity": {
+      "cpu_return": "0",
+      "cpu_witness": 0,
+      "held": true,
+      "silicon_return": "0",
+      "silicon_witness": 0
+    },
+    "replay_determinism": {
+      "held": true
+    },
+    "reversible": {
+      "held": true,
+      "pairs": {
+        "adj_a0 ↔ adj_a0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_a1 ↔ adj_a1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_a2 ↔ adj_a2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_a3 ↔ adj_a3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_a4 ↔ adj_a4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_a5 ↔ adj_a5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_b0 ↔ adj_b0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_b1 ↔ adj_b1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_b2 ↔ adj_b2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_b3 ↔ adj_b3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_b4 ↔ adj_b4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "adj_b5 ↔ adj_b5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_0_0 ↔ fill_0_0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_0_1 ↔ fill_0_1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_0_2 ↔ fill_0_2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_0_3 ↔ fill_0_3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_0_4 ↔ fill_0_4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_0_5 ↔ fill_0_5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_1_0 ↔ fill_1_0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_1_1 ↔ fill_1_1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_1_2 ↔ fill_1_2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_1_3 ↔ fill_1_3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_1_4 ↔ fill_1_4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_1_5 ↔ fill_1_5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_2_0 ↔ fill_2_0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_2_1 ↔ fill_2_1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_2_2 ↔ fill_2_2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_2_3 ↔ fill_2_3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_2_4 ↔ fill_2_4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_2_5 ↔ fill_2_5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_3_0 ↔ fill_3_0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_3_1 ↔ fill_3_1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_3_2 ↔ fill_3_2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_3_3 ↔ fill_3_3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_3_4 ↔ fill_3_4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_3_5 ↔ fill_3_5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_4_0 ↔ fill_4_0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_4_1 ↔ fill_4_1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_4_2 ↔ fill_4_2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_4_3 ↔ fill_4_3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_4_4 ↔ fill_4_4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_4_5 ↔ fill_4_5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_5_0 ↔ fill_5_0_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_5_1 ↔ fill_5_1_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_5_2 ↔ fill_5_2_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_5_3 ↔ fill_5_3_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_5_4 ↔ fill_5_4_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "fill_5_5 ↔ fill_5_5_inv": {
+          "held": true,
+          "max_diff": 0.0
+        },
+        "settle ↔ settle_inv": {
+          "held": true,
+          "max_diff": 0.0
+        }
+      },
+      "tol": 0.0
+    },
+    "reversible_training": {
+      "chains": [
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_b0",
+          "held": true,
+          "inverse": "adj_b0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_b1",
+          "held": true,
+          "inverse": "adj_b1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_b2",
+          "held": true,
+          "inverse": "adj_b2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_b3",
+          "held": true,
+          "inverse": "adj_b3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_b4",
+          "held": true,
+          "inverse": "adj_b4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_b5",
+          "held": true,
+          "inverse": "adj_b5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_a0",
+          "held": true,
+          "inverse": "adj_a0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_a1",
+          "held": true,
+          "inverse": "adj_a1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_a2",
+          "held": true,
+          "inverse": "adj_a2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_a3",
+          "held": true,
+          "inverse": "adj_a3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_a4",
+          "held": true,
+          "inverse": "adj_a4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 3,
+          "forward": "adj_a5",
+          "held": true,
+          "inverse": "adj_a5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 24
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_0_0",
+          "held": true,
+          "inverse": "fill_0_0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_0_1",
+          "held": true,
+          "inverse": "fill_0_1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_0_2",
+          "held": true,
+          "inverse": "fill_0_2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_0_3",
+          "held": true,
+          "inverse": "fill_0_3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_0_4",
+          "held": true,
+          "inverse": "fill_0_4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_0_5",
+          "held": true,
+          "inverse": "fill_0_5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_1_0",
+          "held": true,
+          "inverse": "fill_1_0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_1_1",
+          "held": true,
+          "inverse": "fill_1_1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_1_2",
+          "held": true,
+          "inverse": "fill_1_2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_1_3",
+          "held": true,
+          "inverse": "fill_1_3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_1_4",
+          "held": true,
+          "inverse": "fill_1_4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_1_5",
+          "held": true,
+          "inverse": "fill_1_5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_2_0",
+          "held": true,
+          "inverse": "fill_2_0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_2_1",
+          "held": true,
+          "inverse": "fill_2_1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_2_2",
+          "held": true,
+          "inverse": "fill_2_2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_2_3",
+          "held": true,
+          "inverse": "fill_2_3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_2_4",
+          "held": true,
+          "inverse": "fill_2_4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_2_5",
+          "held": true,
+          "inverse": "fill_2_5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_3_0",
+          "held": true,
+          "inverse": "fill_3_0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_3_1",
+          "held": true,
+          "inverse": "fill_3_1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_3_2",
+          "held": true,
+          "inverse": "fill_3_2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_3_3",
+          "held": true,
+          "inverse": "fill_3_3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_3_4",
+          "held": true,
+          "inverse": "fill_3_4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_3_5",
+          "held": true,
+          "inverse": "fill_3_5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_4_0",
+          "held": true,
+          "inverse": "fill_4_0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_4_1",
+          "held": true,
+          "inverse": "fill_4_1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_4_2",
+          "held": true,
+          "inverse": "fill_4_2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_4_3",
+          "held": true,
+          "inverse": "fill_4_3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_4_4",
+          "held": true,
+          "inverse": "fill_4_4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_4_5",
+          "held": true,
+          "inverse": "fill_4_5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_5_0",
+          "held": true,
+          "inverse": "fill_5_0_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_5_1",
+          "held": true,
+          "inverse": "fill_5_1_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_5_2",
+          "held": true,
+          "inverse": "fill_5_2_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_5_3",
+          "held": true,
+          "inverse": "fill_5_3_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_5_4",
+          "held": true,
+          "inverse": "fill_5_4_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 1,
+          "forward": "fill_5_5",
+          "held": true,
+          "inverse": "fill_5_5_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 8
+        },
+        {
+          "ctx_per_step": 16,
+          "forward": "settle",
+          "held": true,
+          "inverse": "settle_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 128
+        }
+      ],
+      "held": true,
+      "note": "inv^N ∘ f^N = id — the training run is a bijection",
+      "steps": 8
+    },
+    "session_types": {
+      "held": true,
+      "note": "no @session declared"
+    },
+    "thermodynamic_budget": {
+      "declared": {
+        "fn": {},
+        "garbage_bits": 0,
+        "landauer_joules": 0.0,
+        "temperature_k": null
+      },
+      "gate_measured": true,
+      "held": true,
+      "measured": {
+        "garbage_bits": 0,
+        "gates": 870072,
+        "landauer_floor_joules_at_declared_temperature": 0.0,
+        "unsupported": 0
+      },
+      "violations": []
+    },
+    "translation_validation": {
+      "held": true,
+      "note": "no @xlate declared"
+    }
+  },
+  "program": "src/exchange.cy",
+  "program_sha256": "c160d0cef5778fe8a6a46bd825b71a0f7f90593f86a4ed36d689ddf2d32af1a7",
+  "spec": "cycert/0.1",
+  "toolchain": {
+    "crate": "coyote-apple",
+    "version": "0.1.0"
+  },
+  "verdict": "CERTIFIED"
+}

@@ -1,0 +1,5 @@
+scenario	bad_tick	fault_ticks	fault_kernels	description
+mem_flip	137	137	fault_mem_flip_137	guest B corrupts tenant A protected cell am7 and guard ga at tick 137
+reg_tamper	224	224	fault_reg_tamper_224	guest C tampers tenant B register b1 and guard gb at tick 224
+guard_flip	331	331	fault_guard_flip_331	guest D corrupts tenant C protected cell cm7 and guard gc at tick 331
+double_fault	97	97,401	fault_double_fault_097,fault_double_fault_401	guest A faults tenant B at tick 97; guest B faults tenant C at tick 401; monitor must catch the first (97)

@@ -1,0 +1,6 @@
+parse done — typecheck start
+typeck done — 0 programs
+op_core roundtrip ok = 1
+op_handoff roundtrip ok = 1
+enc_guest roundtrip ok = 1
+✓ organism returned 1

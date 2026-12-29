@@ -1,0 +1,7 @@
+flow — src/hv_guard.cy
+  lattice public ⊑ secret · default sink main
+  ✓ no secret crosses the observable boundary
+  releases: tenant_ok
+  ✓ main               return:public reads_secret:false
+  ✓ tenant_ok          return:secret reads_secret:true
+✓ pass — internals are noninterfering with the observable boundary

@@ -1,0 +1,3 @@
+revcheck — src/revformer_core.cy (1 pairs, tol 0)
+  ✓ core ↔ core_inv                      max|Δ| 0.000000 
+✓ pass — inv∘f = id on every rev pair

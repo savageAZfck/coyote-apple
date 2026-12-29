@@ -1,0 +1,7 @@
+PASS mem_flip · bad_tick 137 · first_violation 137 · rewind 375 ticks · pre_sha256 4e6efe23f951fffa769dfbcbf2ef32b83364b7c214c36288e3c541593234a22b · 16 checks
+PASS reg_tamper · bad_tick 224 · first_violation 224 · rewind 288 ticks · pre_sha256 9f4d49f8dea532e6e6207a357667096179d841f94a1e8c7110a6abeebed64d13 · 16 checks
+PASS guard_flip · bad_tick 331 · first_violation 331 · rewind 181 ticks · pre_sha256 47c14d43fa7d6821d425b2adbc778ec4331b3795bec57e7ee79399f5fed8d801 · 16 checks
+PASS double_fault · bad_tick 97 · first_violation 97 · rewind 415 ticks · pre_sha256 afa46bf9f7d6992e3e50b126823a405852d631c252367689df616c3b905ef150 · 16 checks
+  state 52 fields / 416 B · tape 20480 B · full 512 tick snapshots would be 212992 B (10x)
+  4 scenarios · 64/64 checks · 1943.5 ms for 4096 tick calls (includes process startup)
+✓ hv_shell pass — 4 scenarios · 512 ticks · 52 fields · rewind restores the pre-fault state bit-exact

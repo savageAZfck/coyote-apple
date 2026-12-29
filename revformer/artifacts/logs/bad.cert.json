@@ -1,0 +1,298 @@
+{
+  "built": 1798511914,
+  "claims": {
+    "cert_sha256": "73f6986125bf2f26593e883e06bb46eb35630c0a132e34d6b3edc7572a668c92",
+    "commitments": {
+      "cpu_reference": "cycert-v1",
+      "silicon": "cycert-v1",
+      "silicon_replay": "cycert-v1"
+    },
+    "compiles": {
+      "held": false
+    },
+    "cross_substrate": {
+      "held": false,
+      "receipts": {
+        "attention": {
+          "cases": 4,
+          "failures": [],
+          "hashes": {
+            "canonical_input_sha256": "6907f663f36618ddb25465364992436b000600090fb065f48eb749bf6a2b6538",
+            "canonical_output_sha256": "220bb6155022b562a7d88ca0dbb984c6df396c07037f41d03da1a420d0ada438",
+            "receipt_body_sha256": "a142c34f46948cac29386852d79ec678d9dc3365efbe2af9c0ab824f91c0998c"
+          },
+          "held": false,
+          "max_abs_error": {
+            "ane_mil_sim": 0.00021559460562647903,
+            "enc_ckks_sim": 0.00036280112907666195,
+            "metal_tiled_sim": 0.00010054105644846656
+          },
+          "model_note": "simulated implementations, not live Metal/ANE/CKKS execution",
+          "models": {
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input and intermediate rounding for scores and output accumulation; f32 softmax",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic for QK^T and WV; scale=4096; approximate scores feed f32 softmax; deterministic additive noise <= 1e-5 per value",
+            "metal_tiled_sim": "2x2 score/output tiles; f16 input rounding; f32 dot products, softmax, and V accumulation"
+          },
+          "note": "finite-corpus translation validation; receipt_body_sha256 covers this receipt before the hashes object",
+          "op": "attention",
+          "spec": "cysubstrate/0.1",
+          "substrates": [
+            {
+              "held": false,
+              "max_abs_error": 0.00010054105644846656,
+              "name": "metal_tiled_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": false,
+              "max_abs_error": 0.00021559460562647903,
+              "name": "ane_mil_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": false,
+              "max_abs_error": 0.00036280112907666195,
+              "name": "enc_ckks_sim",
+              "tolerance": 0.05
+            }
+          ],
+          "tolerance": 0.05
+        },
+        "matmul": {
+          "cases": 5,
+          "failures": [],
+          "hashes": {
+            "canonical_input_sha256": "819aa36d0bf91e27e6e8b5629c328d2062518d90e030fb045e41c4f9ca118807",
+            "canonical_output_sha256": "08fe014b940f6e6bdade0172b5db87f8b2649890b7d532cf315a8bfd26a21a6f",
+            "receipt_body_sha256": "2c765c1512ff9a4aff674cacf0b952654aafab6f902736707406cbf5a09bf68c"
+          },
+          "held": false,
+          "max_abs_error": {
+            "ane_mil_sim": 0.0009218189168229696,
+            "enc_ckks_sim": 0.0003017077396438028,
+            "metal_tiled_sim": 0.00029271601862479457
+          },
+          "model_note": "simulated implementations, not live Metal/ANE/CKKS execution",
+          "models": {
+            "ane_mil_sim": "fixed-shape MIL-style tiling; f16 input, product, and accumulation rounding",
+            "enc_ckks_sim": "CKKS-like scaled arithmetic; scale=4096; rounded per-product rescale; deterministic additive noise <= 1e-5 per output",
+            "metal_tiled_sim": "2x2 output tiles; f16 input rounding; f32 products and accumulation"
+          },
+          "note": "finite-corpus translation validation; receipt_body_sha256 covers this receipt before the hashes object",
+          "op": "matmul",
+          "spec": "cysubstrate/0.1",
+          "substrates": [
+            {
+              "held": false,
+              "max_abs_error": 0.00029271601862479457,
+              "name": "metal_tiled_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": false,
+              "max_abs_error": 0.0009218189168229696,
+              "name": "ane_mil_sim",
+              "tolerance": 0.05
+            },
+            {
+              "held": false,
+              "max_abs_error": 0.0003017077396438028,
+              "name": "enc_ckks_sim",
+              "tolerance": 0.05
+            }
+          ],
+          "tolerance": 0.05
+        }
+      }
+    },
+    "differential_privacy": {
+      "held": false,
+      "note": "no @dp declared",
+      "releases": []
+    },
+    "encrypted_reversible": {
+      "held": false,
+      "note": "no @enc declared"
+    },
+    "gate_proof": {
+      "functions": [
+        {
+          "cutpoints": 219,
+          "held": false,
+          "lemmas": 406295,
+          "name": "block",
+          "netlist_sha256": "1cbfe1a531230edf35f9eaaee50866c7120cb661829e3f7c3700294589f28fe8",
+          "proof_sha256": "ef6719a64ee3490d9b394d5d4dcc031da01b04fc7a81a698d9ce3a13f3279901",
+          "supported": true,
+          "theorems": [
+            "equiv_forward",
+            "reversing_restores_every_wire"
+          ]
+        }
+      ],
+      "held": false,
+      "note": "proof_sha256 is the SHA-256 of the stored self-contained proof artifact",
+      "spec": "cygateproof/0.1",
+      "theorems": [
+        "equiv_forward",
+        "reversing_restores_every_wire"
+      ]
+    },
+    "gate_reversible": {
+      "erasure": {
+        "garbage_bits": 0,
+        "landauer_floor_joules": 0.0,
+        "note": "uncompute is free; floor applies only to residual ancilla garbage at forward exit",
+        "temperature_k": 300.0
+      },
+      "functions": [
+        {
+          "error": null,
+          "garbage_bits": 0,
+          "gates": 278514,
+          "landauer_floor_joules": 0.0,
+          "name": "block",
+          "netlist_sha256": "1cbfe1a531230edf35f9eaaee50866c7120cb661829e3f7c3700294589f28fe8",
+          "supported": true,
+          "verified": true
+        }
+      ],
+      "gates": 278514,
+      "held": false,
+      "supported": 1,
+      "unsupported": 0
+    },
+    "legacy_port": {
+      "held": false,
+      "note": "no @port declared"
+    },
+    "lineage_carrying": {
+      "held": false,
+      "note": "no @lineage declared"
+    },
+    "model_artifact": {
+      "held": false,
+      "note": "no @model declared"
+    },
+    "noninterference": {
+      "functions": [
+        {
+          "declassified": false,
+          "held": false,
+          "name": "block",
+          "reads_secret": false,
+          "return": "public",
+          "sink": false,
+          "violations": 0
+        },
+        {
+          "declassified": false,
+          "held": false,
+          "name": "main",
+          "reads_secret": false,
+          "return": "public",
+          "sink": true,
+          "violations": 0
+        }
+      ],
+      "held": false,
+      "lattice": "public ⊑ secret",
+      "note": "no secret reaches an observable channel without an audited declassification",
+      "releases": [],
+      "secrets": {
+        "args": {},
+        "params": [],
+        "state": []
+      },
+      "sinks": {
+        "builtins": [
+          "print",
+          "witness",
+          "write_file",
+          "ckpt",
+          "migrate",
+          "die",
+          "cortex_ask"
+        ],
+        "functions": {
+          "declared": [],
+          "default": [
+            "main"
+          ]
+        }
+      },
+      "tensor_functions": [],
+      "violations": []
+    },
+    "parity": {
+      "cpu_return": "1",
+      "cpu_witness": 0,
+      "held": false,
+      "silicon_return": "1",
+      "silicon_witness": 0
+    },
+    "replay_determinism": {
+      "held": false
+    },
+    "reversible": {
+      "held": false,
+      "pairs": {
+        "block ↔ block_inv": {
+          "held": false,
+          "max_diff": 0.0
+        }
+      },
+      "tol": 0.0
+    },
+    "reversible_training": {
+      "chains": [
+        {
+          "ctx_per_step": 0,
+          "forward": "block",
+          "held": false,
+          "inverse": "block_inv",
+          "max_diff": 0.0,
+          "steps": 8,
+          "stratum": "host",
+          "tape_values": 0
+        }
+      ],
+      "held": false,
+      "note": "inv^N ∘ f^N = id — the training run is a bijection",
+      "steps": 8
+    },
+    "session_types": {
+      "held": false,
+      "note": "no @session declared"
+    },
+    "thermodynamic_budget": {
+      "declared": {
+        "fn": {},
+        "garbage_bits": 0,
+        "landauer_joules": 0.0,
+        "temperature_k": null
+      },
+      "gate_measured": true,
+      "held": false,
+      "measured": {
+        "garbage_bits": 0,
+        "gates": 278514,
+        "landauer_floor_joules_at_declared_temperature": 0.0,
+        "unsupported": 0
+      },
+      "violations": []
+    },
+    "translation_validation": {
+      "held": false,
+      "note": "no @xlate declared"
+    }
+  },
+  "program": "src/revformer.cy",
+  "program_sha256": "0bf90a0056784bc2281134711fb7fb7c5b8a79606c0553c8a1b7c67e24212900",
+  "spec": "cycert/0.1",
+  "toolchain": {
+    "crate": "coyote-apple",
+    "version": "0.1.0"
+  },
+  "verdict": "CERTIFIED"
+}

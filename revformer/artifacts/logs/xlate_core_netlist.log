@@ -1,0 +1,3 @@
+xlate — src/revformer_core.cy
+  ✓ core · 48 cases · 96 leaves · 3981 gates
+✓ pass — artifact refines source on every checked case

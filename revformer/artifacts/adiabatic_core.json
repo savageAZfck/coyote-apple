@@ -1,0 +1,56 @@
+{
+  "file": "src/revformer_core.cy",
+  "functions": [
+    {
+      "by_period": [
+        {
+          "dissipation_j": 2.378366658749781e-16,
+          "period_s": 1e-6,
+          "recovery": 5.077567144465518,
+          "resonator_loss_j": 6.095192402788762e-13
+        },
+        {
+          "dissipation_j": 2.3783666587497827e-15,
+          "period_s": 1e-7,
+          "recovery": 5.059804883851428,
+          "resonator_loss_j": 6.095192402788762e-13
+        },
+        {
+          "dissipation_j": 2.3783666587497858e-14,
+          "period_s": 1e-8,
+          "recovery": 4.888786181828264,
+          "resonator_loss_j": 6.095192402788762e-13
+        },
+        {
+          "dissipation_j": 2.3783666587497865e-13,
+          "period_s": 1e-9,
+          "recovery": 3.6538159202230713,
+          "resonator_loss_j": 6.095192402788762e-13
+        }
+      ],
+      "conventional_heat_j": 3.0960825000000013e-12,
+      "gates": 3981,
+      "landauer_floor_j": 7.349705945801533e-19,
+      "name": "core",
+      "switching_nodes": 896,
+      "transitions_per_cycle": 1545.359375
+    }
+  ],
+  "mode": "adiabatic",
+  "model": {
+    "c_unit_f": 1e-15,
+    "conventional_heat_per_event": "1/2 * C * V^2",
+    "event_heat": "min(pi^2/8 * (R*C/Tr), 1/2) * C * V^2",
+    "fanout_model": "C_w = C_unit * (1 + fanout(w))",
+    "note": "circuit-level dissipation model for logical netlists; complements (does not reproduce) Vaire test-structure resonator measurements",
+    "q": 20.0,
+    "r_ohm": 1000.0,
+    "ramp": "sinusoidal power clock, Tr = period/4",
+    "resonator": "E_res = (2*pi/Q) * sum_switching 1/2*C*V^2",
+    "rounds": 128,
+    "vdd": 0.8
+  },
+  "skipped_unsupported": [],
+  "spec": "cyadiabatic/0.1",
+  "verdict": "pass"
+}

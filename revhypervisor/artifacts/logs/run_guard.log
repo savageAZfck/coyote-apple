@@ -1,0 +1,4 @@
+parse done — typecheck start
+typeck done — 0 programs
+monitor tenant_ok = 1
+✓ organism returned 1

@@ -1,0 +1,36 @@
+warning: constant `MEMS` is never used
+  --> tools/hv_shell.rs:16:7
+   |
+16 | const MEMS: usize = 8;
+   |       ^^^^
+   |
+   = note: `#[warn(dead_code)]` on by default
+
+warning: field `role` is never read
+   --> tools/hv_shell.rs:248:5
+    |
+241 | struct Row {
+    |        --- field in this struct
+...
+248 |     role: String,
+    |     ^^^^
+    |
+    = note: `Row` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: field `rewind_all` is never read
+   --> tools/hv_shell.rs:332:5
+    |
+328 | struct SimResult {
+    |        --------- field in this struct
+...
+332 |     rewind_all: Vec<i64>,
+    |     ^^^^^^^^^^
+
+warning: function `tamper_row` is never used
+   --> tools/hv_shell.rs:935:4
+    |
+935 | fn tamper_row(r: &Row) -> Row {
+    |    ^^^^^^^^^^
+
+warning: 4 warnings emitted
+

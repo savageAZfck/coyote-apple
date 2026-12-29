@@ -1,0 +1,7 @@
+{
+  "schema": "revexchange.fuzz/1",
+  "cases": 200,
+  "ops_checked": 8025,
+  "roundtrip_mismatches": 0,
+  "kernels_covered": 49
+}

@@ -1,0 +1,12 @@
+{
+  "spec": "revhypervisor-netlist-summary/0.1",
+  "file": "src/hv_ticks.cy",
+  "functions": 517,
+  "total_gates": 2072501,
+  "max_gates": 5431,
+  "garbage_bits_max": 0,
+  "landauer_floor_joules": 0.0,
+  "netlist_bytes": 400488684,
+  "netlist_sha256": "64079cfab8a6dfae34b5f419ea7ec62094bc2880f947a0ebeb9d6ce63a93a7c4",
+  "note": "full 400 MB per-tick netlist streamed to build/ and pinned by sha256; not kept in artifacts"
+}

@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","kind":"fuzz","seed":1,"cases":200,"total_ops":9895,"failures":0,"status":"pass"}

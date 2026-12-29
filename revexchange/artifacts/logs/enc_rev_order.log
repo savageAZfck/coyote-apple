@@ -1,0 +1,6 @@
+enc_rev — src/sealed_order.cy
+  ✓ sealed_order · 1792 wires · 6748 gates · 72224 table entries · 128 labels
+    plaintext in  st.side=-8938528491269257058, st.price=-2804503910501814117, st.qty=7679989242588421531, key=4418267338431242397
+    decoded  out  ret.side=2183636301779855327, ret.price=-5089998431491032934, ret.qty=-1111214919153127027
+    faithful=true inverse_labels=true wrong-key probes=72224 collisions=0
+✓ pass — encrypted forward and backward evaluation hold

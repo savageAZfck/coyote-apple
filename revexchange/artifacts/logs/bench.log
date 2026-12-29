@@ -1,0 +1,1 @@
+bench ok ops=25348 build_seconds=0.003738 forward_ops_per_sec=395290448.3 rewind_ops_per_sec=243438175.3

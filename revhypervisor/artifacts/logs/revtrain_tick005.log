@@ -1,0 +1,4 @@
+revtrain — src/hv_ticks.cy (256 steps)
+  ✓ [host] tick_005 ↔ tick_005_inv   chain 256, tape 0 ctx, recovered bit-exact
+  gates 2072501  garbage 0 bits  Landauer 0.000e0 J
+✓ pass — the training run is a bijection; the inverse recovers the initial model

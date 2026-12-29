@@ -1,0 +1,1 @@
+verify ok schema=revexchange.receipts/2 order_events=10000 trades=4480 ops=25348 final_state_sha256=f57d8aca6917ed0fc3d8e1902aecc4faed6a9ad27f8678f58460aface516806f prehack_state_sha256=c0f3bdd6b58510095c52f5f8e61d4a5194b1b3bfc68bb1728b4a7565de95a842 attacks=3

@@ -1,0 +1,27 @@
+t = 4674736413264740013 -4674736413212666514
+u = 1234567 -98765
+roundtrip ok = 1
+t = 4674736413264740013 -4674736413212666514
+u = 1234567 -98765
+roundtrip ok = 1
+t = 4674736413264740013 -4674736413212666514
+u = 1234567 -98765
+roundtrip ok = 1
+✓ certified → /Users/adamclark/coyote-apple/revmachine/artifacts/certs/isa_core.cert.json (240adfb035b308de)
+  compiles: held
+  cross_substrate: held
+  differential_privacy: held
+  encrypted_reversible: held
+  gate_proof: held
+  gate_reversible: held
+  legacy_port: held
+  lineage_carrying: held
+  model_artifact: held
+  noninterference: held
+  parity: held
+  replay_determinism: held
+  reversible: held
+  reversible_training: held
+  session_types: held
+  thermodynamic_budget: held
+  translation_validation: held

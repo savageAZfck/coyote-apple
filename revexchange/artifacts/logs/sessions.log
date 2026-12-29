@@ -1,0 +1,10 @@
+sessions — protocol/clearing.mps
+  session Clearing · roles: Clearing, Client, Exchange
+  Clearing   Exchange?novation.Exchange!confirm.end
+  Client     Exchange!submit.Exchange?fill.end
+  Exchange   Client?submit.Clearing!novation.Clearing?confirm.Client!fill.end
+  trace 4 messages · must complete
+  ✓ Clearing   consumed 2/2 
+  ✓ Client     consumed 2/2 
+  ✓ Exchange   consumed 4/4 
+✓ pass — well-formed, projectable, and (if traced) conforming

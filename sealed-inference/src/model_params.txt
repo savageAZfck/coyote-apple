@@ -1,0 +1,21 @@
+# Sealed-Inference committed model v2.
+# Exact-integer two-layer threshold network over 24 private input bits.
+# Format:
+#   bits N
+#   threshold T
+#   bias B
+#   hidden J threshold A out W terms idx:w idx:w ...
+#   residual idx:w idx:w ...
+# score(b) = bias + sum_j out_j * [ h_j(b) >= threshold_j ] + sum_i w_i*b_i
+bits 24
+threshold 32
+bias 6
+hidden 0 threshold 6 out 3 terms 0:3 1:2 2:1 3:4 4:2
+hidden 1 threshold 7 out 5 terms 4:2 5:3 6:1 7:4 8:2
+hidden 2 threshold 8 out 2 terms 8:3 9:2 10:1 11:4 12:3
+hidden 3 threshold 6 out 7 terms 12:2 13:3 14:1 15:4 16:2
+hidden 4 threshold 7 out 4 terms 16:3 17:2 18:1 19:4 20:2
+hidden 5 threshold 6 out 6 terms 20:2 21:3 22:1 23:4 0:2
+hidden 6 threshold 8 out 1 terms 1:2 5:3 9:1 13:4 17:2
+hidden 7 threshold 7 out 8 terms 2:3 6:2 10:1 14:4 18:3
+residual 3:1 7:2 11:1 15:2 19:1 23:2

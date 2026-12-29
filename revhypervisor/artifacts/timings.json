@@ -1,0 +1,13 @@
+{
+  "spec": "revhypervisor-timings/0.2",
+  "ticks": 512,
+  "scenarios": [
+    {"name": "mem_flip", "run_ms": 165.287, "prefix_ms": 156.776, "rewind_ms": 162.878, "tick_calls": 1024},
+    {"name": "reg_tamper", "run_ms": 164.401, "prefix_ms": 154.994, "rewind_ms": 169.701, "tick_calls": 1024},
+    {"name": "guard_flip", "run_ms": 167.002, "prefix_ms": 157.273, "rewind_ms": 161.977, "tick_calls": 1024},
+    {"name": "double_fault", "run_ms": 165.077, "prefix_ms": 155.198, "rewind_ms": 162.969, "tick_calls": 1024}
+  ],
+  "total_ms": 1943.531,
+  "total_tick_calls": 4096,
+  "ms_per_tick_incl_process_startup": 0.4745
+}

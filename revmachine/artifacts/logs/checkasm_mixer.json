@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","program":"mixer","instructions":1074,"fields":80,"macro_count":1,"outputs":["r0","r1","r2","r3","m0","m1","m2","m3","m15"],"labels":[],"instruction_mix":{"add":128,"xor":64,"xori":32,"swap":64,"loadx":128,"storex":145,"tand":64,"txor":128,"xshl":64,"xshr":64,"xrotl":129,"xrotr":64}}

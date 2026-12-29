@@ -1,0 +1,21 @@
+monitor tenant_ok = 1
+monitor tenant_ok = 1
+monitor tenant_ok = 1
+✓ certified → /Users/adamclark/coyote-apple/revhypervisor/artifacts/certs/hv_guard.cert.json (6b4d3fd0adbc1fb4)
+  compiles: held
+  cross_substrate: held
+  differential_privacy: held
+  encrypted_reversible: held
+  gate_proof: held
+  gate_reversible: held
+  legacy_port: held
+  lineage_carrying: held
+  model_artifact: held
+  noninterference: held
+  parity: held
+  replay_determinism: held
+  reversible: held
+  reversible_training: held
+  session_types: held
+  thermodynamic_budget: held
+  translation_validation: held

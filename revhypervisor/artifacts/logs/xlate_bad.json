@@ -1,0 +1,100 @@
+{
+  "functions": [
+    {
+      "artifact": true,
+      "bounded_bits": null,
+      "cases": 56,
+      "compared_leaves": 112,
+      "digest_ok": false,
+      "error": null,
+      "gates": 3496,
+      "held": false,
+      "mismatches": [
+        {
+          "artifact": -4975706172728311725,
+          "case": 1,
+          "expected": -5552166925031735214,
+          "leaf": "ret.x"
+        },
+        {
+          "artifact": -4092485617633106434,
+          "case": 1,
+          "expected": -4092485617633106433,
+          "leaf": "ret.y"
+        },
+        {
+          "artifact": 6812157215706413713,
+          "case": 3,
+          "expected": 6235696463402990224,
+          "leaf": "ret.x"
+        },
+        {
+          "artifact": 7824127681628535100,
+          "case": 3,
+          "expected": 7824127681628535101,
+          "leaf": "ret.y"
+        },
+        {
+          "artifact": 1685899347164089944,
+          "case": 4,
+          "expected": 1109438594860666459,
+          "leaf": "ret.x"
+        },
+        {
+          "artifact": -3030919181410705971,
+          "case": 4,
+          "expected": -3030919181410705970,
+          "leaf": "ret.y"
+        },
+        {
+          "artifact": -5349845251955184476,
+          "case": 6,
+          "expected": -3620462995044914005,
+          "leaf": "ret.x"
+        },
+        {
+          "artifact": 6014379076230956803,
+          "case": 6,
+          "expected": 6014379076230956812,
+          "leaf": "ret.y"
+        }
+      ],
+      "name": "op_core",
+      "netlist_sha256": "f6d55e7d5402b4d7e53f6dce411a7c333a178253f2b2002ff73f8fbea68e8f02",
+      "note": "the artifact's recorded digest does not match its gate list",
+      "wires": 1152
+    },
+    {
+      "artifact": true,
+      "bounded_bits": null,
+      "cases": 56,
+      "compared_leaves": 112,
+      "digest_ok": true,
+      "error": null,
+      "gates": 3492,
+      "held": true,
+      "mismatches": [],
+      "name": "op_handoff",
+      "netlist_sha256": "988ed2748fe8788c20b5bcbc4095a458dd8ad10d496db7c5c3805f7619361921",
+      "note": "the bit-level artifact refines the VM's word semantics on every case checked",
+      "wires": 1152
+    },
+    {
+      "artifact": true,
+      "bounded_bits": null,
+      "cases": 56,
+      "compared_leaves": 112,
+      "digest_ok": true,
+      "error": null,
+      "gates": 1783,
+      "held": true,
+      "mismatches": [],
+      "name": "enc_guest",
+      "netlist_sha256": "9cf128552a9e8055e780fdfe68b378ab5e17b312d62559674a91ae0d2278d3cb",
+      "note": "the bit-level artifact refines the VM's word semantics on every case checked",
+      "wires": 704
+    }
+  ],
+  "held": false,
+  "spec": "cyxlate/0.1"
+}

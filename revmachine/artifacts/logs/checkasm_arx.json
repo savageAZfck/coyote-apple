@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","program":"arx","instructions":966,"fields":80,"macro_count":1,"outputs":["r0","r1","r2","r3","r4","m0","m1"],"labels":[],"instruction_mix":{"add":128,"xor":64,"xori":69,"swap":64,"loadx":64,"storex":65,"tand":64,"txor":64,"xshl":64,"xshr":64,"xrotl":192,"xrotr":64}}

@@ -1,0 +1,9 @@
+reverse-earth 2 (reverse-earth/2) — exact-reversible integer rotating shallow-water model
+usage: reverse_earth <command> [options]
+  emit [--data PATH]              regenerate src/shallow_water.cy and src/sw_core.cy
+  run [--steps N] [--data PATH]   reference forward+inverse run (parity with .cy)
+  adjoint [--data PATH]           exact integer adjoint identity + finite-difference checks
+  verify-data [PATH|--data P]     validate the pinned ERA5 grid and report ranges
+  bench [--steps N] [--data P]    timings + throughput JSON (schema reverse-earth/bench/2)
+  tamper <net.json> <out.json>    flip one gate token for a negative control
+options: --help

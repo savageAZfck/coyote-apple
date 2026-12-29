@@ -1,0 +1,24 @@
+core forward 49 24
+core roundtrip ok = 1
+core forward 49 24
+core roundtrip ok = 1
+core forward 49 24
+core roundtrip ok = 1
+  source_unchanged: held
+  parity: held
+  replay_determinism: held
+  reversible: held
+  gate_reversible: held
+  thermodynamic_budget: held
+  noninterference: held
+  differential_privacy: held
+  session_types: held
+  encrypted_reversible: held
+  model_artifact: held
+  translation_validation: held
+  gate_proof: held
+  cross_substrate: held
+  lineage_carrying: held
+  reversible_training: held
+  legacy_port: held
+✓ certificate verified — all claims hold

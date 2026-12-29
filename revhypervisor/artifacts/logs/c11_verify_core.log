@@ -1,0 +1,4 @@
+PASS verify_proof: op_core · src/hv_core.cy
+  rup: proof checked (6568 lemmas, 7455 propagations)
+  gates: 3496 valid involutions over 1152 wires
+  theorems: equiv_forward, reversing_restores_every_wire

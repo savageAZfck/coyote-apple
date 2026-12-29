@@ -1,0 +1,3 @@
+revcheck — src/shallow_water.cy (1 pairs, tol 0)
+  ✓ sw_step ↔ sw_step_inv                max|Δ| 0.000000 
+✓ pass — inv∘f = id on every rev pair

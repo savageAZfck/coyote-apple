@@ -1,0 +1,3 @@
+revcheck — src/machine_fib.cy (1 pairs, tol 0)
+  ✓ run_fib ↔ run_fib_inv                max|Δ| 0.000000 
+✓ pass — inv∘f = id on every rev pair

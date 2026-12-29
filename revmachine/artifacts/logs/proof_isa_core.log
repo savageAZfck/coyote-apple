@@ -1,0 +1,8 @@
+prove — src/isa_core.cy · function op_new
+  netlist 7013 gates · 1666 wires · 192 input bits
+  miter 4946 vars · 17056 clauses
+  solver: cutpoints 11 · 3643 local conflicts (untrusted)
+  ✓ rup kernel: proof checked (5292 lemmas, 1026887 propagations)
+  ✓ theorem equiv_forward: netlist equals source semantics for all 2^192 inputs
+  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 7013 gates are involutions, reverse restores all 1666 wires
+  ✓ pass — machine-checked for all inputs

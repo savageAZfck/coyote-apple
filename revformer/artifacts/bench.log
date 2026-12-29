@@ -1,0 +1,1 @@
+bench examples=500 forward_seconds=0.0002 roundtrip_seconds=0.0003 forward_ex/s=2846975.1 roundtrip_ex/s=1748502.4 mismatches=0 params=24666 baseline_bytes=17451072

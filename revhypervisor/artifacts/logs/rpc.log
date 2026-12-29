@@ -1,0 +1,1 @@
+live loopback TCP RPC · addr=127.0.0.1 (ephemeral port) · roles=GuestA,GuestB,GuestC,GuestD · messages=12 · host_sha256=963b81440b1a10d3718a4f149836cf507365c2239b5468eb3832d087576b69bd · nonce=rh2-f8643d8f321f9d85 · guest_bytes=524

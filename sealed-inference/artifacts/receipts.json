@@ -1,0 +1,91 @@
+{
+  "protocol": "sealed-inference-v2",
+  "protocol_version": 2,
+  "kernel": {
+    "name": "model_step",
+    "gates": 132164,
+    "wires": 33408,
+    "toffoli": 56604,
+    "cnot": 73410,
+    "not": 2150,
+    "garbage_bits_max": 0,
+    "landauer_floor_joules": 0.0,
+    "netlist_sha256": "858f7cc5f9bbf4c8ae8885f975f793239e4e6edba408385c4a31e09aa34f4bee"
+  },
+  "garbling_selftest": {
+    "table_rows": 1501544,
+    "table_entries_forward": 750772,
+    "table_entries_backward": 750772,
+    "table_bytes": 24024704,
+    "wrong_key_probes": 1501544,
+    "wrong_key_collisions": 0,
+    "faithful": true,
+    "inverse_labels": true,
+    "backward_checked_wires": 33408,
+    "private_bits": 24,
+    "tamper_table_detected": true,
+    "tamper_decode_detected": true
+  },
+  "enc_rev_cross_check": {
+    "held": true,
+    "faithful": true,
+    "inverse_labels": true,
+    "label_bits": 128,
+    "table_entries": 1501544,
+    "wrong_key_checked": 1501544,
+    "wrong_key_collisions": 0
+  },
+  "runs": [
+    {
+      "name": "run1",
+      "input": 173,
+      "input_bits": "101101010000000000000000",
+      "score": 17,
+      "decision": 0,
+      "ot_rounds": 24,
+      "cert_verified": true,
+      "backward_labels_identical": true,
+      "table_rows": 1501544,
+      "table_bytes_sent": 24561400,
+      "table_sha256": "bc7f052d11d1387ed71bea43575938029ab18cc828575d181d66caaca9d0b412",
+      "transcript_sha256": "d3a4f5a06ae643dce1830a47922b69fea9c37b1b29a8571dccf61213f5f2db1e",
+      "client_nonce": "a09d427cbc193bb04814081ef6918c9e",
+      "server_nonce": "aa666b0411265417d870218f5aecb0fa",
+      "network_ms": 939,
+      "total_ms": 940
+    },
+    {
+      "name": "run2",
+      "input": 16777215,
+      "input_bits": "111111111111111111111111",
+      "score": 51,
+      "decision": 1,
+      "ot_rounds": 24,
+      "cert_verified": true,
+      "backward_labels_identical": true,
+      "table_rows": 1501544,
+      "table_bytes_sent": 24561400,
+      "table_sha256": "9a48ef074813ea3f8e7d516c14bacc0f7dd4ac51cdad861c8b10330034e60f1c",
+      "transcript_sha256": "b2fa282bae40c597749efa6d1609aa76d33cbf18223691c4f56c2ccdc69e921d",
+      "client_nonce": "2bf16d1032d596ba69c7fdbbf3a44f74",
+      "server_nonce": "0d3f9b848848830acef6f8afb1faacc2",
+      "network_ms": 937,
+      "total_ms": 937
+    }
+  ],
+  "batch": {
+    "count": 3,
+    "unique_tables": 3,
+    "all_matches_reference": true,
+    "all_cert_verified": true,
+    "total_table_bytes": 73684200,
+    "server_sessions_ok": 3,
+    "server_sessions_error": 0
+  },
+  "server_timing_ms": {
+    "run1_garbling": 691,
+    "run1_session": 891,
+    "run2_garbling": 687,
+    "run2_session": 887
+  }
+}

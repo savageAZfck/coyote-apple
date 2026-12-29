@@ -1,0 +1,29 @@
+[package]
+name = "sealed-inference"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "sealed_inference"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sealed-server"
+path = "src/bin/sealed-server.rs"
+
+[[bin]]
+name = "sealed-client"
+path = "src/bin/sealed-client.rs"
+
+[[bin]]
+name = "sealed-selftest"
+path = "src/bin/sealed-selftest.rs"
+
+[dependencies]
+curve25519-dalek = "4.1.3"
+ed25519-dalek = "2.2.0"
+sha2 = "0.10.9"
+
+[profile.release]
+opt-level = 3
+debug = false

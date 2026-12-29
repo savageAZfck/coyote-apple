@@ -1,0 +1,6 @@
+parse done — typecheck start
+typeck done — 0 programs
+t = -522495 1355701
+u = 1234567 -98765
+roundtrip ok = 1
+✓ organism returned 1

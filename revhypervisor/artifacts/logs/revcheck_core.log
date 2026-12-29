@@ -1,0 +1,5 @@
+revcheck — src/hv_core.cy (3 pairs, tol 0)
+  ✓ op_core ↔ op_core_inv                max|Δ| 0.000000 
+  ✓ op_handoff ↔ op_handoff_inv          max|Δ| 0.000000 
+  ✓ enc_guest ↔ enc_guest_inv            max|Δ| 0.000000 
+✓ pass — inv∘f = id on every rev pair

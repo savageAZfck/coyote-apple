@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","program":"fold","instructions":651,"fields":80,"macro_count":1,"outputs":["r0","r1","r2","r3","r4","m0","m1","m23"],"labels":[],"instruction_mix":{"add":49,"xor":48,"xori":48,"swap":48,"loadx":97,"storex":121,"tand":48,"xshr":48,"xrotl":96,"xrotr":48}}

@@ -1,0 +1,4 @@
+revcheck — src/core_ops.cy (2 pairs, tol 0)
+  ✓ fill_core ↔ fill_core_inv            max|Δ| 0.000000 
+  ✓ settle_core ↔ settle_core_inv        max|Δ| 0.000000 
+✓ pass — inv∘f = id on every rev pair

@@ -1,0 +1,8 @@
+prove — src/core_ops.cy · function settle_core
+  netlist 7260 gates · 2688 wires · 640 input bits
+  miter 11157 vars · 38018 clauses
+  solver: cutpoints 5 · 13774 local conflicts (untrusted)
+  ✓ rup kernel: proof checked (14287 lemmas, 1843924 propagations)
+  ✓ theorem equiv_forward: netlist equals source semantics for all 2^640 inputs
+  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 7260 gates are involutions, reverse restores all 2688 wires
+  ✓ pass — machine-checked for all inputs

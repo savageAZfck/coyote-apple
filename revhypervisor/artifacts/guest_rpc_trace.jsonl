@@ -1,0 +1,12 @@
+{"from":"Host","to":"GuestA","label":"launch"}
+{"from":"Host","to":"GuestB","label":"launch"}
+{"from":"Host","to":"GuestC","label":"launch"}
+{"from":"Host","to":"GuestD","label":"launch"}
+{"from":"GuestA","to":"Host","label":"report"}
+{"from":"GuestB","to":"Host","label":"report"}
+{"from":"GuestC","to":"Host","label":"report"}
+{"from":"GuestD","to":"Host","label":"report"}
+{"from":"Host","to":"GuestA","label":"rewind"}
+{"from":"Host","to":"GuestB","label":"rewind"}
+{"from":"Host","to":"GuestC","label":"rewind"}
+{"from":"Host","to":"GuestD","label":"rewind"}

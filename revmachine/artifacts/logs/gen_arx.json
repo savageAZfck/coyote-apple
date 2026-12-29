@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","program":"arx","instructions":966,"fields":80,"labels":0,"macros":1,"kernel":"run_arx","out":"build/regen_arx.cy","bytes":31101}

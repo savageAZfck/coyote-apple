@@ -1,0 +1,3 @@
+xlate — src/core.cy
+  ✓ op_mix · 56 cases · 112 leaves · 8473 gates
+✓ pass — artifact refines source on every checked case

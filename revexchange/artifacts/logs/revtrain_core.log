@@ -1,0 +1,4 @@
+revtrain — src/core_ops.cy (8 steps)
+  ✓ [host] fill_core ↔ fill_core_inv   chain 8, tape 8 ctx, recovered bit-exact
+  gates 42955  garbage 0 bits  Landauer 0.000e0 J
+✓ pass — the training run is a bijection; the inverse recovers the initial model

@@ -1,0 +1,1 @@
+{"schema_version":"revmachine.v1","program":"checksum","instructions":76,"fields":80,"labels":0,"macros":0,"kernel":"run_checksum","out":"build/regen_checksum.cy","bytes":13672}

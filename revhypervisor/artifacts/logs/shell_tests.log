@@ -1,0 +1,10 @@
+
+running 5 tests
+test tests::fields_and_init ... ok
+test tests::op_inverse_roundtrip ... ok
+test tests::simulate_detects_first_fault ... ok
+test tests::fuzz_row_is_valid_and_reversible ... ok
+test tests::sha_vector ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

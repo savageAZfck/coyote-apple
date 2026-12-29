@@ -1,0 +1,4 @@
+PASS verify_proof: model_step · src/model.cy
+  rup: proof checked (203781 lemmas, 217745 propagations)
+  gates: 132164 valid involutions over 33408 wires
+  theorems: equiv_forward, reversing_restores_every_wire

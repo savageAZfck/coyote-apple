@@ -1,0 +1,5 @@
+parse done — typecheck start
+typeck done — 0 programs
+score = 7
+roundtrip = 1
+✓ organism returned 1

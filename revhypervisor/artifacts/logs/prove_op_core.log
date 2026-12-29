@@ -1,0 +1,8 @@
+prove — src/hv_core.cy · function op_core
+  netlist 3496 gates · 1152 wires · 192 input bits
+  miter 5462 vars · 19143 clauses
+  solver: cutpoints 6 · 5927 local conflicts (untrusted)
+  ✓ rup kernel: proof checked (6568 lemmas, 414245 propagations)
+  ✓ theorem equiv_forward: netlist equals source semantics for all 2^192 inputs
+  ✓ theorem reversing_restores_every_wire: kernel rule checked — all 3496 gates are involutions, reverse restores all 1152 wires
+  ✓ pass — machine-checked for all inputs

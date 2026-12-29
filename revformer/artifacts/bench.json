@@ -1,0 +1,18 @@
+{
+  "schema_version": "revformer.bench/2",
+  "params": 24666,
+  "layers": 3,
+  "tokens": 12,
+  "lanes": 2,
+  "samples": 500,
+  "forward_seconds": 0.000176,
+  "forward_roundtrip_seconds": 0.000286,
+  "forward_examples_per_sec": 2846975.089,
+  "roundtrip_examples_per_sec": 1748502.408,
+  "mismatches": 0,
+  "baseline_activation_bytes_per_example": 576,
+  "baseline_activation_bytes_heldout_total": 17451072,
+  "reversible_activation_bytes_total": 0,
+  "kernel_gates": 278514,
+  "sink": 45142
+}

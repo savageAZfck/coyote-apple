@@ -1,0 +1,1 @@
+PASS rpc · live loopback TCP · 4 guests · 12 session messages · trace src/guest_rpc_trace.jsonl sha256 399720bf8687e74534615b727adca44075fef2de2b47288842e1827ac92754cd

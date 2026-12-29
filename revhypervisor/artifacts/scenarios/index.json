@@ -1,0 +1,13 @@
+{
+  "spec": "revhypervisor-scenarios/0.2",
+  "ticks": 512,
+  "tenants": 4,
+  "state_fields": 52,
+  "state_bytes": 416,
+  "scenarios": [
+    {"name": "mem_flip", "bad_tick": 137, "fault_ticks": [137], "fault_kernels": ["fault_mem_flip_137"], "description": "guest B corrupts tenant A protected cell am7 and guard ga at tick 137"},
+    {"name": "reg_tamper", "bad_tick": 224, "fault_ticks": [224], "fault_kernels": ["fault_reg_tamper_224"], "description": "guest C tampers tenant B register b1 and guard gb at tick 224"},
+    {"name": "guard_flip", "bad_tick": 331, "fault_ticks": [331], "fault_kernels": ["fault_guard_flip_331"], "description": "guest D corrupts tenant C protected cell cm7 and guard gc at tick 331"},
+    {"name": "double_fault", "bad_tick": 97, "fault_ticks": [97, 401], "fault_kernels": ["fault_double_fault_097", "fault_double_fault_401"], "description": "guest A faults tenant B at tick 97; guest B faults tenant C at tick 401; monitor must catch the first (97)"}
+  ]
+}

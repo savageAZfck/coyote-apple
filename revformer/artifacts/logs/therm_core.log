@@ -1,0 +1,3 @@
+therm — src/revformer_core.cy
+  gates 3981  garbage 0 bits  Landauer 0.000e0 J
+✓ pass — every declared thermodynamic bound holds

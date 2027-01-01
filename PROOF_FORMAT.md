@@ -34,13 +34,22 @@ cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof
 
 ## What the independent checker validates
 
-1. Every literal in `cnf` and `proof` is in range `1..=nvars`; `proof`
+1. The field schema is exact: every required field is present, unknown or
+   duplicate fields fail, `cnf_clauses`, `gates`, `lemmas`, and `cutpoints`
+   match the embedded data, and `wires` and `input_bits` are in range.
+2. Every literal in `cnf` and `proof` is in range `1..=nvars`; `proof`
    ends with the empty clause.
-2. Each lemma in `proof` is RUP (reverse unit propagation) against `cnf`
+3. Each lemma in `proof` is RUP (reverse unit propagation) against `cnf`
    plus the lemmas before it.
-3. Every gate in `netlist_gates` is a valid NOT/CNOT/Toffoli involution
+4. Every gate in `netlist_gates` is a valid NOT/CNOT/Toffoli involution
    over `0..wires`; the reversed gate list therefore restores every wire.
-4. `compiler_inverse_exact` holds for the compiler-derived inverse
+5. `netlist_sha256` matches the SHA-256 that the checker recomputes over the
+   gate list (`gates_ir`).
+6. Gate-to-CNF link: each gate is replayed with the same symbolic Tseitin
+   encoding as the miter encoder, and every derived NOT/CNOT/Toffoli
+   transition clause must appear verbatim (up to literal order) as one
+   contiguous block in `cnf`.
+7. `compiler_inverse_exact` holds for the compiler-derived inverse
    netlist: its gate sequence is the forward update gate list in reverse
    order, excluding the state-seed copies. The kernel reversal rule
    certifies that every gate is an involution, so the reverse list

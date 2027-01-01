@@ -110,7 +110,9 @@ PCC, and multi-node sites.
   files** across all three directories.
 - **One standalone C file:** `tools/verify_proof.c` is a libc-only C11 proof
   receipt reader with no heap allocation, no pointer tricks, and a de Bruijn
-  criterion check.
+  criterion check. It also checks the proof field schema, recomputes
+  `netlist_sha256` over the gate list, and links every gate to the embedded
+  CNF.
 - **Native emitters; no external compiler/ML stack.** The build uses zero
   LLVM, clang, Xcode, MLX, CoreML, MPS, or Accelerate. ANE execution uses the
   public IOKit/IOSurface DirectPath client in `mil_infer/src/ane_direct.rs`;
@@ -247,9 +249,13 @@ limit.
 Proof artifacts embed the CNF and gate list. Re-check one with the independent
 C11 checker (`tools/verify_proof.c`, libc only, no heap allocation, no pointer
 tricks, de Bruijn criterion, no shared code with `src/rup.rs`) or export
-DIMACS/DRAT with `--cnf` / `--drat`. Build the checker with
-`cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`, then run
-`/tmp/verify-proof proof.json`. Format:
+DIMACS/DRAT with `--cnf` / `--drat`. The checker rejects unknown or duplicate
+JSON fields, requires the field counts to match the embedded data, recomputes
+`netlist_sha256` over the gate list, and links every gate to the embedded CNF:
+it replays each gate with the same symbolic Tseitin encoding as the miter and
+requires every derived transition clause to appear verbatim in the CNF. Build
+the checker with `cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`,
+then run `/tmp/verify-proof proof.json`. Format:
 [PROOF_FORMAT.md](PROOF_FORMAT.md). Limits and guarantees:
 [PROOF.md § Theoretical boundaries](PROOF.md#theoretical-boundaries-and-honest-guarantees).
 
@@ -297,6 +303,35 @@ cargo build --release --offline
 cargo test --release --offline
 ./tests/gateproof.sh
 ```
+
+The pinned `mil_spec` crates are vendored under `vendor/mil_spec` and patched
+in `Cargo.toml`. On macOS the real ANE and Metal modules build unchanged; on
+other targets platform stubs compile, so Linux cross-builds work. The Metal GPU
+stratum is macOS-only.
+
+### Linux cross-build from macOS
+
+`tools/linux_cross.sh` builds static musl binaries for
+`x86_64-unknown-linux-musl` and `aarch64-unknown-linux-musl` from macOS. All
+inputs are pinned by SHA-256: rust-std 1.88.0 and the Alpine 3.20 musl 1.2.5-r4
+packages. It uses Apple clang in ELF mode and the toolchain's `rust-lld`.
+
+```bash
+make linux-check     # cargo check both musl targets
+make linux-build     # release binaries + standalone verify_proof
+make linux-verify    # run the Linux binaries and compare receipts with macOS
+make linux-package   # stage tarballs under dist/linux + SHA256SUMS
+```
+
+`tools/linux_verify.sh` runs `revcheck --tol 0`, `rev_emit`, `prove`, and
+`verify_proof` for `seal`, `arx`, and `rev_if_nested` on each Linux target. It
+requires the netlist and proof SHA-256 to match the macOS host byte-for-byte,
+and rejects a one-byte tampered proof. It needs a Linux user-mode runner
+(`qemu-x86_64-static` / `qemu-aarch64-static`, or `LINUX_RUNNER`) and fails
+closed when none exists. `tools/linux_vm_boot.swift` is a headless arm64 Linux
+VM runner on Apple's Virtualization framework for the same checks; it is a
+host-only helper and is not shipped. `tools/elf_ar.rs` is the deterministic ar
+writer used by the cross-build (no BSD `ar`).
 
 ### Homebrew on Apple Silicon (arm64 macOS)
 
@@ -459,7 +494,10 @@ lib/std/      standard library ports
 docs/         QUANTUM_ECC.md, MEGAPLAN-14B-SPLIT.md, MEGAPLAN_14B.md,
               MEGAPLAN_TRIBRAIN.md, HANDOFF-14B.md, SPEC14B.md
 tests/        gateproof.sh and integration suites
-tools/        verify_proof.c standalone C11 proof receipt checker
+tools/        verify_proof.c standalone C11 proof receipt checker, elf_ar.rs
+              deterministic ar writer, linux_cross.sh / linux_verify.sh /
+              linux_vm_boot.swift Linux cross-build and verification
+vendor/       pinned mil_spec crates with platform stubs for non-macOS builds
 *.md          APPLE, LANGUAGE, REVERSIBLE, REV_SPEC, PROOF, ADIABATIC, BRAIN,
               BALLISTIC, REVMIND, FORGETTING, BACKWARD_UNIVERSE,
               NONINTERFERENCE, DIFFERENTIAL_PRIVACY, SESSIONS,

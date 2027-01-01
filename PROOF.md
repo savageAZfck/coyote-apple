@@ -80,7 +80,11 @@ becomes mutually exclusive guarded arm paths (`rev_bounded/swmix`).
 RUP proof. `tools/verify_proof.c` is a second, zero-dependency checker
 written in C with only libc and no shared code with `src/rup.rs`; it uses
 fixed static storage with no heap allocation and no pointer tricks, and
-re-checks the CNF range, every RUP lemma, and the gate involution rule.
+re-checks the CNF range, every RUP lemma, and the gate involution rule. It
+also rejects unknown or duplicate proof fields, recomputes `netlist_sha256`
+over the gate list, and verifies the gate-to-CNF link: each gate is replayed
+with the same symbolic Tseitin encoding as the miter encoder, and every
+derived transition clause must appear verbatim in the embedded CNF.
 Build it with `cc -O2 -std=c11 tools/verify_proof.c -o /tmp/verify-proof`. `--drat` and
 `--cnf` export DIMACS CNF and DRAT for external tools such as
 `drat-trim`. The format is documented in [PROOF_FORMAT.md](PROOF_FORMAT.md).

@@ -1,3 +1,4 @@
+#![cfg(target_os = "macos")]
 //! gpu_rt — Metal execution backend for `gpu fn` programs. Compiles
 //! the emitted MSL at load, keeps every buffer resident across calls
 //! (weights never re-upload), and dispatches one thread per output

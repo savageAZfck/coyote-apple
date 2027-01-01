@@ -85,29 +85,34 @@ fn prof_ext(
     // gpu loads concretely so the run loop keeps buffer access
     // (`read_buf` for --dump); other backends go through the trait.
     enum Rt {
+        #[cfg(target_os = "macos")]
         Gpu(crate::gpu_rt::GpuRuntime),
         Other(Box<dyn coyote::backend::BackendExec>),
     }
     impl Rt {
         fn run(&mut self, w: &[(String, Vec<f32>)]) -> Result<Vec<f32>, String> {
             match self {
+                #[cfg(target_os = "macos")]
                 Rt::Gpu(r) => r.run(w),
                 Rt::Other(r) => r.run(w),
             }
         }
         fn device_ms(&self) -> Option<f64> {
             match self {
+                #[cfg(target_os = "macos")]
                 Rt::Gpu(r) => coyote::backend::BackendExec::device_ms(r),
                 Rt::Other(r) => r.device_ms(),
             }
         }
         fn kernel_ms(&self) -> &[(String, f64)] {
             match self {
+                #[cfg(target_os = "macos")]
                 Rt::Gpu(r) => r.kernel_ms(),
                 Rt::Other(_) => &[],
             }
         }
     }
+    #[cfg(target_os = "macos")]
     let mut rt = if let Some(g) = out.opaque.downcast_ref::<crate::gpu_emit::GpuOut>() {
         Rt::Gpu(crate::gpu_rt::GpuRuntime::load(prog, "main", g, None)?)
     } else {
@@ -116,6 +121,10 @@ fn prof_ext(
                 .map_err(|e| format!("ext load: {e}"))?,
         )
     };
+    #[cfg(not(target_os = "macos"))]
+    let mut rt = Rt::Other(
+        be.load(prog, "main", &out, dir).map_err(|e| format!("ext load: {e}"))?,
+    );
     let mut writes: Vec<(String, Vec<f32>)> = Vec::new();
     let mut inputs = Vec::new();
     for (name, ty, _c) in &out.inputs {
@@ -164,6 +173,7 @@ fn prof_ext(
         (Some(mn), Some(av))
     };
     if dump {
+        #[cfg(target_os = "macos")]
         if let Rt::Gpu(g) = &rt {
             for (pname, _port, ty, src) in &out.trainable {
                 let expect: Vec<usize> = if ty.dims.len() == 2 {
@@ -192,6 +202,11 @@ fn prof_ext(
                 }
             }
         } else {
+            println!("  dump    n/a — backend exposes no buffer readback");
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            let _ = &rt;
             println!("  dump    n/a — backend exposes no buffer readback");
         }
     }

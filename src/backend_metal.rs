@@ -1,3 +1,4 @@
+#![cfg(target_os = "macos")]
 //! backend_metal — the `gpu` stratum's engine, first-party edition.
 //! Lowering + runtime live here in the distribution; the public crate
 //! only knows a `gpu` decl exists and dispatches through this backend.

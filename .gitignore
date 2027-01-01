@@ -11,3 +11,6 @@ examples/legacy_port/ledger_oracle
 models/
 out/
 .cargo/
+
+# locally built proof verifier binary
+tools/verify_proof_c11

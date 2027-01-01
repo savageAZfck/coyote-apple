@@ -4,7 +4,7 @@ SHELL := /bin/bash
 CARGO ?= cargo
 QUANTUM_OUT ?= target/quantum_prove
 
-.PHONY: prove quantum-test full-width-check revcheck cy-fw-build cy-fw-synth cy-fw-slice cy-fw-lift cy-fw-uncall cy-fw-prove cy-fw-fuzz cy-fw-seal cy-fw-score cy-fw-verify cy-fw-clean
+.PHONY: prove quantum-test full-width-check revcheck cy-fw-build cy-fw-synth cy-fw-slice cy-fw-lift cy-fw-uncall cy-fw-prove cy-fw-fuzz cy-fw-seal cy-fw-score cy-fw-verify cy-fw-clean linux-check linux-build linux-verify linux-package
 
 prove: full-width-check quantum-test
 	$(CARGO) build --quiet
@@ -64,3 +64,17 @@ cy-fw-verify:
 
 cy-fw-clean:
 	$(MAKE) -C $(CY_FW) clean COYOTE=$(CY_FW_COYOTE)
+
+# Linux (musl) cross-build, verification, and packaging from macOS.
+# Reproducible static binaries for x86_64 and aarch64; pinned SHA-256 inputs.
+linux-check:
+	./tools/linux_cross.sh check
+
+linux-build:
+	./tools/linux_cross.sh build
+
+linux-verify: linux-build
+	./tools/linux_verify.sh
+
+linux-package: linux-build
+	./tools/linux_cross.sh package

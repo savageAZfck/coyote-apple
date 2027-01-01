@@ -44,6 +44,7 @@ mod modelproof;
 mod xlate;
 mod lineage;
 mod port;
+#[cfg(target_os = "macos")]
 mod backend_metal;
 mod bench;
 mod caps;
@@ -58,6 +59,7 @@ mod fmt;
 mod genmask;
 mod gold;
 mod gpu_emit;
+#[cfg(target_os = "macos")]
 mod gpu_rt;
 mod inspect;
 mod live_mind;
@@ -156,6 +158,7 @@ fn usage() {
 fn main() {
     // the gpu stratum's engine lives here — the public crate parses
     // `gpu fn` but only this distribution can lower and run it.
+    #[cfg(target_os = "macos")]
     coyote::backend::register_backend(
         coyote::ast::Target::Gpu,
         std::sync::Arc::new(backend_metal::MetalBackend::new()),

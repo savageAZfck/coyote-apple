@@ -10,6 +10,7 @@ use std::fs;
 use std::path::PathBuf;
 
 fn main() {
+    println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-env-changed=COYOTE_PLUGIN_SRC");
     let out = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR"));
     let dst = out.join("plugin.rs");

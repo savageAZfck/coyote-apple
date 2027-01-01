@@ -14,6 +14,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+VERSION="$(awk -F'"' '/^version = /{print $2; exit}' "$ROOT/Cargo.toml")"
 TOOLS="$ROOT/build/linux-tools"
 BIN="$TOOLS/bin"
 DL="$TOOLS/dl"
@@ -282,13 +283,13 @@ cmd_package() {
     mkdir -p "$DIST"
     local arch tarball
     for arch in x86_64 aarch64; do
-        tarball="$DIST/coyote-apple-0.1.0-$arch-linux-musl.tar.gz"
+        tarball="$DIST/coyote-apple-${VERSION}-$arch-linux-musl.tar.gz"
         tar -czf "$tarball" -C "$STAGE/$arch" coyote-apple verify_proof LICENSE
         echo "$tarball"
     done
     (
         cd "$DIST"
-        shasum -a 256 coyote-apple-0.1.0-*-linux-musl.tar.gz > SHA256SUMS
+        shasum -a 256 coyote-apple-${VERSION}-*-linux-musl.tar.gz > SHA256SUMS
     )
     echo "SHA256SUMS: $DIST/SHA256SUMS"
     cat "$DIST/SHA256SUMS"
